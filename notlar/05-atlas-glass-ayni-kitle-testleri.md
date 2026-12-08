@@ -63,3 +63,6 @@ Komut: GLASS dosyasında AB/AEA + UK ülkelerinin ve kan verisinin listesi (yaln
 - **GBR GLASS'ta 2018–2024 var; ATLAS'ta 2019'da bitiyor** → GLASS'ın Avrupa kısmı salt EARS-Net kopyası değil; UK 2020 sonrası başka yoldan gelmiş.
 - AB/AEA kan satırlarında patojen: E. coli, K. pneumoniae, Acinetobacter, S. pneumoniae, S. aureus, Salmonella. **Enterokok ve P. aeruginosa yok.**
 - Sonuç: GLASS ATLAS'ı kapsamaz (yıl, ülke, patojen, düzey, S/I eksik). Örtüşen kısım için "aynı izolatlardan yeniden düzenlenmiş" varsayımı ancak S-A eşleştirmesiyle hücre düzeyinde gösterilebilir.
+
+## 7. Düzeltme (08.12.2026)
+Yukarıda "GLASS AB dışı havuzlanmaz" ifadesi fazla kesindi. Rehber 02 Aşama 2 karar tablosuna göre farklı evrende kaynak × etki etkileşimi yoksa ve I² düşükse **kaynak sabit etkili ortak model ya da meta-analiz** yapılabilir. Karar, B9 sırasındaki istatistiksel kontrollerden (dağılım, ortalama, varyans, etkileşim, Q / I²) sonra verilir; şu an yalnız tanımsal ön değerlendirme var.
