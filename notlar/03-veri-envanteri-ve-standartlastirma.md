@@ -35,7 +35,8 @@ Yalnız yapısal bilgi; sonuç değişkeni (R, %R, I payı) özetlenmedi. Test y
 - Yıl başına ülke: 2000'de 21, 2005–2010'da 28–29, 2011–2019'da 30, 2020–2021'de 29, 2022–2025'te 30. **UK 2000–2019**, **LI 2022–2025**.
 
 **GLASS yeni**
-- Anahtar tekil. `InfectionType = SDG` olan 923 satırın hepsi `Specimen = BLOOD`: E. coli × "Third-generation cephalosporins" (465) ve S. aureus × "Methicillin resistance" (458). Kan satırlarının sınıf düzeyinde kopyası (Ek 1, K2).
+- Anahtar tekil. `InfectionType = SDG` olan 923 satırın hepsi `Specimen = BLOOD`: E. coli × "Third-generation cephalosporins" (465) ve S. aureus × "Methicillin resistance" (458).
+- **Düzeltme (01c sonrası):** SDG satırları tam kopya değil. E. coli 3. kuşak sefalosporin satırı, kandaki tek ilaç satırlarıyla (sefotaksim, seftriakson, seftazidim) aynı izolatları sınıf düzeyinde çakıştırır. **S. aureus ise dosyada yalnız SDG altında var** (458 satır); SDG satırları atılırsa S. aureus tamamen kaybolur. SDG "kopya" diye silinmez; gösterge bazında ele alınır.
 - Yıl başına ülke 65 → 85 (2018–2024).
 - İlaç tek ilaç düzeyinde (24 değer); sınıf adı yalnız SDG'de.
 
@@ -91,3 +92,8 @@ Ayrı tablolar: ATLAS completeness (metaveri), Combined (türetilmiş), GLASS SD
 - Ülke kodu sözlüğü (ISO2/ISO3, ATLAS EL/UK, Emons tam adları).
 - Patojen sözlüğü (kaynak adları → standart ad).
 - İlaç sözlüğü: tek ilaç → EARS-Net grubu (EARS-Net raporlama protokolünden, kaynak gösterilerek).
+
+## 7. Satır, hücre ve seri sayıları (`scripts/01c_satir_hucre_sayilari.R` → `output/01_yapisal_envanter/05_satir_hucre_sayilari.csv`)
+- Hücre = ülke × yıl × patojen × ilaç (GLASS'ta × örnek türü). Seri = ülke × patojen × ilaç (× örnek).
+- Payda toplamı test sonucu sayısıdır, izolat sayısı değildir: aynı izolat birden çok ilaç / grupta sayılır.
+- ATLAS'ta "ilaç" sütunu grup adı sayısıdır (12); patojen–grup birleşimi tekil satırlarda 29.
