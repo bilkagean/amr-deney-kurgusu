@@ -1,0 +1,15 @@
+# Gizli / üçüncü taraf
+kaynak-paket/
+data/raw/*
+!data/raw/SHA256SUMS.txt
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+renv/library/
+renv/staging/
+_targets/
+
+# Sistem
+.DS_Store
