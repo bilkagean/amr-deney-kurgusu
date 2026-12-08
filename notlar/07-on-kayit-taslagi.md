@@ -27,7 +27,7 @@ Dayanak: Rehber 02 (Aşama 0–4, H1–H3, H_D, benzetim, çoklu test, Karar öz
 ## Bölüm C · Karar noktaları K1–K12
 | K | Soru | Rehber varsayılanı | Seçim |
 |---|---|---|---|
-| K1 | Keşif–doğrulama | b + c: tabakalı ülke yarıları + GLASS AB/AEA dışı tekrar; güç yetmezse a, "keşifsel" | ◐ b + c seçildi (doğrulayıcı tasarım); tabakalama, görülen ülkeler, tohum, yedek kural açık |
+| K1 | Keşif–doğrulama | b + c: tabakalı ülke yarıları + GLASS AB/AEA dışı tekrar; güç yetmezse a, "keşifsel" | ◐ **b + c (daraltılmış).** Doğrulayıcı sonuçlar yalnız ATLAS'tan, doğrulama yarısından okunur. GLASS AB/AEA kısmı yalnız sınır kontrolü için kullanılır. GLASS AB dışı kısmı doğrulayıcı iddiaya girmez; yalnız H2 ve örneklem hatasını aşan değişkenlik için ikincil tekrar olur. **Rehberin K1-c varsayılanından sapma; gerekçe notlar/10.** Tabakalama, görülen ülkeler, tohum, yedek kural açık |
 | K2 | Küçük / bastırılmış hücreler | Sayımlarıyla modelde; "iki yılda da N ≥ 30" duyarlılık | ○ |
 | K3 | Makalenin %5–70 filtresi | Birincilde hayır; duyarlılıkta evet | ○ |
 | K4 | Eşdeğerlik sınırı Δ | Logit ölçeğinde ±0,1 | ○ |
