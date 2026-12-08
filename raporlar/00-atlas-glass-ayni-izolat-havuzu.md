@@ -1,0 +1,104 @@
+# Yan deney raporu · GLASS'ın AB/AEA verisi ATLAS ile aynı izolat havuzundan mı geliyor?
+
+Tarih: 8 Aralık 2026. Bu deney ana kurgudan (ön kayıt, H1–H3) bağımsızdır ve onu etkilemez. Yalnız paydalar (test edilen izolat sayıları) kullanıldı; direnç değerleri (R, %R) okunmadı ve raporlanmadı.
+
+---
+
+## Bölüm 0 · Belgeler ve payda karşılaştırması
+
+### 0.1 Soru
+Ana kurguda kaynak kararı için şu iddia kullanıldı: "AB/AEA ülkelerinde ATLAS ve GLASS büyük olasılıkla aynı izolatları sayıyor; ikisini havuzlamak aynı izolatları iki kez saymak olur." Bu bölüm iddiayı önce belgelerle, sonra sayılarla sınar.
+
+### 0.2 Belgelerden edinilen bilgi
+
+| # | Bilgi | Kaynak | Yer |
+|---|---|---|---|
+| B1 | ECDC, EARS-Net verisini DSÖ Avrupa Bölge Ofisi aracılığıyla GLASS'a iletir. | ECDC, *Antimicrobial resistance in the EU/EEA (EARS-Net), Annual epidemiological report 2024* | Yöntem bölümü |
+| B2 | GLASS'a veri sağlayan ülkelerin bir kısmı birey düzeyindeki veriyi destekleyici ağlara (CAESAR, **EARS-Net**, ReLAVRA) gönderir. | WHO, *GLASS manual for AMR surveillance in common bacteria causing human infection*, 2023 (`kaynaklar/WHO-GLASS-manual-2023.pdf`) | s. 27 |
+| B3 | Avrupa Bölgesi verileri GLASS'a **CAESAR ağı ve ECDC'nin EARS-Net ağı aracılığıyla** katkılanmıştır; Avrupa Bölgesi verisi **DSÖ Avrupa ve ECDC tarafından birlikte toplanıp doğrulanmıştır**. | WHO, *Global antibiotic resistance surveillance report 2025* (`kaynaklar/WHO-GLASS-report-2025.pdf`) | Teşekkür bölümü |
+| B4 | EARS-Net ve CAESAR, kan dolaşımı ve merkezi sinir sistemi (BOS) enfeksiyonları için ulusal AST sonuçlarını raporlar; **raporda yalnız kan dolaşımı verisi kullanılmıştır**. | WHO 2025 raporu | Bölüm 2, dipnot 3 |
+| B5 | Birleşik Krallık'ın kendi ulusal irtibat kişileri listelenmiştir; 2023 ulusal kan dolaşımı verisi ayrı bir notla yayımlanmamıştır. | WHO 2025 raporu | Teşekkür; Ek tablo notları |
+| B6 | EARS-Net kitlesi: duyarlılık testi yapılmış bütün kan ve/veya BOS izolatları; yıl × hasta × mikroorganizma başına ilk izolat; grup düzeyinde "en dirençli" kuralı. | ECDC, *EARS-Net reporting protocol 2025* | Vaka tanımı; "Data analysis" |
+| B7 | GLASS: her ilaç ayrı raporlanır; dönem × hasta × **örnek türü** × patojen başına ilk izolat; kan ve BOS aynı gün aynı patojense yalnız BOS. | WHO GLASS el kitabı 2023 | Tablo 7.2; Bölüm 9.5 |
+
+**Belgelerden çıkan beklenti.** B1–B4 doğruysa GLASS'ın AB/AEA kan verisi, EARS-Net'in kan + BOS izolat havuzunun kan kesitidir. O zaman aynı ülke–yıl–patojen için:
+- GLASS'ta bir ilacın paydası, ATLAS'taki grubun paydasından **küçük ya da ona eşit** olmalıdır (BOS izolatları GLASS'ta yok; grup paydası gruptaki herhangi bir ilaçla test edilen izolatları sayar).
+- Fark küçük olmalıdır (BOS izolatları kan izolatlarına göre azdır).
+- Oran yaklaşık 1'de, 1'in hemen altında toplanmalıdır.
+
+B5, Birleşik Krallık'ın 2020 sonrası GLASS verisinin EARS-Net dışından geldiğini düşündürür; bu ülke ATLAS'ta 2019'da bittiği için karşılaştırmaya yalnız 2018–2019 girer.
+
+### 0.3 Yöntem
+Betik: `scripts/00_glass_atlas_payda.R` · Çıktılar: `output/00_payda/` · Tohum: 20261208 · Ham dosyaların SHA-256'sı doğrulandı.
+
+- **ATLAS paydası:** `Indicator = "Total tested isolates"`, 2018–2024, AB/AEA + UK (ISO2 → ISO3; EL → GRC, UK → GBR).
+- **GLASS paydası:** `InterpretableAST`, `Specimen = BLOOD`, 2018–2024, AB/AEA + UK. S. aureus GLASS'ta yalnız SDG etiketiyle bulunduğu için SDG satırları dışlanmadı.
+- **Eşleme** (EARS-Net Tablo 9 ile GLASS Tablo 7.2'de ortak ilaçlar; `output/00_payda/01_esleme.csv`):
+
+| ATLAS grubu | GLASS ilaçları |
+|---|---|
+| E. coli / K. pneumoniae · Florokinolonlar | Siprofloksasin, levofloksasin |
+| E. coli / K. pneumoniae · 3. kuşak sefalosporinler | Sefotaksim, seftriakson, seftazidim |
+| E. coli / K. pneumoniae · Karbapenemler | İmipenem, meropenem |
+| Acinetobacter · Karbapenemler | İmipenem, meropenem |
+| Acinetobacter · Aminoglikozitler | Gentamisin |
+| Acinetobacter · Florokinolonlar | Siprofloksasin, levofloksasin |
+| S. aureus · MRSA | "Methicillin resistance" |
+| S. pneumoniae · Penisilinler | Penisilin G |
+
+- **Karşılaştırılan büyüklük:** her ülke–yıl–grup hücresinde oran = (GLASS'ta gruptaki ilaçların **en büyük** paydası) / (ATLAS grup paydası).
+- Test yapılmadı; yalnız betimsel özet.
+
+### 0.4 Sonuçlar
+
+**Kapsam** (`04_kapsam.txt`)
+| | Hücre |
+|---|---|
+| ATLAS'ta eşlenebilir gruplar (ülke × yıl × grup) | 2 261 |
+| GLASS'ta karşılığı olan | 1 219 |
+| **Eşleşen** | **1 169** |
+| Yalnız ATLAS'ta (GLASS'ta olmayan 10 ülke, BEL ve DNK'nin 2018–2019'u, Acinetobacter florokinolon) | 1 092 |
+| Yalnız GLASS'ta (hepsi GBR 2020–2024) | 50 |
+
+Eşleşen hücreler Acinetobacter florokinolon için çıkmadı (GLASS'ta bu ülkelerde karşılık yok); kalan 10 grup ve 21 ülke eşleşti.
+
+**Oranın dağılımı** (`05_ozet_sinif.csv`, n = 1 169)
+| Sınıf | Hücre | Pay |
+|---|---|---|
+| Tam eşit | 284 | %24,3 |
+| 0,95–1 (GLASS biraz küçük) | 440 | %37,6 |
+| < 0,95 | 307 | %26,3 |
+| 1–1,05 (GLASS biraz büyük) | 16 | %1,4 |
+| > 1,05 | 122 | %10,4 |
+
+**Grup bazında** (`06_ozet_patojen_grup.csv`)
+| ATLAS grubu | Hücre | Tam eşit | Medyan oran | %10 | %90 |
+|---|---|---|---|---|---|
+| Acinetobacter · Aminoglikozitler | 104 | 24 | 0,979 | 0,723 | 1,000 |
+| Acinetobacter · Karbapenemler | 111 | 28 | 0,988 | 0,928 | 1,095 |
+| E. coli · Karbapenemler | 118 | 25 | 0,999 | 0,945 | 1,131 |
+| E. coli · Florokinolonlar | 118 | 37 | 0,999 | 0,927 | 1,019 |
+| E. coli · 3. kuşak sefalosporinler | 118 | 15 | 0,987 | 0,826 | 1,128 |
+| K. pneumoniae · Karbapenemler | 118 | 30 | 0,999 | 0,958 | 1,103 |
+| K. pneumoniae · Florokinolonlar | 118 | 38 | 0,998 | 0,931 | 1,011 |
+| K. pneumoniae · 3. kuşak sefalosporinler | 118 | 17 | 0,983 | 0,846 | 1,098 |
+| S. aureus · MRSA | 136 | 40 | 0,913 | 0,214 | 1,000 |
+| S. pneumoniae · Penisilinler | 110 | 30 | 0,982 | 0,727 | 1,000 |
+
+**Yıl bazında** (`08_ozet_yil.csv`): medyan oran 2018–2022'de 0,996–1,000, 2023'te 0,983, 2024'te 0,987; tam eşit hücre payı 2023–2024'te düşüyor (22/187, 18/196).
+
+**Ülke bazında** (`07_ozet_ulke.csv`): medyan oran 21 ülkenin 19'unda 0,95–1,00 arasında; BEL 0,942, MLT 1,069. Tam eşitlik en sık LUX (42/49), SWE (35/61), LTU (26/61), CZE (25/61), HRV (22/61).
+
+**GLASS'ın ATLAS'tan büyük olduğu hücreler (oran > 1,05; 122 hücre)**: MLT 40, FIN 22, DNK 18, LVA 17, CYP 10, GRC 9, AUT 6. Gruplara ve yıllara dağılmış (en çok 2019: 32).
+
+### 0.5 Yorum
+1. **Belgeler ve sayılar aynı yönde.** Eşleşen hücrelerin %62'sinde GLASS paydası ATLAS'a eşit ya da en çok %5 küçük; dörtte birinde birebir eşit. Grup medyanları 0,98–1,00. Bağımsız iki örneklemde bu kadar çok birebir eşit payda beklenmez. Veri, **GLASS'ın AB/AEA kan verisinin EARS-Net izolat havuzundan türetildiği** iddiasıyla uyumludur.
+2. **1'in altındaki sapma beklenen yönde.** GLASS'ta BOS izolatları yok (B4, B7) ve tek ilaç paydası grup paydasından büyük olamaz. MRSA'daki daha büyük sapma (medyan 0,913) ATLAS'ın MRSA tanımının (FOX → OXA → işaretçiler → PCR) GLASS'ın tek göstergesinden geniş olmasıyla açıklanabilir; doğrulanmadı.
+3. **1'in üstündeki %10 açıklanmamış.** Saf "alt küme" modeli bunu öngörmez. Olası nedenler (doğrulanmadı): GLASS'ın örnek türü bazında tekilleştirmesi (aynı hasta kan ve BOS'ta ayrı sayılabilir), ülkenin GLASS'a ayrıca ya da farklı sürümle göndermesi, revizyonlar. Yedi ülkede yoğunlaşması ülkeye özgü bir veri akışına işaret eder.
+4. **Sonuç.** "GLASS'ın AB/AEA kan verisi ATLAS'tan bağımsız bir örneklem değildir; aynı izolat havuzunun kan kesitidir" ifadesi belgeyle ve paydalarla desteklenir. Birebir kopya değildir: %10 hücrede GLASS daha büyük, %26'sında %5'ten fazla küçük. Bu nedenle iki kaynağı havuzlamak aynı izolatların büyük bölümünü iki kez saymak olur.
+
+### 0.6 Sınırlılıklar
+- Yalnız paydalar karşılaştırıldı; aynı izolatların aynı S/I/R sonucunu taşıdığı gösterilmedi.
+- Grup–ilaç eşlemesi tam değil (ör. ATLAS karbapenem grubu yalnız IPM, MEM; GLASS'ta ETP, DOR de var ama eşlemeye alınmadı).
+- Oran > 1,05 hücrelerinin nedeni belgelerden doğrulanamadı.
+- Belgeler aktarımın ülke ülke kaynağını vermiyor.

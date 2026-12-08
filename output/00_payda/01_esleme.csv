@@ -1,0 +1,22 @@
+atlas,glass_pat,ilac
+Escherichia coli|Fluoroquinolones,Escherichia coli,Ciprofloxacin
+Escherichia coli|Fluoroquinolones,Escherichia coli,Levofloxacin
+Escherichia coli|Third-generation cephalosporins,Escherichia coli,Cefotaxime
+Escherichia coli|Third-generation cephalosporins,Escherichia coli,Ceftriaxone
+Escherichia coli|Third-generation cephalosporins,Escherichia coli,Ceftazidime
+Escherichia coli|Carbapenems,Escherichia coli,Imipenem
+Escherichia coli|Carbapenems,Escherichia coli,Meropenem
+Klebsiella pneumoniae|Fluoroquinolones,Klebsiella pneumoniae,Ciprofloxacin
+Klebsiella pneumoniae|Fluoroquinolones,Klebsiella pneumoniae,Levofloxacin
+Klebsiella pneumoniae|Third-generation cephalosporins,Klebsiella pneumoniae,Cefotaxime
+Klebsiella pneumoniae|Third-generation cephalosporins,Klebsiella pneumoniae,Ceftriaxone
+Klebsiella pneumoniae|Third-generation cephalosporins,Klebsiella pneumoniae,Ceftazidime
+Klebsiella pneumoniae|Carbapenems,Klebsiella pneumoniae,Imipenem
+Klebsiella pneumoniae|Carbapenems,Klebsiella pneumoniae,Meropenem
+Acinetobacter spp.|Carbapenems,Acinetobacter spp.,Imipenem
+Acinetobacter spp.|Carbapenems,Acinetobacter spp.,Meropenem
+Acinetobacter spp.|Aminoglycosides,Acinetobacter spp.,Gentamicin
+Acinetobacter spp.|Fluoroquinolones,Acinetobacter spp.,Ciprofloxacin
+Acinetobacter spp.|Fluoroquinolones,Acinetobacter spp.,Levofloxacin
+Staphylococcus aureus|Meticillin (MRSA),Staphylococcus aureus,Methicillin resistance
+Streptococcus pneumoniae|Penicillins,Streptococcus pneumoniae,Penicillin G

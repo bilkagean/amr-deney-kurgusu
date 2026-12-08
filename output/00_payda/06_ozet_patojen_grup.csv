@@ -1,0 +1,11 @@
+atlas,hucre,tam_esit,medyan_oran,q10,q90
+Acinetobacter spp.|Aminoglycosides,104,24,0.979,0.723,1
+Acinetobacter spp.|Carbapenems,111,28,0.988,0.928,1.095
+Escherichia coli|Carbapenems,118,25,0.999,0.945,1.131
+Escherichia coli|Fluoroquinolones,118,37,0.999,0.927,1.019
+Escherichia coli|Third-generation cephalosporins,118,15,0.987,0.826,1.128
+Klebsiella pneumoniae|Carbapenems,118,30,0.999,0.958,1.103
+Klebsiella pneumoniae|Fluoroquinolones,118,38,0.998,0.931,1.011
+Klebsiella pneumoniae|Third-generation cephalosporins,118,17,0.983,0.846,1.098
+Staphylococcus aureus|Meticillin (MRSA),136,40,0.913,0.214,1
+Streptococcus pneumoniae|Penicillins,110,30,0.982,0.727,1

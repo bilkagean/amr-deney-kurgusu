@@ -1,0 +1,5 @@
+atlas_hucre: 2261
+glass_hucre_grup: 1219
+eslesen_grup: 1169
+yalniz_atlasta: 1092
+yalniz_glassta: 50
