@@ -1,0 +1,317 @@
+# Deney kurgusu (tek belge)
+
+Son güncelleme: 09.12.2026 · Durum: **TASLAK — kilitli değil.**
+
+- Bu belge kurgunun tek kaynağıdır. `notlar/06` (eski yol haritası), `notlar/07` (ön kayıt taslağı), `notlar/08` (körlük beyanı) ve `notlar/09` (yol haritası) buraya taşındı; o dosyalar artık güncellenmez.
+- Kilitlenince bu belgenin son hâli `00-onkayit/on_kayit.md` olarak kopyalanır, SHA-256 özeti ve tarihi alınır, `renv.lock` eklenir (Rehber 02 Aşama 0; R kılavuzu "Kurulum").
+- Dayanak: Rehber 02 (Aşama 0–4, H1–H3, H_D, benzetim, çoklu test, Karar özeti, Ek A–C); Rehber 01 B9, B10 (s. 31–37), B13, B26, B27 (s. 93–96).
+- İşaretler: ✓ karar verildi · ◐ kısmen · ○ açık. Her satırda önce **rehber varsayılanı**, sonra **seçim** yazılır. Boş kalan satır rehber varsayılanını alır (Rehber 02, Karar özeti).
+
+---
+
+## 1 · Çalışma sırası
+
+| # | Adım | Ne yapılır | Çıktı | Rehber | Durum |
+|---|---|---|---|---|---|
+| 0 | **Yapısal envanter** | Dosya, sütun, tür, kategori, anahtar, kapsam ve satır–hücre sayıları; SHA-256 | `output/01_yapisal_envanter/`, `notlar/03` | Aşama 1; B1 | ✓ |
+| 1 | **Kaynak kararı: tanımsal** | Aynı şey mi ölçülüyor, aynı birim iki kez mi var? Belgeler + payda karşılaştırması (yalnız test edilen izolat sayıları; direnç okunmadı). Sonuç: Bölüm 4 | `raporlar/00-…md`, `raporlar/rapor00/rapor.pdf`, `output/00_payda/` | B9 (1)–(2); Aşama 2a; K1-c | ✓ |
+| 2 | **Standartlaştırma ve temizlik** | Her veri kümesi ayrı: ortak şema (ülke ISO3, yıl, patojen, ilaç / grup, örnek, N, R, I, S); R + I + S = N, R ≤ N, %R = R/N tutarlılık kontrolleri; bayraklar (bastırma, S/I yok, PNWT, türetilmiş, SDG, kullanım alt kümesi); veri sözlüğü. Hiçbir satır silinmez. Kontrollerin sonucu yalnız **kaç hücrenin** kuralı bozduğu olarak raporlanır; direnç düzeyi özetlenmez | `data/derived/` temiz tablolar, temizlik raporu | Aşama 1; B1, B27 | ○ |
+| 3 | **Ülke bölmesi (K1-b)** | Ülkeler tabakalı, tek tohumla keşif ve doğrulama yarılarına ayrılır. Tabakalama değişkeni yapısaldır (N, bölge). Bölme dosyası SHA-256 ile mühürlenir; bir kez yapılır | `data/derived/k1_bolme.csv`, `00-onkayit/k1_bolme.md` | K1; R kılavuzu kural 4 | ○ |
+| 4 | **Betimsel parametreler** | Yapısal özetler (N dağılımı, kapsam, eksik, sıfır, küçük hücreler, seri uzunluğu) **bütün ülkeler**, bütün yıllar. Direnç özetleri (%R ortalaması, medyanı, varyansı, SS, çarpıklık, basıklık, aykırı değerler; ülke, patojen–ilaç, yıl kırılımı; histogram, kutu, Q-Q) **yalnız keşif yarısı, eğitim dönemi** | Betimsel rapor ve grafikler | B1; Aşama 1 | ○ |
+| 5 | **Yol seçimi (Ek C)** | C1–C11 × A–H; C12 uyum kurallarıyla geçersiz birleşimler elenir; C13 seçim ölçütleri; C14 çoklu evren çatalları. 4. adımın bulguları yolların uygulanabilirliğine girdi olur | Yol tablosu (birincil yol + çatallar) | Ek C | ○ |
+| 6 | **Ön kayıt ve kilit** | Bu belgenin bütün ○ satırları kapanır; dış listeler toplanır; bölme dosyası, `renv.lock` ile birlikte kilitlenir | `00-onkayit/` + SHA-256 + git etiketi | Aşama 0 | ○ |
+| 7 | **Temel model** | Keşif yarısında, eğitim döneminde kurulur ve dondurulur; "iyi model" 4 testi | Model ve doğrulama raporu | Aşama 3 | ○ |
+| 8 | **Benzetim** | Tip I hata, güç, yanlılık, yanlış alarm; parametreler yalnız eğitim döneminden | Benzetim raporu | Benzetim | ○ |
+| 9 | **GLASS AB/AEA uyum kontrolü** | Eşleşen hücrelerde logit farkı: TOST (Δ = K4), Bland-Altman, Lin; ülke düzeyinde kümelenmiş SH; GLASS ilaç → ATLAS grup eşlemesinin ATLAS grup değerine yakınlığı. 2018–2024 direnç değerlerini açtığı için kilitten **ve** 7–8. adımlardan sonra | Uyum raporu | B9; B13; B26; Aşama 2b | ○ |
+| 10 | **Bozulma testi (H_A)** | Model 2017 sonrası bozuldu mu, hangi yılda? Doğrulama yarısında | H_A sonucu | Aşama 4 | ○ |
+| 11 | **H1, H2, H3, H_D; ardından GLASS tekrarı** | Doğrulama yarısında H1–H3 ve kompozisyon kontrolleri; sonra GLASS AB/AEA dışı tekrar (H2, H3 sınırlı), kilitli analiz değiştirilmeden | Hipotez sonuçları | H1–H3, H_D; K1-c | ○ |
+| 12 | **Çoklu test, rapor, yorum** | Holm / BH / BY; etki büyüklükleri ve GA; "verilerle uyumlu ve rakip açıklamalar dışlandı" dili; sapma tablosu; sınırlılıklar | Son rapor | Raporlama | ○ |
+
+**Bölmeden sonra kim neyi görür** (`notlar/02`'den):
+| | Keşif yarısı | Doğrulama yarısı |
+|---|---|---|
+| Yapısal kontroller, sözlük, bastırma, kapsam, N | Evet | Evet |
+| Direnç seyri, dönem varyansları, kırılma arama | Evet (Bölüm 13'e yazılır) | Hayır; 7–8. adımlardan sonra, yalnız ön kayıtlı testler |
+| Model kurma ve ayarlama | Evet | Hayır |
+| Birincil sonuç | — | Evet |
+
+---
+
+## 2 · Ön kaydın yeri: kayıtlı sapma ve araştırmacı beyanı
+
+**Sapma.** Rehber 02 ön kaydı en başa (Aşama 0) koyar. Bu çalışmada ön kayıt 6. adımdadır.
+
+**Araştırmacının beyanı.** Hangi dağılımları ve modelleri kullanacağımı veriye bakmadan kestiremediğim için yöntem kararlarını verinin yapısal özelliklerini gördükten sonra vermek zorunda kaldım. ATLAS ile GLASS arasındaki tanım ve kapsam farkları (kitle, örnek türü, ilaç ya da grup düzeyi, kılavuz, tekilleştirme) ayrımın önden yapılmasını gerektirdi. Bu adımlar hipotezlerin sonucuna dair bilgi vermedi: test dönemine ve doğrulama ülkelerine ait hiçbir direnç değeri görülmedi; hipotezlerin destekleneceğine ya da reddedileceğine dair bir bilgim yok. Bu çalışmadan önce görülmüş olanlar (Ek 1 kesitleri, makale bulguları) Bölüm 13'te ayrıca listelenmiştir.
+
+**Gerekçe.**
+1. Yöntemler henüz belli değildi; Bölüm 5–12'deki satırların çoğu açıktı. Erken kilit boş bir planı mühürlemek olurdu.
+2. Yöntem seçimi verinin yapısal özelliklerine bağlıdır; bunlar sonuç değil:
+   - Seriler kaç yıl uzun? Yerel düzey modelinin ve kırılma testlerinin uygulanabilirliğini belirler (K5, Ek C).
+   - Kaç hücrede N küçük, sıfır ya da eksik? K2'yi ve binom / aşırı yayılım tercihini belirler.
+   - Eğitim dönemindeki varyans yapısı benzetimin parametrelerini belirler.
+3. Dış listeler (EUCAST çiftleri, geçiş yılları, COVID yükü) toplanmadan H1 ve H2'nin karar kuralları yazılamaz.
+
+**Sapmanın doğrulayıcılığı bozmaması için koşul.** Kilitten önceki her karar yalnız şunlara dayanır: yapısal bilgi (bütün veri), eğitim dönemi (2017 öncesi) ve keşif yarısı. Sınama dilimi — 2017–2025 ve doğrulama ülkelerinin direnç değerleri — kilitten önce görülmez.
+
+**Yanlılık değerlendirmesi.**
+- ATLAS ile GLASS'ın birleştirilemeyeceğini bilmek tanımsal ve yapısal bir bilgidir; sonuç hakkında bilgi taşımaz, yanlılık yaratmaz.
+- Asıl yanlılık riski, hipotezlerin bütün veriyi görmüş bir makaleden gelmesidir. Bunu zaman ayrımı (K6), ülke ayrımı (K1-b) ve kırılma yılları ile COVID döneminin veriden değil dış kaynaktan yazılması (K7–K10) dengeler.
+
+---
+
+## 3 · Araştırma ve hedef kitle
+
+| Öğe | Rehber 02 | Seçim |
+|---|---|---|
+| Araştırma soruları | H1: ölçüm standartlarının değişmesi tahmin modelini bozdu; H2: COVID etkisi var; H3: bazı ülkeler bazı bakterilerde ayrıştı | ✓ (kullanıcının soruları) |
+| Tasarım türü | Doğrulayıcı (confirmatory) | ✓ Keşifsel değil, gerçek hipotez testi (08.12.2026) |
+| Hedef kitle | AB/AEA ülkelerinde kan ve BOS'tan izole edilen invazif bakteriler, 2005–2025 | ◐ Kan + BOS ✓; başlangıç yılı K6'ya bağlı |
+| Deney birimi | Seri: ülke × patojen–antimikrobiyal grup | ○ |
+| Gözlem | Seri × yıl hücresi: R ve N sayımları (yüzde değil) | ○ |
+| Yanıtlar | (1) logit düzey; (2) bir adım ileri tahmin hatası ve aralık kapsaması; (3) aşırı yayılım varyansları | ○ |
+| Blok | Ülke (rastgele etki, küme); patojen (permütasyon bloğu) | ○ |
+| Kovaryatlar | log N, laboratuvar sayısı, nüfus kapsamı, kan kültürü oranı | ○ |
+| Tasarım | Rastgele atamasız, bölünmüş parsel yapılı panelde yarı deneysel tasarım (ana parsel ülke; alt parsel seri ve yıl) | ○ |
+
+---
+
+## 4 · Veri kaynakları ve rolleri
+
+Dayanak: Rehber 02 Aşama 2a ve K1-c; Rehber 01 B9 (1)–(2), B10. Ayrıntı: `raporlar/00-atlas-glass-ayni-izolat-havuzu.md` Bölüm 0–1; `kisa-notlar/01`; standartlar ve literatür `notlar/04`, `notlar/05`.
+
+| Veri | Kullanılan kısım | Rol | Seçim |
+|---|---|---|---|
+| ATLAS (ECDC, EARS-Net) | AB/AEA + UK; kan ve BOS; grup hücreleri (R, I, S, N) | **Ana veri.** H_A, H1, H2, H3, H_D burada sınanır | ✓ |
+| GLASS, AB/AEA dışı | Kan (`Specimen = BLOOD`); 2018–2024; tek ilaç → ATLAS grubuna eşlenir | **Ayrı kitle, tekrar kümesi (K1-c).** H2 sınanır; H3 sınırlı (seriler ≤ 7 yıl); H_A ve H1 sınanmaz (2017 öncesi yok; CLSI kullanan ülkeler; I payı yok) | ✓ |
+| GLASS, AB/AEA (21 ülke) | Kan; 2018–2024 | **Yalnız uyum kontrolü** (1. bölüm, 9. adım). Ana analize ve tekrara girmez: ATLAS ile aynı izolat havuzunun kan kesiti; havuzlamak aynı izolatları iki kez sayar | ✓ |
+| GLASS, UK 2020–2024 | 50 hücre | Kullanılmaz (ATLAS'ta karşılığı yok, ayrı veri akışı) | ✓ |
+| GLASS, kan dışı örnekler | İdrar, dışkı, ürogenital | Kullanılmaz (hedef kitle invazif izolatlar; ayrı vaka tanımları) | ✓ |
+| Emons, ResistanceMap | — | Duyarlılık (tanım I + R'ye eşitlenerek) | ○ |
+| GLASS eski derleme | — | Yalnız revizyon kontrolü | ○ |
+| WHO TB drroutine | — | Kapsam dışı önerisi | ○ (onaylanmadı) |
+
+| Öğe | Seçim |
+|---|---|
+| GLASS SDG satırları | ✓ S. aureus yalnız SDG altında olduğu için tutulur; E. coli 3. kuşak sefalosporin SDG satırı tek ilaç satırlarıyla birlikte sayılmaz |
+| GLASS ilaç → ATLAS grubu eşleme | ◐ İki yol: temsilci ilaç (karbapenemde imipenem ya da meropenem; GLASS el kitabı Tablo 7.2 dipnot c) ya da en dirençli ilaç. **Birincil kural açık**; birincil olmayan C14 çatalı olur |
+| "Tekrar tuttu" ölçütü | ◐ Öneri: aynı yön **ve** %95 GA'ların örtüşmesi. Tutmazsa "Avrupa'ya ya da EARS-Net ölçüm sistemine özgü olabilir" diye raporlanır |
+| Tekrarda kompozisyon | ✓ GLASS'ta ülke sayısı 2018'de 65, 2024'te 85; H_D kontrolleri tekrar analizinde de uygulanır |
+| AB/AEA uyum kontrolünün karar kuralı | ○ Kilitten önce yazılır |
+| BOS farkı | ✓ ATLAS kan + BOS, GLASS yalnız kan; fark küçük (payda oranı grup medyanları 0,91–1,00), sınırlılık olarak yazılır |
+
+---
+
+## 5 · Zaman ve ülke ayrımı (K1, K6)
+
+| Öğe | Rehber 02 | Seçim |
+|---|---|---|
+| Zaman ayrımı (K6) | 2005–2014 eğitim / 2015–2016 doğrulama dilimi / 2017–2025 test; genişleyen pencere | ◐ 1 Ocak 2017 öncesi eğitim, 2017–2025 test ✓. Eğitimin başlangıcı (2000 mi 2005 mi) ve 2015–2016 doğrulama dilimi açık |
+| Ülke ayrımı (K1-b) | Tabakalı ülke yarıları; büyüklük ve bölgeye göre; sabit tohum | ◐ Seçildi; ayrıntılar aşağıda |
+| GLASS tekrarı (K1-c) | GLASS AB/AEA dışı | ✓ Bölüm 4 |
+| Yedek kural | Benzetim 15 ülkeyle gücün yetmediğini gösterirse K1-a, sonuç "keşifsel" | ○ Güç eşiği (öneri ≥ 0,80) ve hangi etki büyüklüğüne karşı |
+
+K1-b ayrıntıları (`notlar/02` S2–S6; hepsi açık):
+| Soru | Seçenekler | Öneri |
+|---|---|---|
+| S2 · Evren | UK: normal bölme / zorla keşif / dışarıda. LI: normal / yalnız betimsel | UK zorla keşif (2020 sonrası yok); LI bölme dışı (2022–2025) |
+| S3 · Tabakalama | Büyüklük: eğitim dönemi toplam N ya da nüfus. Bölge: M49 dört bölge ya da iki bölge. Tek sayılı tabakada fazla ülke: rastgele ya da doğrulamaya | Eğitim dönemi N + iki bölge = 4 tabaka; fazla ülke rastgele |
+| S4 · Görülmüş ülkeler | Saf rastgele / NL ve DE zorla keşfe / görülen yedi ülke keşfe | NL ve DE zorla keşfe (sonuç değişkeninde H1 izi görüldü) |
+| S5 · Tohum | Veriye bakmadan, tek seferlik | `20261208`; R varsayılan RNG; algoritma ve liste `00-onkayit/k1_bolme.md` |
+| S6 · Yedek kural | Rehberdeki gibi | Kabul |
+
+---
+
+## 6 · Yol seçimi (Ek C)
+
+| Öğe | Rehber 02 | Seçim |
+|---|---|---|
+| Aşamalar | C1 doğrulama, C2 analiz birimi, C3 kaynak, C4 temel model, C5 bozulma, C6 H1, C7 H2, C8 H3, C9 rakip açıklama, C10 benzetim, C11 çıkarım | ○ (5. adım) |
+| Ana yol | Karma: Aşama 3'te Yol B (Bayesçi hiyerarşik), H1 ve H2'de Yol C (ekonometrik nedensel), H3'te Yol A ile C, bozulmada Yol A ve C | ○ |
+| Tamamlayıcı aileler (E–H) | Birincil olmaz; sağlamlık ve çoklu evren için | ○ |
+| C3 kaynak | — | ✓ Bölüm 4 (ATLAS ana; GLASS AB/AEA dışı tekrar) |
+| C12–C14 | Uyum kuralları, seçim ölçütleri, çoklu evren | ○ |
+
+---
+
+## 7 · Karar noktaları K1–K12
+
+| K | Soru | Rehber varsayılanı | Seçim |
+|---|---|---|---|
+| K1 | Keşif–doğrulama | b + c: tabakalı ülke yarıları + GLASS AB/AEA dışı tekrar; güç yetmezse a, "keşifsel" | ◐ b + c seçildi. c: Bölüm 4. b: Bölüm 5'teki S2–S6 açık |
+| K2 | Küçük / bastırılmış hücreler | Sayımlarıyla modelde; "iki yılda da N ≥ 30" duyarlılık | ○ |
+| K3 | Makalenin %5–70 filtresi | Birincilde hayır; duyarlılıkta evet | ○ |
+| K4 | Eşdeğerlik sınırı Δ | Logit ölçeğinde ±0,1 | ○ |
+| K5 | Model ailesi | B: hiyerarşik binom yerel düzey (ana); A: binom GLMM (yardımcı); C: Var(d) (köprü); D (seri başına ARIMA) kullanılmaz; E (GEE) duyarlılık | ○ |
+| K6 | Zaman ayrımı | 2005–2014 eğitim / 2015–2016 doğrulama / 2017–2025 test; genişleyen pencere | ◐ Bölüm 5 |
+| K7 | Kırılma yılı | Önceden yazılı yıllarda (2019, 2020) panel Chow öngörü birincil; sup-Wald ikincil | ○ |
+| K8 | Standart geçiş yılı | Ülkenin geçiş yılı (EARS-Net protokolü ve ülke özetleri) | ○ |
+| K9 | COVID dönemi | 2020–2021 birincil; 2022 olay çalışmasında ayrı katsayı | ○ |
+| K10 | Dış COVID verisi | Eurostat aşırı ölüm (demo_mexrt) birincil; ECDC yoğun bakım duyarlılık | ○ |
+| K11 | Ayrışma tanımı | b (eğim) + c (kırılma) birincil; a (düzey) betimsel; d (varyans) ikincil | ○ |
+| K12 | Metaveri doğrulanamazsa | "Bilinmiyor" kodu; yedek: ATLAS'ın N'i (log N, N sıçraması kuklası) | ○ |
+
+---
+
+## 8 · Hipotezler
+
+### 8.0 · "İyi model" kuralı (Aşama 3, doğrulama diliminde)
+1. MASE < 1 (naif tahminden iyi). 2. Diebold-Mariano (HLN düzeltmeli): naif ve doğrusal trendden iyi. 3. Mincer-Zarnowitz (HAC SH): a = 0, b = 1 reddedilmez. 4. %95 aralık kapsaması %93–97 içinde eşdeğer (TOST); Kupiec ve Christoffersen.
+Geçemezse Aşama 4'e geçilmez; düzeltme "keşifsel" raporlanır. — Seçim: ○
+
+### 8.1 · H_A: Model bozuldu mu? (ön koşul)
+- Kestirilecek büyüklük: standartlaştırılmış tahmin hatası z = (y − ŷ)/SE'nin yıllara göre varyansı ve %95 aralık kapsaması.
+- H0: test döneminin z'leri eğitimdekilerle aynı dağılır (varyans 1, kapsama %95). H1: belli bir yıldan sonra hata varyansı ya da yanlılık artar, kapsama düşer.
+- Testler: panel Chow öngörü (birincil, yıllar önceden yazılı); panelde sup-Wald (bootstrap p); Giacomini-Rossi; CUSUM (grafik); kapsama + Christoffersen (yıl düzeyi küme bootstrap); varyans bileşeni LRT (χ² karışımı).
+- Zamanlama tablosu: 2017 → kompozisyon öne çıkar; 2019 → H1 güçlenir; 2020 → H2 güçlenir; kademeli → H1 ve H_D; bozulma yok → H1, H2 düzey etkisi olarak sınanır.
+- GLASS tekrarı: sınanmaz (2017 öncesi yok).
+- Seçim: ○
+
+### 8.2 · H1: Standart değişikliği
+- Kestirilecek büyüklük: geçişten sonra etkilenen çiftlerde z² varyans artışının etkilenmeyenlerdeki artıştan farkı.
+- H0: δ = 0. H1: δ > 0 (tek yönlü).
+- Ayırt edici öngörüler: (1) kalıcı basamak; (2) yalnız kırılma noktası / kategori tanımı değişen çiftlerde; (3) I payı sıçrar, R/N sabit kalabilir (Ek 1 K12'de görüldü → keşif); (4) başlangıç yılı ülkeye göre değişir.
+- Gruplar: müdahale (EUCAST 2019 v9.0 ve sonraki sürümlerde kırılma noktası ya da I tanımı değişen çiftler; EARS-Net 2020 aminoglikozit grubunun GEN, TOB ile sınırlanması); kısmen etkilenen (ayrı grup); kontrol. Liste sürüm notlarından, veriden değil.
+- Model: kademeli olay çalışması; Callaway–Sant'Anna ya da Sun–Abraham. Yanıtlar: z², logit(R/N), I payı (multinom).
+- Kontroller: ön trend TOST; plasebo yıllar 2014, 2015; plasebo çiftler; patojen blokları içinde permütasyon.
+- Çıkarım: ülke düzeyinde wild cluster bootstrap (H1 metni) / CR2 + Satterthwaite birincil, wild bootstrap duyarlılık (Ek B). **Rehberde iki ifade var → karar gerekli.**
+- Karar kuralı: z²'de δ'nın alt GA > 0 **ve** ön trendler eşdeğer **ve** plasebolar boş **ve** dengeli panelde korunuyor.
+- GLASS tekrarı: sınanmaz (CLSI kullanan ülkeler; geçiş öncesi yalnız 2018; I payı yok).
+- Seçim: ○
+
+### 8.3 · H2: COVID
+- Kestirilecek büyüklük: 2020–2021'de z² varyans artışının COVID yüküyle eğimi (doz-yanıt).
+- H0: COVID yükü × dönem = 0. H1: > 0.
+- Öngörüler: (1) nabız ve geri dönüş; (2) hastane kaynaklı patojenlerde (Acinetobacter, E. faecium, K. pneumoniae karbapenem) daha büyük; (3) COVID yükü yüksek ülkelerde daha büyük; (4) N değişir (log N ile ayrılır).
+- Tasarım: ortak nabız (yıl sabit etkisi yok); patojen sınıfı × dönem DiD; yoğunluk × dönem (yıl sabit etkisiyle; en güçlü kanıt); olay çalışması 2017–2025.
+- Karar kuralı: yoğunluk × dönem alt GA > 0 **ve** olay çalışmasında 2022 sonrası geri dönüş **ve** log N eklendikten sonra sürüyor.
+- GLASS tekrarı: **sınanır.** Dönemler 2018–2019 / 2020–2021 / 2022–2024; AB/AEA dışı ülkeler için COVID yükü ayrı kaynaktan (Bölüm 12).
+- Seçim: ○
+
+### 8.4 · H3: Ayrışma
+- Tanım: bir ülke–serinin Avrupa ortak yörüngesinden, örnekleme hatası ve ortak aşırı yayılımın açıklayamayacağı kadar ve kalıcı biçimde uzaklaşması.
+- Küresel (birincil): H0: ülke × seri rastgele eğim varyansı = 0; LRT, χ² karışımı.
+- Tek tek (keşifsel): büzdürülmüş sapma (ampirik Bayes), Laney p′ huni grafiği, Benjamini-Yekutieli.
+- Üç eleme: kalıcılık (≥ 2 yıl); metaveri olayıyla örtüşme; tür içi tutarlılık. Sonuç sınıfları: epidemiyolojik aday, kompozisyon adayı, tanım adayı, geçici.
+- İşaretleme kuralı keşif yarısında ayarlanır, doğrulamada değiştirilmeden uygulanır.
+- GLASS tekrarı: **sınırlı sınanır** (küresel varyans testi; seriler ≤ 7 yıl, kalıcılık elemesi dar).
+- Seçim: ○
+
+### 8.5 · H_D: Kompozisyon (zorunlu rakip)
+- Testler: (1) dengeli panelle tekrar; (2) log N kovaryatı; (3) metaveri kovaryatları; (4) olay kuklası ve olaylı ülke–yıllar dışarıda; (5) bir ülke dışarıda (jackknife).
+- Bilinen olaylar (Ek 1): UK 2016 ve 2020, İtalya 2018, Yunanistan ve Kıbrıs 2019, Fransa 2020 ve 2023, Almanya 2024.
+- Karar kuralı: H1, H2 ya da H3'ün etkisinin GA'sı dengeli panelde ve kompozisyon kovaryatlarıyla da sıfırı dışlamalı; aksi hâlde "kompozisyon değişimiyle karışık".
+- GLASS tekrarında da uygulanır (ülke sayısı 65 → 85).
+- Seçim: ○
+
+---
+
+## 9 · Benzetim deneyi
+- Sorular: Tip I hata (kompozisyon olayı varken), güç (15 ülke), yanlılık (TWFE ile Callaway–Sant'Anna; β kestiricisi), ayrışma kuralının yanlış alarmı.
+- Faktörler: standart etkisi (yok / küçük / orta), COVID nabzı (yok / var), kompozisyon olayı (yok / var), aşırı yayılım (düşük / yüksek), geçiş zamanlaması (ortak / kademeli), ülke sayısı (15 / 30).
+- Kurallar: parametreler yalnız eğitim döneminden; çok hücrede 2^k tarama sonra çözünürlük V kesirli faktöriyel; hücre başına ≥ 1000 tekrar, tohum raporlanır; ortak rastgele sayılar.
+- Karar kuralı: Tip I hatası %5'ten Monte Carlo hata payını aşacak kadar uzak olan yöntem kullanılmaz ya da düzeltilir; benzetim sonuçları gerçek analizden önce raporlanır.
+- Seçim: ○
+
+---
+
+## 10 · Çoklu test ve raporlama
+
+| Düzey | Hipotezler | Düzeltme |
+|---|---|---|
+| Ön koşul | H_A | Sabit sıra: H1 ve H2'nin "bozdu" kısmı ancak H_A reddedilirse yorumlanır |
+| Birincil | H1 (z² DiD), H2 (yoğunluk × dönem), H3 (küresel ayrışma varyansı) | Holm, aile boyu α = 0,05 |
+| İkincil | S/I/R biçimi, patojen sınıfı, olay çalışması katsayıları | Benjamini-Hochberg |
+| Keşifsel | Tek tek ülke–seri ayrışmaları | Benjamini-Yekutieli |
+| Tekrar | GLASS AB/AEA dışı: H2, H3 | "Tekrar tuttu" ölçütü (Bölüm 4) |
+
+- Etki ölçüleri: odds oranı, yüzde puanı farkı, varyans oranı, kapsama farkı; %95 GA. p-değeri tek başına yorumlanmaz.
+- Raporlama: B8 kontrol listesi, RECORD; "verilerle uyumlu ve rakip açıklamalar dışlandı"; sapma tablosu; sınırlılıklar (ekolojik, olasılıksız örneklem, veri kısmen görüldü).
+- Seçim: ○
+
+---
+
+## 11 · Çoklu evren (C14)
+- Birincil yol bu ön kayıtta kilitlenir. Hipotez başına 3–4 çatal ve "sağlam" denme kuralı önceden yazılır.
+- Aday çatallar: dönem bölmesi, kaynak, küçük N eşiği, kompozisyon kontrolü, H1 yöntemi, yanıt ölçeği, COVID göstergesi, ayrışma tanımı, yöntem ailesi, GLASS ilaç → grup eşleme kuralı.
+- Seçim: ○
+
+---
+
+## 12 · Kilitten önce dışarıdan toplanacaklar
+
+| Girdi | Hipotez | Durum |
+|---|---|---|
+| EUCAST sürüm notlarından etkilenen / kısmen / etkilenmeyen çift listesi | H1 | ○ |
+| Ülkelerin EUCAST geçiş yılları | H1 (K8) | ○ |
+| Patojenlerin hastane bağlantısı sınıflaması, kaynağıyla | H2 | ○ |
+| Ülke–yıl COVID yükü: Eurostat, ECDC; yıllığa çevirme kuralı, eksik ülke–yıl kuralı | H2 (K10, Ek A) | ○ |
+| AB/AEA dışı ülkeler için ülke–yıl COVID yükü (Eurostat kapsamaz, ayrı kaynak) | H2 GLASS tekrarı | ○ |
+| Ek 1 E1.4 metaverisinin ECDC tablolarından doğrulanması | H_D (K12) | ○ |
+| Ham dosyaların SHA-256 özetleri ve indirme tarihleri | Aşama 1 | ◐ SHA-256 var; indirme tarihleri yok |
+
+---
+
+## 13 · Körlük beyanı: kilitten önce görülenler
+
+Rehber 02, Aşama 0: "Görülen her bilgi ön kayıtta 'görüldü' diye listelenir." Birincil sonuç görülmeyen bir kesimde doğrulanır (K1). Bu liste kilide kadar güncellenir.
+
+### 13.1 · Ek 1 kesitleri (kullanıcı tarafından hazırlandı; hepsi görülmüş sayılır)
+Sonuç değişkenine dokunanlar:
+| Kesit | Ne görüldü | Ülke / yıl | İlgili hipotez |
+|---|---|---|---|
+| K12 | P. aeruginosa piperasilin-tazobaktam: S, I, R ve N sayımları; S'nin bir yılda sıfıra inmesi, R'nin aynı düzeyde kalması | NL, DE · 2016–2023 | **H1** (öngörü 3) |
+| K13 | E. coli aminoglikozit: I'nın iki yıl şişip geri inmesi | DE, NL · 2016–2023 | **H1** |
+| K10 | Aynı seri iki kaynakta (ATLAS R, ResistanceMap I + R) | Ek 1'de | Kaynak uyumu |
+| K11 | S. pneumoniae penisilin: %R yerine PNWT | Ek 1'de | Tanım |
+| K9 | Küçük hücreler, "-" ve 10'luk paydalar | Ek 1'de | K2 |
+| K21 | İtalya 2019, E. coli, kan: üç dosya, üç payda | IT · 2019 | Kaynak uyumu |
+| K22 | Eski GLASS ve yeni döküm farkları (İsveç 2020 idrar, Letonya 2019) | SE, LV | Revizyon |
+
+Yalnız N / metaveri gösterenler (sonuç değil, H_D kovaryatı): K17 (IT: N, laboratuvar, kapsam 2017–2018), K18 (EL laboratuvar düşüşü 2019), K19 (UK, FR, EL, CY: E. coli florokinolon test edilen N, 2014–2025), K20 (FR 2023 yalnız pnömokok). Yapısal: K1–K8, K14–K16, K23.
+
+### 13.2 · Metaveri
+- Ek 1 E1.4: bütün ülkeler için 2015–2025 nüfus kapsamı, temsiliyet, laboratuvar sayısı, kan kültürü oranı (ECDC ülke özetlerinden).
+- Rehber 01 B10: ATLAS'ta (UK ve LI hariç) test edilen izolat toplamı 2014'te ≈ 746 bin, 2019'da 1,25 milyon, 2024'te 1,9 milyon.
+
+### 13.3 · Makale ve paketten bilinen bulgular (geçersiz sayılsa da görüldü)
+- Makale: yıllar arası değişkenlik örnekleme hatasını aşıyor; varyans biçiminde β, 2017 öncesi ≈ 0,95, sonrası ≈ 2,10.
+- Paket raporu 90: dünya GLASS'ta örneklemeyi aşan değişkenlik ve tür içi birlikte hareket "doğrulandı"; 2017 sonrası dik varyans biçimi dünyada görülmedi.
+- Paket raporu 84: "gürültü rejimi değişikliği" yorumunun iki öngörüsü desteklenmedi.
+- Rehber 02 (makaleden): 2000–2017'nin 11 304 kaydının 971'i üçüncü taraf kopyalarla farklı; ECDC kaynağına göre Acinetobacter kan dolaşımı enfeksiyonları 2020–2021'de yarıdan fazla arttı.
+- Not: Bu bulgular kurgunun bazı yıllarını (2017, 2019, 2020) öne çıkarır. Kırılma yılları ve COVID dönemi bu yüzden veriden değil, dış kaynaktan yazılır (K7, K8, K10).
+
+### 13.4 · Bu çalışmada görülenler — yalnız yapısal
+- Yapısal envanter (`output/01_yapisal_envanter/`): sütun adları ve türleri, kategori değerleri (ülke, patojen, ilaç, gösterge, örnek türü), anahtar tekilliği; ülke–yıl kapsamı (ATLAS yıl başına ülke sayısı; UK 2000–2019, LI 2022–2025; GLASS yıl başına ülke; GLASS'ta AB/AEA ülkeleri ve yılları); hücre, seri, ülke–yıl sayıları; alt küme başına payda (N) toplamı; "-" işaretlerinin sayısı ve yeri.
+- Payda karşılaştırması (08–09.12.2026; `scripts/00_glass_atlas_payda.R`, `output/00_payda/`): 2018–2024 için 21 AB/AEA ülkesi + UK'de **ülke × yıl × grup düzeyinde test edilen izolat sayıları (N)** hem ATLAS'ta hem GLASS'ta görüldü; GLASS/ATLAS payda oranları ülke, grup ve yıl kırılımında özetlendi. Bu dönem test dönemidir ve N, H2 karar kuralında ve H_D'de kovaryattır (log N). Ülke–yıl N değerleri `02_ilac_duzeyi_eslesme.csv` ve `03_grup_duzeyi_eslesme.csv` dosyalarında duruyor.
+- **Sonuç değişkeni (R, %R, I payı) hiçbir düzeyde özetlenmedi.**
+
+---
+
+## 14 · Kilitleme
+
+Kilitlenecekler:
+- Hipotezler ve H0 / H1'leri; her hipotezin testi, α değeri ve karar kuralı (Bölüm 8).
+- K1–K12 kararları (Bölüm 7).
+- Yol seçimi: Ek C'den birincil yol ve çoklu evren çatalları (Bölüm 6, 11).
+- Benzetim planı ve çoklu test düzeltmesi (Bölüm 9, 10).
+- Veri kaynaklarının rolleri, GLASS eşleme kuralı, tekrar ölçütü, uyum kontrolünün karar kuralı (Bölüm 4).
+- Bölme dosyası: hangi ülke keşif yarısında, hangi ülke doğrulamada (Bölüm 5).
+- Dış listeler: EUCAST çiftleri, geçiş yılları, COVID yükü, metaveri (Bölüm 12).
+- Körlük beyanının son hâli (Bölüm 13).
+- `renv.lock` (paket sürümleri).
+
+Yöntem: `00-onkayit/` altına kopyalama, SHA-256 + tarih, git etiketi. İsteğe bağlı: OSF'de herkese açık ön kayıt. Kilitten sonra her sapma `output/sapmalar.md`'ye gerekçesiyle yazılır.
+
+---
+
+## 15 · Destek belgeleri (kurgu değil; arka plan)
+| Dosya | İçerik |
+|---|---|
+| `notlar/00-alan-sozlugu.md` | Mikrobiyoloji ↔ istatistik sözlüğü |
+| `notlar/01-taslak-kurgu-ve-rehber-karsilastirmasi.md` | Gemini notları ile rehber karşılaştırması |
+| `notlar/02-K1-bolme-karar-sorulari.md` | K1 soruları (S1–S6), seçenekler ve kullanıcı yanıtları |
+| `notlar/03-veri-envanteri-ve-standartlastirma.md` | Veri türleri, yapısal bulgular, ortak şema önerisi |
+| `notlar/04-atlas-glass-standartlari-ve-literatur.md` | EARS-Net ve GLASS kuralları; literatür |
+| `notlar/05-atlas-glass-ayni-kitle-testleri.md` | Aynı kitle tartışması |
+| `raporlar/00-atlas-glass-ayni-izolat-havuzu.md`, `raporlar/rapor00/` | Kaynak kararının raporu (Bölüm 4'ün dayanağı) |
+| `kisa-notlar/` | Kısa notlar (GLASS tekrarı; uzman yorumu bekleyen yer) |

@@ -1,5 +1,8 @@
 # 07 · Ön kayıt taslağı (Aşama 0)
 
+> **Yerini `DENEY-KURGUSU.md` aldı (09.12.2026).** Bu dosya artık güncellenmez; yalnız geçmiş kaydı olarak duruyor.
+
+
 Durum: **TASLAK — kilitli değil.** Kilitlenince `00-onkayit/on_kayit.md` dosyasına taşınır, SHA-256 özeti ve tarihi alınır, `renv.lock` eklenir (Rehber 02 Aşama 0; R kılavuzu "Kurulum").
 Dayanak: Rehber 02 (Aşama 0–4, H1–H3, H_D, benzetim, çoklu test, Karar özeti, Ek A–C); Rehber 01 B10 (s. 31–37), B27 (s. 93–96).
 İşaretler: ✓ karar verildi · ◐ kısmen · ○ açık. Her satırda önce **rehber varsayılanı**, sonra **seçim** yazılır. Boş kalan satır rehber varsayılanını alır (Rehber 02, Karar özeti).

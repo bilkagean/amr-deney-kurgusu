@@ -1,5 +1,8 @@
 # 09 · Baştan sona yol haritası (08.12.2026)
 
+> **Yerini `DENEY-KURGUSU.md` aldı (09.12.2026).** Bu dosya artık güncellenmez; yalnız geçmiş kaydı olarak duruyor.
+
+
 Bu belge çalışma sırasını belirler. Ayrıntılı rehber karşılıkları notlar/06 ve notlar/07'de.
 
 | # | Adım | Ne yapılır | Çıktı | Rehber |

@@ -2,6 +2,8 @@
 
 Avrupa (EARS-Net / ECDC ATLAS) ve dünya (WHO GLASS) antimikrobiyal direnç verisi üzerinde, istatistikçi rehberlerine göre baştan kurulan deney kurgusu ve R analizi.
 
+**Deney kurgusu:** [DENEY-KURGUSU.md](DENEY-KURGUSU.md) — tek kaynak (çalışma sırası, veri rolleri, hipotezler, K1–K12, körlük beyanı, kilit).
+
 ## Klasörler (R kılavuzu düzeni)
 | Klasör | İçerik |
 |---|---|

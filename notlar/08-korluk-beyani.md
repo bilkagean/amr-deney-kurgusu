@@ -1,5 +1,8 @@
 # 08 · Körlük beyanı: kilitten önce görülenler (taslak, 08.12.2026)
 
+> **Yerini `DENEY-KURGUSU.md` aldı (09.12.2026).** Bu dosya artık güncellenmez; yalnız geçmiş kaydı olarak duruyor.
+
+
 Rehber 02, Aşama 0: "Görülen her bilgi ön kayıtta 'görüldü' diye listelenir." Birincil sonuç görülmeyen bir kesimde doğrulanır (K1). Bu liste kilide kadar güncellenir.
 
 ## A. Ek 1 kesitleri (kullanıcı tarafından hazırlandı / görüldü)

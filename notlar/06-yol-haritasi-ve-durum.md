@@ -1,5 +1,8 @@
 # 06 · Yol haritası ve durum: H1, H2, H3'ün sınanmasından yorumuna (08.12.2026)
 
+> **Yerini `DENEY-KURGUSU.md` aldı (09.12.2026).** Bu dosya artık güncellenmez; yalnız geçmiş kaydı olarak duruyor.
+
+
 Dayanak: Rehber 02 (aşamalar, K1–K12, "Kilitlemeden önce dışarıdan toplanacaklar", çoklu test ve yorum bölümü). Durum: ✓ netleşti · ◐ kısmen · ○ açık.
 
 ## 1. Aşamalar (11 adım)
