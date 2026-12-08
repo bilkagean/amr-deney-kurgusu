@@ -73,3 +73,9 @@ GLASS AB/AEA dışı ülkeler bölmeye girmez; ayrı tekrar (c). GLASS'taki AB/A
 - Zaman ayrımı: **1 Ocak 2017 öncesi eğitim, sonrası test.** Rehberin K6-a'sıyla uyumlu (test 2017–2025); K6-a'da 2015–2016 eğitimin içinde doğrulama dilimidir. Eğitimin başlangıç yılı (2000 mi, rehberdeki 2005 mi) açık.
 - S2: Kullanıcı soruyor: ülke yerine yalnız yıl bazında ayrım olmaz mı? → K1-a / Ek C, C1-D seçeneği. Açıklama yapıldı, karar bekleniyor.
 - S3–S6: açıklama istendi; yalnız ülke bölmesi seçilirse geçerli.
+
+## Karar: doğrulayıcı (confirmatory) araştırma (08.12.2026)
+- Kullanıcı: sonuçlar keşifsel değil, gerçek hipotez testi olmalı.
+- Sonuç: **K1 = B (yıl + ülke ayrımı, rehber varsayılanı b + c).** Yalnız yıl ayrımı (A) 2017 sonrası kısmen görüldüğü için tam körlük sağlamaz.
+- Doğrulayıcı olan: H_A (ön koşul), H1, H2, H3 küresel testi — doğrulama yarısında, Holm. Rehber gereği ikincil sonuçlar (BH) ve tek tek ülke–seri ayrışmaları (BY) keşifsel kalır.
+- Açık: eğitim başlangıcı, 2015–2016 doğrulama dilimi, S3, S4, S5, S6.
