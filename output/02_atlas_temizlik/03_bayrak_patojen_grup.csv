@@ -1,0 +1,27 @@
+patojen,grup,hucre,tutarsiz_sayim,tutarsiz_ris,tutarsiz_pct,n_sifir,bastirilmis_pct,tanim_pnwt,si_yok,seri_kesintili
+Acinetobacter spp.,Aminoglycosides,396,0,0,0,0,54,0,0,26
+Acinetobacter spp.,Carbapenems,396,0,0,0,0,52,0,0,26
+Acinetobacter spp.,Fluoroquinolones,396,0,0,0,0,53,0,0,26
+Enterococcus faecalis,Aminopenicillins,717,0,0,0,0,32,0,0,114
+Enterococcus faecalis,High-level gentamicin,675,0,0,0,0,48,0,675,153
+Enterococcus faecalis,Vancomycin,719,0,0,0,0,34,0,0,91
+Enterococcus faecium,Aminopenicillins,716,0,0,0,0,104,0,0,115
+Enterococcus faecium,High-level gentamicin,672,0,0,0,0,121,0,672,134
+Enterococcus faecium,Vancomycin,717,0,0,0,0,102,0,0,91
+Escherichia coli,Aminoglycosides,726,0,0,0,0,7,0,0,67
+Escherichia coli,Aminopenicillins,714,0,0,0,0,7,0,0,106
+Escherichia coli,Carbapenems,686,0,0,0,0,24,0,0,134
+Escherichia coli,Fluoroquinolones,727,0,0,0,0,8,0,0,67
+Escherichia coli,Third-generation cephalosporins,727,0,0,0,0,8,0,0,67
+Klebsiella pneumoniae,Aminoglycosides,611,0,0,0,0,17,0,0,40
+Klebsiella pneumoniae,Carbapenems,602,0,0,0,0,26,0,0,55
+Klebsiella pneumoniae,Fluoroquinolones,611,0,0,0,0,18,0,0,40
+Klebsiella pneumoniae,Third-generation cephalosporins,610,0,0,0,0,15,0,0,40
+Pseudomonas aeruginosa,Aminoglycosides,594,0,0,0,0,48,0,0,75
+Pseudomonas aeruginosa,Carbapenems,607,0,0,0,0,41,0,0,62
+Pseudomonas aeruginosa,Ceftazidime,607,0,0,0,0,41,0,0,62
+Pseudomonas aeruginosa,Fluoroquinolones,607,0,0,0,0,40,0,0,62
+Pseudomonas aeruginosa,PiperacillinTazobactam,588,0,0,0,0,35,0,0,106
+Staphylococcus aureus,Meticillin (MRSA),749,0,0,0,0,4,0,749,93
+Streptococcus pneumoniae,Macrolides,602,0,0,0,0,54,0,0,76
+Streptococcus pneumoniae,Penicillins,603,0,0,0,0,0,603,0,56

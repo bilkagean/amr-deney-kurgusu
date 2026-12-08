@@ -16,3 +16,6 @@ _targets/
 raporlar/rapor00/*.aux
 raporlar/rapor00/*.log
 raporlar/rapor00/*.out
+
+# Türetilmiş veri (üçüncü taraf verinin kopyası); sözlük ve SHA özetleri git'te
+data/derived/*.csv

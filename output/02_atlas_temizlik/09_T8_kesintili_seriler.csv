@@ -1,0 +1,104 @@
+iso3,patojen,grup,ilk_yil,son_yil,yil_sayisi,aralik,bos_yil,seri_kesintili,bos_yillar
+CZE,Escherichia coli,Carbapenems,2001,2025,22,25,3,TRUE,2002 2003 2004
+CZE,Pseudomonas aeruginosa,PiperacillinTazobactam,2005,2025,18,21,3,TRUE,2007 2008 2010
+DNK,Enterococcus faecalis,High-level gentamicin,2008,2025,17,18,1,TRUE,2021
+DNK,Enterococcus faecium,High-level gentamicin,2008,2025,17,18,1,TRUE,2021
+EST,Enterococcus faecalis,Aminopenicillins,2001,2025,24,25,1,TRUE,2011
+EST,Enterococcus faecium,Aminopenicillins,2001,2025,24,25,1,TRUE,2011
+EST,Escherichia coli,Aminopenicillins,2000,2025,25,26,1,TRUE,2011
+FRA,Acinetobacter spp.,Aminoglycosides,2012,2025,13,14,1,TRUE,2023
+FRA,Acinetobacter spp.,Carbapenems,2012,2025,13,14,1,TRUE,2023
+FRA,Acinetobacter spp.,Fluoroquinolones,2012,2025,13,14,1,TRUE,2023
+FRA,Enterococcus faecalis,Aminopenicillins,2002,2025,23,24,1,TRUE,2023
+FRA,Enterococcus faecalis,Vancomycin,2002,2025,23,24,1,TRUE,2023
+FRA,Enterococcus faecium,Aminopenicillins,2002,2025,23,24,1,TRUE,2023
+FRA,Enterococcus faecium,Vancomycin,2002,2025,23,24,1,TRUE,2023
+FRA,Escherichia coli,Aminoglycosides,2002,2025,23,24,1,TRUE,2023
+FRA,Escherichia coli,Aminopenicillins,2002,2025,23,24,1,TRUE,2023
+FRA,Escherichia coli,Carbapenems,2002,2025,23,24,1,TRUE,2023
+FRA,Escherichia coli,Fluoroquinolones,2002,2025,23,24,1,TRUE,2023
+FRA,Escherichia coli,Third-generation cephalosporins,2002,2025,23,24,1,TRUE,2023
+FRA,Klebsiella pneumoniae,Aminoglycosides,2005,2025,20,21,1,TRUE,2023
+FRA,Klebsiella pneumoniae,Carbapenems,2005,2025,20,21,1,TRUE,2023
+FRA,Klebsiella pneumoniae,Fluoroquinolones,2005,2025,20,21,1,TRUE,2023
+FRA,Klebsiella pneumoniae,Third-generation cephalosporins,2005,2025,20,21,1,TRUE,2023
+FRA,Pseudomonas aeruginosa,Aminoglycosides,2005,2025,20,21,1,TRUE,2023
+FRA,Pseudomonas aeruginosa,Carbapenems,2005,2025,20,21,1,TRUE,2023
+FRA,Pseudomonas aeruginosa,Ceftazidime,2005,2025,20,21,1,TRUE,2023
+FRA,Pseudomonas aeruginosa,Fluoroquinolones,2005,2025,20,21,1,TRUE,2023
+FRA,Pseudomonas aeruginosa,PiperacillinTazobactam,2005,2025,20,21,1,TRUE,2023
+FRA,Staphylococcus aureus,Meticillin (MRSA),2001,2025,24,25,1,TRUE,2023
+GBR,Enterococcus faecalis,High-level gentamicin,2005,2019,10,15,5,TRUE,2014 2015 2016 2017 2018
+GBR,Enterococcus faecium,High-level gentamicin,2005,2019,10,15,5,TRUE,2014 2015 2016 2017 2018
+HRV,Enterococcus faecalis,Aminopenicillins,2001,2025,24,25,1,TRUE,2009
+HRV,Enterococcus faecalis,High-level gentamicin,2001,2025,24,25,1,TRUE,2009
+HRV,Enterococcus faecalis,Vancomycin,2001,2025,24,25,1,TRUE,2009
+HRV,Enterococcus faecium,Aminopenicillins,2001,2025,24,25,1,TRUE,2009
+HRV,Enterococcus faecium,High-level gentamicin,2001,2025,24,25,1,TRUE,2009
+HRV,Enterococcus faecium,Vancomycin,2001,2025,24,25,1,TRUE,2009
+HRV,Escherichia coli,Aminoglycosides,2001,2025,24,25,1,TRUE,2009
+HRV,Escherichia coli,Aminopenicillins,2001,2025,24,25,1,TRUE,2009
+HRV,Escherichia coli,Carbapenems,2001,2025,24,25,1,TRUE,2009
+HRV,Escherichia coli,Fluoroquinolones,2001,2025,24,25,1,TRUE,2009
+HRV,Escherichia coli,Third-generation cephalosporins,2001,2025,24,25,1,TRUE,2009
+HRV,Klebsiella pneumoniae,Aminoglycosides,2005,2025,20,21,1,TRUE,2009
+HRV,Klebsiella pneumoniae,Carbapenems,2005,2025,20,21,1,TRUE,2009
+HRV,Klebsiella pneumoniae,Fluoroquinolones,2005,2025,20,21,1,TRUE,2009
+HRV,Klebsiella pneumoniae,Third-generation cephalosporins,2005,2025,20,21,1,TRUE,2009
+HRV,Pseudomonas aeruginosa,Aminoglycosides,2005,2025,15,21,6,TRUE,2009 2020 2021 2022 2023 2024
+HRV,Pseudomonas aeruginosa,Carbapenems,2005,2025,20,21,1,TRUE,2009
+HRV,Pseudomonas aeruginosa,Ceftazidime,2005,2025,20,21,1,TRUE,2009
+HRV,Pseudomonas aeruginosa,Fluoroquinolones,2005,2025,20,21,1,TRUE,2009
+HRV,Pseudomonas aeruginosa,PiperacillinTazobactam,2005,2025,20,21,1,TRUE,2009
+HRV,Staphylococcus aureus,Meticillin (MRSA),2001,2025,24,25,1,TRUE,2009
+HRV,Streptococcus pneumoniae,Macrolides,2005,2025,20,21,1,TRUE,2009
+HRV,Streptococcus pneumoniae,Penicillins,2005,2025,20,21,1,TRUE,2009
+ISL,Acinetobacter spp.,Aminoglycosides,2012,2025,13,14,1,TRUE,2013
+ISL,Acinetobacter spp.,Carbapenems,2012,2025,13,14,1,TRUE,2013
+ISL,Acinetobacter spp.,Fluoroquinolones,2012,2025,13,14,1,TRUE,2013
+ISL,Escherichia coli,Carbapenems,2001,2025,22,25,3,TRUE,2011 2012 2015
+ISL,Klebsiella pneumoniae,Carbapenems,2005,2025,15,21,6,TRUE,2011 2012 2013 2014 2017 2019
+ISL,Pseudomonas aeruginosa,PiperacillinTazobactam,2009,2025,7,17,10,TRUE,2010 2011 2012 2013 2014 2015 2016 2017 2018 2020
+ITA,Pseudomonas aeruginosa,Aminoglycosides,2006,2025,18,20,2,TRUE,2020 2021
+LIE,Pseudomonas aeruginosa,Aminoglycosides,2023,2025,2,3,1,TRUE,2024
+LIE,Pseudomonas aeruginosa,Carbapenems,2023,2025,2,3,1,TRUE,2024
+LIE,Pseudomonas aeruginosa,Ceftazidime,2023,2025,2,3,1,TRUE,2024
+LIE,Pseudomonas aeruginosa,Fluoroquinolones,2023,2025,2,3,1,TRUE,2024
+LIE,Pseudomonas aeruginosa,PiperacillinTazobactam,2023,2025,2,3,1,TRUE,2024
+LVA,Enterococcus faecalis,High-level gentamicin,2006,2025,19,20,1,TRUE,2007
+MLT,Enterococcus faecalis,High-level gentamicin,2001,2025,20,25,5,TRUE,2006 2007 2008 2009 2010
+MLT,Enterococcus faecium,High-level gentamicin,2001,2025,20,25,5,TRUE,2006 2007 2008 2009 2010
+POL,Escherichia coli,Carbapenems,2001,2025,24,25,1,TRUE,2003
+POL,Streptococcus pneumoniae,Macrolides,2005,2025,20,21,1,TRUE,2007
+ROU,Enterococcus faecalis,High-level gentamicin,2002,2025,21,24,3,TRUE,2010 2011 2015
+ROU,Enterococcus faecium,High-level gentamicin,2002,2025,21,24,3,TRUE,2010 2011 2015
+ROU,Pseudomonas aeruginosa,PiperacillinTazobactam,2006,2025,19,20,1,TRUE,2010
+SVK,Enterococcus faecalis,Aminopenicillins,2001,2025,20,25,5,TRUE,2006 2007 2008 2009 2010
+SVK,Enterococcus faecalis,High-level gentamicin,2001,2025,20,25,5,TRUE,2006 2007 2008 2009 2010
+SVK,Enterococcus faecalis,Vancomycin,2001,2025,20,25,5,TRUE,2006 2007 2008 2009 2010
+SVK,Enterococcus faecium,Aminopenicillins,2001,2025,20,25,5,TRUE,2006 2007 2008 2009 2010
+SVK,Enterococcus faecium,High-level gentamicin,2001,2025,20,25,5,TRUE,2006 2007 2008 2009 2010
+SVK,Enterococcus faecium,Vancomycin,2001,2025,20,25,5,TRUE,2006 2007 2008 2009 2010
+SVK,Escherichia coli,Aminoglycosides,2001,2025,20,25,5,TRUE,2006 2007 2008 2009 2010
+SVK,Escherichia coli,Aminopenicillins,2001,2025,20,25,5,TRUE,2006 2007 2008 2009 2010
+SVK,Escherichia coli,Carbapenems,2002,2025,19,24,5,TRUE,2006 2007 2008 2009 2010
+SVK,Escherichia coli,Fluoroquinolones,2001,2025,20,25,5,TRUE,2006 2007 2008 2009 2010
+SVK,Escherichia coli,Third-generation cephalosporins,2001,2025,20,25,5,TRUE,2006 2007 2008 2009 2010
+SVK,Staphylococcus aureus,Meticillin (MRSA),2001,2025,20,25,5,TRUE,2006 2007 2008 2009 2010
+SVK,Streptococcus pneumoniae,Macrolides,2005,2025,16,21,5,TRUE,2006 2007 2008 2009 2010
+SVK,Streptococcus pneumoniae,Penicillins,2005,2025,16,21,5,TRUE,2006 2007 2008 2009 2010
+SWE,Enterococcus faecalis,Aminopenicillins,2001,2025,23,25,2,TRUE,2009 2020
+SWE,Enterococcus faecalis,High-level gentamicin,2003,2025,22,23,1,TRUE,2009
+SWE,Enterococcus faecalis,Vancomycin,2001,2025,24,25,1,TRUE,2009
+SWE,Enterococcus faecium,Aminopenicillins,2001,2025,24,25,1,TRUE,2009
+SWE,Enterococcus faecium,High-level gentamicin,2003,2025,22,23,1,TRUE,2009
+SWE,Enterococcus faecium,Vancomycin,2001,2025,24,25,1,TRUE,2009
+SWE,Escherichia coli,Aminopenicillins,2000,2015,14,16,2,TRUE,2009 2014
+SWE,Pseudomonas aeruginosa,Aminoglycosides,2005,2025,20,21,1,TRUE,2009
+SWE,Pseudomonas aeruginosa,Carbapenems,2005,2025,20,21,1,TRUE,2009
+SWE,Pseudomonas aeruginosa,Ceftazidime,2005,2025,20,21,1,TRUE,2009
+SWE,Pseudomonas aeruginosa,Fluoroquinolones,2005,2025,20,21,1,TRUE,2009
+SWE,Pseudomonas aeruginosa,PiperacillinTazobactam,2005,2025,20,21,1,TRUE,2009
+SWE,Staphylococcus aureus,Meticillin (MRSA),2000,2025,25,26,1,TRUE,2009
+SWE,Streptococcus pneumoniae,Macrolides,2005,2025,20,21,1,TRUE,2009
+SWE,Streptococcus pneumoniae,Penicillins,2005,2025,20,21,1,TRUE,2009

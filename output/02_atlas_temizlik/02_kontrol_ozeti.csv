@@ -1,0 +1,19 @@
+kontrol,hucre
+"T1 sayım geçersiz (negatif / tamsayı değil / R,I,S > N)",0
+  T1a negatif,0
+  T1b tamsayı değil,0
+"  T1c R, I ya da S > N",0
+T2 R + I + S != N,0
+"  T2 bakılabilen hücre (R, I, S, N dolu)",14279
+T3 %R != 100 R/N (yayımlanan hassasiyette),0
+  T3 bakılabilen hücre,14779
+T5 N = 0,0
+  T5 N = 0 iken R > 0,0
+T4 %R bastırılmış ('-'),993
+T6 PNWT hücresi,603
+  T6 PNWT hücresinde %R de var,0
+T7 I ve S yok,2096
+  T7 yalnız biri (I ya da S) var,0
+T8 kesintili seri (hücre),1984
+T8 seri sayısı,803
+T8 kesintili seri sayısı,103

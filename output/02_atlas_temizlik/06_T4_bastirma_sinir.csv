@@ -1,0 +1,5 @@
+olcu,deger
+bastırılmış hücrelerde en büyük N,19
+bastırılmamış hücrelerde en küçük N,20
+bastırılmış ve N >= 20,0
+bastırılmamış ve N < 20,0
