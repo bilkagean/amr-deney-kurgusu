@@ -102,3 +102,34 @@ Eşleşen hücreler Acinetobacter florokinolon için çıkmadı (GLASS'ta bu ül
 - Grup–ilaç eşlemesi tam değil (ör. ATLAS karbapenem grubu yalnız IPM, MEM; GLASS'ta ETP, DOR de var ama eşlemeye alınmadı).
 - Oran > 1,05 hücrelerinin nedeni belgelerden doğrulanamadı.
 - Belgeler aktarımın ülke ülke kaynağını vermiyor.
+
+---
+
+## Bölüm 1 · Verilerin kullanımı ve GLASS tekrarının kapsamı
+
+Tarih: 8 Aralık 2026. Bölüm 0'ın bulguları ve kullanıcı kararıyla belirlendi. Dayanak: Rehber 02 Aşama 2a, K1-c; Rehber 01 B9, B10.
+
+### 1.1 Hangi veri, hangi kısım, hangi amaç
+| Veri | Kullanılan kısım | Rol | Gerekçe |
+|---|---|---|---|
+| **ATLAS** (ECDC, EARS-Net) | AB/AEA + UK; kan ve BOS; tekil patojen–grup hücreleri (R, I, S, N); eğitim 2017 öncesi, test 2017–2025 | **Ana veri.** Bütün hipotezler (H_A, H1, H2, H3, H_D) burada sınanır | Hedef kitleyle örtüşen tek kaynak; 26 yıl; S/I/R sayımları; 2017 öncesini kapsayan tek kaynak |
+| **GLASS, AB/AEA dışı** | 56 ülke; kan (Specimen = BLOOD); 2018–2024; tek ilaç düzeyi, ATLAS gruplarına temsilci ilaçla eşlenir | **Ayrı kitle; tekrar.** Ana analiz değiştirilmeden uygulanır; etkinin yönü ve büyüklüğü karşılaştırılır | Farklı ülkeler, ağlar, kılavuzlar (EUCAST ya da CLSI) → farklı evren (Rehber 02, 2a); bağımsız tekrar (K1-c) |
+| **GLASS, AB/AEA** | 21 ülke; kan; 2018–2024 | **Yalnız uyum kontrolü**; ana analize ve tekrara girmez | Bölüm 0: ATLAS'la aynı izolat havuzunun kan kesiti; havuzlamak aynı izolatları iki kez saymak olur |
+| **GLASS, UK 2020–2024** | 50 hücre | Kullanılmaz (ATLAS'ta karşılığı yok; AB/AEA tanımı dışında kalan ayrı akış) | Bölüm 0.4 |
+| **GLASS, kan dışı örnekler** | İdrar, dışkı, ürogenital | Kullanılmaz | Hedef kitle kan/BOS invazif izolatlar |
+| Emons, ResistanceMap | — | Duyarlılık (tanım I + R'ye eşitlenerek) | Ayrı bölümde ele alınacak |
+| GLASS eski derleme | — | Yalnız revizyon kontrolü | Ek 1, E1.9 |
+
+### 1.2 GLASS (AB/AEA dışı) tekrarında hangi hipotezler sınanır?
+| Hipotez | Tekrar | Gerekçe |
+|---|---|---|
+| **H_A** (model 2017 sonrası bozuldu) | **Sınanmaz** | GLASS'ta 2017 öncesi veri yok; model geçmişte kurulup sonraki yıllarda sınanamaz |
+| **H1** (EUCAST standart değişikliği) | **Sınanmaz** | (1) AB dışı ülkelerin bir kısmı CLSI kullanır; EUCAST 2019 geçişi bu ülkeler için müdahale değildir, etkilenen / etkilenmeyen çift tanımı geçersizleşir. (2) Geçiş öncesi yalnız 2018 var; ön trend ve plasebo yıllar (2014, 2015) kurulamaz. (3) H1'in ayırt edici izi olan I payı GLASS dosyasında yok (yalnız R ve payda) |
+| **H2** (COVID) | **Sınanır** | Dönemler kurulabilir: 2018–2019 öncesi, 2020–2021 nabız, 2022–2024 sonrası. Ülke–yıl COVID yükü dünya için de elde edilebilir; hastane kaynaklı patojenler (Acinetobacter, K. pneumoniae) GLASS'ta var |
+| **H3** (ayrışma) | **Sınanır (sınırlı)** | Seriler en fazla 7 yıl; kalıcılık elemesi (≥ 2 yıl) dar uygulanır; küresel ayrışma varyansı testi yapılabilir |
+
+### 1.3 Tekrarın kuralı (ön kayda yazılacak)
+- ATLAS'ta kilitlenen model, test ve karar kuralı değiştirilmeden uygulanır.
+- "Tekrar tuttu" ölçütü: aynı yön **ve** güven aralıklarının örtüşmesi (kesin ölçüt ön kayıtta belirlenir).
+- Tekrar tutmazsa bulgu Avrupa'ya ya da EARS-Net ölçüm sistemine özgü olabilir diye raporlanır.
+- Sınırlılık: GLASS'ta ülke sayısı 2018'de 65'ten 2024'te 85'e çıkıyor; kompozisyon değişimi (H_D) tekrar analizinde de kontrol edilir (Rehber 01 B10).
