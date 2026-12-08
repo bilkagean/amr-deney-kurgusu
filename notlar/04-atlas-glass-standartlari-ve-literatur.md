@@ -1,6 +1,6 @@
 # 04 · ATLAS (EARS-Net) ve GLASS standartları; iki veriyi birlikte kullananlar (08.12.2026)
 
-Durum: taslak. Kaynaklara 8 Aralık 2026'da bakıldı.
+Durum: ATLAS ve GLASS bölümleri birincil belgelerden doğrulandı; literatür bölümü alt ajan okumasıdır. Kaynaklara 8 Aralık 2026'da bakıldı.
 
 ## 1. ATLAS / EARS-Net standartları
 
@@ -22,19 +22,34 @@ Kaynak: ECDC, *Antimicrobial resistance (AMR) reporting protocol 2025 — EARS-N
 | İnsidans | Tahmini olgu = R olgu / kapsam; × 100 000 / nüfus (Eurostat). Kapsam eksikse komşu yılın kapsamı. |
 | GLASS'a aktarım | ECDC, EARS-Net verisini DSÖ Avrupa Bölge Ofisi aracılığıyla GLASS'a iletir (ECDC yıllık raporları). |
 
-## 2. GLASS standartları (kısmen doğrulandı)
+## 2. GLASS standartları (el kitabından doğrulandı)
 
-Esas belge: WHO, *GLASS manual for antimicrobial resistance surveillance in common bacteria causing human infection*, 31 Ağustos 2023, ISBN 978-92-4-007660-0, https://www.who.int/publications/i/item/9789240076600. Tam metin (IRIS, 842,9 kB) otomatik indirmeye 403 verdi; **okunamadı**. Aşağıdakiler ikincil kaynaklardan ve kendi dosyamızın yapısından:
+Kaynak: WHO, *GLASS manual for antimicrobial resistance surveillance in common bacteria causing human infection*, 31 Ağustos 2023, ISBN 978-92-4-007660-0, https://www.who.int/publications/i/item/9789240076600 (PDF kullanıcı tarafından indirildi, 72 sayfa). Sayfa numaraları el kitabınındır.
 
-| Konu | Bilgi | Kaynak / güven |
+| Konu | Kural | Yer |
 |---|---|---|
-| Örnek türleri | Kan, idrar, dışkı, üretra / serviks sürüntüsü | İkincil kaynak (PMC7319286); dosyamızda BLOOD, URINE, STOOL, UROGENITAL |
-| Tekilleştirme | Patojen türü başına; hasta, sürveyans dönemi, **örnek türü** ve yaş grubu başına ilk izolat | Hirabayashi vd. 2020, PMC7319286 (GLASS–JANIS karşılaştırması); el kitabından doğrulanmadı |
-| Payda | `InterpretableAST` (yorumlanabilir AST sonucu olan hasta / izolat); `TotalSpecimenIsolates` payda değil | Dosya yapısı + Ek 1; el kitabından doğrulanmadı |
-| Yorum standardı | EUCAST ya da CLSI (ülke seçer) | Ek 1 ve ikincil kaynak; doğrulanmadı |
-| Düzey | Tek ilaç; SDG göstergeleri sınıf düzeyinde (E. coli 3. kuşak sefalosporin, MRSA) | Dosya yapısı |
-| AB/AEA verisi | ECDC, EARS-Net verisini DSÖ Avrupa üzerinden GLASS'a iletir → GLASS'ın AB/AEA kısmı **bağımsız değildir** | ECDC yıllık raporları; aktarımın ilaç / grup düzeyi doğrulanmadı (Ek 1, E1.10) |
-| Pano | 8 patojen, 11 sınıfta 23 antibiyotik; 2016–2023 verisi, 141 ülke (2025 güncellemesi); bölgesel seri için ≥ 5 ülke raporluyorsa medyan ve ÇAA | DSÖ duyuruları (13.02.2024, 25.09.2025) |
+| Örnek türleri ve vaka tanımı | Kan, BOS, idrar, dışkı, alt solunum yolu, üretra / serviks / rektum / farinks sürüntüsü. Kan: "kandan patojen izolasyonu". | Tablo 7.1, 7.2 (s. 21–24) |
+| Kanda izlenen birleşimler | E. coli ve K. pneumoniae: ko-trimoksazol, florokinolon (CIP, LVX), 3. kuşak sefalosporin (CRO, CTX, CAZ), 4. kuşak (FEP), karbapenem (IPM, MEM, ETP, DOR), kolistin. Acinetobacter: tetrasiklin (TGC, MIN), aminoglikozit (GEN, AMK), karbapenem (IPM, MEM, DOR), kolistin. P. aeruginosa: CAZ, TZP, aminoglikozit (GEN, AMK, TOB), karbapenem, kolistin. S. aureus: oksasilin, sefoksitin. S. pneumoniae: penisilin G, oksasilin, CRO, CTX, ko-trimoksazol, eritromisin. **Enterokok yok.** | Tablo 7.2 |
+| Düzey | **Her ilaç ayrı raporlanır** (dipnot a). Karbapenemlerde grubu temsil için **imipenem ya da meropenem tercih edilir** (dipnot c). | Tablo 7.2 dipnotları |
+| Toplu veri | RIS veri kümesi: ülke, yıl, örnek türü, patojen, cinsiyet, enfeksiyon kökeni (toplum / hastane), yaş grubu, ilaç; R, I, S, bilinmeyen sayıları. SAMPLE veri kümesi: test edilen hasta sayısı. | Bölüm 8.1 (s. 25–26) |
+| R / I / S | R = dirençli (CLSI "non-susceptible" dahil). **I = EUCAST "duyarlı, artırılmış maruziyet" ya da CLSI "orta" (SDD dahil).** S = duyarlı. | Ek 1 değişkenleri; s. 25 dipnot 8 |
+| Yorum standardı | **EUCAST ya da CLSI** (laboratuvarlar ikisinden birini kullanır; hangisi olduğu kayıtta tutulur). | Bölüm 8–9 |
+| Direnç ölçüsü | **%R = R hasta / (S + I + R) hasta × 100**, örnek türü, patojen ve ilaç başına. I dirençli sayılmaz. Payda ilaca göre değişir (seçici test). | Bölüm 10.1 (s. 34) |
+| Tekilleştirme | Her **sürveyans dönemi (ör. 12 ay)** için hasta × **örnek türü** × patojen başına bir sonuç; ilk izolat. Aynı gün kan ve BOS'tan aynı patojen → yalnız BOS. Aynı hasta, aynı patojen, aynı örnek ama köken hastaneden topluma değişmişse ikisi de alınır. | Bölüm 9.5 (s. 31) |
+| Ulusal toplama | Tekilleştirme ulusal koordinasyon merkezinde yapılır; ardından toplu dosya. | Bölüm 9.4–9.5 |
+| AB/AEA | Bazı ülkeler GLASS'ı destekleyen ağlara (**CAESAR, EARS-Net**, ReLAVRA) birey düzeyinde veri gönderiyor. Aktarımın ayrıntısı el kitabında yok; ECDC raporları EARS-Net verisinin DSÖ Avrupa üzerinden GLASS'a gittiğini söylüyor. | s. 27 |
+| SDG 3.d.2 | DSÖ, SDG 3.d.2 göstergesinin (dirençli kan dolaşımı enfeksiyonları) sorumlusu; ülkeler GLASS'a raporlar. Gösterge tanımı el kitabında ayrıntılı değil. | Bölüm 6 (s. 13) |
+
+### ATLAS ile GLASS'ın farkları (kan için)
+| | ATLAS / EARS-Net | GLASS |
+|---|---|---|
+| Örnek | Kan + BOS (tek kitle) | Kan, BOS ayrı örnek türleri; idrar vb. ayrı |
+| Tekilleştirme | Yıl × hasta × mikroorganizma (kan ve BOS birlikte; BOS öncelikli) | Dönem × hasta × **örnek türü** × patojen; köken değişirse iki kayıt |
+| Standart | Yalnız EUCAST (2019 verisinden itibaren) | EUCAST ya da CLSI |
+| I | Dirençli değil | Dirençli değil (CLSI'de "orta" + SDD) |
+| Düzey | Grup (en dirençli sonuç) | Tek ilaç; grup için IPM ya da MEM temsilci |
+| Patojen | 8 tür (enterokoklar dahil) | Enterokok yok; Salmonella, Shigella, N. gonorrhoeae, N. meningitidis, H. influenzae var. **Bizim GLASS dosyasında P. aeruginosa da yok.** |
+| Aminoglikozit | E. coli / K. pn.: GEN, TOB; P. aer.: TOB | E. coli / K. pn. kanda aminoglikozit yok; Acinetobacter: GEN, AMK; P. aer.: GEN, AMK, TOB |
 
 ## 3. İki veriyi birlikte kullananlar
 
@@ -68,4 +83,6 @@ Ana sonuç: **ATLAS (EARS-Net) dışa aktarımı ile GLASS dışa aktarımını 
 3. **GLASS AB/AEA dışı = farklı kitle** (farklı ağlar, EUCAST ya da CLSI, örnek türü tekilleştirmesi) → havuzlanmaz; ayrı tekrar (K1-c). ECDC–DSÖ ortak raporu da havuzlamıyor, yan yana sunuyor.
 4. GBD'nin I + R tanımı ve CLSI'ye yeniden ölçekleme bizim tanımla uyumsuz; yalnız duyarlılık için.
 5. ECDC'nin kendi eğilim kuralı ("veri kaynağında önemli değişiklik" olan ülke dışarıda; sürekli raporlayan laboratuvarlarla duyarlılık) rehberin H_D kontrolleriyle (dengeli panel, olay kuklası) aynı mantıkta.
-6. GLASS'ı ATLAS grubuna eşlemek için EARS-Net Tablo 9'daki ilaç listesi kullanılır; ama GLASS'ta grup içindeki ilaçlar aynı izolatları paylaştığından grup değeri tek ilaç satırlarından toplanamaz ("en dirençli" kuralı birey verisi ister). En fazla temsilci ilaç seçilebilir; bu bir karar noktasıdır.
+6. GLASS'ı ATLAS grubuna eşlemek için EARS-Net Tablo 9'daki ilaç listesi kullanılır; ama GLASS'ta grup içindeki ilaçlar aynı izolatları paylaştığından grup değeri tek ilaç satırlarından toplanamaz ("en dirençli" kuralı birey verisi ister). **Temsilci ilaç** seçilebilir; GLASS el kitabı karbapenem için bunu kendisi öneriyor (IPM ya da MEM). Bu bir karar noktasıdır.
+7. GLASS'ta grup değeri, ATLAS'ın "en dirençli" kuralına göre **sistematik olarak daha düşük** olur (tek ilaç ≤ grup). Bu yüzden ATLAS–GLASS (AB/AEA) uyum kontrolünde fark sıfır beklenmez; Δ ve yön önceden yazılmalı.
+8. Kanda ortak birleşimler sınırlı: E. coli ve K. pneumoniae (florokinolon, 3. kuşak sefalosporin, karbapenem), Acinetobacter (karbapenem, aminoglikozit kısmen), S. aureus (MRSA), S. pneumoniae (penisilin, makrolid). Enterokoklar ve P. aeruginosa GLASS tekrarında sınanamaz.
