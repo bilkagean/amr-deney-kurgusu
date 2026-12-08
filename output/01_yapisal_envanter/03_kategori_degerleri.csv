@@ -1,0 +1,1706 @@
+dosya,sutun,deger,N
+atlas_official_2026-12-01.csv,HealthTopic,Antimicrobial resistance,94867
+atlas_official_2026-12-01.csv,Population,Escherichia coli|Fluoroquinolones,3635
+atlas_official_2026-12-01.csv,Population,Escherichia coli|Third-generation cephalosporins,3635
+atlas_official_2026-12-01.csv,Population,Escherichia coli|Aminoglycosides,3630
+atlas_official_2026-12-01.csv,Population,Enterococcus faecalis|Vancomycin,3595
+atlas_official_2026-12-01.csv,Population,Enterococcus faecalis|Aminopenicillins,3585
+atlas_official_2026-12-01.csv,Population,Enterococcus faecium|Vancomycin,3585
+atlas_official_2026-12-01.csv,Population,Enterococcus faecium|Aminopenicillins,3580
+atlas_official_2026-12-01.csv,Population,Escherichia coli|Aminopenicillins,3570
+atlas_official_2026-12-01.csv,Population,Escherichia coli|Carbapenems,3430
+atlas_official_2026-12-01.csv,Population,Klebsiella pneumoniae|Aminoglycosides,3055
+atlas_official_2026-12-01.csv,Population,Klebsiella pneumoniae|Fluoroquinolones,3055
+atlas_official_2026-12-01.csv,Population,Klebsiella pneumoniae|Third-generation cephalosporins,3050
+atlas_official_2026-12-01.csv,Population,Pseudomonas aeruginosa|Carbapenems,3035
+atlas_official_2026-12-01.csv,Population,Pseudomonas aeruginosa|Ceftazidime,3035
+atlas_official_2026-12-01.csv,Population,Pseudomonas aeruginosa|Fluoroquinolones,3035
+atlas_official_2026-12-01.csv,Population,Streptococcus pneumoniae|Penicillins,3015
+atlas_official_2026-12-01.csv,Population,Klebsiella pneumoniae|Carbapenems,3010
+atlas_official_2026-12-01.csv,Population,Streptococcus pneumoniae|Macrolides,3010
+atlas_official_2026-12-01.csv,Population,Pseudomonas aeruginosa|Aminoglycosides,2970
+atlas_official_2026-12-01.csv,Population,Pseudomonas aeruginosa|PiperacillinTazobactam,2940
+atlas_official_2026-12-01.csv,Population,Staphylococcus aureus|Meticillin (MRSA),2247
+atlas_official_2026-12-01.csv,Population,"Escherichia coli|Combined resistance (third-generation cephalosporin, fluoroquinolones and aminoglycoside)",2178
+atlas_official_2026-12-01.csv,Population,Enterococcus faecalis|High-level gentamicin,2025
+atlas_official_2026-12-01.csv,Population,Enterococcus faecium|High-level gentamicin,2016
+atlas_official_2026-12-01.csv,Population,Acinetobacter spp.|Aminoglycosides,1980
+atlas_official_2026-12-01.csv,Population,Acinetobacter spp.|Carbapenems,1980
+atlas_official_2026-12-01.csv,Population,Acinetobacter spp.|Fluoroquinolones,1980
+atlas_official_2026-12-01.csv,Population,"Klebsiella pneumoniae|Combined resistance (third-generation cephalosporin, fluoroquinolones and aminoglycoside)",1830
+atlas_official_2026-12-01.csv,Population,"Pseudomonas aeruginosa|Combined resistance (at least three of piperac. and tazob., fluoroq., ceftaz., aminogl. and carbapenems)",1716
+atlas_official_2026-12-01.csv,Population,Staphylococcus aureus|Data quality,1500
+atlas_official_2026-12-01.csv,Population,Escherichia coli|Data quality,1456
+atlas_official_2026-12-01.csv,Population,Enterococcus faecalis|Data quality,1440
+atlas_official_2026-12-01.csv,Population,Enterococcus faecium|Data quality,1436
+atlas_official_2026-12-01.csv,Population,Klebsiella pneumoniae|Data quality,1224
+atlas_official_2026-12-01.csv,Population,Pseudomonas aeruginosa|Data quality,1216
+atlas_official_2026-12-01.csv,Population,Streptococcus pneumoniae|Data quality,1206
+atlas_official_2026-12-01.csv,Population,"Acinetobacter spp.|Combined resistance (fluoroquinolones, aminoglycosides and carbapenems)",1188
+atlas_official_2026-12-01.csv,Population,Acinetobacter spp.|Data quality,794
+atlas_official_2026-12-01.csv,Indicator,R - resistant isolates,18679
+atlas_official_2026-12-01.csv,Indicator,Total tested isolates,18679
+atlas_official_2026-12-01.csv,Indicator,"R - resistant isolates, percentage  ",18076
+atlas_official_2026-12-01.csv,Indicator,"I - 'susceptible, increased exposure' isolates ",14279
+atlas_official_2026-12-01.csv,Indicator,S - susceptible isolates,14279
+atlas_official_2026-12-01.csv,Indicator,Completeness age,5136
+atlas_official_2026-12-01.csv,Indicator,Completeness gender,5136
+atlas_official_2026-12-01.csv,Indicator,"Penicillin non-wild-type isolates, percentage",603
+atlas_official_2026-12-01.csv,Unit,N,65916
+atlas_official_2026-12-01.csv,Unit,%,28951
+atlas_official_2026-12-01.csv,RegionCode,NO,3377
+atlas_official_2026-12-01.csv,RegionCode,NL,3371
+atlas_official_2026-12-01.csv,RegionCode,DE,3366
+atlas_official_2026-12-01.csv,RegionCode,BG,3317
+atlas_official_2026-12-01.csv,RegionCode,SI,3312
+atlas_official_2026-12-01.csv,RegionCode,HU,3306
+atlas_official_2026-12-01.csv,RegionCode,PL,3299
+atlas_official_2026-12-01.csv,RegionCode,AT,3297
+atlas_official_2026-12-01.csv,RegionCode,ES,3297
+atlas_official_2026-12-01.csv,RegionCode,LU,3289
+atlas_official_2026-12-01.csv,RegionCode,MT,3287
+atlas_official_2026-12-01.csv,RegionCode,CZ,3258
+atlas_official_2026-12-01.csv,RegionCode,EE,3256
+atlas_official_2026-12-01.csv,RegionCode,PT,3239
+atlas_official_2026-12-01.csv,RegionCode,IE,3237
+atlas_official_2026-12-01.csv,RegionCode,RO,3213
+atlas_official_2026-12-01.csv,RegionCode,IT,3211
+atlas_official_2026-12-01.csv,RegionCode,FI,3195
+atlas_official_2026-12-01.csv,RegionCode,CY,3179
+atlas_official_2026-12-01.csv,RegionCode,EL,3173
+atlas_official_2026-12-01.csv,RegionCode,IS,3140
+atlas_official_2026-12-01.csv,RegionCode,SE,3140
+atlas_official_2026-12-01.csv,RegionCode,HR,3120
+atlas_official_2026-12-01.csv,RegionCode,FR,3096
+atlas_official_2026-12-01.csv,RegionCode,BE,3032
+atlas_official_2026-12-01.csv,RegionCode,DK,2944
+atlas_official_2026-12-01.csv,RegionCode,LV,2899
+atlas_official_2026-12-01.csv,RegionCode,LT,2832
+atlas_official_2026-12-01.csv,RegionCode,SK,2572
+atlas_official_2026-12-01.csv,RegionCode,UK,2230
+atlas_official_2026-12-01.csv,RegionCode,LI,383
+atlas_official_2026-12-01.csv,RegionName,Norway,3377
+atlas_official_2026-12-01.csv,RegionName,Netherlands,3371
+atlas_official_2026-12-01.csv,RegionName,Germany,3366
+atlas_official_2026-12-01.csv,RegionName,Bulgaria,3317
+atlas_official_2026-12-01.csv,RegionName,Slovenia,3312
+atlas_official_2026-12-01.csv,RegionName,Hungary,3306
+atlas_official_2026-12-01.csv,RegionName,Poland,3299
+atlas_official_2026-12-01.csv,RegionName,Austria,3297
+atlas_official_2026-12-01.csv,RegionName,Spain,3297
+atlas_official_2026-12-01.csv,RegionName,Luxembourg,3289
+atlas_official_2026-12-01.csv,RegionName,Malta,3287
+atlas_official_2026-12-01.csv,RegionName,Czechia,3258
+atlas_official_2026-12-01.csv,RegionName,Estonia,3256
+atlas_official_2026-12-01.csv,RegionName,Portugal,3239
+atlas_official_2026-12-01.csv,RegionName,Ireland,3237
+atlas_official_2026-12-01.csv,RegionName,Romania,3213
+atlas_official_2026-12-01.csv,RegionName,Italy,3211
+atlas_official_2026-12-01.csv,RegionName,Finland,3195
+atlas_official_2026-12-01.csv,RegionName,Cyprus,3179
+atlas_official_2026-12-01.csv,RegionName,Greece,3173
+atlas_official_2026-12-01.csv,RegionName,Iceland,3140
+atlas_official_2026-12-01.csv,RegionName,Sweden,3140
+atlas_official_2026-12-01.csv,RegionName,Croatia,3120
+atlas_official_2026-12-01.csv,RegionName,France,3096
+atlas_official_2026-12-01.csv,RegionName,Belgium,3032
+atlas_official_2026-12-01.csv,RegionName,Denmark,2944
+atlas_official_2026-12-01.csv,RegionName,Latvia,2899
+atlas_official_2026-12-01.csv,RegionName,Lithuania,2832
+atlas_official_2026-12-01.csv,RegionName,Slovakia,2572
+atlas_official_2026-12-01.csv,RegionName,United Kingdom,2230
+atlas_official_2026-12-01.csv,RegionName,Liechtenstein,383
+GLASS_AMR_timeseries_all_2026-12-02.csv,InfectionType,BLOOD,10826
+GLASS_AMR_timeseries_all_2026-12-02.csv,InfectionType,URINE,5359
+GLASS_AMR_timeseries_all_2026-12-02.csv,InfectionType,STOOL,1160
+GLASS_AMR_timeseries_all_2026-12-02.csv,InfectionType,SDG,923
+GLASS_AMR_timeseries_all_2026-12-02.csv,InfectionType,UROGENITAL,546
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,ARE,551
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,THA,536
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,PHL,525
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,SAU,502
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,HKG,473
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,PAK,460
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,CHE,425
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,JPN,423
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,KOR,414
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,MYS,407
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,DEU,401
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,IDN,396
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,ARG,378
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,OMN,377
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,BHR,375
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,IND,362
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,JOR,362
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,AUS,352
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,LBN,347
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,TUN,339
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,QAT,325
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,GBR,307
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,NPL,304
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,IRN,301
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,SGP,300
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,IRQ,296
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,ZAF,286
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,NOR,282
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,MLT,277
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,POL,261
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,BRA,240
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,LVA,238
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,ITA,235
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,EGY,229
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,FIN,227
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,NLD,225
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,ETH,223
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,MLI,218
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,SWE,206
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,AUT,197
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,LAO,196
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,FRA,194
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,BIH,190
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,PSE,190
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,RUS,184
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,CYP,181
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,BEL,175
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,MKD,173
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,MMR,172
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,GEO,166
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,XKX,166
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,IRL,160
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,GRC,159
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,ZMB,159
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,PER,155
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,KWT,155
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,LKA,149
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,BRN,146
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,UGA,142
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,CZE,140
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,TZA,140
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,LTU,134
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,HRV,131
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,KHM,127
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,LUX,127
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,MUS,125
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,UKR,125
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,MDA,120
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,BGD,108
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,BFA,100
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,CAN,98
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,USA,81
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,DNK,80
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,MWI,55
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,MOZ,45
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,SYR,40
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,KEN,40
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,YEM,38
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,SDN,35
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,MAR,34
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,TTO,30
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,GHA,25
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,TLS,20
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,NGA,11
+GLASS_AMR_timeseries_all_2026-12-02.csv,Iso3,AFG,11
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,United Arab Emirates,551
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Thailand,536
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Philippines,525
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Saudi Arabia,502
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,"China, Hong Kong SAR",473
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Pakistan,460
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Switzerland,425
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Japan,423
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Republic of Korea,414
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Malaysia,407
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Germany,401
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Indonesia,396
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Argentina,378
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Oman,377
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Bahrain,375
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,India,362
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Jordan,362
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Australia,352
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Lebanon,347
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Tunisia,339
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Qatar,325
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,United Kingdom of Great Britain and Northern Ireland,307
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Nepal,304
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Iran (Islamic Republic of),301
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Singapore,300
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Iraq,296
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,South Africa,286
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Norway,282
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Malta,277
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Poland,261
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Brazil,240
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Latvia,238
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Italy,235
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Egypt,229
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Finland,227
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Netherlands (Kingdom of the),225
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Ethiopia,223
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Mali,218
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Sweden,206
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Austria,197
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Lao People's Democratic Republic,196
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,France,194
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Bosnia and Herzegovina,190
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,"occupied Palestinian territory, including east Jerusalem",190
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Russian Federation,184
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Cyprus,181
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Belgium,175
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,North Macedonia,173
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Myanmar,172
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Georgia,166
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Kosovo,166
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Ireland,160
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Greece,159
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Zambia,159
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Peru,155
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Kuwait,155
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Sri Lanka,149
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Brunei Darussalam,146
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Uganda,142
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Czechia,140
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,United Republic of Tanzania,140
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Lithuania,134
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Croatia,131
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Cambodia,127
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Luxembourg,127
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Mauritius,125
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Ukraine,125
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Republic of Moldova,120
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Bangladesh,108
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Burkina Faso,100
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Canada,98
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,United States of America,81
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Denmark,80
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Malawi,55
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Mozambique,45
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Syrian Arab Republic,40
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Kenya,40
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Yemen,38
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Sudan,35
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Morocco,34
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Trinidad and Tobago,30
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Ghana,25
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Timor-Leste,20
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Nigeria,11
+GLASS_AMR_timeseries_all_2026-12-02.csv,CountryTerritoryArea,Afghanistan,11
+GLASS_AMR_timeseries_all_2026-12-02.csv,WHORegionName,European Region,5886
+GLASS_AMR_timeseries_all_2026-12-02.csv,WHORegionName,Eastern Mediterranean Region,4967
+GLASS_AMR_timeseries_all_2026-12-02.csv,WHORegionName,Western Pacific Region,3759
+GLASS_AMR_timeseries_all_2026-12-02.csv,WHORegionName,South-East Asia Region,1651
+GLASS_AMR_timeseries_all_2026-12-02.csv,WHORegionName,African Region,1569
+GLASS_AMR_timeseries_all_2026-12-02.csv,WHORegionName,Region of the Americas,982
+GLASS_AMR_timeseries_all_2026-12-02.csv,Specimen,BLOOD,11749
+GLASS_AMR_timeseries_all_2026-12-02.csv,Specimen,URINE,5359
+GLASS_AMR_timeseries_all_2026-12-02.csv,Specimen,STOOL,1160
+GLASS_AMR_timeseries_all_2026-12-02.csv,Specimen,UROGENITAL,546
+GLASS_AMR_timeseries_all_2026-12-02.csv,PathogenName,Escherichia coli,6949
+GLASS_AMR_timeseries_all_2026-12-02.csv,PathogenName,Klebsiella pneumoniae,6084
+GLASS_AMR_timeseries_all_2026-12-02.csv,PathogenName,Salmonella spp.,1944
+GLASS_AMR_timeseries_all_2026-12-02.csv,PathogenName,Acinetobacter spp.,1807
+GLASS_AMR_timeseries_all_2026-12-02.csv,PathogenName,Streptococcus pneumoniae,774
+GLASS_AMR_timeseries_all_2026-12-02.csv,PathogenName,Neisseria gonorrhoeae,546
+GLASS_AMR_timeseries_all_2026-12-02.csv,PathogenName,Staphylococcus aureus,458
+GLASS_AMR_timeseries_all_2026-12-02.csv,PathogenName,Shigella spp.,252
+GLASS_AMR_timeseries_all_2026-12-02.csv,AbTargets,Ciprofloxacin,2207
+GLASS_AMR_timeseries_all_2026-12-02.csv,AbTargets,Meropenem,2032
+GLASS_AMR_timeseries_all_2026-12-02.csv,AbTargets,Ceftriaxone,1900
+GLASS_AMR_timeseries_all_2026-12-02.csv,AbTargets,Imipenem,1842
+GLASS_AMR_timeseries_all_2026-12-02.csv,AbTargets,Ceftazidime,1683
+GLASS_AMR_timeseries_all_2026-12-02.csv,AbTargets,Cefotaxime,1650
+GLASS_AMR_timeseries_all_2026-12-02.csv,AbTargets,Co-trimoxazole,1164
+GLASS_AMR_timeseries_all_2026-12-02.csv,AbTargets,Ertapenem,1091
+GLASS_AMR_timeseries_all_2026-12-02.csv,AbTargets,Cefepime,1062
+GLASS_AMR_timeseries_all_2026-12-02.csv,AbTargets,Levofloxacin,888
+GLASS_AMR_timeseries_all_2026-12-02.csv,AbTargets,Colistin,812
+GLASS_AMR_timeseries_all_2026-12-02.csv,AbTargets,Third-generation cephalosporins,465
+GLASS_AMR_timeseries_all_2026-12-02.csv,AbTargets,Methicillin resistance,458
+GLASS_AMR_timeseries_all_2026-12-02.csv,AbTargets,Gentamicin,404
+GLASS_AMR_timeseries_all_2026-12-02.csv,AbTargets,Amikacin,355
+GLASS_AMR_timeseries_all_2026-12-02.csv,AbTargets,Penicillin G,220
+GLASS_AMR_timeseries_all_2026-12-02.csv,AbTargets,Oxacillin,110
+GLASS_AMR_timeseries_all_2026-12-02.csv,AbTargets,Cefixime,105
+GLASS_AMR_timeseries_all_2026-12-02.csv,AbTargets,Doripenem,98
+GLASS_AMR_timeseries_all_2026-12-02.csv,AbTargets,Azithromycin,78
+GLASS_AMR_timeseries_all_2026-12-02.csv,AbTargets,Minocycline,76
+GLASS_AMR_timeseries_all_2026-12-02.csv,AbTargets,Tigecycline,52
+GLASS_AMR_timeseries_all_2026-12-02.csv,AbTargets,Spectinomycin,42
+GLASS_AMR_timeseries_all_2026-12-02.csv,AbTargets,Ampicillin,20
+compiled_WHO_GLASS_2022.csv,Iso3,ARE,312
+compiled_WHO_GLASS_2022.csv,Iso3,MYS,308
+compiled_WHO_GLASS_2022.csv,Iso3,PHL,304
+compiled_WHO_GLASS_2022.csv,Iso3,SAU,298
+compiled_WHO_GLASS_2022.csv,Iso3,CHE,292
+compiled_WHO_GLASS_2022.csv,Iso3,THA,274
+compiled_WHO_GLASS_2022.csv,Iso3,JPN,249
+compiled_WHO_GLASS_2022.csv,Iso3,ARG,244
+compiled_WHO_GLASS_2022.csv,Iso3,KOR,225
+compiled_WHO_GLASS_2022.csv,Iso3,OMN,203
+compiled_WHO_GLASS_2022.csv,Iso3,PAK,203
+compiled_WHO_GLASS_2022.csv,Iso3,IND,194
+compiled_WHO_GLASS_2022.csv,Iso3,TUN,159
+compiled_WHO_GLASS_2022.csv,Iso3,GBR,119
+compiled_WHO_GLASS_2022.csv,Iso3,BHR,110
+compiled_WHO_GLASS_2022.csv,Iso3,MLT,109
+compiled_WHO_GLASS_2022.csv,Iso3,BIH,108
+compiled_WHO_GLASS_2022.csv,Iso3,MKD,106
+compiled_WHO_GLASS_2022.csv,Iso3,NPL,106
+compiled_WHO_GLASS_2022.csv,Iso3,ZAF,105
+compiled_WHO_GLASS_2022.csv,Iso3,LAO,100
+compiled_WHO_GLASS_2022.csv,Iso3,FIN,98
+compiled_WHO_GLASS_2022.csv,Iso3,NOR,97
+compiled_WHO_GLASS_2022.csv,Iso3,GEO,94
+compiled_WHO_GLASS_2022.csv,Iso3,LBN,91
+compiled_WHO_GLASS_2022.csv,Iso3,POL,88
+compiled_WHO_GLASS_2022.csv,Iso3,RUS,85
+compiled_WHO_GLASS_2022.csv,Iso3,SWE,83
+compiled_WHO_GLASS_2022.csv,Iso3,DEU,78
+compiled_WHO_GLASS_2022.csv,Iso3,EGY,77
+compiled_WHO_GLASS_2022.csv,Iso3,QAT,77
+compiled_WHO_GLASS_2022.csv,Iso3,UGA,76
+compiled_WHO_GLASS_2022.csv,Iso3,BGD,74
+compiled_WHO_GLASS_2022.csv,Iso3,SGP,71
+compiled_WHO_GLASS_2022.csv,Iso3,JOR,65
+compiled_WHO_GLASS_2022.csv,Iso3,IDN,63
+compiled_WHO_GLASS_2022.csv,Iso3,IRN,57
+compiled_WHO_GLASS_2022.csv,Iso3,PSE,56
+compiled_WHO_GLASS_2022.csv,Iso3,MMR,53
+compiled_WHO_GLASS_2022.csv,Iso3,GRC,52
+compiled_WHO_GLASS_2022.csv,Iso3,BRA,45
+compiled_WHO_GLASS_2022.csv,Iso3,LTU,44
+compiled_WHO_GLASS_2022.csv,Iso3,AUT,40
+compiled_WHO_GLASS_2022.csv,Iso3,HRV,39
+compiled_WHO_GLASS_2022.csv,Iso3,MDG,39
+compiled_WHO_GLASS_2022.csv,Iso3,IRL,37
+compiled_WHO_GLASS_2022.csv,Iso3,NLD,37
+compiled_WHO_GLASS_2022.csv,Iso3,AUS,36
+compiled_WHO_GLASS_2022.csv,Iso3,FRA,36
+compiled_WHO_GLASS_2022.csv,Iso3,LBY,36
+compiled_WHO_GLASS_2022.csv,Iso3,LVA,36
+compiled_WHO_GLASS_2022.csv,Iso3,CZE,33
+compiled_WHO_GLASS_2022.csv,Iso3,MLI,33
+compiled_WHO_GLASS_2022.csv,Iso3,ITA,31
+compiled_WHO_GLASS_2022.csv,Iso3,CYP,29
+compiled_WHO_GLASS_2022.csv,Iso3,LKA,28
+compiled_WHO_GLASS_2022.csv,Iso3,LUX,28
+compiled_WHO_GLASS_2022.csv,Iso3,BRN,26
+compiled_WHO_GLASS_2022.csv,Iso3,ETH,26
+compiled_WHO_GLASS_2022.csv,Iso3,IRQ,26
+compiled_WHO_GLASS_2022.csv,Iso3,KOS,26
+compiled_WHO_GLASS_2022.csv,Iso3,ZMB,22
+compiled_WHO_GLASS_2022.csv,Iso3,MDA,20
+compiled_WHO_GLASS_2022.csv,Iso3,MOZ,17
+compiled_WHO_GLASS_2022.csv,Iso3,BTN,16
+compiled_WHO_GLASS_2022.csv,Iso3,KHM,15
+compiled_WHO_GLASS_2022.csv,Iso3,SDN,11
+compiled_WHO_GLASS_2022.csv,Iso3,YEM,10
+compiled_WHO_GLASS_2022.csv,Iso3,SYR,7
+compiled_WHO_GLASS_2022.csv,Iso3,PER,6
+compiled_WHO_GLASS_2022.csv,Iso3,AFG,4
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,United Arab Emirates,312
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Malaysia,308
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Philippines,304
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Saudi Arabia,298
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Switzerland,292
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Thailand,274
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Japan,249
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Argentina,244
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Republic of Korea,225
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Oman,203
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Pakistan,203
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,India,194
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Tunisia,159
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,United Kingdom of Great Britain and Northern Ireland,119
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Bahrain,110
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Malta,109
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Bosnia and Herzegovina,108
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,North Macedonia,106
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Nepal,106
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,South Africa,105
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Lao People's Democratic Republic,100
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Finland,98
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Norway,97
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Georgia,94
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Lebanon,91
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Poland,88
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Russian Federation,85
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Sweden,83
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Germany,78
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Egypt,77
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Qatar,77
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Uganda,76
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Bangladesh,74
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Singapore,71
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Jordan,65
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Indonesia,63
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Iran (Islamic Republic of),57
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Palestine,56
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Myanmar,53
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Greece,52
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Brazil,45
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Lithuania,44
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Austria,40
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Croatia,39
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Madagascar,39
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Ireland,37
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Netherlands,37
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Australia,36
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,France,36
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Libya,36
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Latvia,36
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Czechia,33
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Mali,33
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Italy,31
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Cyprus,29
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Sri Lanka,28
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Luxembourg,28
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Brunei,26
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Ethiopia,26
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Iraq,26
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Kosovo,26
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Zambia,22
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Moldova,20
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Mozambique,17
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Bhutan,16
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Cambodia,15
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Sudan,11
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Yemen,10
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Syria,7
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Peru,6
+compiled_WHO_GLASS_2022.csv,CountryTerritoryArea,Afghanistan,4
+compiled_WHO_GLASS_2022.csv,WHORegionName,European Region,1845
+compiled_WHO_GLASS_2022.csv,WHORegionName,Eastern Mediterranean Region,1802
+compiled_WHO_GLASS_2022.csv,WHORegionName,Western Pacific Region,1334
+compiled_WHO_GLASS_2022.csv,WHORegionName,South-East Asia Region,808
+compiled_WHO_GLASS_2022.csv,WHORegionName,African Region,318
+compiled_WHO_GLASS_2022.csv,WHORegionName,Region of the Americas,295
+compiled_WHO_GLASS_2022.csv,Specimen,BLOOD,3853
+compiled_WHO_GLASS_2022.csv,Specimen,URINE,1900
+compiled_WHO_GLASS_2022.csv,Specimen,STOOL,473
+compiled_WHO_GLASS_2022.csv,Specimen,GENITAL,176
+compiled_WHO_GLASS_2022.csv,PathogenName,Escherichia coli,2353
+compiled_WHO_GLASS_2022.csv,PathogenName,Klebsiella pneumoniae,1945
+compiled_WHO_GLASS_2022.csv,PathogenName,Salmonella,758
+compiled_WHO_GLASS_2022.csv,PathogenName,Acinetobacter,561
+compiled_WHO_GLASS_2022.csv,PathogenName,Streptococcus pneumoniae,253
+compiled_WHO_GLASS_2022.csv,PathogenName,Staphylococcus aureus,236
+compiled_WHO_GLASS_2022.csv,PathogenName,Neisseria gonorrhoeae,176
+compiled_WHO_GLASS_2022.csv,PathogenName,Shigella,120
+compiled_WHO_GLASS_2022.csv,AbTargets,Ciprofloxacin,707
+compiled_WHO_GLASS_2022.csv,AbTargets,Imipenem,644
+compiled_WHO_GLASS_2022.csv,AbTargets,Ceftriaxone,616
+compiled_WHO_GLASS_2022.csv,AbTargets,Meropenem,600
+compiled_WHO_GLASS_2022.csv,AbTargets,Ceftazidime,559
+compiled_WHO_GLASS_2022.csv,AbTargets,Cefotaxime,546
+compiled_WHO_GLASS_2022.csv,AbTargets,Trimethoprim/sulfamethoxazole,369
+compiled_WHO_GLASS_2022.csv,AbTargets,Ertapenem,358
+compiled_WHO_GLASS_2022.csv,AbTargets,Cefepime,334
+compiled_WHO_GLASS_2022.csv,AbTargets,Levofloxacin,285
+compiled_WHO_GLASS_2022.csv,AbTargets,Colistin,271
+compiled_WHO_GLASS_2022.csv,AbTargets,Ampicillin,196
+compiled_WHO_GLASS_2022.csv,AbTargets,Tinidazole,152
+compiled_WHO_GLASS_2022.csv,AbTargets,Meticillin,144
+compiled_WHO_GLASS_2022.csv,AbTargets,Gentamicin,113
+compiled_WHO_GLASS_2022.csv,AbTargets,Amikacin,107
+compiled_WHO_GLASS_2022.csv,AbTargets,Oxacillin,78
+compiled_WHO_GLASS_2022.csv,AbTargets,Benzylpenicillin,71
+compiled_WHO_GLASS_2022.csv,AbTargets,Doripenem,59
+compiled_WHO_GLASS_2022.csv,AbTargets,Cefoxitin,50
+compiled_WHO_GLASS_2022.csv,AbTargets,Minocycline,34
+compiled_WHO_GLASS_2022.csv,AbTargets,Azithromycin,34
+compiled_WHO_GLASS_2022.csv,AbTargets,Cefixime,27
+compiled_WHO_GLASS_2022.csv,AbTargets,Spectinomycin,24
+compiled_WHO_GLASS_2022.csv,AbTargets,Tigecycline,24
+resistmap_data.csv,Organism,Escherichia coli,2868
+resistmap_data.csv,Organism,Pseudomonas aeruginosa,1804
+resistmap_data.csv,Organism,Klebsiella pneumoniae,1800
+resistmap_data.csv,Organism,Enterococcus faecalis,1281
+resistmap_data.csv,Organism,Enterococcus faecium,1027
+resistmap_data.csv,Organism,Staphylococcus aureus,774
+resistmap_data.csv,Organism,Acinetobacter baumannii,716
+resistmap_data.csv,Organism,Streptococcus pneumoniae,655
+resistmap_data.csv,Organism,Enterobacter aerogenes/cloacae,307
+resistmap_data.csv,Organism,Salmonella Typhi,68
+resistmap_data.csv,Organism,Salmonella Paratyphi,44
+resistmap_data.csv,Antimicrobial,Fluoroquinolones,1604
+resistmap_data.csv,Antimicrobial,Aminoglycosides,1523
+resistmap_data.csv,Antimicrobial,Carbapenems,1476
+resistmap_data.csv,Antimicrobial,Aminopenicillins,1360
+resistmap_data.csv,Antimicrobial,Cephalosporins,1049
+resistmap_data.csv,Antimicrobial,Vancomycin,881
+resistmap_data.csv,Antimicrobial,Aminoglycosides (high-level),650
+resistmap_data.csv,Antimicrobial,Oxacillin (MRSA),553
+resistmap_data.csv,Antimicrobial,Piperacillin-tazobactam,529
+resistmap_data.csv,Antimicrobial,Ceftazidime,397
+resistmap_data.csv,Antimicrobial,Macrolides,328
+resistmap_data.csv,Antimicrobial,Penicillins,328
+resistmap_data.csv,Antimicrobial,Amoxicillin-clavulanate,214
+resistmap_data.csv,Antimicrobial,Amikacin,133
+resistmap_data.csv,Antimicrobial,Linezolid,105
+resistmap_data.csv,Antimicrobial,Polymyxins,99
+resistmap_data.csv,Antimicrobial,Ampicillin-sulbactam,44
+resistmap_data.csv,Antimicrobial,Rifampicin,37
+resistmap_data.csv,Antimicrobial,Glycylcyclines,31
+resistmap_data.csv,Antimicrobial,Trimethoprim-sulfa,3
+resistmap_data.csv,CountryName,United States,617
+resistmap_data.csv,CountryName,Venezuela ,520
+resistmap_data.csv,CountryName,India,349
+resistmap_data.csv,CountryName,Netherlands,318
+resistmap_data.csv,CountryName,Germany,316
+resistmap_data.csv,CountryName,Spain,311
+resistmap_data.csv,CountryName,Thailand,310
+resistmap_data.csv,CountryName,Norway,308
+resistmap_data.csv,CountryName,Czech Republic,307
+resistmap_data.csv,CountryName,Austria,305
+resistmap_data.csv,CountryName,Hungary,304
+resistmap_data.csv,CountryName,France,302
+resistmap_data.csv,CountryName,Greece,302
+resistmap_data.csv,CountryName,Italy,298
+resistmap_data.csv,CountryName,Slovenia,298
+resistmap_data.csv,CountryName,Portugal,295
+resistmap_data.csv,CountryName,Finland,294
+resistmap_data.csv,CountryName,Ireland,294
+resistmap_data.csv,CountryName,Croatia,280
+resistmap_data.csv,CountryName,United Kingdom,277
+resistmap_data.csv,CountryName,Sweden,273
+resistmap_data.csv,CountryName,Poland,255
+resistmap_data.csv,CountryName,Bulgaria,252
+resistmap_data.csv,CountryName,Belgium,250
+resistmap_data.csv,CountryName,Denmark,245
+resistmap_data.csv,CountryName,Mexico ,228
+resistmap_data.csv,CountryName,Estonia,225
+resistmap_data.csv,CountryName,South Africa,215
+resistmap_data.csv,CountryName,Cyprus,208
+resistmap_data.csv,CountryName,Luxembourg,205
+resistmap_data.csv,CountryName,Malta,195
+resistmap_data.csv,CountryName,Lithuania,183
+resistmap_data.csv,CountryName,Romania,156
+resistmap_data.csv,CountryName,Slovakia,155
+resistmap_data.csv,CountryName,Latvia,145
+resistmap_data.csv,CountryName,New Zealand,144
+resistmap_data.csv,CountryName,Malawi,140
+resistmap_data.csv,CountryName,Iceland,108
+resistmap_data.csv,CountryName,Ghana,91
+resistmap_data.csv,CountryName,China ,89
+resistmap_data.csv,CountryName,Switzerland,86
+resistmap_data.csv,CountryName,Turkey,83
+resistmap_data.csv,CountryName,Serbia,82
+resistmap_data.csv,CountryName,Argentina ,81
+resistmap_data.csv,CountryName,Belarus,75
+resistmap_data.csv,CountryName,Australia,74
+resistmap_data.csv,CountryName,Malaysia ,66
+resistmap_data.csv,CountryName,Pakistan ,63
+resistmap_data.csv,CountryName,Vietnam,62
+resistmap_data.csv,CountryName,Canada,55
+resistmap_data.csv,CountryName,Ecuador ,39
+resistmap_data.csv,CountryName,"Macedonia, FYR",34
+resistmap_data.csv,CountryName,Russia,26
+resistmap_data.csv,CountryName,Kenya,24
+resistmap_data.csv,CountryName,Bosnia and Herzegovina,24
+resistmap_data.csv,CountryName,Kosovo,20
+resistmap_data.csv,CountryName,Zimbabwe,18
+resistmap_data.csv,CountryName,"Korea, Rep.",15
+resistmap_data.csv,CountryName,Philippines ,14
+resistmap_data.csv,CountryName,Tunisia ,14
+resistmap_data.csv,CountryName,Chile ,6
+resistmap_data.csv,CountryName,Lebanon ,4
+resistmap_data.csv,CountryName,Egypt ,3
+resistmap_data.csv,CountryName,Bahrain,3
+resistmap_data.csv,CountryName,Georgia,3
+resistmap_data.csv,CountryName,Zambia,3
+resistmap_data.csv,ISO3,USA,617
+resistmap_data.csv,ISO3,VEN,520
+resistmap_data.csv,ISO3,IND,349
+resistmap_data.csv,ISO3,NLD,318
+resistmap_data.csv,ISO3,DEU,316
+resistmap_data.csv,ISO3,ESP,311
+resistmap_data.csv,ISO3,THA,310
+resistmap_data.csv,ISO3,NOR,308
+resistmap_data.csv,ISO3,CZE,307
+resistmap_data.csv,ISO3,AUT,305
+resistmap_data.csv,ISO3,HUN,304
+resistmap_data.csv,ISO3,FRA,302
+resistmap_data.csv,ISO3,GRC,302
+resistmap_data.csv,ISO3,ITA,298
+resistmap_data.csv,ISO3,SVN,298
+resistmap_data.csv,ISO3,PRT,295
+resistmap_data.csv,ISO3,FIN,294
+resistmap_data.csv,ISO3,IRL,294
+resistmap_data.csv,ISO3,HRV,280
+resistmap_data.csv,ISO3,GBR,277
+resistmap_data.csv,ISO3,SWE,273
+resistmap_data.csv,ISO3,POL,255
+resistmap_data.csv,ISO3,BGR,252
+resistmap_data.csv,ISO3,BEL,250
+resistmap_data.csv,ISO3,DNK,245
+resistmap_data.csv,ISO3,MEX,228
+resistmap_data.csv,ISO3,EST,225
+resistmap_data.csv,ISO3,ZAF,215
+resistmap_data.csv,ISO3,CYP,208
+resistmap_data.csv,ISO3,LUX,205
+resistmap_data.csv,ISO3,MLT,195
+resistmap_data.csv,ISO3,LTU,183
+resistmap_data.csv,ISO3,ROU,156
+resistmap_data.csv,ISO3,SVK,155
+resistmap_data.csv,ISO3,LVA,145
+resistmap_data.csv,ISO3,NZL,144
+resistmap_data.csv,ISO3,MWI,140
+resistmap_data.csv,ISO3,ISL,108
+resistmap_data.csv,ISO3,GHA,91
+resistmap_data.csv,ISO3,CHN,89
+resistmap_data.csv,ISO3,CHE,86
+resistmap_data.csv,ISO3,TUR,83
+resistmap_data.csv,ISO3,SRB,82
+resistmap_data.csv,ISO3,ARG,81
+resistmap_data.csv,ISO3,BLR,75
+resistmap_data.csv,ISO3,AUS,74
+resistmap_data.csv,ISO3,MYS,66
+resistmap_data.csv,ISO3,PAK,63
+resistmap_data.csv,ISO3,VNM,62
+resistmap_data.csv,ISO3,CAN,55
+resistmap_data.csv,ISO3,ECU,39
+resistmap_data.csv,ISO3,MKD,34
+resistmap_data.csv,ISO3,RUS,26
+resistmap_data.csv,ISO3,KEN,24
+resistmap_data.csv,ISO3,BIH,24
+resistmap_data.csv,ISO3,KSV,20
+resistmap_data.csv,ISO3,ZWE,18
+resistmap_data.csv,ISO3,KOR,15
+resistmap_data.csv,ISO3,PHL,14
+resistmap_data.csv,ISO3,TUN,14
+resistmap_data.csv,ISO3,CHL,6
+resistmap_data.csv,ISO3,LBN,4
+resistmap_data.csv,ISO3,EGY,3
+resistmap_data.csv,ISO3,BHR,3
+resistmap_data.csv,ISO3,GEO,3
+resistmap_data.csv,ISO3,ZMB,3
+resistmap_data.csv,code,US,617
+resistmap_data.csv,code,VE,520
+resistmap_data.csv,code,IN,349
+resistmap_data.csv,code,NL,318
+resistmap_data.csv,code,DE,316
+resistmap_data.csv,code,ES,311
+resistmap_data.csv,code,TH,310
+resistmap_data.csv,code,NO,308
+resistmap_data.csv,code,CZ,307
+resistmap_data.csv,code,AT,305
+resistmap_data.csv,code,HU,304
+resistmap_data.csv,code,FR,302
+resistmap_data.csv,code,GR,302
+resistmap_data.csv,code,IT,298
+resistmap_data.csv,code,SI,298
+resistmap_data.csv,code,PT,295
+resistmap_data.csv,code,FI,294
+resistmap_data.csv,code,IE,294
+resistmap_data.csv,code,HR,280
+resistmap_data.csv,code,GB,277
+resistmap_data.csv,code,SE,273
+resistmap_data.csv,code,PL,255
+resistmap_data.csv,code,BG,252
+resistmap_data.csv,code,BE,250
+resistmap_data.csv,code,DK,245
+resistmap_data.csv,code,MX,228
+resistmap_data.csv,code,EE,225
+resistmap_data.csv,code,ZA,215
+resistmap_data.csv,code,CY,208
+resistmap_data.csv,code,LU,205
+resistmap_data.csv,code,MT,195
+resistmap_data.csv,code,LT,183
+resistmap_data.csv,code,RO,156
+resistmap_data.csv,code,SK,155
+resistmap_data.csv,code,LV,145
+resistmap_data.csv,code,NZ,144
+resistmap_data.csv,code,MW,140
+resistmap_data.csv,code,IS,108
+resistmap_data.csv,code,GH,91
+resistmap_data.csv,code,CN,89
+resistmap_data.csv,code,CH,86
+resistmap_data.csv,code,TR,83
+resistmap_data.csv,code,RS,82
+resistmap_data.csv,code,AR,81
+resistmap_data.csv,code,BY,75
+resistmap_data.csv,code,AU,74
+resistmap_data.csv,code,MY,66
+resistmap_data.csv,code,PK,63
+resistmap_data.csv,code,VN,62
+resistmap_data.csv,code,CA,55
+resistmap_data.csv,code,EC,39
+resistmap_data.csv,code,MK,34
+resistmap_data.csv,code,RU,26
+resistmap_data.csv,code,KE,24
+resistmap_data.csv,code,BA,24
+resistmap_data.csv,code,XK,20
+resistmap_data.csv,code,ZW,18
+resistmap_data.csv,code,KR,15
+resistmap_data.csv,code,PH,14
+resistmap_data.csv,code,TN,14
+resistmap_data.csv,code,CL,6
+resistmap_data.csv,code,LB,4
+resistmap_data.csv,code,EG,3
+resistmap_data.csv,code,BH,3
+resistmap_data.csv,code,GE,3
+resistmap_data.csv,code,ZM,3
+resistmap_data.csv,Source,European Antimicrobial Resistance Surveillance Network (EARS-Net),7664
+resistmap_data.csv,Source,"The Surveillance Network, USA",546
+resistmap_data.csv,Source,"Programa Venezolano de Vigilancia de la Resistencia a los Antimicrobianos (PROVENRA), Venezuela",520
+resistmap_data.csv,Source,Central Asian and Eastern European Surveillance of Antimicrobial Resistance (CAESAR),414
+resistmap_data.csv,Source,"National Antimicrobial Resistance Surveillance Center, Thailand (NARST)",310
+resistmap_data.csv,Source,"Private laboratory network, India",298
+resistmap_data.csv,Source,"Hospital Civil de Guadalajara Fray Antonio Alcalde, Mexico",228
+resistmap_data.csv,Source,"SA National Health Laboratory Services and SASCM Private Data, South Africa",215
+resistmap_data.csv,Source,"Public Health Surveillance, Institute of Environmental Science and Research Ltd (ESR), New Zealand",144
+resistmap_data.csv,Source,"Malawi Liverpool Wellcome Trust Clinical Research Programme, University of Malawi the College of Medicine",140
+resistmap_data.csv,Source,MDS-Lancet Laboratories Ghana Limited,91
+resistmap_data.csv,Source,China Antimicrobial Surveillance Network (CHINET),89
+resistmap_data.csv,Source,WHONET-Argentina Network and SIREVA II Argentina Network,81
+resistmap_data.csv,Source,Australian Group on Antimicrobial Resistance (AGAR),74
+resistmap_data.csv,Source,"Ministry of Health, Malaysia",66
+resistmap_data.csv,Source,"Chughtai's laboratory, Lahore (CLL)",63
+resistmap_data.csv,Source,Vietnam Resistance Project (VINARES),62
+resistmap_data.csv,Source,Canadian Antimicrobial Resistance Alliance (CARA),55
+resistmap_data.csv,Source,"Private laboratory network, India/Indian Council of Medical Research/Fortis Healthcare Limited",51
+resistmap_data.csv,Source,Global Antimicrobial Resistance Surveillance System (GLASS),45
+resistmap_data.csv,Source,"The Surveillance Network, USA/ResistanceMap Surveillance Network",39
+resistmap_data.csv,Source,"Reference Laboratory for antimicrobial resistance at the National Institute of Public Health Research (INSPI), Ecuador",39
+resistmap_data.csv,Source,"National Healthcare Safety Network, USA/ResistanceMap Surveillance Network",32
+resistmap_data.csv,Source,"A private tertiary-care hospital, Kenya",24
+resistmap_data.csv,Source,Lancet Laboratories,18
+resistmap_data.csv,Source,National Institute for Public Health of Kosovo,16
+resistmap_data.csv,Source,Antimicrobial Resistance Surveillance Program - Philippines ,14
+resistmap_data.csv,Source,Chilean Society of infectious diseases,6
+summary_AMR_filtered.csv,Country,France,959
+summary_AMR_filtered.csv,Country,Netherlands,841
+summary_AMR_filtered.csv,Country,Greece,825
+summary_AMR_filtered.csv,Country,Hungary,808
+summary_AMR_filtered.csv,Country,Spain,751
+summary_AMR_filtered.csv,Country,Czech Republic,676
+summary_AMR_filtered.csv,Country,Austria,605
+summary_AMR_filtered.csv,Country,Belgium,570
+summary_AMR_filtered.csv,Country,Germany,569
+summary_AMR_filtered.csv,Country,Slovenia,522
+summary_AMR_filtered.csv,Country,Italy,518
+summary_AMR_filtered.csv,Country,Portugal,510
+summary_AMR_filtered.csv,Country,Croatia,501
+summary_AMR_filtered.csv,Country,Slovakia,389
+summary_AMR_filtered.csv,Country,United Kingdom,381
+summary_AMR_filtered.csv,Country,Norway,355
+summary_AMR_filtered.csv,Country,Denmark,314
+summary_AMR_filtered.csv,Country,Poland,298
+summary_AMR_filtered.csv,Country,Ireland,239
+summary_AMR_filtered.csv,Country,Lithuania,236
+summary_AMR_filtered.csv,Country,Bulgaria,213
+summary_AMR_filtered.csv,Country,Latvia,186
+summary_AMR_filtered.csv,Country,Sweden,153
+summary_AMR_filtered.csv,Country,Finland,147
+summary_AMR_filtered.csv,Country,Malta,116
+summary_AMR_filtered.csv,Country,Estonia,73
+summary_AMR_filtered.csv,Country,Romania,57
+summary_AMR_filtered.csv,Country,Cyprus,52
+summary_AMR_filtered.csv,Country,Luxembourg,12
+summary_AMR_filtered.csv,Pathogen,ESCCOL,3849
+summary_AMR_filtered.csv,Pathogen,KLEPNE,2283
+summary_AMR_filtered.csv,Pathogen,PSEAER,1636
+summary_AMR_filtered.csv,Pathogen,STAAUR,1186
+summary_AMR_filtered.csv,Pathogen,ENCFAE,940
+summary_AMR_filtered.csv,Pathogen,STRPNE,771
+summary_AMR_filtered.csv,Pathogen,ACISPP,671
+summary_AMR_filtered.csv,Pathogen,ENCFAI,540
+summary_AMR_filtered.csv,Antibiotic,CIP,1373
+summary_AMR_filtered.csv,Antibiotic,GEN,1015
+summary_AMR_filtered.csv,Antibiotic,CAZ,881
+summary_AMR_filtered.csv,Antibiotic,AMP,801
+summary_AMR_filtered.csv,Antibiotic,AMK,719
+summary_AMR_filtered.csv,Antibiotic,CTX,707
+summary_AMR_filtered.csv,Antibiotic,TOB,601
+summary_AMR_filtered.csv,Antibiotic,MEM,578
+summary_AMR_filtered.csv,Antibiotic,IPM,574
+summary_AMR_filtered.csv,Antibiotic,VAN,425
+summary_AMR_filtered.csv,Antibiotic,CRO,401
+summary_AMR_filtered.csv,Antibiotic,OXA,378
+summary_AMR_filtered.csv,Antibiotic,TZP,356
+summary_AMR_filtered.csv,Antibiotic,LVX,354
+summary_AMR_filtered.csv,Antibiotic,RIF,244
+summary_AMR_filtered.csv,Antibiotic,FEP,240
+summary_AMR_filtered.csv,Antibiotic,LNZ,234
+summary_AMR_filtered.csv,Antibiotic,GEH,228
+summary_AMR_filtered.csv,Antibiotic,TEC,210
+summary_AMR_filtered.csv,Antibiotic,AMC,205
+summary_AMR_filtered.csv,Antibiotic,PEN,191
+summary_AMR_filtered.csv,Antibiotic,ERY,185
+summary_AMR_filtered.csv,Antibiotic,AMX,145
+summary_AMR_filtered.csv,Antibiotic,COL,139
+summary_AMR_filtered.csv,Antibiotic,OFX,134
+summary_AMR_filtered.csv,Antibiotic,ETP,115
+summary_AMR_filtered.csv,Antibiotic,PIP,92
+summary_AMR_filtered.csv,Antibiotic,FOX,84
+summary_AMR_filtered.csv,Antibiotic,NET,56
+summary_AMR_filtered.csv,Antibiotic,MFX,48
+summary_AMR_filtered.csv,Antibiotic,TGC,47
+summary_AMR_filtered.csv,Antibiotic,NOR,33
+summary_AMR_filtered.csv,Antibiotic,NAL,33
+summary_AMR_filtered.csv,Antibiotic,DAP,20
+summary_AMR_filtered.csv,Antibiotic,CLR,19
+summary_AMR_filtered.csv,Antibiotic,AZM,11
+summary_AMR_filtered.csv,patientType,INPAT,11876
+summary_AMR_filtered.csv,N_tested,NA,11876
+summary_AMR_filtered.csv,Antibiotic_long,Ciprofloxacin,1373
+summary_AMR_filtered.csv,Antibiotic_long,Gentamicin,1015
+summary_AMR_filtered.csv,Antibiotic_long,Ceftazidime,881
+summary_AMR_filtered.csv,Antibiotic_long,Ampicillin,801
+summary_AMR_filtered.csv,Antibiotic_long,Amikacin,719
+summary_AMR_filtered.csv,Antibiotic_long,Cefotaxime,707
+summary_AMR_filtered.csv,Antibiotic_long,Tobramycin,601
+summary_AMR_filtered.csv,Antibiotic_long,Meropenem,578
+summary_AMR_filtered.csv,Antibiotic_long,Imipenem,574
+summary_AMR_filtered.csv,Antibiotic_long,Vancomycin,425
+summary_AMR_filtered.csv,Antibiotic_long,Ceftriaxone,401
+summary_AMR_filtered.csv,Antibiotic_long,Oxacillin,378
+summary_AMR_filtered.csv,Antibiotic_long,Piperacillin + Tazobactam,356
+summary_AMR_filtered.csv,Antibiotic_long,Levofloxacin,354
+summary_AMR_filtered.csv,Antibiotic_long,Rifampicin,244
+summary_AMR_filtered.csv,Antibiotic_long,Cefepime,240
+summary_AMR_filtered.csv,Antibiotic_long,Linezolid,234
+summary_AMR_filtered.csv,Antibiotic_long,Gentamicin High,228
+summary_AMR_filtered.csv,Antibiotic_long,Teicoplanin,210
+summary_AMR_filtered.csv,Antibiotic_long,Amoxicillin + clavulanic acid,205
+summary_AMR_filtered.csv,Antibiotic_long,Penicillin,191
+summary_AMR_filtered.csv,Antibiotic_long,Erythromycin,185
+summary_AMR_filtered.csv,Antibiotic_long,Amoxicillin,145
+summary_AMR_filtered.csv,Antibiotic_long,Colistin,139
+summary_AMR_filtered.csv,Antibiotic_long,Ofloxacin,134
+summary_AMR_filtered.csv,Antibiotic_long,Ertapenem,115
+summary_AMR_filtered.csv,Antibiotic_long,Piperacillin,92
+summary_AMR_filtered.csv,Antibiotic_long,Cefoxitin,84
+summary_AMR_filtered.csv,Antibiotic_long,Netilmicin,56
+summary_AMR_filtered.csv,Antibiotic_long,Moxifloxacin,48
+summary_AMR_filtered.csv,Antibiotic_long,Tigecycline,47
+summary_AMR_filtered.csv,Antibiotic_long,Norfloxacin,33
+summary_AMR_filtered.csv,Antibiotic_long,Nalidixic acid,33
+summary_AMR_filtered.csv,Antibiotic_long,Daptomycin,20
+summary_AMR_filtered.csv,Antibiotic_long,Clarithromycin,19
+summary_AMR_filtered.csv,Antibiotic_long,Azithromycin,11
+summary_AMR_filtered.csv,Antibiotic_class,J01D,3580
+summary_AMR_filtered.csv,Antibiotic_class,J01G,2619
+summary_AMR_filtered.csv,Antibiotic_class,J01C,2168
+summary_AMR_filtered.csv,Antibiotic_class,J01M,1975
+summary_AMR_filtered.csv,Antibiotic_class,J01X,1028
+summary_AMR_filtered.csv,Antibiotic_class,J04A,244
+summary_AMR_filtered.csv,Antibiotic_class,J01F,215
+summary_AMR_filtered.csv,Antibiotic_class,J01A,47
+summary_AMR_filtered.csv,Pathogen_long,E. coli,3849
+summary_AMR_filtered.csv,Pathogen_long,K. pneumoniae,2283
+summary_AMR_filtered.csv,Pathogen_long,P. aeruginosa,1636
+summary_AMR_filtered.csv,Pathogen_long,S. aureus,1186
+summary_AMR_filtered.csv,Pathogen_long,E. faecalis,940
+summary_AMR_filtered.csv,Pathogen_long,S. pneumoniae,771
+summary_AMR_filtered.csv,Pathogen_long,Acinetobaccter spp.,671
+summary_AMR_filtered.csv,Pathogen_long,E. faecium,540
+drroutine.rda::drroutine,country,Russian Federation,197
+drroutine.rda::drroutine,country,United Kingdom of Great Britain and Northern Ireland,37
+drroutine.rda::drroutine,country,Spain,34
+drroutine.rda::drroutine,country,Pakistan,33
+drroutine.rda::drroutine,country,Türkiye,32
+drroutine.rda::drroutine,country,Aruba,31
+drroutine.rda::drroutine,country,Afghanistan,31
+drroutine.rda::drroutine,country,Angola,31
+drroutine.rda::drroutine,country,Anguilla,31
+drroutine.rda::drroutine,country,Albania,31
+drroutine.rda::drroutine,country,Andorra,31
+drroutine.rda::drroutine,country,United Arab Emirates,31
+drroutine.rda::drroutine,country,Argentina,31
+drroutine.rda::drroutine,country,Armenia,31
+drroutine.rda::drroutine,country,American Samoa,31
+drroutine.rda::drroutine,country,Antigua and Barbuda,31
+drroutine.rda::drroutine,country,Australia,31
+drroutine.rda::drroutine,country,Austria,31
+drroutine.rda::drroutine,country,Azerbaijan,31
+drroutine.rda::drroutine,country,Burundi,31
+drroutine.rda::drroutine,country,Belgium,31
+drroutine.rda::drroutine,country,Benin,31
+drroutine.rda::drroutine,country,Burkina Faso,31
+drroutine.rda::drroutine,country,Bangladesh,31
+drroutine.rda::drroutine,country,Bulgaria,31
+drroutine.rda::drroutine,country,Bahrain,31
+drroutine.rda::drroutine,country,Bahamas,31
+drroutine.rda::drroutine,country,Bosnia and Herzegovina,31
+drroutine.rda::drroutine,country,Belarus,31
+drroutine.rda::drroutine,country,Belize,31
+drroutine.rda::drroutine,country,Bermuda,31
+drroutine.rda::drroutine,country,Bolivia (Plurinational State of),31
+drroutine.rda::drroutine,country,Brazil,31
+drroutine.rda::drroutine,country,Barbados,31
+drroutine.rda::drroutine,country,Brunei Darussalam,31
+drroutine.rda::drroutine,country,Bhutan,31
+drroutine.rda::drroutine,country,Botswana,31
+drroutine.rda::drroutine,country,Central African Republic,31
+drroutine.rda::drroutine,country,Canada,31
+drroutine.rda::drroutine,country,Switzerland,31
+drroutine.rda::drroutine,country,Chile,31
+drroutine.rda::drroutine,country,China,31
+drroutine.rda::drroutine,country,Côte d'Ivoire,31
+drroutine.rda::drroutine,country,Cameroon,31
+drroutine.rda::drroutine,country,Democratic Republic of the Congo,31
+drroutine.rda::drroutine,country,Congo,31
+drroutine.rda::drroutine,country,Cook Islands,31
+drroutine.rda::drroutine,country,Colombia,31
+drroutine.rda::drroutine,country,Comoros,31
+drroutine.rda::drroutine,country,Cabo Verde,31
+drroutine.rda::drroutine,country,Costa Rica,31
+drroutine.rda::drroutine,country,Cuba,31
+drroutine.rda::drroutine,country,Cayman Islands,31
+drroutine.rda::drroutine,country,Cyprus,31
+drroutine.rda::drroutine,country,Czechia,31
+drroutine.rda::drroutine,country,Germany,31
+drroutine.rda::drroutine,country,Djibouti,31
+drroutine.rda::drroutine,country,Dominica,31
+drroutine.rda::drroutine,country,Denmark,31
+drroutine.rda::drroutine,country,Dominican Republic,31
+drroutine.rda::drroutine,country,Algeria,31
+drroutine.rda::drroutine,country,Ecuador,31
+drroutine.rda::drroutine,country,Egypt,31
+drroutine.rda::drroutine,country,Eritrea,31
+drroutine.rda::drroutine,country,Estonia,31
+drroutine.rda::drroutine,country,Ethiopia,31
+drroutine.rda::drroutine,country,Finland,31
+drroutine.rda::drroutine,country,Fiji,31
+drroutine.rda::drroutine,country,France,31
+drroutine.rda::drroutine,country,Micronesia (Federated States of),31
+drroutine.rda::drroutine,country,Gabon,31
+drroutine.rda::drroutine,country,Georgia,31
+drroutine.rda::drroutine,country,Ghana,31
+drroutine.rda::drroutine,country,Guinea,31
+drroutine.rda::drroutine,country,Gambia,31
+drroutine.rda::drroutine,country,Guinea-Bissau,31
+drroutine.rda::drroutine,country,Equatorial Guinea,31
+drroutine.rda::drroutine,country,Greece,31
+drroutine.rda::drroutine,country,Grenada,31
+drroutine.rda::drroutine,country,Greenland,31
+drroutine.rda::drroutine,country,Guatemala,31
+drroutine.rda::drroutine,country,Guam,31
+drroutine.rda::drroutine,country,Guyana,31
+drroutine.rda::drroutine,country,"China, Hong Kong SAR",31
+drroutine.rda::drroutine,country,Honduras,31
+drroutine.rda::drroutine,country,Croatia,31
+drroutine.rda::drroutine,country,Haiti,31
+drroutine.rda::drroutine,country,Hungary,31
+drroutine.rda::drroutine,country,Indonesia,31
+drroutine.rda::drroutine,country,India,31
+drroutine.rda::drroutine,country,Ireland,31
+drroutine.rda::drroutine,country,Iran (Islamic Republic of),31
+drroutine.rda::drroutine,country,Iraq,31
+drroutine.rda::drroutine,country,Iceland,31
+drroutine.rda::drroutine,country,Israel,31
+drroutine.rda::drroutine,country,Italy,31
+drroutine.rda::drroutine,country,Jamaica,31
+drroutine.rda::drroutine,country,Jordan,31
+drroutine.rda::drroutine,country,Japan,31
+drroutine.rda::drroutine,country,Kazakhstan,31
+drroutine.rda::drroutine,country,Kenya,31
+drroutine.rda::drroutine,country,Kyrgyzstan,31
+drroutine.rda::drroutine,country,Cambodia,31
+drroutine.rda::drroutine,country,Kiribati,31
+drroutine.rda::drroutine,country,Saint Kitts and Nevis,31
+drroutine.rda::drroutine,country,Republic of Korea,31
+drroutine.rda::drroutine,country,Kuwait,31
+drroutine.rda::drroutine,country,Lao People's Democratic Republic,31
+drroutine.rda::drroutine,country,Lebanon,31
+drroutine.rda::drroutine,country,Liberia,31
+drroutine.rda::drroutine,country,Libya,31
+drroutine.rda::drroutine,country,Saint Lucia,31
+drroutine.rda::drroutine,country,Sri Lanka,31
+drroutine.rda::drroutine,country,Lesotho,31
+drroutine.rda::drroutine,country,Lithuania,31
+drroutine.rda::drroutine,country,Luxembourg,31
+drroutine.rda::drroutine,country,Latvia,31
+drroutine.rda::drroutine,country,"China, Macao SAR",31
+drroutine.rda::drroutine,country,Morocco,31
+drroutine.rda::drroutine,country,Monaco,31
+drroutine.rda::drroutine,country,Republic of Moldova,31
+drroutine.rda::drroutine,country,Madagascar,31
+drroutine.rda::drroutine,country,Maldives,31
+drroutine.rda::drroutine,country,Mexico,31
+drroutine.rda::drroutine,country,Marshall Islands,31
+drroutine.rda::drroutine,country,North Macedonia,31
+drroutine.rda::drroutine,country,Mali,31
+drroutine.rda::drroutine,country,Malta,31
+drroutine.rda::drroutine,country,Myanmar,31
+drroutine.rda::drroutine,country,Mongolia,31
+drroutine.rda::drroutine,country,Northern Mariana Islands,31
+drroutine.rda::drroutine,country,Mozambique,31
+drroutine.rda::drroutine,country,Mauritania,31
+drroutine.rda::drroutine,country,Montserrat,31
+drroutine.rda::drroutine,country,Mauritius,31
+drroutine.rda::drroutine,country,Malawi,31
+drroutine.rda::drroutine,country,Malaysia,31
+drroutine.rda::drroutine,country,Namibia,31
+drroutine.rda::drroutine,country,New Caledonia,31
+drroutine.rda::drroutine,country,Niger,31
+drroutine.rda::drroutine,country,Nigeria,31
+drroutine.rda::drroutine,country,Nicaragua,31
+drroutine.rda::drroutine,country,Niue,31
+drroutine.rda::drroutine,country,Netherlands (Kingdom of the),31
+drroutine.rda::drroutine,country,Norway,31
+drroutine.rda::drroutine,country,Nepal,31
+drroutine.rda::drroutine,country,Nauru,31
+drroutine.rda::drroutine,country,New Zealand,31
+drroutine.rda::drroutine,country,Oman,31
+drroutine.rda::drroutine,country,Panama,31
+drroutine.rda::drroutine,country,Peru,31
+drroutine.rda::drroutine,country,Philippines,31
+drroutine.rda::drroutine,country,Palau,31
+drroutine.rda::drroutine,country,Papua New Guinea,31
+drroutine.rda::drroutine,country,Poland,31
+drroutine.rda::drroutine,country,Puerto Rico,31
+drroutine.rda::drroutine,country,Democratic People's Republic of Korea,31
+drroutine.rda::drroutine,country,Portugal,31
+drroutine.rda::drroutine,country,Paraguay,31
+drroutine.rda::drroutine,country,"occupied Palestinian territory, including east Jerusalem",31
+drroutine.rda::drroutine,country,French Polynesia,31
+drroutine.rda::drroutine,country,Qatar,31
+drroutine.rda::drroutine,country,Rwanda,31
+drroutine.rda::drroutine,country,Saudi Arabia,31
+drroutine.rda::drroutine,country,Sudan,31
+drroutine.rda::drroutine,country,Senegal,31
+drroutine.rda::drroutine,country,Singapore,31
+drroutine.rda::drroutine,country,Solomon Islands,31
+drroutine.rda::drroutine,country,Sierra Leone,31
+drroutine.rda::drroutine,country,El Salvador,31
+drroutine.rda::drroutine,country,San Marino,31
+drroutine.rda::drroutine,country,Somalia,31
+drroutine.rda::drroutine,country,Sao Tome and Principe,31
+drroutine.rda::drroutine,country,Suriname,31
+drroutine.rda::drroutine,country,Slovakia,31
+drroutine.rda::drroutine,country,Slovenia,31
+drroutine.rda::drroutine,country,Sweden,31
+drroutine.rda::drroutine,country,Eswatini,31
+drroutine.rda::drroutine,country,Seychelles,31
+drroutine.rda::drroutine,country,Syrian Arab Republic,31
+drroutine.rda::drroutine,country,Turks and Caicos Islands,31
+drroutine.rda::drroutine,country,Chad,31
+drroutine.rda::drroutine,country,Togo,31
+drroutine.rda::drroutine,country,Thailand,31
+drroutine.rda::drroutine,country,Tajikistan,31
+drroutine.rda::drroutine,country,Tokelau,31
+drroutine.rda::drroutine,country,Turkmenistan,31
+drroutine.rda::drroutine,country,Tonga,31
+drroutine.rda::drroutine,country,Trinidad and Tobago,31
+drroutine.rda::drroutine,country,Tunisia,31
+drroutine.rda::drroutine,country,Tuvalu,31
+drroutine.rda::drroutine,country,United Republic of Tanzania,31
+drroutine.rda::drroutine,country,Uganda,31
+drroutine.rda::drroutine,country,Ukraine,31
+drroutine.rda::drroutine,country,Uruguay,31
+drroutine.rda::drroutine,country,United States of America,31
+drroutine.rda::drroutine,country,Uzbekistan,31
+drroutine.rda::drroutine,country,Saint Vincent and the Grenadines,31
+drroutine.rda::drroutine,country,Venezuela (Bolivarian Republic of),31
+drroutine.rda::drroutine,country,British Virgin Islands,31
+drroutine.rda::drroutine,country,Viet Nam,31
+drroutine.rda::drroutine,country,Vanuatu,31
+drroutine.rda::drroutine,country,Wallis and Futuna,31
+drroutine.rda::drroutine,country,Samoa,31
+drroutine.rda::drroutine,country,Yemen,31
+drroutine.rda::drroutine,country,South Africa,31
+drroutine.rda::drroutine,country,Zambia,31
+drroutine.rda::drroutine,country,Zimbabwe,31
+drroutine.rda::drroutine,country,Romania,30
+drroutine.rda::drroutine,country,Timor-Leste,23
+drroutine.rda::drroutine,country,Montenegro,20
+drroutine.rda::drroutine,country,Serbia,20
+drroutine.rda::drroutine,country,Netherlands Antilles,16
+drroutine.rda::drroutine,country,Curaçao,15
+drroutine.rda::drroutine,country,Sint Maarten (Dutch part),15
+drroutine.rda::drroutine,country,South Sudan,14
+drroutine.rda::drroutine,country,Serbia & Montenegro,11
+drroutine.rda::drroutine,iso2,RU,197
+drroutine.rda::drroutine,iso2,GB,37
+drroutine.rda::drroutine,iso2,ES,34
+drroutine.rda::drroutine,iso2,PK,33
+drroutine.rda::drroutine,iso2,TR,32
+drroutine.rda::drroutine,iso2,AW,31
+drroutine.rda::drroutine,iso2,AF,31
+drroutine.rda::drroutine,iso2,AO,31
+drroutine.rda::drroutine,iso2,AI,31
+drroutine.rda::drroutine,iso2,AL,31
+drroutine.rda::drroutine,iso2,AD,31
+drroutine.rda::drroutine,iso2,AE,31
+drroutine.rda::drroutine,iso2,AR,31
+drroutine.rda::drroutine,iso2,AM,31
+drroutine.rda::drroutine,iso2,AS,31
+drroutine.rda::drroutine,iso2,AG,31
+drroutine.rda::drroutine,iso2,AU,31
+drroutine.rda::drroutine,iso2,AT,31
+drroutine.rda::drroutine,iso2,AZ,31
+drroutine.rda::drroutine,iso2,BI,31
+drroutine.rda::drroutine,iso2,BE,31
+drroutine.rda::drroutine,iso2,BJ,31
+drroutine.rda::drroutine,iso2,BF,31
+drroutine.rda::drroutine,iso2,BD,31
+drroutine.rda::drroutine,iso2,BG,31
+drroutine.rda::drroutine,iso2,BH,31
+drroutine.rda::drroutine,iso2,BS,31
+drroutine.rda::drroutine,iso2,BA,31
+drroutine.rda::drroutine,iso2,BY,31
+drroutine.rda::drroutine,iso2,BZ,31
+drroutine.rda::drroutine,iso2,BM,31
+drroutine.rda::drroutine,iso2,BO,31
+drroutine.rda::drroutine,iso2,BR,31
+drroutine.rda::drroutine,iso2,BB,31
+drroutine.rda::drroutine,iso2,BN,31
+drroutine.rda::drroutine,iso2,BT,31
+drroutine.rda::drroutine,iso2,BW,31
+drroutine.rda::drroutine,iso2,CF,31
+drroutine.rda::drroutine,iso2,CA,31
+drroutine.rda::drroutine,iso2,CH,31
+drroutine.rda::drroutine,iso2,CL,31
+drroutine.rda::drroutine,iso2,CN,31
+drroutine.rda::drroutine,iso2,CI,31
+drroutine.rda::drroutine,iso2,CM,31
+drroutine.rda::drroutine,iso2,CD,31
+drroutine.rda::drroutine,iso2,CG,31
+drroutine.rda::drroutine,iso2,CK,31
+drroutine.rda::drroutine,iso2,CO,31
+drroutine.rda::drroutine,iso2,KM,31
+drroutine.rda::drroutine,iso2,CV,31
+drroutine.rda::drroutine,iso2,CR,31
+drroutine.rda::drroutine,iso2,CU,31
+drroutine.rda::drroutine,iso2,KY,31
+drroutine.rda::drroutine,iso2,CY,31
+drroutine.rda::drroutine,iso2,CZ,31
+drroutine.rda::drroutine,iso2,DE,31
+drroutine.rda::drroutine,iso2,DJ,31
+drroutine.rda::drroutine,iso2,DM,31
+drroutine.rda::drroutine,iso2,DK,31
+drroutine.rda::drroutine,iso2,DO,31
+drroutine.rda::drroutine,iso2,DZ,31
+drroutine.rda::drroutine,iso2,EC,31
+drroutine.rda::drroutine,iso2,EG,31
+drroutine.rda::drroutine,iso2,ER,31
+drroutine.rda::drroutine,iso2,EE,31
+drroutine.rda::drroutine,iso2,ET,31
+drroutine.rda::drroutine,iso2,FI,31
+drroutine.rda::drroutine,iso2,FJ,31
+drroutine.rda::drroutine,iso2,FR,31
+drroutine.rda::drroutine,iso2,FM,31
+drroutine.rda::drroutine,iso2,GA,31
+drroutine.rda::drroutine,iso2,GE,31
+drroutine.rda::drroutine,iso2,GH,31
+drroutine.rda::drroutine,iso2,GN,31
+drroutine.rda::drroutine,iso2,GM,31
+drroutine.rda::drroutine,iso2,GW,31
+drroutine.rda::drroutine,iso2,GQ,31
+drroutine.rda::drroutine,iso2,GR,31
+drroutine.rda::drroutine,iso2,GD,31
+drroutine.rda::drroutine,iso2,GL,31
+drroutine.rda::drroutine,iso2,GT,31
+drroutine.rda::drroutine,iso2,GU,31
+drroutine.rda::drroutine,iso2,GY,31
+drroutine.rda::drroutine,iso2,HK,31
+drroutine.rda::drroutine,iso2,HN,31
+drroutine.rda::drroutine,iso2,HR,31
+drroutine.rda::drroutine,iso2,HT,31
+drroutine.rda::drroutine,iso2,HU,31
+drroutine.rda::drroutine,iso2,ID,31
+drroutine.rda::drroutine,iso2,IN,31
+drroutine.rda::drroutine,iso2,IE,31
+drroutine.rda::drroutine,iso2,IR,31
+drroutine.rda::drroutine,iso2,IQ,31
+drroutine.rda::drroutine,iso2,IS,31
+drroutine.rda::drroutine,iso2,IL,31
+drroutine.rda::drroutine,iso2,IT,31
+drroutine.rda::drroutine,iso2,JM,31
+drroutine.rda::drroutine,iso2,JO,31
+drroutine.rda::drroutine,iso2,JP,31
+drroutine.rda::drroutine,iso2,KZ,31
+drroutine.rda::drroutine,iso2,KE,31
+drroutine.rda::drroutine,iso2,KG,31
+drroutine.rda::drroutine,iso2,KH,31
+drroutine.rda::drroutine,iso2,KI,31
+drroutine.rda::drroutine,iso2,KN,31
+drroutine.rda::drroutine,iso2,KR,31
+drroutine.rda::drroutine,iso2,KW,31
+drroutine.rda::drroutine,iso2,LA,31
+drroutine.rda::drroutine,iso2,LB,31
+drroutine.rda::drroutine,iso2,LR,31
+drroutine.rda::drroutine,iso2,LY,31
+drroutine.rda::drroutine,iso2,LC,31
+drroutine.rda::drroutine,iso2,LK,31
+drroutine.rda::drroutine,iso2,LS,31
+drroutine.rda::drroutine,iso2,LT,31
+drroutine.rda::drroutine,iso2,LU,31
+drroutine.rda::drroutine,iso2,LV,31
+drroutine.rda::drroutine,iso2,MO,31
+drroutine.rda::drroutine,iso2,MA,31
+drroutine.rda::drroutine,iso2,MC,31
+drroutine.rda::drroutine,iso2,MD,31
+drroutine.rda::drroutine,iso2,MG,31
+drroutine.rda::drroutine,iso2,MV,31
+drroutine.rda::drroutine,iso2,MX,31
+drroutine.rda::drroutine,iso2,MH,31
+drroutine.rda::drroutine,iso2,MK,31
+drroutine.rda::drroutine,iso2,ML,31
+drroutine.rda::drroutine,iso2,MT,31
+drroutine.rda::drroutine,iso2,MM,31
+drroutine.rda::drroutine,iso2,MN,31
+drroutine.rda::drroutine,iso2,MP,31
+drroutine.rda::drroutine,iso2,MZ,31
+drroutine.rda::drroutine,iso2,MR,31
+drroutine.rda::drroutine,iso2,MS,31
+drroutine.rda::drroutine,iso2,MU,31
+drroutine.rda::drroutine,iso2,MW,31
+drroutine.rda::drroutine,iso2,MY,31
+drroutine.rda::drroutine,iso2,NA,31
+drroutine.rda::drroutine,iso2,NC,31
+drroutine.rda::drroutine,iso2,NE,31
+drroutine.rda::drroutine,iso2,NG,31
+drroutine.rda::drroutine,iso2,NI,31
+drroutine.rda::drroutine,iso2,NU,31
+drroutine.rda::drroutine,iso2,NL,31
+drroutine.rda::drroutine,iso2,NO,31
+drroutine.rda::drroutine,iso2,NP,31
+drroutine.rda::drroutine,iso2,NR,31
+drroutine.rda::drroutine,iso2,NZ,31
+drroutine.rda::drroutine,iso2,OM,31
+drroutine.rda::drroutine,iso2,PA,31
+drroutine.rda::drroutine,iso2,PE,31
+drroutine.rda::drroutine,iso2,PH,31
+drroutine.rda::drroutine,iso2,PW,31
+drroutine.rda::drroutine,iso2,PG,31
+drroutine.rda::drroutine,iso2,PL,31
+drroutine.rda::drroutine,iso2,PR,31
+drroutine.rda::drroutine,iso2,KP,31
+drroutine.rda::drroutine,iso2,PT,31
+drroutine.rda::drroutine,iso2,PY,31
+drroutine.rda::drroutine,iso2,PS,31
+drroutine.rda::drroutine,iso2,PF,31
+drroutine.rda::drroutine,iso2,QA,31
+drroutine.rda::drroutine,iso2,RW,31
+drroutine.rda::drroutine,iso2,SA,31
+drroutine.rda::drroutine,iso2,SD,31
+drroutine.rda::drroutine,iso2,SN,31
+drroutine.rda::drroutine,iso2,SG,31
+drroutine.rda::drroutine,iso2,SB,31
+drroutine.rda::drroutine,iso2,SL,31
+drroutine.rda::drroutine,iso2,SV,31
+drroutine.rda::drroutine,iso2,SM,31
+drroutine.rda::drroutine,iso2,SO,31
+drroutine.rda::drroutine,iso2,ST,31
+drroutine.rda::drroutine,iso2,SR,31
+drroutine.rda::drroutine,iso2,SK,31
+drroutine.rda::drroutine,iso2,SI,31
+drroutine.rda::drroutine,iso2,SE,31
+drroutine.rda::drroutine,iso2,SZ,31
+drroutine.rda::drroutine,iso2,SC,31
+drroutine.rda::drroutine,iso2,SY,31
+drroutine.rda::drroutine,iso2,TC,31
+drroutine.rda::drroutine,iso2,TD,31
+drroutine.rda::drroutine,iso2,TG,31
+drroutine.rda::drroutine,iso2,TH,31
+drroutine.rda::drroutine,iso2,TJ,31
+drroutine.rda::drroutine,iso2,TK,31
+drroutine.rda::drroutine,iso2,TM,31
+drroutine.rda::drroutine,iso2,TO,31
+drroutine.rda::drroutine,iso2,TT,31
+drroutine.rda::drroutine,iso2,TN,31
+drroutine.rda::drroutine,iso2,TV,31
+drroutine.rda::drroutine,iso2,TZ,31
+drroutine.rda::drroutine,iso2,UG,31
+drroutine.rda::drroutine,iso2,UA,31
+drroutine.rda::drroutine,iso2,UY,31
+drroutine.rda::drroutine,iso2,US,31
+drroutine.rda::drroutine,iso2,UZ,31
+drroutine.rda::drroutine,iso2,VC,31
+drroutine.rda::drroutine,iso2,VE,31
+drroutine.rda::drroutine,iso2,VG,31
+drroutine.rda::drroutine,iso2,VN,31
+drroutine.rda::drroutine,iso2,VU,31
+drroutine.rda::drroutine,iso2,WF,31
+drroutine.rda::drroutine,iso2,WS,31
+drroutine.rda::drroutine,iso2,YE,31
+drroutine.rda::drroutine,iso2,ZA,31
+drroutine.rda::drroutine,iso2,ZM,31
+drroutine.rda::drroutine,iso2,ZW,31
+drroutine.rda::drroutine,iso2,RO,30
+drroutine.rda::drroutine,iso2,TL,23
+drroutine.rda::drroutine,iso2,ME,20
+drroutine.rda::drroutine,iso2,RS,20
+drroutine.rda::drroutine,iso2,AN,16
+drroutine.rda::drroutine,iso2,CW,15
+drroutine.rda::drroutine,iso2,SX,15
+drroutine.rda::drroutine,iso2,SS,14
+drroutine.rda::drroutine,iso2,YU,11
+drroutine.rda::drroutine,iso3,RUS,197
+drroutine.rda::drroutine,iso3,GBR,37
+drroutine.rda::drroutine,iso3,ESP,34
+drroutine.rda::drroutine,iso3,PAK,33
+drroutine.rda::drroutine,iso3,TUR,32
+drroutine.rda::drroutine,iso3,ABW,31
+drroutine.rda::drroutine,iso3,AFG,31
+drroutine.rda::drroutine,iso3,AGO,31
+drroutine.rda::drroutine,iso3,AIA,31
+drroutine.rda::drroutine,iso3,ALB,31
+drroutine.rda::drroutine,iso3,AND,31
+drroutine.rda::drroutine,iso3,ARE,31
+drroutine.rda::drroutine,iso3,ARG,31
+drroutine.rda::drroutine,iso3,ARM,31
+drroutine.rda::drroutine,iso3,ASM,31
+drroutine.rda::drroutine,iso3,ATG,31
+drroutine.rda::drroutine,iso3,AUS,31
+drroutine.rda::drroutine,iso3,AUT,31
+drroutine.rda::drroutine,iso3,AZE,31
+drroutine.rda::drroutine,iso3,BDI,31
+drroutine.rda::drroutine,iso3,BEL,31
+drroutine.rda::drroutine,iso3,BEN,31
+drroutine.rda::drroutine,iso3,BFA,31
+drroutine.rda::drroutine,iso3,BGD,31
+drroutine.rda::drroutine,iso3,BGR,31
+drroutine.rda::drroutine,iso3,BHR,31
+drroutine.rda::drroutine,iso3,BHS,31
+drroutine.rda::drroutine,iso3,BIH,31
+drroutine.rda::drroutine,iso3,BLR,31
+drroutine.rda::drroutine,iso3,BLZ,31
+drroutine.rda::drroutine,iso3,BMU,31
+drroutine.rda::drroutine,iso3,BOL,31
+drroutine.rda::drroutine,iso3,BRA,31
+drroutine.rda::drroutine,iso3,BRB,31
+drroutine.rda::drroutine,iso3,BRN,31
+drroutine.rda::drroutine,iso3,BTN,31
+drroutine.rda::drroutine,iso3,BWA,31
+drroutine.rda::drroutine,iso3,CAF,31
+drroutine.rda::drroutine,iso3,CAN,31
+drroutine.rda::drroutine,iso3,CHE,31
+drroutine.rda::drroutine,iso3,CHL,31
+drroutine.rda::drroutine,iso3,CHN,31
+drroutine.rda::drroutine,iso3,CIV,31
+drroutine.rda::drroutine,iso3,CMR,31
+drroutine.rda::drroutine,iso3,COD,31
+drroutine.rda::drroutine,iso3,COG,31
+drroutine.rda::drroutine,iso3,COK,31
+drroutine.rda::drroutine,iso3,COL,31
+drroutine.rda::drroutine,iso3,COM,31
+drroutine.rda::drroutine,iso3,CPV,31
+drroutine.rda::drroutine,iso3,CRI,31
+drroutine.rda::drroutine,iso3,CUB,31
+drroutine.rda::drroutine,iso3,CYM,31
+drroutine.rda::drroutine,iso3,CYP,31
+drroutine.rda::drroutine,iso3,CZE,31
+drroutine.rda::drroutine,iso3,DEU,31
+drroutine.rda::drroutine,iso3,DJI,31
+drroutine.rda::drroutine,iso3,DMA,31
+drroutine.rda::drroutine,iso3,DNK,31
+drroutine.rda::drroutine,iso3,DOM,31
+drroutine.rda::drroutine,iso3,DZA,31
+drroutine.rda::drroutine,iso3,ECU,31
+drroutine.rda::drroutine,iso3,EGY,31
+drroutine.rda::drroutine,iso3,ERI,31
+drroutine.rda::drroutine,iso3,EST,31
+drroutine.rda::drroutine,iso3,ETH,31
+drroutine.rda::drroutine,iso3,FIN,31
+drroutine.rda::drroutine,iso3,FJI,31
+drroutine.rda::drroutine,iso3,FRA,31
+drroutine.rda::drroutine,iso3,FSM,31
+drroutine.rda::drroutine,iso3,GAB,31
+drroutine.rda::drroutine,iso3,GEO,31
+drroutine.rda::drroutine,iso3,GHA,31
+drroutine.rda::drroutine,iso3,GIN,31
+drroutine.rda::drroutine,iso3,GMB,31
+drroutine.rda::drroutine,iso3,GNB,31
+drroutine.rda::drroutine,iso3,GNQ,31
+drroutine.rda::drroutine,iso3,GRC,31
+drroutine.rda::drroutine,iso3,GRD,31
+drroutine.rda::drroutine,iso3,GRL,31
+drroutine.rda::drroutine,iso3,GTM,31
+drroutine.rda::drroutine,iso3,GUM,31
+drroutine.rda::drroutine,iso3,GUY,31
+drroutine.rda::drroutine,iso3,HKG,31
+drroutine.rda::drroutine,iso3,HND,31
+drroutine.rda::drroutine,iso3,HRV,31
+drroutine.rda::drroutine,iso3,HTI,31
+drroutine.rda::drroutine,iso3,HUN,31
+drroutine.rda::drroutine,iso3,IDN,31
+drroutine.rda::drroutine,iso3,IND,31
+drroutine.rda::drroutine,iso3,IRL,31
+drroutine.rda::drroutine,iso3,IRN,31
+drroutine.rda::drroutine,iso3,IRQ,31
+drroutine.rda::drroutine,iso3,ISL,31
+drroutine.rda::drroutine,iso3,ISR,31
+drroutine.rda::drroutine,iso3,ITA,31
+drroutine.rda::drroutine,iso3,JAM,31
+drroutine.rda::drroutine,iso3,JOR,31
+drroutine.rda::drroutine,iso3,JPN,31
+drroutine.rda::drroutine,iso3,KAZ,31
+drroutine.rda::drroutine,iso3,KEN,31
+drroutine.rda::drroutine,iso3,KGZ,31
+drroutine.rda::drroutine,iso3,KHM,31
+drroutine.rda::drroutine,iso3,KIR,31
+drroutine.rda::drroutine,iso3,KNA,31
+drroutine.rda::drroutine,iso3,KOR,31
+drroutine.rda::drroutine,iso3,KWT,31
+drroutine.rda::drroutine,iso3,LAO,31
+drroutine.rda::drroutine,iso3,LBN,31
+drroutine.rda::drroutine,iso3,LBR,31
+drroutine.rda::drroutine,iso3,LBY,31
+drroutine.rda::drroutine,iso3,LCA,31
+drroutine.rda::drroutine,iso3,LKA,31
+drroutine.rda::drroutine,iso3,LSO,31
+drroutine.rda::drroutine,iso3,LTU,31
+drroutine.rda::drroutine,iso3,LUX,31
+drroutine.rda::drroutine,iso3,LVA,31
+drroutine.rda::drroutine,iso3,MAC,31
+drroutine.rda::drroutine,iso3,MAR,31
+drroutine.rda::drroutine,iso3,MCO,31
+drroutine.rda::drroutine,iso3,MDA,31
+drroutine.rda::drroutine,iso3,MDG,31
+drroutine.rda::drroutine,iso3,MDV,31
+drroutine.rda::drroutine,iso3,MEX,31
+drroutine.rda::drroutine,iso3,MHL,31
+drroutine.rda::drroutine,iso3,MKD,31
+drroutine.rda::drroutine,iso3,MLI,31
+drroutine.rda::drroutine,iso3,MLT,31
+drroutine.rda::drroutine,iso3,MMR,31
+drroutine.rda::drroutine,iso3,MNG,31
+drroutine.rda::drroutine,iso3,MNP,31
+drroutine.rda::drroutine,iso3,MOZ,31
+drroutine.rda::drroutine,iso3,MRT,31
+drroutine.rda::drroutine,iso3,MSR,31
+drroutine.rda::drroutine,iso3,MUS,31
+drroutine.rda::drroutine,iso3,MWI,31
+drroutine.rda::drroutine,iso3,MYS,31
+drroutine.rda::drroutine,iso3,NAM,31
+drroutine.rda::drroutine,iso3,NCL,31
+drroutine.rda::drroutine,iso3,NER,31
+drroutine.rda::drroutine,iso3,NGA,31
+drroutine.rda::drroutine,iso3,NIC,31
+drroutine.rda::drroutine,iso3,NIU,31
+drroutine.rda::drroutine,iso3,NLD,31
+drroutine.rda::drroutine,iso3,NOR,31
+drroutine.rda::drroutine,iso3,NPL,31
+drroutine.rda::drroutine,iso3,NRU,31
+drroutine.rda::drroutine,iso3,NZL,31
+drroutine.rda::drroutine,iso3,OMN,31
+drroutine.rda::drroutine,iso3,PAN,31
+drroutine.rda::drroutine,iso3,PER,31
+drroutine.rda::drroutine,iso3,PHL,31
+drroutine.rda::drroutine,iso3,PLW,31
+drroutine.rda::drroutine,iso3,PNG,31
+drroutine.rda::drroutine,iso3,POL,31
+drroutine.rda::drroutine,iso3,PRI,31
+drroutine.rda::drroutine,iso3,PRK,31
+drroutine.rda::drroutine,iso3,PRT,31
+drroutine.rda::drroutine,iso3,PRY,31
+drroutine.rda::drroutine,iso3,PSE,31
+drroutine.rda::drroutine,iso3,PYF,31
+drroutine.rda::drroutine,iso3,QAT,31
+drroutine.rda::drroutine,iso3,RWA,31
+drroutine.rda::drroutine,iso3,SAU,31
+drroutine.rda::drroutine,iso3,SDN,31
+drroutine.rda::drroutine,iso3,SEN,31
+drroutine.rda::drroutine,iso3,SGP,31
+drroutine.rda::drroutine,iso3,SLB,31
+drroutine.rda::drroutine,iso3,SLE,31
+drroutine.rda::drroutine,iso3,SLV,31
+drroutine.rda::drroutine,iso3,SMR,31
+drroutine.rda::drroutine,iso3,SOM,31
+drroutine.rda::drroutine,iso3,STP,31
+drroutine.rda::drroutine,iso3,SUR,31
+drroutine.rda::drroutine,iso3,SVK,31
+drroutine.rda::drroutine,iso3,SVN,31
+drroutine.rda::drroutine,iso3,SWE,31
+drroutine.rda::drroutine,iso3,SWZ,31
+drroutine.rda::drroutine,iso3,SYC,31
+drroutine.rda::drroutine,iso3,SYR,31
+drroutine.rda::drroutine,iso3,TCA,31
+drroutine.rda::drroutine,iso3,TCD,31
+drroutine.rda::drroutine,iso3,TGO,31
+drroutine.rda::drroutine,iso3,THA,31
+drroutine.rda::drroutine,iso3,TJK,31
+drroutine.rda::drroutine,iso3,TKL,31
+drroutine.rda::drroutine,iso3,TKM,31
+drroutine.rda::drroutine,iso3,TON,31
+drroutine.rda::drroutine,iso3,TTO,31
+drroutine.rda::drroutine,iso3,TUN,31
+drroutine.rda::drroutine,iso3,TUV,31
+drroutine.rda::drroutine,iso3,TZA,31
+drroutine.rda::drroutine,iso3,UGA,31
+drroutine.rda::drroutine,iso3,UKR,31
+drroutine.rda::drroutine,iso3,URY,31
+drroutine.rda::drroutine,iso3,USA,31
+drroutine.rda::drroutine,iso3,UZB,31
+drroutine.rda::drroutine,iso3,VCT,31
+drroutine.rda::drroutine,iso3,VEN,31
+drroutine.rda::drroutine,iso3,VGB,31
+drroutine.rda::drroutine,iso3,VNM,31
+drroutine.rda::drroutine,iso3,VUT,31
+drroutine.rda::drroutine,iso3,WLF,31
+drroutine.rda::drroutine,iso3,WSM,31
+drroutine.rda::drroutine,iso3,YEM,31
+drroutine.rda::drroutine,iso3,ZAF,31
+drroutine.rda::drroutine,iso3,ZMB,31
+drroutine.rda::drroutine,iso3,ZWE,31
+drroutine.rda::drroutine,iso3,ROU,30
+drroutine.rda::drroutine,iso3,TLS,23
+drroutine.rda::drroutine,iso3,MNE,20
+drroutine.rda::drroutine,iso3,SRB,20
+drroutine.rda::drroutine,iso3,ANT,16
+drroutine.rda::drroutine,iso3,CUW,15
+drroutine.rda::drroutine,iso3,SXM,15
+drroutine.rda::drroutine,iso3,SSD,14
+drroutine.rda::drroutine,iso3,SCG,11
+drroutine.rda::drroutine,g.whoregion,EUR,1838
+drroutine.rda::drroutine,g.whoregion,AFR,1440
+drroutine.rda::drroutine,g.whoregion,AMR,1379
+drroutine.rda::drroutine,g.whoregion,WPR,1147
+drroutine.rda::drroutine,g.whoregion,EMR,684
+drroutine.rda::drroutine,g.whoregion,SEA,302
+drroutine.rda::drroutine,area.desc,,6583
+drroutine.rda::drroutine,area.desc,Tomsk Oblast,12
+drroutine.rda::drroutine,area.desc,Orel Oblast,10
+drroutine.rda::drroutine,area.desc,Barcelona,9
+drroutine.rda::drroutine,area.desc,Arkhangelsk Oblast,9
+drroutine.rda::drroutine,area.desc,Ivanovo Oblast,8
+drroutine.rda::drroutine,area.desc,Mary El Republic,6
+drroutine.rda::drroutine,area.desc,Damien Foundation area,5
+drroutine.rda::drroutine,area.desc,Belgorod Oblast,5
+drroutine.rda::drroutine,area.desc,Bryansk Oblast,5
+drroutine.rda::drroutine,area.desc,Kaliningrad Oblast,5
+drroutine.rda::drroutine,area.desc,Murmansk Oblast,5
+drroutine.rda::drroutine,area.desc,Pskov Oblast,5
+drroutine.rda::drroutine,area.desc,Chuvasia Republic,5
+drroutine.rda::drroutine,area.desc,Vladimir Oblast,5
+drroutine.rda::drroutine,area.desc,Vologda Oblast,5
+drroutine.rda::drroutine,area.desc,Novgorod Oblast,5
+drroutine.rda::drroutine,area.desc,Penza Oblast,5
+drroutine.rda::drroutine,area.desc,Tambov Oblast,5
+drroutine.rda::drroutine,area.desc,Belgrade,5
+drroutine.rda::drroutine,area.desc,Scotland,4
+drroutine.rda::drroutine,area.desc,Karelia Republic,4
+drroutine.rda::drroutine,area.desc,Kemerovo Oblast,4
+drroutine.rda::drroutine,area.desc,Komi Republic,4
+drroutine.rda::drroutine,area.desc,Kostroma Oblast,4
+drroutine.rda::drroutine,area.desc,Tula Oblast,4
+drroutine.rda::drroutine,area.desc,Voronezh Oblast,4
+drroutine.rda::drroutine,area.desc,Omsk Oblast,3
+drroutine.rda::drroutine,area.desc,Nizhni Novgorod Oblast,3
+drroutine.rda::drroutine,area.desc,Khakassia Republic,3
+drroutine.rda::drroutine,area.desc,Chukotka Autonomous Okrug,3
+drroutine.rda::drroutine,area.desc,Galicia,2
+drroutine.rda::drroutine,area.desc,Northern Ireland,2
+drroutine.rda::drroutine,area.desc,Sindh province,2
+drroutine.rda::drroutine,area.desc,Altai Republic,2
+drroutine.rda::drroutine,area.desc,Novosibirsk Oblast,2
+drroutine.rda::drroutine,area.desc,Ryazan Oblast,2
+drroutine.rda::drroutine,area.desc,Tyumen Oblast,2
+drroutine.rda::drroutine,area.desc,Yamalo-Nenets Autonomous Okrug,2
+drroutine.rda::drroutine,area.desc,Adygea Republic,2
+drroutine.rda::drroutine,area.desc,Khabarovsk Krai,2
+drroutine.rda::drroutine,area.desc,Leningrad Oblast,2
+drroutine.rda::drroutine,area.desc,Samara Oblast,2
+drroutine.rda::drroutine,area.desc,Ulyanovsk Oblast,2
+drroutine.rda::drroutine,area.desc,Sakha (Yakutia) Republic,2
+drroutine.rda::drroutine,area.desc,Primorsky Krai,2
+drroutine.rda::drroutine,area.desc,Kamchatka Krai Oblast,2
+drroutine.rda::drroutine,area.desc,Magadan Oblast,2
+drroutine.rda::drroutine,area.desc,Sakhalin Oblast,2
+drroutine.rda::drroutine,area.desc,Trans-Baikal Krai (Chita Oblast),2
+drroutine.rda::drroutine,area.desc,Tver Oblast,2
+drroutine.rda::drroutine,area.desc,Yamalo-Nents Autonomous Okrug,2
+drroutine.rda::drroutine,area.desc,Aragon,1
+drroutine.rda::drroutine,area.desc,Pskov oblast,1
+drroutine.rda::drroutine,area.desc,Kaliningrad oblast,1
+drroutine.rda::drroutine,area.desc,Chechnya Republic,1
+drroutine.rda::drroutine,area.desc,Kursk Oblast,1
+drroutine.rda::drroutine,area.desc,Ankara,1
+drroutine.rda::drroutine,surv.quality,,4628
+drroutine.rda::drroutine,surv.quality,A,1548
+drroutine.rda::drroutine,surv.quality,R,286
+drroutine.rda::drroutine,surv.quality,N,232
+drroutine.rda::drroutine,surv.quality,B,92
+drroutine.rda::drroutine,surv.quality,S,4
+drroutine.rda::drroutine,srl.department,,6663
+drroutine.rda::drroutine,srl.department,National Reference Center for Mycobacteria,20
+drroutine.rda::drroutine,srl.department,Mycobacteriology/Tuberculosis Laboratory,19
+drroutine.rda::drroutine,srl.department,"Health Protection Agency Mycobacterium Reference Unit, Centre for Infectious Disease",17
+drroutine.rda::drroutine,srl.department,Servicio de Microbiologia,14
+drroutine.rda::drroutine,srl.department,Mycobacterium Reference Unit,11
+drroutine.rda::drroutine,srl.department,Parassitarie e Immunomediate,10
+drroutine.rda::drroutine,srl.department,Centre National de Référence des Mycobacteries,7
+drroutine.rda::drroutine,srl.department,Reference Laboratory Mycobacteriology,6
+drroutine.rda::drroutine,srl.department,Mycobacterium Reference Laboratory,5
+drroutine.rda::drroutine,srl.department,Mycobacteriology Unit,5
+drroutine.rda::drroutine,srl.department,Mycobacteriology Unit and NRL for Mycobacteria,4
+drroutine.rda::drroutine,srl.department,Research Institute of Tuberculosis,4
+drroutine.rda::drroutine,srl.department,TB Reference Laboratory,2
+drroutine.rda::drroutine,srl.department,Parassitarie e Immunomediate AND Laboratory of Bacteriology & Medical Mycology,2
+drroutine.rda::drroutine,srl.department,Servicio Micobacterias,1
+drroutine.rda::drroutine,srl.institution,,6584
+drroutine.rda::drroutine,srl.institution,Swedish Institute for Infectious Disease Control,32
+drroutine.rda::drroutine,srl.institution,Forschungszentrum Borstel,20
+drroutine.rda::drroutine,srl.institution,Queensland Mycobacterium Reference Laboratory,19
+drroutine.rda::drroutine,srl.institution,Centers for Disease Control and Prevention,19
+drroutine.rda::drroutine,srl.institution,Barts and The London School of Medicine and Dentistry,17
+drroutine.rda::drroutine,srl.institution,Hospital Universitario Vall d'Hebron,14
+drroutine.rda::drroutine,srl.institution,Public Health Laboratory Service (PHLS),11
+drroutine.rda::drroutine,srl.institution,Istituto Superiore di Sanità Dipartimento di Malattie Infettive,10
+drroutine.rda::drroutine,srl.institution,National Institute of Public Health and the Environment (RIVM),9
+drroutine.rda::drroutine,srl.institution,Institut Pasteur,7
+drroutine.rda::drroutine,srl.institution,Statens Serum Institut (SSI),6
+drroutine.rda::drroutine,srl.institution,Korean Institute of Tuberculosis,6
+drroutine.rda::drroutine,srl.institution,Institute of Medical and Veterinary Science,5
+drroutine.rda::drroutine,srl.institution,Prince Leopold Institute of Tropical Medicine,5
+drroutine.rda::drroutine,srl.institution,Massachusetts State Laboratory Institute,5
+drroutine.rda::drroutine,srl.institution,National Institute of Public Health,4
+drroutine.rda::drroutine,srl.institution,Japan Anti-Tuberculosis Association,4
+drroutine.rda::drroutine,srl.institution,San Raffaele del Monte Tabor Foundation (hSR),2
+drroutine.rda::drroutine,srl.institution,Instituto Panamericano de Proteccion de Alimentos y Zoonosis (INPPAZ),2
+drroutine.rda::drroutine,srl.institution,Department of Health,2
+drroutine.rda::drroutine,srl.institution,Istituto Superiore di Sanità Dipartimento di Malattie Infettive AND San Raffaele del Monte Tabor Foundation (hSR),2
+drroutine.rda::drroutine,srl.institution,Laboratory of the the National Institute of Public Health,2
+drroutine.rda::drroutine,srl.institution,Laboratory Centre for Disease Control,1
+drroutine.rda::drroutine,srl.institution,Instituto de Salud Pública de Chile,1
+drroutine.rda::drroutine,srl.institution,Instituto Nacional de Enfermedades Infecciosas,1
+drroutine.rda::drroutine,srl.city,,6584
+drroutine.rda::drroutine,srl.city,Solna,32
+drroutine.rda::drroutine,srl.city,London,28
+drroutine.rda::drroutine,srl.city,Borstel,20
+drroutine.rda::drroutine,srl.city,Brisbane,19
+drroutine.rda::drroutine,srl.city,Atlanta,19
+drroutine.rda::drroutine,srl.city,Barcelona,14
+drroutine.rda::drroutine,srl.city,Rome,10
+drroutine.rda::drroutine,srl.city,Bilthoven,9
+drroutine.rda::drroutine,srl.city,Paris,7
+drroutine.rda::drroutine,srl.city,Copenhagen,6
+drroutine.rda::drroutine,srl.city,Seoul,6
+drroutine.rda::drroutine,srl.city,Adelaide,5
+drroutine.rda::drroutine,srl.city,Antwerp,5
+drroutine.rda::drroutine,srl.city,Boston,5
+drroutine.rda::drroutine,srl.city,Prague,4
+drroutine.rda::drroutine,srl.city,Tokyo,4
+drroutine.rda::drroutine,srl.city,Buenos Aires,3
+drroutine.rda::drroutine,srl.city,Milan,2
+drroutine.rda::drroutine,srl.city,Hong Kong SAR,2
+drroutine.rda::drroutine,srl.city,Rome AND Milan,2
+drroutine.rda::drroutine,srl.city,Oslo,2
+drroutine.rda::drroutine,srl.city,Ottawa,1
+drroutine.rda::drroutine,srl.city,Santiago,1
+drroutine.rda::drroutine,srl.country,,6584
+drroutine.rda::drroutine,srl.country,Sweden,32
+drroutine.rda::drroutine,srl.country,Australia,24
+drroutine.rda::drroutine,srl.country,United States of America,24
+drroutine.rda::drroutine,srl.country,Germany,20
+drroutine.rda::drroutine,srl.country,United Kingdom of Great Britain and Northern Ireland,17
+drroutine.rda::drroutine,srl.country,Italy,14
+drroutine.rda::drroutine,srl.country,Spain,14
+drroutine.rda::drroutine,srl.country,United Kingdon,11
+drroutine.rda::drroutine,srl.country,Netherlands,9
+drroutine.rda::drroutine,srl.country,France,7
+drroutine.rda::drroutine,srl.country,Denmark,6
+drroutine.rda::drroutine,srl.country,Republic of Korea,6
+drroutine.rda::drroutine,srl.country,Belgium,5
+drroutine.rda::drroutine,srl.country,Czech Republic,4
+drroutine.rda::drroutine,srl.country,Japan,4
+drroutine.rda::drroutine,srl.country,Argentina,3
+drroutine.rda::drroutine,srl.country,China,2
+drroutine.rda::drroutine,srl.country,Norway,2
+drroutine.rda::drroutine,srl.country,Canada,1
+drroutine.rda::drroutine,srl.country,Chile,1

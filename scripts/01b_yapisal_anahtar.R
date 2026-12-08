@@ -1,0 +1,31 @@
+# 01b_yapisal_anahtar.R
+# Aşama 1: anahtar tekilliği, gösterge düzeni, bastırma işaretlerinin yeri, kapsam.
+# Test YOK; sonuç değişkeni özetlenmez.
+# Kullanım (proje kökünden): Rscript scripts/01b_yapisal_anahtar.R > output/01_yapisal_envanter/04_anahtar_kapsam.txt
+set.seed(20261208)
+setwd(file.path(getwd(), 'data', 'raw'))
+library(data.table)
+a0 <- fread("atlas_official_2026-12-01.csv", colClasses="character")
+cat("ATLAS anahtar (Population,Indicator,Unit,Region,Time) yinelenen:", sum(duplicated(a0[, .(Population, Indicator, Unit, RegionCode, Time)])), "\n")
+print(a0[, .N, by = .(Indicator, Unit)])
+cat("ATLAS \"-\" işaretinin yeri:\n"); print(a0[NumValue == "-", .N, by = .(Indicator, Unit)])
+rm(a0)
+a <- fread("atlas_official_2026-12-01.csv", colClasses="character")
+cat("ATLAS Data quality / Combined satırlarında Indicator:\n")
+a[, grp := ifelse(grepl("Data quality", Population), "Data quality", ifelse(grepl("Combined", Population), "Combined", "tekil grup"))]
+print(a[, .N, by = .(grp, Indicator)][order(grp)])
+cat("ATLAS yıl başına ülke sayısı:\n"); print(dcast(a[, .(n = uniqueN(RegionCode)), by = Time], . ~ Time, value.var = "n"))
+cat("UK ve LI yılları:\n"); print(a[RegionCode %in% c("UK","LI"), .(yillar = paste(range(as.integer(Time)), collapse = "–"), n_yil = uniqueN(Time)), by = RegionCode])
+g <- fread("GLASS_AMR_timeseries_all_2026-12-02.csv", colClasses="character")
+cat("\nGLASS anahtar yinelenen:", sum(duplicated(g[, .(InfectionType, Iso3, Year, Specimen, PathogenName, AbTargets)])), "\n")
+print(g[, .N, by = .(InfectionType, Specimen)])
+cat("SDG satırları patojen x ilaç:\n"); print(g[InfectionType == "SDG", .N, by = .(PathogenName, AbTargets)])
+cat("GLASS yıl başına ülke:\n"); print(dcast(g[, .(n = uniqueN(Iso3)), by = Year], . ~ Year, value.var = "n"))
+o <- fread("dis-veriler/compiled_WHO_GLASS_2022.csv", colClasses="character")
+cat("\nEski GLASS anahtar yinelenen:", sum(duplicated(o[, .(Iso3, Year, Specimen, PathogenName, AbTargets)])), "\n")
+e <- fread("dis-veriler/summary_AMR_filtered.csv", colClasses="character")
+cat("\nEmons anahtar (Year,Country,Pathogen,Antibiotic) yinelenen:", sum(duplicated(e[, .(Year, Country, Pathogen, Antibiotic)])), "\n")
+cat("Emons test / combR biçimi (ilk satır):\n"); print(e[1, .(test, combR)])
+r <- fread("dis-veriler/resistmap_data.csv", colClasses="character")
+cat("\nResistMap anahtar (ISO3,year,Organism,Antimicrobial) yinelenen:", sum(duplicated(r[, .(ISO3, year, Organism, Antimicrobial)])), "\n")
+cat("ResistMap code örnek:", head(unique(r$code), 5), "\n")

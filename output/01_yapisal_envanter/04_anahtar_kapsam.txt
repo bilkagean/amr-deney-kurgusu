@@ -1,0 +1,78 @@
+ATLAS anahtar (Population,Indicator,Unit,Region,Time) yinelenen: 0 
+                                         Indicator   Unit     N
+                                            <char> <char> <int>
+1: I - 'susceptible, increased exposure' isolates       N 14279
+2:                          R - resistant isolates      N 18679
+3:            R - resistant isolates, percentage        % 18076
+4:                        S - susceptible isolates      N 14279
+5:                           Total tested isolates      N 18679
+6:                                Completeness age      %  5136
+7:                             Completeness gender      %  5136
+8:   Penicillin non-wild-type isolates, percentage      %   603
+ATLAS "-" işaretinin yeri:
+                                       Indicator   Unit     N
+                                          <char> <char> <int>
+1:          R - resistant isolates, percentage        %  1115
+2:                              Completeness age      %     7
+3:                           Completeness gender      %     7
+4: Penicillin non-wild-type isolates, percentage      %    52
+ATLAS Data quality / Combined satırlarında Indicator:
+             grp                                       Indicator     N
+          <char>                                          <char> <int>
+ 1:     Combined                          R - resistant isolates  2304
+ 2:     Combined            R - resistant isolates, percentage    2304
+ 3:     Combined                           Total tested isolates  2304
+ 4: Data quality                                Completeness age  5136
+ 5: Data quality                             Completeness gender  5136
+ 6:   tekil grup I - 'susceptible, increased exposure' isolates  14279
+ 7:   tekil grup                          R - resistant isolates 16375
+ 8:   tekil grup            R - resistant isolates, percentage   15772
+ 9:   tekil grup                        S - susceptible isolates 14279
+10:   tekil grup                           Total tested isolates 16375
+11:   tekil grup   Penicillin non-wild-type isolates, percentage   603
+ATLAS yıl başına ülke sayısı:
+Key: <.>
+        .  2000  2001  2002  2003  2004  2005  2006  2007  2008  2009  2010
+   <char> <int> <int> <int> <int> <int> <int> <int> <int> <int> <int> <int>
+1:      .    21    26    27    28    29    29    29    29    29    28    29
+    2011  2012  2013  2014  2015  2016  2017  2018  2019  2020  2021  2022
+   <int> <int> <int> <int> <int> <int> <int> <int> <int> <int> <int> <int>
+1:    30    30    30    30    30    30    30    30    30    29    29    30
+    2023  2024  2025
+   <int> <int> <int>
+1:    30    30    30
+UK ve LI yılları:
+   RegionCode    yillar n_yil
+       <char>    <char> <int>
+1:         UK 2000–2019    20
+2:         LI 2022–2025     4
+
+GLASS anahtar yinelenen: 0 
+   InfectionType   Specimen     N
+          <char>     <char> <int>
+1:         BLOOD      BLOOD 10826
+2:           SDG      BLOOD   923
+3:         URINE      URINE  5359
+4:         STOOL      STOOL  1160
+5:    UROGENITAL UROGENITAL   546
+SDG satırları patojen x ilaç:
+            PathogenName                       AbTargets     N
+                  <char>                          <char> <int>
+1:      Escherichia coli Third-generation cephalosporins   465
+2: Staphylococcus aureus          Methicillin resistance   458
+GLASS yıl başına ülke:
+Key: <.>
+        .  2018  2019  2020  2021  2022  2023  2024
+   <char> <int> <int> <int> <int> <int> <int> <int>
+1:      .    65    71    84    83    80    83    85
+
+Eski GLASS anahtar yinelenen: 0 
+
+Emons anahtar (Year,Country,Pathogen,Antibiotic) yinelenen: 0 
+Emons test / combR biçimi (ilk satır):
+                       test              combR
+                     <char>             <char>
+1: 1999|BE|STAAUR|OXA|INPAT STAAUR|Belgium|OXA
+
+ResistMap anahtar (ISO3,year,Organism,Antimicrobial) yinelenen: 0 
+ResistMap code örnek: AU AT BE BG CA 
