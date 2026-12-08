@@ -133,3 +133,22 @@ Tarih: 8 Aralık 2026. Bölüm 0'ın bulguları ve kullanıcı kararıyla belirl
 - "Tekrar tuttu" ölçütü: aynı yön **ve** güven aralıklarının örtüşmesi (kesin ölçüt ön kayıtta belirlenir).
 - Tekrar tutmazsa bulgu Avrupa'ya ya da EARS-Net ölçüm sistemine özgü olabilir diye raporlanır.
 - Sınırlılık: GLASS'ta ülke sayısı 2018'de 65'ten 2024'te 85'e çıkıyor; kompozisyon değişimi (H_D) tekrar analizinde de kontrol edilir (Rehber 01 B10).
+
+### 1.4 GLASS ilaçlarının ATLAS gruplarına benzetilmesi
+- **Tam benzetme yapılamaz.** ATLAS grup değeri izolat düzeyinde kurulur: izolat gruptaki herhangi bir ilaca R ise grupta R sayılır (EARS-Net protokolü 2025, "R → I → S" önceliği). GLASS her ilacı ayrı toplu sayımla verir (el kitabı Tablo 7.2) ve aynı izolat birden çok ilaca test edilir. İzolat düzeyi veri olmadan yalnız sınırlar bilinir: grubun dirençli sayısı en dirençli ilacın R'sinden az, ilaçların R toplamından fazla olamaz.
+- **Yaklaşık benzetme iki yolla yapılabilir:**
+  1. **Temsilci ilaç:** her grup için bir ilaç. GLASS el kitabı karbapenem için imipenem ya da meropenemi önerir (Tablo 7.2, dipnot c).
+  2. **En dirençli ilaç:** gruptaki ilaçlardan direnci en yüksek olan. ATLAS'ın "en dirençli sonuç" kuralına en yakın yaklaşımdır; grup değerini olduğundan biraz düşük gösterir.
+- Aynı gruptaki ilaçlar arasında çapraz direnç yüksektir (ör. siprofloksasin–levofloksasin, sefotaksim–seftriakson); fark küçük beklenir ama varsayılmaz, ölçülür.
+- **Ölçüm:** AB/AEA ülkelerinde aynı hücre iki kaynakta da var; yaklaşımın ATLAS grup değerine ne kadar yaklaştığı orada ölçülür. Ölçüm direnç değerlerine baktığı ve test dönemine (2018–2024) düştüğü için **ön kayıttan sonra**, uyum kontrolünün içinde yapılır. Hangi yolun (temsilci ya da en dirençli) birincil olacağı ön kayıtta yazılır.
+
+### 1.5 Enfeksiyon tipi: kaldırılmaz, kana sabitlenir
+- **ATLAS'ta enfeksiyon tipi sütunu yoktur çünkü tanım gereği sabittir:** EARS-Net yalnız kan ve/veya BOS izolatlarını alır (EARS-Net protokolü 2025, vaka tanımı). ATLAS'taki her satır invazif enfeksiyondur (kan dolaşımı enfeksiyonu ya da menenjit).
+- **GLASS'ta `InfectionType` ve `Specimen` aynı bilgiyi taşır** (kan, idrar, dışkı, ürogenital). El kitabı bunları ayrı vaka tanımlarıyla ayrı kitleler olarak tanımlar (Tablo 7.2) ve tekilleştirmeyi örnek türü başına yapar (Bölüm 9.5).
+- **Hepsini kaldırıp birleştirmek iki hata üretir:**
+  1. Kitle karışır: idrar yolu enfeksiyonları büyük ölçüde toplum kökenlidir, direnç düzeyleri kandan farklıdır (Rehber 02, Aşama 2a: GLASS içindeki örnek türleri ayrı kitlelerdir; ATLAS'la yalnız kan karşılaştırılır).
+  2. Aynı hasta birden çok kez sayılır: aynı hastanın kan ve idrar izolatı GLASS'ta ayrı ayrı yer alır.
+- **Karar:** GLASS yalnız `Specimen = BLOOD` ile kullanılır; bu, ATLAS'ın sabit tanımını GLASS'ta kurmaktır.
+- **Ayrıntılar:**
+  - BOS: ATLAS'ta kanla birlikte sayılır; bizim GLASS dosyasında BOS yok. Fark küçüktür (Bölüm 0); sınırlılık olarak yazılır.
+  - SDG satırları bir enfeksiyon tipi değil, kan verisinin etiketidir (hepsi `Specimen = BLOOD`). **S. aureus** yalnız SDG altında bulunduğu için tutulur. **E. coli 3. kuşak sefalosporin** SDG satırı, tek ilaç satırlarıyla (sefotaksim, seftriakson, seftazidim) aynı izolatları sınıf düzeyinde içerdiği için onlarla birlikte sayılmaz; hangisinin kullanılacağı 1.4'teki kurala göre belirlenir.
