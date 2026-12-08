@@ -79,3 +79,9 @@ GLASS AB/AEA dışı ülkeler bölmeye girmez; ayrı tekrar (c). GLASS'taki AB/A
 - Sonuç: **K1 = B (yıl + ülke ayrımı, rehber varsayılanı b + c).** Yalnız yıl ayrımı (A) 2017 sonrası kısmen görüldüğü için tam körlük sağlamaz.
 - Doğrulayıcı olan: H_A (ön koşul), H1, H2, H3 küresel testi — doğrulama yarısında, Holm. Rehber gereği ikincil sonuçlar (BH) ve tek tek ülke–seri ayrışmaları (BY) keşifsel kalır.
 - Açık: eğitim başlangıcı, 2015–2016 doğrulama dilimi, S3, S4, S5, S6.
+
+## Sıra değişikliği (08.12.2026)
+- Kullanıcı: önce veri temizlenip kabaca bakılsın, K1 ayrıntıları (başlangıç yılı, tabakalama, görülmüş ülkeler, tohum, güç kuralı) sonra kararlaştırılsın.
+- Rehberle uyumlu: K1 yalnız "kurgu kilitlenmeden önce" bölme ister; Karar özeti tablosu da ön kayıt kilitlenmeden önce doldurulur. Engel yok.
+- Tek koşul: bölmeden önceki bakış yapısal kalır (sayımlar, paydalar, kapsam, eksik/bastırma, metaveri, kimlik kontrolleri). %R düzeyi, yıllara göre seyir, dönem varyansları, I payının zaman içindeki seyri bölmeden önce özetlenmez (ATLAS ve GLASS için).
+- Yeni sıra: Aşama 1 yapısal temizlik (tüm veri) → K1 ayrıntıları ve bölme → keşif yarısında sonuç keşfi → ön kayıt kilidi → analiz.
