@@ -67,3 +67,9 @@ Bu oturumda sonuç değişkenine (R/N, %R) hiç bakılmadı; yalnız dosya başl
 | Birincil sonuç | — | Evet |
 
 GLASS AB/AEA dışı ülkeler bölmeye girmez; ayrı tekrar (c). GLASS'taki AB/AEA ülkeleri doğrulama kümesinden çıkarılır (Ek 1, E1.9).
+
+## Kullanıcının ilk yanıtları (08.12.2026)
+- S1: **b** — önce veriye bakılır ve standartlaştırılır (yapısal temizlik), sonra kilitlenir.
+- Zaman ayrımı: **1 Ocak 2017 öncesi eğitim, sonrası test.** Rehberin K6-a'sıyla uyumlu (test 2017–2025); K6-a'da 2015–2016 eğitimin içinde doğrulama dilimidir. Eğitimin başlangıç yılı (2000 mi, rehberdeki 2005 mi) açık.
+- S2: Kullanıcı soruyor: ülke yerine yalnız yıl bazında ayrım olmaz mı? → K1-a / Ek C, C1-D seçeneği. Açıklama yapıldı, karar bekleniyor.
+- S3–S6: açıklama istendi; yalnız ülke bölmesi seçilirse geçerli.
