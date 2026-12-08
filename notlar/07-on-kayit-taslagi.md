@@ -18,6 +18,29 @@ Dayanak: Rehber 02 (Aşama 0–4, H1–H3, H_D, benzetim, çoklu test, Karar öz
 | Kovaryatlar | log N, laboratuvar sayısı, nüfus kapsamı, kan kültürü oranı | ○ |
 | Tasarım | Rastgele atamasız, bölünmüş parsel yapılı panelde yarı deneysel tasarım (ana parsel ülke; alt parsel seri ve yıl) | ○ |
 
+## Bölüm A2 · Veri kaynakları ve rolleri (09.12.2026)
+Dayanak: Rehber 02 Aşama 2a ve K1-c; Rehber 01 B9 (1)–(2), B10. Ayrıntı ve gerekçe: `raporlar/00-atlas-glass-ayni-izolat-havuzu.md` Bölüm 0–1; `kisa-notlar/01-glass-ab-disi-tekrar-h2-h3.md`.
+
+| Veri | Kullanılan kısım | Rol | Seçim |
+|---|---|---|---|
+| ATLAS (ECDC, EARS-Net) | AB/AEA + UK; kan ve BOS; grup hücreleri (R, I, S, N) | **Ana veri.** H_A, H1, H2, H3, H_D burada sınanır | ✓ |
+| GLASS, AB/AEA dışı | Kan (`Specimen = BLOOD`); 2018–2024; tek ilaç → ATLAS grubuna eşlenir | **Ayrı kitle, tekrar kümesi (K1-c).** Kilitli analiz değiştirilmeden uygulanır. H2 sınanır; H3 sınırlı sınanır (seriler ≤ 7 yıl); H_A ve H1 sınanmaz (2017 öncesi yok; CLSI kullanan ülkeler; I payı yok) | ✓ |
+| GLASS, AB/AEA (21 ülke) | Kan; 2018–2024 | **Yalnız uyum kontrolü.** Ana analize ve tekrara girmez (ATLAS ile aynı izolat havuzunun kan kesiti; havuzlamak aynı izolatları iki kez sayar) | ✓ |
+| GLASS, UK 2020–2024 | 50 hücre | Kullanılmaz (ATLAS'ta karşılığı yok, ayrı veri akışı) | ✓ |
+| GLASS, kan dışı örnekler | İdrar, dışkı, ürogenital | Kullanılmaz (hedef kitle invazif izolatlar; ayrı vaka tanımları) | ✓ |
+| Emons, ResistanceMap | — | Duyarlılık (tanım I + R'ye eşitlenerek) | ○ |
+| GLASS eski derleme | — | Yalnız revizyon kontrolü | ○ |
+| WHO TB drroutine | — | — | ○ (kapsam dışı önerisi onaylanmadı) |
+
+| Öğe | Seçim |
+|---|---|
+| GLASS SDG satırları | ✓ S. aureus yalnız SDG altında olduğu için tutulur; E. coli 3. kuşak sefalosporin SDG satırı tek ilaç satırlarıyla birlikte sayılmaz |
+| GLASS ilaç → ATLAS grubu eşleme | ◐ İki yol: temsilci ilaç (karbapenemde imipenem ya da meropenem; GLASS el kitabı Tablo 7.2 dipnot c) ya da en dirençli ilaç. **Birincil kural açık**; birincil olmayan kural C14 çatalı olur |
+| "Tekrar tuttu" ölçütü | ◐ Öneri: aynı yön **ve** %95 GA'ların örtüşmesi; kesin ölçüt açık. Tutmazsa "Avrupa'ya ya da EARS-Net ölçüm sistemine özgü olabilir" diye raporlanır |
+| Tekrarda kompozisyon | ✓ GLASS'ta ülke sayısı 2018'de 65, 2024'te 85; H_D kontrolleri tekrar analizinde de uygulanır |
+| AB/AEA uyum kontrolü (kilitten sonra) | ○ Eşleşen hücrelerde logit farkı için TOST (Δ = K4), Bland-Altman, Lin; ülke düzeyinde kümelenmiş SH; eşleme kuralının ATLAS grup değerine yakınlığı. Karar kuralı kilitten önce yazılır |
+| BOS farkı | ✓ ATLAS kan + BOS, GLASS yalnız kan; fark küçük (payda oranı medyanı 0,98–1,00), sınırlılık olarak yazılır |
+
 ## Bölüm B · Yol seçimi (Ek C)
 | Öğe | Rehber 02 | Seçim |
 |---|---|---|
@@ -27,7 +50,7 @@ Dayanak: Rehber 02 (Aşama 0–4, H1–H3, H_D, benzetim, çoklu test, Karar öz
 ## Bölüm C · Karar noktaları K1–K12
 | K | Soru | Rehber varsayılanı | Seçim |
 |---|---|---|---|
-| K1 | Keşif–doğrulama | b + c: tabakalı ülke yarıları + GLASS AB/AEA dışı tekrar; güç yetmezse a, "keşifsel" | ◐ b + c seçildi (doğrulayıcı tasarım); tabakalama, görülen ülkeler, tohum, yedek kural açık |
+| K1 | Keşif–doğrulama | b + c: tabakalı ülke yarıları + GLASS AB/AEA dışı tekrar; güç yetmezse a, "keşifsel" | ◐ b + c seçildi (doğrulayıcı tasarım). c: GLASS AB/AEA dışı, kan, 2018–2024; H2 ve H3 (sınırlı) için (Bölüm A2). b: tabakalama, görülen ülkeler, tohum, yedek kural açık |
 | K2 | Küçük / bastırılmış hücreler | Sayımlarıyla modelde; "iki yılda da N ≥ 30" duyarlılık | ○ |
 | K3 | Makalenin %5–70 filtresi | Birincilde hayır; duyarlılıkta evet | ○ |
 | K4 | Eşdeğerlik sınırı Δ | Logit ölçeğinde ±0,1 | ○ |
@@ -116,6 +139,7 @@ Geçemezse Aşama 4'e geçilmez; düzeltme "keşifsel" raporlanır. — Seçim: 
 | Ülkelerin EUCAST geçiş yılları (K8) | ○ |
 | Patojenlerin hastane bağlantısı sınıflaması, kaynağıyla (H2) | ○ |
 | Ülke–yıl COVID yükü: Eurostat, ECDC; yıllığa çevirme kuralı, eksik ülke–yıl kuralı (K10, Ek A) | ○ |
+| AB/AEA dışı ülkeler için ülke–yıl COVID yükü (GLASS tekrarında H2; Eurostat bu ülkeleri kapsamaz, ayrı kaynak gerekir) | ○ |
 | Ek 1 E1.4 metaverisinin ECDC tablolarından doğrulanması (K12) | ○ |
 | Ham dosyaların SHA-256 özetleri ve indirme tarihleri | ◐ |
 

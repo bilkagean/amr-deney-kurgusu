@@ -32,4 +32,5 @@ Kaynak: `output/01_yapisal_envanter/`.
 - Ülke–yıl kapsamı (ATLAS yıl başına ülke sayısı; UK 2000–2019, LI 2022–2025; GLASS yıl başına ülke; GLASS'ta AB/AEA ülkeleri ve yılları).
 - Hücre, seri, ülke–yıl sayıları; alt küme başına payda (N) toplamı (ülke–yıl düzeyinde değil).
 - "-" işaretlerinin sayısı ve hangi göstergede olduğu.
+- **Payda karşılaştırması (yan deney, 08–09.12.2026):** `scripts/00_glass_atlas_payda.R`, `output/00_payda/`. 2018–2024 için 21 AB/AEA ülkesi + UK'de **ülke × yıl × grup düzeyinde test edilen izolat sayıları (N)** hem ATLAS'ta hem GLASS'ta görüldü; GLASS/ATLAS payda oranları ülke, grup ve yıl kırılımında özetlendi. Bu dönem test dönemidir ve N, H2 karar kuralında ve H_D'de kovaryattır (log N). Raporda yalnız oran özetleri var; ülke–yıl N değerleri `02_ilac_duzeyi_eslesme.csv` ve `03_grup_duzeyi_eslesme.csv` dosyalarında duruyor.
 - **Sonuç değişkeni (R, %R, I payı) hiçbir düzeyde özetlenmedi.**
