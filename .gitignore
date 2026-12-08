@@ -13,3 +13,6 @@ _targets/
 
 # Sistem
 .DS_Store
+raporlar/rapor00/*.aux
+raporlar/rapor00/*.log
+raporlar/rapor00/*.out

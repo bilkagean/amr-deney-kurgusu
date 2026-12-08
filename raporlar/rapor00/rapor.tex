@@ -1,0 +1,187 @@
+% rapor.tex -- XeLaTeX ile derlenir:  xelatex rapor.tex  (iki kez)
+% Tablolar R'dan üretilir:  Rscript scripts/r00_rapor_tablolar.R
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[turkish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\floatplacement{table}{H}
+
+\title{Antimikrobiyal direncin küresel ölçekte öngörülmesi için veri kaynaklarının değerlendirilmesi:\\[0.3em]
+\large ATLAS (ECDC, EARS-Net) ve WHO GLASS}
+\author{Bilgekaan Kaplan}
+\date{9 Aralık 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Bu çalışmaya, antimikrobiyal direncin ülkeler ve yıllar boyunca nasıl değiştiğini küresel ölçekte modelleyip öngörebilmek (projeksiyon) amacıyla başladık. Bulabildiğimiz iki geniş kaynağı, Avrupa Hastalık Önleme ve Kontrol Merkezi'nin (ECDC) Surveillance Atlas'ını (ATLAS; EARS-Net ağı) ve Dünya Sağlık Örgütü'nün GLASS sistemini, birleştirmeye uygunluk açısından inceledik. İki kaynağın tanımlarının birbirini tutmadığını ve bu nedenle doğrudan birleştirilemeyeceğini gördük. Öte yandan belgeler ve test edilen izolat sayıları, GLASS'ın Avrupa kısmının ATLAS ile aynı izolat havuzundan beslendiğini gösterdi. Bu bulgular üzerine ATLAS'ı ana veri olarak seçtik; GLASS'ın Avrupa dışındaki kısmını, belirli koşullar altında, ayrı bir tekrar (kontrol) kümesi olarak kullanmaya karar verdik. Çalışma, standartlaştırma ve temizlik, ardından betimsel parametrelerle sürecek.
+\end{abstract}
+
+\section{Amaç}
+Araştırmanın uzun vadeli amacı, antimikrobiyal direncin (bir bakteri türünün belirli bir antibiyotiğe dirençli olma oranının) ülkeler ve yıllar boyunca seyrini modellemek ve bu modelle ileriye dönük öngörü üretebilmektir. Bunun için hem uzun bir zaman serisine hem de geniş bir ülke kapsamına ihtiyaç vardır. Bu iki gereksinimi karşılayabilecek iki kaynak bulduk:
+\begin{itemize}[nosep]
+  \item \textbf{ATLAS} (ECDC Surveillance Atlas, EARS-Net): AB/AEA ülkeleri ve Birleşik Krallık, 2000--2025.
+  \item \textbf{GLASS} (WHO Global Antimicrobial Resistance and Use Surveillance System): 85 ülke, 2018--2024.
+\end{itemize}
+\subsection*{Araştırma soruları}
+Öngörü modelinin geçmiş yıllarda iyi çalışıp belirli bir yıldan sonra bozulup bozulmadığı ve bozulmanın nedenleri sınanacaktır:
+\begin{itemize}[nosep]
+  \item \textbf{H\textsubscript{A} (bozulma):} 2017 öncesi verilerle kurulan model, sonraki yıllarda belirgin biçimde daha kötü tahmin ediyor mu?
+  \item \textbf{H1 (standart değişikliği):} Laboratuvar yorum standardının (EUCAST, 2019) değişmesi, etkilenen ilaç--bakteri çiftlerinde tahmini bozdu mu?
+  \item \textbf{H2 (COVID):} COVID-19 dönemi (2020--2021) direnç oranlarında geçici bir sapma yarattı mı; sapma COVID yükü yüksek ülkelerde daha mı büyük?
+  \item \textbf{H3 (ayrışma):} Bazı ülkeler bazı bakterilerde Avrupa'nın ortak seyrinden kalıcı olarak ayrıştı mı?
+\end{itemize}
+
+\subsection*{Çalışma ilkesi}
+Sonuçların keşifsel değil doğrulayıcı olması için analiz planı (hipotezler, testler, anlamlılık düzeyi, karar kuralları) sonuçlar görülmeden yazılıp kilitlenecektir. Model 2017 öncesi verilerle kurulacak, 2017--2025 test dönemi olarak ayrılacaktır. Bu nedenle bu aşamada test dönemindeki direnç değerlerine bakılmamaktadır.
+
+Bu rapor, iki kaynağın tek bir veri kümesinde birleştirilip birleştirilemeyeceğini inceler ve hangi verinin hangi amaçla kullanılacağını belirler. Raporda direnç değerleri (dirençli izolat sayısı ya da yüzdesi) kullanılmamıştır; yalnız belgeler ve test edilen izolat sayıları (paydalar) incelenmiştir. Böylece ileride kilitlenecek analiz planı bu incelemeden etkilenmez.
+
+\section{Kaynakların tanımları}
+Kaynakların resmî belgeleri karşılaştırıldı: ECDC'nin EARS-Net raporlama protokolü (2025), WHO'nun GLASS el kitabı (2023) ve WHO'nun küresel antibiyotik direnci sürveyans raporu (2025).
+
+\begin{table}
+\caption{ATLAS ile GLASS'ın tanım farkları (kan)}\label{tab:tanim}
+\centering
+\begin{tabular}{p{3.2cm}p{5.6cm}p{5.6cm}}
+\toprule
+ & ATLAS (EARS-Net) & GLASS \\
+\midrule
+Örnek & Kan ve beyin-omurilik sıvısı (BOS) birlikte & Her örnek türü ayrı (kan, BOS, idrar, dışkı, ürogenital) \\
+Tekilleştirme & Yıl $\times$ hasta $\times$ mikroorganizma başına ilk izolat & Dönem $\times$ hasta $\times$ örnek türü $\times$ patojen başına ilk izolat \\
+Yorum standardı & Yalnız EUCAST (2019 verisinden itibaren) & EUCAST ya da CLSI \\
+Direnç oranı & R / (S + I + R); I dirençli sayılmaz & R / (S + I + R); I dirençli sayılmaz \\
+Düzey & İlaç grubu; grupta en dirençli sonuç & Her ilaç ayrı \\
+Patojen & 8 tür (enterokoklar dahil) & Enterokok yok; Salmonella, Shigella, gonore var \\
+Yıllar & 2000--2025 & 2018--2024 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Neden doğrudan birleştirilemez?}
+\begin{enumerate}[nosep]
+  \item \textbf{Avrupa'da aynı izolatlar.} GLASS'ın AB/AEA verisi EARS-Net üzerinden gelir (Bölüm~\ref{sec:payda}). İki kaynağı havuzlamak aynı izolatların büyük bölümünü iki kez saymak olur.
+  \item \textbf{Ölçüm düzeyi farklı.} ATLAS ilaç grubu düzeyinde ``en dirençli sonuç'' kuralıyla raporlar; GLASS tek tek ilaçları raporlar. Grup değeri, izolat düzeyinde veri olmadan GLASS'tan yeniden kurulamaz.
+  \item \textbf{Yorum standardı farklı.} ATLAS yalnız EUCAST kullanır; GLASS'ta ülkeler EUCAST ya da CLSI kullanabilir. Aynı bakteri iki kılavuzla farklı kategoriye düşebilir.
+  \item \textbf{Kitle farklı.} GLASS'ın Avrupa dışı ülkeleri ATLAS'ta yoktur; farklı ağlar ve farklı sağlık sistemleri söz konusudur.
+  \item \textbf{Zaman kapsamı farklı.} GLASS 2018'de başlar; modelin kurulacağı 2017 öncesi dönem GLASS'ta yoktur.
+\end{enumerate}
+
+\section{Benzer kaynaktan beslendiklerine dair bulgular}\label{sec:payda}
+\subsection{Belgeler}
+\begin{itemize}[nosep]
+  \item ECDC, EARS-Net verisini WHO Avrupa Bölge Ofisi aracılığıyla GLASS'a iletir (ECDC yıllık raporları).
+  \item WHO 2025 raporuna göre Avrupa Bölgesi verisi GLASS'a CAESAR ve EARS-Net ağları aracılığıyla katkılanmış, WHO Avrupa ve ECDC tarafından birlikte toplanıp doğrulanmıştır.
+  \item Aynı rapora göre EARS-Net kan ve merkezi sinir sistemi enfeksiyonlarını raporlar; GLASS bunlardan yalnız kan dolaşımı verisini kullanır.
+  \item Birleşik Krallık 2020 sonrası GLASS'a doğrudan raporlamaktadır (ulusal irtibat kişileri ayrıca listelenmiştir).
+\end{itemize}
+Bu bilgilerden şu beklenti çıkar: aynı ülke, yıl ve patojen için GLASS'taki bir ilacın paydası ATLAS'taki grubun paydasına eşit ya da biraz küçük olmalıdır (GLASS'ta BOS yoktur; tek ilacın paydası grubun paydasını aşamaz).
+
+\subsection{Payda karşılaştırması}
+AB/AEA ülkeleri ve Birleşik Krallık için 2018--2024 yıllarında, ATLAS'ın ``test edilen izolat'' sayısı ile GLASS'ın kan örneklerindeki ``yorumlanabilir AST'' sayısı karşılaştırıldı. Her ülke--yıl--grup hücresinde oran = (GLASS'ta gruptaki ilaçların en büyük paydası) / (ATLAS grup paydası) hesaplandı. Eşleme Tablo~\ref{tab:esleme}'de, kapsam Tablo~\ref{tab:kapsam}'da verilmiştir.
+
+\input{tablolar/t_esleme.tex}
+\input{tablolar/t_kapsam.tex}
+\input{tablolar/t_sinif.tex}
+\input{tablolar/t_grup.tex}
+\input{tablolar/t_yil.tex}
+\input{tablolar/t_ulke.tex}
+\input{tablolar/t_buyuk.tex}
+
+\subsection{Yorum}
+\begin{itemize}[nosep]
+  \item Eşleşen 1169 hücrenin \%24'ünde paydalar birebir eşit, \%38'inde GLASS en çok \%5 küçüktür. Grup medyanları 0,98--1,00 arasındadır. Birbirinden bağımsız iki örneklemde bu kadar çok birebir eşit payda beklenmez.
+  \item 1'in altındaki sapma beklenen yöndedir (BOS ve grup--ilaç farkı). MRSA'daki daha büyük sapma, ATLAS'ın MRSA tanımının daha geniş olmasıyla açıklanabilir (doğrulanmadı).
+  \item Hücrelerin \%10'unda GLASS paydası ATLAS'tan büyüktür; bu hücreler yedi ülkede yoğunlaşır ve nedeni belgelerden doğrulanamamıştır.
+\end{itemize}
+\textbf{Sonuç:} GLASS'ın AB/AEA kan verisi ATLAS'tan bağımsız bir örneklem değildir; aynı izolat havuzunun kan kesitidir, ancak birebir kopyası değildir.
+
+\section{Karar: verilerin kullanımı}
+\begin{table}
+\caption{Hangi veri, hangi kısım, hangi amaç}\label{tab:kullanim}
+\centering
+\begin{tabular}{p{3.2cm}p{5.4cm}p{5.8cm}}
+\toprule
+Veri & Kullanılan kısım & Rol \\
+\midrule
+ATLAS & AB/AEA + UK; kan ve BOS; eğitim 2017 öncesi, test 2017--2025 & \textbf{Ana veri}; bütün hipotezler burada sınanır \\
+GLASS, AB/AEA dışı & 56 ülke; yalnız kan; 2018--2024 & \textbf{Ayrı tekrar (kontrol) kümesi} \\
+GLASS, AB/AEA & 21 ülke; yalnız kan; 2018--2024 & Yalnız uyum kontrolü \\
+GLASS, UK 2020--2024; kan dışı örnekler & -- & Kullanılmaz \\
+Emons, ResistanceMap & -- & Duyarlılık analizi \\
+Eski GLASS derlemesi & -- & Yalnız revizyon kontrolü \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{ATLAS neden ana veri?}
+Hedef kitleyle (Avrupa'da kan ve BOS kaynaklı invazif enfeksiyonlar) örtüşen tek kaynaktır; 26 yılı kapsar; modelin kurulacağı 2017 öncesi dönemi içeren tek kaynaktır; S, I ve R sayımlarını ayrı verir; Avrupa'da GLASS'tan daha fazla ülkeyi ve hücre başına daha fazla izolatı kapsar.
+
+\subsection{GLASS hangi koşullarda tekrar kümesidir?}
+\begin{enumerate}[nosep]
+  \item Yalnız AB/AEA dışı ülkeler kullanılır (Avrupa kısmı ATLAS ile aynı havuzdandır).
+  \item Yalnız kan örnekleri kullanılır; enfeksiyon tipi kaldırılmaz, ATLAS'ın tanımına sabitlenir. İdrar, dışkı ve kanı birleştirmek hem kitleyi karıştırır hem de aynı hastayı birden çok kez sayar. GLASS'ta BOS bulunmaması sınırlılıktır.
+  \item GLASS ilaçları ATLAS gruplarına yaklaşık olarak eşlenir: temsilci ilaç (GLASS el kitabının karbapenem için önerdiği imipenem ya da meropenem) ya da gruptaki en dirençli ilaç. Hangisinin birincil olacağı analiz planında yazılır.
+  \item SDG etiketli satırlar kan verisidir: \emph{S. aureus} yalnız bu satırlarda bulunduğu için tutulur; \emph{E. coli} 3. kuşak sefalosporin SDG satırı tek ilaç satırlarıyla birlikte sayılmaz.
+  \item ATLAS'ta kilitlenen analiz GLASS'a değiştirilmeden uygulanır; etkinin yönü ve büyüklüğü karşılaştırılır.
+  \item Tekrar yalnız GLASS'ın zaman kapsamının izin verdiği sorularda yapılır: \textbf{COVID etkisi (H2)} sınanır; \textbf{ayrışma (H3)} sınırlı sınanır. \textbf{Model bozulması (H\textsubscript{A})} ve \textbf{standart değişikliği (H1)} sınanmaz: 2017 öncesi veri yoktur, ülkelerin bir kısmı CLSI kullanır ve GLASS dosyasında I kategorisi bulunmaz.
+\end{enumerate}
+
+\section{Ortalama ve varyans için neden z testi yapılmadı?}
+İki kaynağın aynı kitleden geldiğini, direnç oranının ortalaması ($\mu$) ve varyansı ($\sigma^2$) üzerine kurulan hipotezlerle (ör. $H_0: \mu_{\text{GLASS}} = \mu_{\text{ATLAS}}$) ve iki örneklem z testiyle göstermek akla gelen ilk yoldur. Bu yol bilinçli olarak kullanılmadı.
+
+\begin{enumerate}[nosep]
+  \item \textbf{``Reddedilemedi'' aynılık demek değildir.} $H_0$ reddedilmezse yalnız ``fark bulunamadı'' denebilir; bu, kaynakların aynı olduğunu kanıtlamaz. Aynılığı göstermek için hipotez tersine çevrilir: $H_0: |\theta_A - \theta_B| \ge \Delta$, $H_1: |\theta_A - \theta_B| < \Delta$ (eşdeğerlik testi, TOST).
+  \item \textbf{Örneklem çok büyüktür.} Hücre başına binlerce, toplamda milyonlarca izolat vardır; z testi pratikte önemsiz farkları bile anlamlı bulur. Sonuç kaynakların aynılığını değil, örneklemin büyüklüğünü yansıtır.
+  \item \textbf{Avrupa'da iki örneklem bağımsız değildir.} Bölüm~\ref{sec:payda}'e göre AB/AEA'da iki kaynak büyük ölçüde aynı izolatları sayar; iki örneklem testinin bağımsızlık varsayımı bozulur.
+  \item \textbf{İzolatlar kümelidir.} Aynı laboratuvar ve hastaneden gelen izolatlar benzerdir; z testi onları bağımsız sayar, standart hatayı ve p-değerini olduğundan küçük gösterir.
+  \item \textbf{Ölçülen büyüklük aynı değildir.} ATLAS grup düzeyinde (``en dirençli'' kuralı), GLASS tek ilaç düzeyinde raporlar; tanım gereği $\mu_{\text{ATLAS}} \ge \mu_{\text{GLASS}}$ beklenir.
+  \item \textbf{Avrupa dışında soru anlamsızdır.} Farklı ülkelerin ortalamaları arasındaki fark ülke farkıdır; ``aynı kitle mi?'' sorusunu cevaplamaz.
+\end{enumerate}
+
+\subsection*{Yerine ne yapılacak ve ne zaman?}
+\begin{table}
+\caption{Ortalama ve varyans karşılaştırmasının yerine geçen yöntemler}\label{tab:yerine}
+\centering
+\begin{tabular}{p{2.6cm}p{7.2cm}p{4.6cm}}
+\toprule
+Soru & Yöntem & Zaman \\
+\midrule
+Aynı izolat havuzu mu? & Payda karşılaştırması (direnç değerine bakmadan) & \textbf{Yapıldı} (Bölüm~\ref{sec:payda}) \\
+Ortalama & Eşleşen hücrelerde logit farkı; iki tek yönlü z testi (TOST), $\Delta = \pm 0{,}1$, ülke düzeyinde kümelenmiş standart hata & Analiz planı kilitlendikten sonra \\
+Varyans & Aşırı yayılım varyanslarının oranı (küme bootstrap güven aralığı); standartlaştırılmış değişimlerde Levene / Brown--Forsythe & Analiz planı kilitlendikten sonra \\
+Uyum & Bland--Altman (logit ölçeğinde), Lin uyum katsayısı & Analiz planı kilitlendikten sonra \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Neden sonraya bırakıldı?} Ortalama ve varyans testleri direnç değerlerinin kendisine bakar. GLASS yalnız 2018--2024'ü kapsar; bu dönem hipotezlerin sınandığı test dönemidir. Bu testleri analiz planı kilitlenmeden yapmak, sınanacak dönemi önceden görmek olur ve doğrulayıcı tasarımı zayıflatır. Bu nedenle bu karşılaştırmalar, kaynak kararının istatistiksel kısmı olarak analiz planının kilitlenmesinden sonraya bırakılmıştır. Karar kuralı (eşdeğer çıkarsa ne yapılacağı, çıkmazsa ne yapılacağı) kilitten önce yazılır.
+
+\subsection*{Uzman yorumu}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+
+\section{Sonraki adımlar}
+\begin{enumerate}[nosep]
+  \item \textbf{Standartlaştırma ve temizlik:} her veri kümesi ortak şemaya (ülke, yıl, patojen, ilaç grubu, N, R, I, S) getirilir; tutarlılık kontrolleri yapılır; sorunlu satırlar silinmez, bayraklanır.
+  \item \textbf{Betimsel parametreler:} test edilen izolat sayılarının dağılımı; direnç oranının ortalaması, medyanı, varyansı, çarpıklığı ve basıklığı; eksik ve aykırı değerler.
+\end{enumerate}
+
+\section*{Kaynaklar}
+\begin{itemize}[nosep]
+  \item ECDC. \emph{Antimicrobial resistance (AMR) reporting protocol 2025 -- EARS-Net surveillance data for 2024}.
+  \item ECDC. \emph{Antimicrobial resistance in the EU/EEA (EARS-Net), Annual epidemiological report 2024}.
+  \item WHO. \emph{GLASS manual for antimicrobial resistance surveillance in common bacteria causing human infection}. 2023.
+  \item WHO. \emph{Global antibiotic resistance surveillance report 2025}.
+\end{itemize}
+\textit{Tekrarlanabilirlik:} sayılar \texttt{scripts/00\_glass\_atlas\_payda.R}, tablolar \texttt{scripts/r00\_rapor\_tablolar.R} ile üretilmiştir (tohum 20261208).
+
+\end{document}
