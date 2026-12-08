@@ -5,7 +5,7 @@ Dayanak: Rehber 02 (aşamalar, K1–K12, "Kilitlemeden önce dışarıdan toplan
 ## 1. Aşamalar (11 adım)
 | # | Adım | Ne üretir | Durum |
 |---|---|---|---|
-| 0 | Ön kayıt, körlük, keşif–doğrulama ayrımı | Kilitli plan: kestirilecek büyüklükler, H0/H1, testler, α, karar kuralları, K1–K12 | ◐ K1 tasarımı (yıl + ülke ayrımı, doğrulayıcı) ve test dönemi (2017–2025) seçildi; ayrıntılar açık; plan yazılmadı |
+| 0 | Ön kayıt, körlük, keşif–doğrulama ayrımı | Kilitli plan: kestirilecek büyüklükler, H0/H1, testler, α, karar kuralları, K1–K12 | ◐ Taslak yazıldı (notlar/07), körlük beyanı taslağı (notlar/08); kararlar açık |
 | 1 | Veri tanıma, temizlik, hata ayıklama | Veri sözlüğü, yapısal kontroller, bayraklar, metaveri, olay bayrakları | ◐ Envanter, SHA-256, sütun türleri, kapsam sayıları; temizlik yok |
 | 2 | Kaynaklar aynı evrenden mi? | 2a tanımsal karar, 2b eşdeğerlik / uyum belgesi | ◐ 2a büyük ölçüde (notlar/04–05); 2b ön kayıttan sonra; S-A / S-B bekletiliyor |
 | 3 | Temel model (değişimin modeli) | Eğitimde kurulan, dondurulan model; "iyi model" 4 testi | ○ |
