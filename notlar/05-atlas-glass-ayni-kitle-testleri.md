@@ -55,3 +55,11 @@ Adım 2, AB/AEA ülkelerinin 2018–2024 düzeylerini (test dönemi, doğrulama 
 2. Δ: logit ±0,1 (K4 varsayılanı) mı?
 3. SH: CR2 birincil + bootstrap duyarlılık (Ek B) mı, küme bootstrap birincil (Aşama 2b metni) mi? Rehberin kendi içinde iki ifade var.
 4. İlaç–grup farkı: (i) temsilci ilaç + beklenen yön ön kayda yazılır; (ii) yalnız tanımı en yakın birleşimler (ör. karbapenem IPM/MEM, MRSA).
+
+## 6. "GLASS ATLAS'ı kapsıyor mu?" — yapısal kontrol (08.12.2026)
+Komut: GLASS dosyasında AB/AEA + UK ülkelerinin ve kan verisinin listesi (yalnız ülke, yıl, patojen; sonuç değişkeni yok).
+- GLASS'ta 31 AB/AEA + UK ülkesinin **21'i** var. Yok: BGR, EST, HUN, PRT, ROU, SVK, SVN, ESP, ISL, LIE.
+- BEL ve DNK yalnız 2020–2024; diğerleri 2018–2024.
+- **GBR GLASS'ta 2018–2024 var; ATLAS'ta 2019'da bitiyor** → GLASS'ın Avrupa kısmı salt EARS-Net kopyası değil; UK 2020 sonrası başka yoldan gelmiş.
+- AB/AEA kan satırlarında patojen: E. coli, K. pneumoniae, Acinetobacter, S. pneumoniae, S. aureus, Salmonella. **Enterokok ve P. aeruginosa yok.**
+- Sonuç: GLASS ATLAS'ı kapsamaz (yıl, ülke, patojen, düzey, S/I eksik). Örtüşen kısım için "aynı izolatlardan yeniden düzenlenmiş" varsayımı ancak S-A eşleştirmesiyle hücre düzeyinde gösterilebilir.
