@@ -38,3 +38,5 @@ Web sayfası olarak okunacaklar (indirme yok): A12 EUCAST "Definition of S, I an
 | `dis-veriler/` (4 dosya) | Bilinmiyor (kullanıcıya soruldu) |
 
 Not (EUCAST): sunucu otomatik indirmeyi engellediği (403) için 11 dosyayı kullanıcı kendi tarayıcısıyla indirdi; `~/Downloads`'tan buraya kopyalandı. Her dosyanın boyutu, sunucunun indirmeden önce bildirdiği boyutla bayt bayt aynı.
+
+Not (09.12.2026, `notlar/16` L4): D2 Kinross ve ark. 2022 hastane bağlantısı sınıflamasında kullanılmayacak (H2'nin sonucunu bildirdiği için döngü riski).

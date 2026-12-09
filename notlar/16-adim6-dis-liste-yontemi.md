@@ -151,3 +151,14 @@ Dosyaların kapsadığı yıllar örtüşüyor: 2016–2019 iki dosyada, 2020 ik
 | L6 | Metaveri çakışması | En yeni rapor; farklar listelenir | İlk yayımlayan rapor | — | **A** | [ ] A  [ ] B |
 
 Kararlardan sonra betiği yazıp çalıştırmadan önce sana gösteririm. Liste 1'in bağımsız kontrolü için `AMR` paketinin kurulması gerekiyor. Bu kurulumu 6c'deki toplu paket kurulumuyla birlikte onayına sunacağım; istersen öne de alabiliriz.
+
+---
+
+## 8. Verilen kararlar (09.12.2026)
+Kullanıcı altı kararın hepsinde A'yı seçti:
+- **L1** MIC kırılma noktası, I aralığı ya da EARS-Net grup tanımı değişikliği → etkilenen; yalnız disk zonu, doz notu ya da yorum → kısmen etkilenen; hiçbiri → etkilenmeyen.
+- **L2** Birincil: EUCAST v9.0 (2019) ve EARS-Net 2020 grup tanımı değişiklikleri. v10.0–v15.0 ayrı olaylar, ikincil. 2015–2018 sürümleri plasebo ve eğitim dönemi için "olay yok" doğrulamasında.
+- **L3** v9.0 için ortak geçiş yılı 2019; 2020 duyarlılık. CLSI'den EUCAST'e geçen ülke–yıllar ayrı "tanım olayı".
+- **L4** Hastane bağlantısı sınıfı yalnız Cassini ve ark. 2019'dan; sağlık hizmetiyle ilişkili pay ≥ %50. Kinross ve ark. 2022 sınıflamada kullanılmaz (döngü riski).
+- **L5** Eurostat aylık aşırı ölüm yüzdesinin takvim yılı ortalaması (2020, 2021; 2022 ayrı katsayı); ECDC yoğun bakım yatışı 100 bin kişi başına yıllık toplam (duyarlılık); eksik ülke–yıl birincilden çıkar, sayısı raporlanır; GLASS için DSÖ 2020 ve 2021 tahminleri, 100 bin kişi başına.
+- **L6** Metaveride en yeni rapor esas; örtüşen yıllardaki farklar ve Ek 1 E1.4 ile çelişkiler ayrı tabloda.
