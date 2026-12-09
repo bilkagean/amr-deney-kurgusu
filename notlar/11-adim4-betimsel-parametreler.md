@@ -219,3 +219,60 @@ Kullanıcı yedi kararın hepsinde önerilen seçeneği (A) seçti:
 5. Aşırı yayılım betimseli çıkarılır; yalnız oran, test yok.
 6. Aykırı değer: yıllar arası değişimin kendi binom hatasına bölünmüş haliyle en büyük hücreler listelenir; inceleme 7. adımda modelden.
 7. Sonuçlar yeni raporda: `raporlar/rapor01/`.
+
+---
+
+## 13. Rehber 01 ile karşılaştırma ve eklemeler (09.12.2026)
+
+Not, Rehber 01'in 1. bölümü ("Veri ön incelemesi", s. 3–5) ve 2. bölümüyle ("Çıkarım öncesi varsayım testleri") madde madde karşılaştırıldı. Doğrudan çelişki yok. Eksik ya da ertelendiği yazılmamış beş nokta bu bölümle tamamlanıyor.
+
+### 13.1 · Değişken tablosu: ölçek düzeyi ve rol (Rehber 01: "Ayrıca değişkenin rolü yazılır")
+Betiğin ilk çıktısı bu tablo olur (`output/04_betimsel/00_degiskenler.csv`) ve raporun başına konur.
+
+| Değişken | Ölçek | Rol |
+|---|---|---|
+| R, I, S | Sayım (oran ölçeği, kesikli) | Sonuç değişkeninin bileşenleri |
+| N | Sayım (oran ölçeği, kesikli) | Binom paydası; log N kovaryat |
+| p = R / N (ve %R) | Oran (0–1) | Bağımlı (sonuç) değişken |
+| logit p (ampirik) | Aralık ölçeği (sürekli) | Modelde kullanılan sonuç ölçeği |
+| I / N, S / N | Oran (0–1) | H1'in yardımcı sonuç değişkenleri |
+| Yıl | Aralık ölçeği; dönem (eğitim / test) ordinal | Zaman; faktör ya da eğilim |
+| Ülke | Nominal | Küme (rastgele etki, blok) |
+| Patojen, ilaç grubu | Nominal | Faktör (permütasyon bloğu) |
+| Bölge, tabaka, keşif / doğrulama | Nominal | Tasarım değişkeni (yalnız betimsel kırılım) |
+| Yaş ve cinsiyet tamlığı (%) | Oran | Kompozisyon kontrolünde kovaryat adayı |
+
+### 13.2 · Bağımsızlık (Rehber 01: "Gruplar bağımsız mı, tekrarlı/eşleştirilmiş ölçüm mü?")
+Gözlemler bağımsız değildir:
+- **Tekrarlı ölçüm:** bir seri, aynı ülke × patojen–grubun yıllar boyunca ölçülmesidir.
+- **İç içe yapı:** seriler ülkelerin içindedir; aynı ülkenin serileri ortak laboratuvar ağını paylaşır.
+- **Bağımsız tek kısım:** keşif ve doğrulama grupları ülke düzeyinde birbirinden bağımsızdır.
+
+Sonuç: Bağımsız örneklem varsayan testler (bağımsız t, ki-kare vb.) bu veride doğrudan uygulanmaz. Betimsellerde yıllar arası değişim ve seri içi varyans (D3, D4) bu yapıya göre seri içinde hesaplanır.
+
+### 13.3 · Y1'e eklenenler
+Hücre başına N için Rehber 01'in tam listesi raporlanır: n, ortalama, medyan, SS, **varyans**, en küçük–en büyük, çeyrekler ve IQR, çarpıklık, **basıklık**. N çok çarpık olduğu için log N'in aynı özetleri de verilir.
+
+### 13.4 · Eksik verinin mekanizması (Rehber 01: "Eksiklik mekanizması belirlenmeden doğrudan silmek sonucu yanlı yapabilir")
+Bu adımda hiçbir satır silinmez. Mekanizmalar betimsel olarak sınıflandırılır ve sayılır (Y8, yeni). Her eksiklik türü için ne olduğu, kaç hücre olduğu ve alan bilgisine dayanan mekanizma yazılır:
+
+| Eksiklik türü | Alan bilgisine göre mekanizma | Ele alış |
+|---|---|---|
+| Bastırılmış yüzde (N < 20) | Eksiklik N'e bağlı; R ve N sayımları var, gerçek eksik yok | Sayımlarla modele girer (Rehber 02) |
+| Tanımsal I / S yokluğu (MRSA, enterokok yüksek düzey gentamisin) | Tanımdan gelir, eksik veri değil | D6 bu gruplarda çıkarılmaz |
+| Seri kesintileri (raporlanmayan yıllar) | Gözlenen değişkenlerle ilişkili olabilir (ülke, ağ değişimi, yıl) | Silinmez; hangi ülke ve yılda olduğu Y4'te |
+| Sonradan giren / erken çıkan ülkeler (LIE, UK, GRC pnömokok) | Panel yapısı; tasarımdan gelir | Bölme ve eğitim dönemi kararlarıyla ele alındı |
+| GLASS'ta N < 10 hücrelerin hiç yayımlanmaması | Eksiklik N'e bağlı (kesme) | Tekrar analizinde küçük N eşiği bu sınırın altına inmez |
+
+**Test yok.** Rehber 01'in kontrol araçları birer test: Little'ın tamamen rastgele eksiklik testi, eksiklik göstergesiyle t / ki-kare testleri. Bunlar bu adımda yapılmaz. Gerekirse ayrıca kullanıcı onayı istenir. Eksiklik göstergesinin ülke ve yıla göre dağılımı yalnız sayımla betimlenir; bu yapısal bilgidir, bütün ülkelerde çıkarılır.
+
+### 13.5 · Ertelenenler ve nereye ertelendikleri
+- **Aykırı değerlerle ve aykırı değerler olmadan analiz** (Rehber 01: "analiz onunla ve onsuz tekrarlanır").
+  - 7. adımda modelden belirlenen etkili gözlemler (standartlaştırılmış artık, Cook uzaklığı) için duyarlılık analizi yapılır.
+  - Ölçüt ve eşik ön kayıtta (6. adım) yazılır.
+  - Bu adımın aykırı değer listesi (Karar 6) yalnız betimseldir.
+- **Çıkarım öncesi varsayım testleri** (Rehber 01, Bölüm 2: normallik, varyans homojenliği, bağımsızlık).
+  - Bu adımda yapılmaz, çünkü burada çıkarım yok.
+  - 7. adımda model artıkları üzerinde yapılır: artık Q-Q grafiği ve normallik testi, artık–uyum grafiği ve varyans homojenliği, artıkların zaman içindeki ilişkisi (otokorelasyon).
+  - Rehber 01'in kuralına uyulur: karar her zaman grafikle birlikte verilir; büyük n'de testler küçük sapmaları da anlamlı bulur.
+  - Testlerin listesi ön kayda yazılır ve çalıştırılmadan önce kullanıcıya sorulur.
