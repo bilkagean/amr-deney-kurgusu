@@ -294,7 +294,9 @@ Geçemezse Aşama 4'e geçilmez; düzeltme "keşifsel" raporlanır. — Seçim: 
 
 Rehber 02, Aşama 0: "Görülen her bilgi ön kayıtta 'görüldü' diye listelenir." Birincil sonuç görülmeyen bir kesimde doğrulanır (K1). Bu liste kilide kadar güncellenir.
 
-### 13.1 · Ek 1 kesitleri (kullanıcı tarafından hazırlandı; hepsi görülmüş sayılır)
+### 13.1 · Ek 1 kesitleri (hepsi görülmüş sayılır)
+
+Ek 1 (`rehberler/05-Ek1-veri-onbilgileri.pdf`, 7 Aralık 2026) ham dosyalardan seçilmiş satırları gösterir ve projenin belge setindedir. Analizi yürüten Claude bu belgeyi okudu; araştırmacı (kullanıcı) kesitleri incelemedi, yalnız hipotezleri biliyor (beyan, 09.12.2026). Belge analiz ekibinin elinde olduğu için kesitler ihtiyaten "görüldü" sayılır.
 Sonuç değişkenine dokunanlar:
 | Kesit | Ne görüldü | Ülke / yıl | İlgili hipotez |
 |---|---|---|---|

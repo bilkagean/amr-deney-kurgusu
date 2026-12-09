@@ -245,3 +245,33 @@ Ek katman gerektirmeyen iki yol:
 Rehber 02'nin yedek kuralı: güç yetmezse ülke bölmesi bırakılır, bütün ülkeler kullanılır, sonuç "keşifsel" etiketlenir. Kullanıcının önerisi doğrulama grubunu büyütmek. İki anlamı olabilir:
 - **(a) Daha önceki yıllar:** eğitim dönemini 2000'den başlatmak (2005 yerine). Seriler uzar, eğitim dönemi kestirimleri kesinleşir, güç artar. Bölmeyi bozmaz; zaten açık olan "eğitim başlangıcı" kararının bir seçeneği. Rehberle çelişmez.
 - **(b) Keşif grubundan doğrulamaya ülke aktarmak:** aktarılan ülkelerin eğitim dönemi direnç değerleri keşifte görülmüş ve model onlarla kurulmuş olur; bu ülkeler için doğrulama kör olmaz. Rehberle çelişir; sapma olarak yazılır.
+
+
+---
+
+## 10. Kararların ikinci turu (09.12.2026)
+
+| # | Karar | Durum |
+|---|---|---|
+| 3 | **Üç eşit bölge: Batı, Orta, Doğu Avrupa, 10'ar ülke** (kullanıcının önerisi). Kural aşağıda (10.1) | ◐ Ülke listesinin onayı bekleniyor |
+| 4 | Her bölge büyüklüğe (2005–2016 toplam N) göre medyandan ikiye: 6 tabaka × 5 ülke. Her tabaka 2–3 ya da 3–2 bölünür; üç tabakada fazla ülke keşfe, üçünde doğrulamaya gider, hangileri olduğu kurayla. Toplam 15 / 15 | ✓ |
+| 5 | **Görülmüş ülkeler için bölmeye ek kural yok; hepsi normal kuraya girer** (10.2) | ✓ |
+| 7 | **Güç yetmezse sırayla:** (i) eğitim dönemi 2000'den başlatılır; (ii) yine yetmezse keşif grubundan doğrulamaya ülke aktarılır. (ii) Rehber 02'nin yedek kuralından sapmadır: o olursa `output/sapmalar.md`'ye gerekçesiyle yazılır ve aktarılan ülkelerin eğitim dönemi verisinin keşifte görüldüğü raporlanır. Hangi ülkelerin aktarılacağının kuralı ön kayıtta (6. adım) yazılır | ✓ |
+| 8 | **`output/03_bolme/`**; `00-onkayit/`'e taşıma 6. adımda kullanıcının kararıyla | ✓ |
+
+### 10.1 · Bölge kuralı: başkentin boylamı
+"Orta Avrupa" BM M49'da yok. Bölgeleri veriye bakmadan ve tartışmasız biçimde eşit kurmak için kural: 30 ülke **başkentlerinin boylamına** göre batıdan doğuya sıralanır ve 10'arlı üç gruba kesilir. Kesim noktalarında boşluk geniş (Oslo 10,75° ile Roma 12,50°; Stockholm 18,07° ile Budapeşte 19,04°); başkent koordinatlarındaki küçük farklar sonucu değiştirmez.
+
+| Bölge | Ülkeler (batıdan doğuya, başkent boylamı) |
+|---|---|
+| **Batı** | İzlanda (−21,9) · Portekiz (−9,1) · İrlanda (−6,3) · İspanya (−3,7) · Birleşik Krallık (−0,1) · Fransa (2,4) · Belçika (4,4) · Hollanda (4,9) · Lüksemburg (6,1) · Norveç (10,8) |
+| **Orta** | İtalya (12,5) · Danimarka (12,6) · Almanya (13,4) · Çekya (14,4) · Slovenya (14,5) · Malta (14,5) · Hırvatistan (16,0) · Avusturya (16,4) · Slovakya (17,1) · İsveç (18,1) |
+| **Doğu** | Macaristan (19,0) · Polonya (21,0) · Bulgaristan (23,3) · Yunanistan (23,7) · Letonya (24,1) · Estonya (24,8) · Finlandiya (24,9) · Litvanya (25,3) · Romanya (26,1) · Kıbrıs (33,4) |
+
+Not: Bu kural kuzey–güney ayrımını gözetmez (ör. Finlandiya ile Yunanistan aynı bölgede). Birleşik Krallık Batı'dadır ve doğrudan keşfe gittiği için Batı'nın bir tabakasında bir keşif yerini kaplar.
+
+### 10.2 · "Gördük" nereden çıkıyor?
+- Kaynak, Rehber 02'nin kendi metni (Aşama 0, "Dürüst körlük beyanı"): rehber "ATLAS verisini kısmen gördük" diyor ve Ek 1'deki iki kesiti örnek veriyor.
+- Ek 1 (`rehberler/05`) projenin belge setinde. Kesit 12 ve 13, Hollanda ve Almanya'nın 2016–2023 duyarlı / ara / dirençli sayılarını satır satır gösteriyor. Analizi yürüten Claude bu belgeyi okudu.
+- Kullanıcı kesitleri incelemedi, yalnız hipotezleri biliyor. Belge analiz ekibinin elinde olduğu için ihtiyaten "görüldü" sayılıyor. Kurgu belgesi 13.1 buna göre düzeltildi.
+- Rehber 02 bu durumu kendisi çözüyor. H1'in 3. öngörüsü ("ara kategori payı sıçrar, R/N sabit kalabilir") için: "Bu desen Ek 1'de görüldü, yani keşiftir; doğrulama diğer çiftlerde ve doğrulama yarısında yapılır." Yani görülen iki ilaç–bakteri çifti, Hollanda ve Almanya hangi gruba düşerse düşsün, H1'in doğrulamasında kullanılmaz. Bu bir analiz kuralıdır, bölmeye ek katman değildir; bölme saf kura olarak kalır.
