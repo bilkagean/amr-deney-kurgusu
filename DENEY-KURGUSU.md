@@ -65,13 +65,16 @@ Son güncelleme: 09.12.2026 · Durum: **TASLAK — kilitli değil.**
 |---|---|---|
 | Araştırma soruları | H1: ölçüm standartlarının değişmesi tahmin modelini bozdu; H2: COVID etkisi var; H3: bazı ülkeler bazı bakterilerde ayrıştı | ✓ (kullanıcının soruları) |
 | Tasarım türü | Doğrulayıcı (confirmatory) | ✓ Keşifsel değil, gerçek hipotez testi (08.12.2026) |
-| Hedef kitle | AB/AEA ülkelerinde kan ve BOS'tan izole edilen invazif bakteriler, 2005–2025 | ◐ Kan + BOS ✓; başlangıç yılı K6'ya bağlı |
-| Deney birimi | Seri: ülke × patojen–antimikrobiyal grup | ○ |
-| Gözlem | Seri × yıl hücresi: R ve N sayımları (yüzde değil) | ○ |
-| Yanıtlar | (1) logit düzey; (2) bir adım ileri tahmin hatası ve aralık kapsaması; (3) aşırı yayılım varyansları | ○ |
-| Blok | Ülke (rastgele etki, küme); patojen (permütasyon bloğu) | ○ |
-| Kovaryatlar | log N, laboratuvar sayısı, nüfus kapsamı, kan kültürü oranı | ○ |
-| Tasarım | Rastgele atamasız, bölünmüş parsel yapılı panelde yarı deneysel tasarım (ana parsel ülke; alt parsel seri ve yıl) | ○ |
+| Hedef kitle | AB/AEA ülkelerinde kan ve BOS'tan izole edilen invazif bakteriler, 2005–2025 | ✓ Kan + BOS; 2005–2025 (6. adım, Paket 1) |
+| Deney birimi | Seri: ülke × patojen–antimikrobiyal grup | ✓ Varsayılan (6. adım, Paket 1) |
+| Gözlem | Seri × yıl hücresi: R ve N sayımları (yüzde değil) | ✓ Varsayılan (6. adım, Paket 1) |
+| Yanıtlar | (1) logit düzey; (2) bir adım ileri tahmin hatası ve aralık kapsaması; (3) aşırı yayılım varyansları | ✓ Varsayılan (6. adım, Paket 1) |
+| Blok | Ülke (rastgele etki, küme); patojen (permütasyon bloğu) | ✓ Varsayılan (6. adım, Paket 1) |
+| Kovaryatlar | log N, laboratuvar sayısı, nüfus kapsamı, kan kültürü oranı | ✓ Varsayılan (6. adım, Paket 1) |
+| Tasarım | Rastgele atamasız, bölünmüş parsel yapılı panelde yarı deneysel tasarım (ana parsel ülke; alt parsel seri ve yıl) | ✓ Varsayılan (6. adım, Paket 1) |
+| *S. pneumoniae* penisilin yanıtı | — | ✓ R / N birincil; (R + I) / N ikincil; I payı H1 için ayrıca (6. adım, 2.1) |
+| Kuranın dengesizliği | — | ✓ Bölme korunur; log N kovaryat; ülke ağırlıklı (her ülke eşit) duyarlılık; sınırlılık (6. adım, 1.1) |
+| Birleşik Krallık'ın rolü | — | ✓ Eğitimde keşif grubunun tam üyesi; birincil testlere girmez; kilit sonrası keşif işlerinde 2017–2019 (6. adım, 1.2) |
 
 ---
 
@@ -86,9 +89,9 @@ Dayanak: Rehber 02 Aşama 2a ve K1-c; Rehber 01 B9 (1)–(2), B10. Ayrıntı: `r
 | GLASS, AB/AEA (20 ülke) + GBR 2018–2019 | Kan; 2018–2024 (GBR yalnız 2019; 2018'de iki SDG satırı) | **Yalnız uyum kontrolü** (1. bölüm, 9. adım). Ana analize ve tekrara girmez: ATLAS ile aynı izolat havuzunun kan kesiti; havuzlamak aynı izolatları iki kez sayar | ✓ |
 | GLASS, UK 2020–2024 | 50 hücre | Kullanılmaz (ATLAS'ta karşılığı yok, ayrı veri akışı) | ✓ |
 | GLASS, kan dışı örnekler | İdrar, dışkı, ürogenital | Kullanılmaz (hedef kitle invazif izolatlar; ayrı vaka tanımları) | ✓ |
-| Emons, ResistanceMap | — | Duyarlılık (tanım I + R'ye eşitlenerek) | ○ |
-| GLASS eski derleme | — | Yalnız revizyon kontrolü | ○ |
-| WHO TB drroutine | — | Kapsam dışı önerisi | ○ (onaylanmadı) |
+| Emons, ResistanceMap | — | Yalnız revizyon kontrolü (9. adım; Bland-Altman, Lin); duyarlılık analizi yok | ✓ (6. adım, 2.2) |
+| GLASS eski derleme | — | Yalnız revizyon kontrolü (9. adım) | ✓ (6. adım, 2.2) |
+| WHO TB drroutine | — | Kapsam dışı | ✓ (6. adım, Paket 2) |
 
 | Öğe | Seçim |
 |---|---|
@@ -169,6 +172,7 @@ K1-b ayrıntıları (`notlar/02` S2–S6). **Kapandı (09.12.2026);** verilen ka
 | Tamamlayıcı aileler (E–H) | Birincil olmaz; sağlamlık ve çoklu evren için | ✓ Permütasyon (H) H1, H2, H3 yanında; çok değişkenli (G) bozulma ve H3 için ikincil, keşifsel; E ve F yok |
 | C3 kaynak | — | ✓ Bölüm 4 (ATLAS ana; GLASS AB/AEA dışı tekrar) |
 | C12–C14 | Uyum kuralları, seçim ölçütleri, çoklu evren | ✓ Uyum kurallarına uygun; çatallar Bölüm 11 |
+| Bayesçi önseller | Önseller kilitlenir; duyarlılık raporlanır | ✓ Zayıf bilgili, veriden bağımsız; önsel öngörü kontrolü yalnız denetim; ölçekler ×0,5 ve ×2 duyarlılık; kesin dağılımlar ön kayıt metninde (6. adım, 3.2) |
 
 ---
 
@@ -177,17 +181,17 @@ K1-b ayrıntıları (`notlar/02` S2–S6). **Kapandı (09.12.2026);** verilen ka
 | K | Soru | Rehber varsayılanı | Seçim |
 |---|---|---|---|
 | K1 | Keşif–doğrulama | b + c: tabakalı ülke yarıları + GLASS AB/AEA dışı tekrar; güç yetmezse a, "keşifsel" | ✓ b + c. c: Bölüm 4. b: 3. adımda yapıldı (Bölüm 5; `output/03_bolme/`) |
-| K2 | Küçük / bastırılmış hücreler | Sayımlarıyla modelde; "iki yılda da N ≥ 30" duyarlılık | ○ |
-| K3 | Makalenin %5–70 filtresi | Birincilde hayır; duyarlılıkta evet | ○ |
+| K2 | Küçük / bastırılmış hücreler | Sayımlarıyla modelde; "iki yılda da N ≥ 30" duyarlılık | ✓ Varsayılan (zaten çatal) |
+| K3 | Makalenin %5–70 filtresi | Birincilde hayır; duyarlılıkta evet | ✓ Varsayılan |
 | K4 | Eşdeğerlik sınırı Δ | Logit ölçeğinde ±0,1 | ○ |
 | K5 | Model ailesi | B: hiyerarşik binom yerel düzey (ana); A: binom GLMM (yardımcı); C: Var(d) (köprü); D (seri başına ARIMA) kullanılmaz; E (GEE) duyarlılık | ✓ Rehberin varsayılanı (5. adım): Bayesçi yerel düzey ana (kalın kuyruklu geçici hata, grup başına varyans); beta-binom GLMM yardımcı; Var(d) köprü; ARIMA yok. GEE duyarlılığı 6. adımda |
 | K6 | Zaman ayrımı | 2005–2014 eğitim / 2015–2016 doğrulama / 2017–2025 test; genişleyen pencere | ◐ Bölüm 5 |
-| K7 | Kırılma yılı | Önceden yazılı yıllarda (2019, 2020) panel Chow öngörü birincil; sup-Wald ikincil | ○ |
+| K7 | Kırılma yılı | Önceden yazılı yıllarda (2019, 2020) panel Chow öngörü birincil; sup-Wald ikincil | ✓ 2019 ve 2020 Chow (Holm) + kapsama < %93 koşulu; sup-Wald, kapsama, Christoffersen ikincil (6. adım, 3.3) |
 | K8 | Standart geçiş yılı | Ülkenin geçiş yılı (EARS-Net protokolü ve ülke özetleri) | ○ |
 | K9 | COVID dönemi | 2020–2021 birincil; 2022 olay çalışmasında ayrı katsayı | ○ |
 | K10 | Dış COVID verisi | Eurostat aşırı ölüm (demo_mexrt) birincil; ECDC yoğun bakım duyarlılık | ○ |
 | K11 | Ayrışma tanımı | b (eğim) + c (kırılma) birincil; a (düzey) betimsel; d (varyans) ikincil | ○ |
-| K12 | Metaveri doğrulanamazsa | "Bilinmiyor" kodu; yedek: ATLAS'ın N'i (log N, N sıçraması kuklası) | ○ |
+| K12 | Metaveri doğrulanamazsa | "Bilinmiyor" kodu; yedek: ATLAS'ın N'i (log N, N sıçraması kuklası) | ✓ Varsayılan |
 
 ---
 
@@ -195,7 +199,7 @@ K1-b ayrıntıları (`notlar/02` S2–S6). **Kapandı (09.12.2026);** verilen ka
 
 ### 8.0 · "İyi model" kuralı (Aşama 3, doğrulama diliminde)
 1. MASE < 1 (naif tahminden iyi). 2. Diebold-Mariano (HLN düzeltmeli): naif ve doğrusal trendden iyi. 3. Mincer-Zarnowitz (HAC SH): a = 0, b = 1 reddedilmez. 4. %95 aralık kapsaması %93–97 içinde eşdeğer (TOST); Kupiec ve Christoffersen.
-Geçemezse Aşama 4'e geçilmez; düzeltme "keşifsel" raporlanır. — Seçim: ○
+Geçemezse Aşama 4'e geçilmez; düzeltme "keşifsel" raporlanır. — Seçim: ✓ Keşif serileri birlikte; grup başına raporlanır; olaylı ülke–yıllar dahil/hariç. Önceden yazılı yedek: Bayesçi model geçemez, karma model geçerse temel model karma model; ikisi de geçemezse keşifsel (6. adım, 3.1)
 
 ### 8.1 · H_A: Model bozuldu mu? (ön koşul)
 - Kestirilecek büyüklük: standartlaştırılmış tahmin hatası z = (y − ŷ)/SE'nin yıllara göre varyansı ve %95 aralık kapsaması.
@@ -203,7 +207,7 @@ Geçemezse Aşama 4'e geçilmez; düzeltme "keşifsel" raporlanır. — Seçim: 
 - Testler: panel Chow öngörü (birincil, yıllar önceden yazılı); panelde sup-Wald (bootstrap p); Giacomini-Rossi; CUSUM (grafik); kapsama + Christoffersen (yıl düzeyi küme bootstrap); varyans bileşeni LRT (χ² karışımı).
 - Zamanlama tablosu: 2017 → kompozisyon öne çıkar; 2019 → H1 güçlenir; 2020 → H2 güçlenir; kademeli → H1 ve H_D; bozulma yok → H1, H2 düzey etkisi olarak sınanır.
 - GLASS tekrarı: sınanmaz (2017 öncesi yok).
-- Seçim: ○
+- Seçim: ✓ Yıllar ve karar kuralı K7'de (6. adım, 3.3)
 
 ### 8.2 · H1: Standart değişikliği
 - Kestirilecek büyüklük: geçişten sonra etkilenen çiftlerde z² varyans artışının etkilenmeyenlerdeki artıştan farkı.
