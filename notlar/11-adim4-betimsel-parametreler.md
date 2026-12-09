@@ -206,3 +206,16 @@ Rehber 01 aykırı değer yöntemlerini genel olarak sayar (IQR, z-skoru, Grubbs
 | 7 | Rapor | A: yeni rapor `raporlar/rapor01/` | |
 
 Kararlar netleşince betiği yazacağım ve çalıştırmadan önce sana göstereceğim.
+
+---
+
+## 12. Verilen kararlar (09.12.2026)
+
+Kullanıcı yedi kararın hepsinde önerilen seçeneği (A) seçti:
+1. Betimseller 2000–2016'yı kapsar; 2000–2004 ve 2005–2016 ayrıca gösterilir.
+2. *S. pneumoniae* penisilinde R / N ve (R + I) / N ikisi de betimlenir; birincil yanıt ön kayıtta seçilir.
+3. Logit ölçeğinde ampirik logit, log((R + 0,5) / (N − R + 0,5)), bütün hücrelerde.
+4. Ortalama ve varyans hem ağırlıksız hem havuzlanmış.
+5. Aşırı yayılım betimseli çıkarılır; yalnız oran, test yok.
+6. Aykırı değer: yıllar arası değişimin kendi binom hatasına bölünmüş haliyle en büyük hücreler listelenir; inceleme 7. adımda modelden.
+7. Sonuçlar yeni raporda: `raporlar/rapor01/`.
