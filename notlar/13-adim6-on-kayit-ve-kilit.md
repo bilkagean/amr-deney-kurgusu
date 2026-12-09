@@ -221,3 +221,18 @@ Her indirme için açık onayın gerekiyor. Onayın kapsamı:
 | 6 | Revizyon kontrolü | Kilitten sonra (9. adım); yöntemi şimdi yazılır | Keşif ve 2017 öncesiyle şimdi | Kapsam dışı | **A** | [ ] A  [ ] B  [ ] C |
 
 Bu kararlardan sonra ilk iş: Karar 1'e göre ya kaynak tablosu (6a) ya da Paket 1–3'ün karar belgesi.
+
+---
+
+## 9. Verilen kararlar (09.12.2026)
+
+| # | Karar | Seçim |
+|---|---|---|
+| 1 | Alt adımların sırası | **B.** Dış listeye bağlı olmayan karar paketleri hemen; dış listeler paralelde toplanır |
+| 2 | Rehber varsayılanları | **A.** Varsayılanı uygun olanlar toplu kabul; ayrı sorulacak maddeler tek tek, seçenek–sonuç tablolarıyla |
+| 3 | İndirme izni | **A.** Dosya adı, kaynak ve boyutu yazan tek bir kaynak tablosuna tek onay; tablo dışı her indirme için yeniden sorulur |
+| 4 | Ön kaydın `00-onkayit/`'e konması | **A.** Taslak `on-kayit/on_kayit.md`'de yazılır. Kilit anında, kullanıcının **o ana ait açık izniyle**, bir kez `00-onkayit/`'e kopyalanır, parmak izi ve git etiketi alınır. Bu, CLAUDE.md'nin "`00-onkayit/`'e yazılmaz" kuralına tek seferlik bir istisnadır ve `output/sapmalar.md`'ye sapma olarak yazılır. Kilitten sonra bu klasöre bir daha yazılmaz |
+| 5 | OSF | **A.** Şimdilik hayır |
+| 6 | Revizyon kontrolü | **A.** Kilitten sonra, 9. adımda; yöntemi ve karar kuralı ön kayda yazılır |
+
+Kullanıcının notu: CLAUDE.md'ye geri kalan çalışmada tamamen sadık kalınır. 4A dışında hiçbir istisna yoktur; 4A da yalnız kilit anında ve o anda ayrıca alınan izinle uygulanır.
