@@ -113,6 +113,18 @@ Her madde için rehberin varsayılanı ve ön önerim. Ayrıntılı seçenek–s
 | Kompozisyon karar kuralı | Kurgu belgesi 8.5 | Varsayılan taslak + olay listesi (İsveç 2009 eklendi) |
 | Eşdeğerlik sınırı Δ | Logit ölçeğinde ±0,1 | Varsayılan |
 
+#### 6a denetiminden Paket 4'e eklenen maddeler (10.12.2026, `notlar/18`)
+Dış listeler doğru çıkarıldı ama aşağıdaki beş bulgu hipotezlerin tasarımını etkiliyor. Her biri Paket 4 karar belgesinde ayrı bir soru olarak, seçenekleri ve sonuçlarıyla sorulacak.
+
+| Madde | Hipotez | Neden karar gerekiyor | Kaynak dosya |
+|---|---|---|---|
+| **CLSI'den EUCAST'e geçiş olayının eşiği** | H1 | L3A kararı "payın sıçradığı yıllar" diyordu ama sıçramayı tanımlamıyordu. 06a betiği onaysız bir eşik seçti (5 puan). Şimdi üç aday kural yan yana yazılıyor: 5 puanlık artış; 20 puanlık artış ya da %50 eşiğini geçme; %100'e ulaşma | `02_eucast_gecis_yillari.csv` (aday sütunları) |
+| **2019 laboratuvar bileşimi olayı** | H1, kompozisyon | ECDC ülke özetlerinin dipnotuna göre 2019 verisinden başlayarak EARS-Net yalnız EUCAST ya da EUCAST uyumlu yöntem kullanan laboratuvarları kabul ediyor. 2019'da birçok ülkede pay %100'e çıkıyor: bu bir kural değişikliği değil, laboratuvar bileşimi değişikliği. Ayrı olay mı, geçiş mi sayılacak? | `02_eucast_gecis_yillari.csv` (`bilesim_olayi_2019`) |
+| **EUCAST v10.0 (2020) *P. aeruginosa* değişiklikleri** | H1 | Piperasilin-tazobaktam, seftazidim ve florokinolonlarda 2020'de MIC değişikliği var ("S ≤ 0,001"). L2A'da bu gruplar kontrol ya da "kısmen etkilenen" tarafında; böyle kalırsa H1'in kontrol grubu kirlenir. L2 yeniden ele alınacak | `01_standart_etkilenen_gruplar_yillik.csv` |
+| **EUCAST v7.0 (2017) florokinolon değişiklikleri** | H1, bozulma testi | Dört florokinolon grubunda 2017'de MIC değişikliği var. 2017 test döneminin ilk yılı ve bozulma testinin çatallarından biri; bu gruplar H1'de kontrol tarafında | `01_standart_etkilenen_gruplar_yillik.csv` |
+| **ECDC yoğun bakım verisinde kısmi yıllar** | H2 (duyarlılık) | Bazı ülkeler yılın yalnız bir kısmında raporlamış (ör. Kıbrıs 2020'de 26 hafta). Kaç haftadan azı "eksik yıl" sayılacak? | `04b_covid_yuku_ecdc_icu.csv` |
+| **Cassini'de ölçüm ve varsayım** | H2 | 26 grubun yalnız 3'ü (*E. coli* ve *K. pneumoniae* 3. kuşak sefalosporin, MRSA) ölçülmüş veriden tahmin; geri kalanı yazarların varsayımı (%100 ya da %0). Önerilen: sınırlılık olarak yazılır ve H2'nin hastane-toplum karşılaştırması yalnız ölçülmüş birleşimlerle duyarlılık analizi olarak tekrarlanır | `03_hastane_baglantisi_sinifi.csv` (`kanit_turu`) |
+
 ### Paket 5 · Benzetim, çoklu test, çoklu evren, tekrar
 | Madde | Rehber varsayılanı | Ön önerim |
 |---|---|---|

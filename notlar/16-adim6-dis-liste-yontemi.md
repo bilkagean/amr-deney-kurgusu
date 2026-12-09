@@ -17,7 +17,8 @@ Yöntemi yazabilmek için dış dosyaların yalnız **yapısına** baktım:
 ## 1. Bütün listeler için ortak kurallar
 
 1. **Betikle çıkarılır.** `scripts/06a_dis_listeler.R`. Sonuçlar `data/external/turetilmis/*.csv`'ye yazılır ve git'e girer (kamuya açık belgelerden türetilmiş listeler). Her satırda kaynağı yazar: dosya, sayfa ya da Excel sayfası ve satır.
-2. **Çift denetim.** Program çıkarır, sonra her satır kaynağıyla elle karşılaştırılır. Karşılaştırmanın sonucu bir denetim sütununa yazılır.
+2. **Çift denetim.** Program çıkarır, sonra iki denetim yapılır. Sayısal listeler ayrı bir kodla ve farklı bir okuma yöntemiyle yeniden çıkarılır; iki sonuç satır satır otomatik karşılaştırılır. Metinden sınıflama gerektiren listelerde küçük listelerin tamamı, büyük listelerden tohumlu rastgele bir örneklem ve iki yöntemin ayrıştığı bütün satırlar kaynağıyla elle karşılaştırılır. Sonuçlar ayrı denetim dosyalarına yazılır; listelerin kendisine "denetlendi" işareti konmaz. Betik: `scripts/06a2_dis_liste_denetimi.R`.
+   *Düzeltme (10.12.2026):* İlk sürümde "her satır kaynağıyla elle karşılaştırılır, sonuç bir denetim sütununa yazılır" yazıyordu. 5.000 satırlık metaveri için bu gerçekçi bir söz değildi ve 6a betiği bu sütuna kanıtsız olarak "doğrulandı" yazdı (`notlar/18`, madde 1).
 3. **Körlük.** ECDC ülke özetleri metaverinin yanında ülkelerin direnç yüzdelerini de içerir; bunlar doğrulama grubunu ve test dönemini de kapsar. Bu yüzden program bu PDF'lerden **yalnız adı belli metaveri satırlarını** okur: nüfus kapsamı, temsiliyet, kan kültürü, laboratuvar sayısı, EUCAST kullanımı, dış kalite değerlendirmesi. Başka hiçbir satır okunmaz, ekrana ya da dosyaya yazılmaz.
 4. **Sıra.** Listeler AMR verisiyle hiç eşleştirilmeden önce çıkarılır ve ön kayıtla birlikte kilitlenir. Rehber 02, Ek A: "Sorun, AMR sonuçlarını görerek gösterge seçmektir."
 5. **Onay.** Betik yazıldıktan sonra çalıştırmadan önce sana gösterilir.

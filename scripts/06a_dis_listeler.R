@@ -15,6 +15,15 @@
 #   ICU yüzdesi okunmaz, yazılmaz. Direnç tablolarının bulunduğu sayfalar hiç açılmaz.
 #   GLASS temiz tablosundan yalnız AB/AEA dışı tekrar ülkelerinin ISO3 listesi okunur (R/%R/N yok).
 #
+# DÜZELTMELER (10.12.2026, notlar/18 denetimi üzerine; kullanıcı onayıyla):
+#   - Her satıra sabit yazılan "denetim_durumu = dogrulandi" sütunu kaldırıldı. Denetim artık ayrı betikte
+#     (scripts/06a2_dis_liste_denetimi.R): bağımsız ikinci çıkarım + tohumlu örneklemle elle karşılaştırma.
+#   - Liste 3'e "kanit_turu" sütunu eklendi (Cassini'de ölçülmüş tahmin mi, varsayım mı, türetilmiş mi).
+#   - Liste 2'de CLSI -> EUCAST geçiş eşiği onaylanmadığı için tek kural yerine üç ADAY kural sütunu ve
+#     2019 bileşim olayı işareti yazılır; hangisinin kullanılacağına Paket 4'te karar verilecek.
+#   - Ham veri (data/raw) ve GLASS türetilmiş tablo SHA-256 denetimleri eklendi (CLAUDE.md kuralı).
+#   - Betik sonunda türetilmiş listelerin SHA-256 özetleri yazılır (SHA256SUMS_turetilmis.txt).
+#
 # Kullanım (proje kökünden): Rscript scripts/06a_dis_listeler.R
 
 TOHUM <- 20261209L
@@ -54,6 +63,16 @@ for (i in seq_along(sha_sat)) {
   sha_kayit[[i]] <- data.table(dosya = f, sha256 = hesap, durum = "OK")
 }
 sha_tab <- rbindlist(sha_kayit)
+
+# Ham veri ve GLASS türetilmiş tablosu (Liste 4c yalnız ISO3 listesini okur) SHA-256 denetimi
+sha_kontrol <- function(liste, klasor) {
+  for (s in readLines(liste)) {
+    h <- sub("^([0-9a-f]{64}).*$", "\\1", s); f <- trimws(sub("^[0-9a-f]{64}\\s+", "", s))
+    if (digest(file = file.path(klasor, f), algo = "sha256") != h) stop("SHA-256 uyuşmazlığı: ", f)
+  }
+}
+sha_kontrol(file.path(kok, "data", "raw", "SHA256SUMS.txt"), file.path(kok, "data", "raw"))
+sha_kontrol(file.path(kok, "data", "derived", "SHA256SUMS_glass.txt"), file.path(kok, "data", "derived"))
 
 # ATLAS 31 ülke sözlüğü (02_atlas_temizlik.R ile birebir uyumlu)
 ulke_sozluk <- data.table(
@@ -153,8 +172,7 @@ atlas_grup_esleme <- data.table(
     "",
     "", ""
   ),
-  kaynak_protokol = "ecdc/EARS-Net-reporting-protocol-2020.pdf (PDF s. 33, Tablo 9) & ecdc/ears-net-reporting-protocol-2021.pdf (PDF s. 9 ve 32, Tablo 9)",
-  denetim_durumu = "dogrulandi"
+  kaynak_protokol = "ecdc/EARS-Net-reporting-protocol-2020.pdf (PDF s. 33, Tablo 9) & ecdc/ears-net-reporting-protocol-2021.pdf (PDF s. 9 ve 32, Tablo 9)"
 )
 fwrite(atlas_grup_esleme, file.path(cikti, "01a_atlas_grup_ilac_esleme.csv"))
 
@@ -373,8 +391,7 @@ for (fi in seq_len(nrow(eucast_dosyalar))) {
           yalniz_menenjit_veya_oral = yalniz_men_oral,
           kaynak_dosya = paste0("eucast/", fn),
           kaynak_sekme = "Changes",
-          kaynak_satir = r,
-          denetim_durumu = "dogrulandi"
+          kaynak_satir = r
         )
       }
     }
@@ -500,7 +517,6 @@ l1_yil[is.na(kaynak_dosya) & ears_tanim_olayi, `:=`(
 )]
 l1_yil[ears_tanim_olayi & !is.na(kaynak_dosya) & !grepl("ears-net-reporting-protocol", kaynak_dosya),
        kaynak_dosya := paste0(kaynak_dosya, "; ecdc/ears-net-reporting-protocol-2021.pdf")]
-l1_yil[, denetim_durumu := "dogrulandi"]
 setorder(l1_yil, patojen, grup, yil)
 fwrite(l1_yil, file.path(cikti, "01_standart_etkilenen_gruplar_yillik.csv"))
 
@@ -517,8 +533,7 @@ l1_ozet <- l1_yil[, .(
   etkilenen_yillar_2015_2018 = paste(yil[yil <= 2018L & sinif_L1A == "etkilenen"], collapse = ","),
   etkilenen_yillar_2019_2025 = paste(yil[yil >= 2019L & sinif_L1A == "etkilenen"], collapse = ","),
   kismen_yillar_2019_2025    = paste(yil[yil >= 2019L & sinif_L1A == "kismen_etkilenen"], collapse = ","),
-  kaynak_ozeti = paste(na.omit(unique(kaynak_dosya[sinif_L1A != "etkilenmeyen"])), collapse = " ; "),
-  denetim_durumu = "dogrulandi"
+  kaynak_ozeti = paste(na.omit(unique(kaynak_dosya[sinif_L1A != "etkilenmeyen"])), collapse = " ; ")
 ), by = .(patojen, grup)]
 fwrite(l1_ozet, file.path(cikti, "01_standart_etkilenen_gruplar.csv"))
 
@@ -846,7 +861,6 @@ meta_ham[, max_onc := max(oncelik), by = .(iso3, yil, degisken)]
 meta_nihai <- meta_ham[oncelik == max_onc][, max_onc := NULL]
 setorder(meta_nihai, iso3, yil, degisken, ag)
 meta_nihai <- meta_nihai[, .SD[1L], by = .(iso3, yil, ag, degisken)]
-meta_nihai[, denetim_durumu := "dogrulandi"]
 fwrite(meta_nihai, file.path(cikti, "05_metaveri_ecdc.csv"))
 
 # L6A: Ek 1 E1.4 tablolarıyla (rehberler/05-Ek1-veri-onbilgileri.pdf, s. 27–30) otomatik karşılaştırma
@@ -914,14 +928,24 @@ l2[, eucast_fark   := eucast_yuzde - onceki_eucast]
 # L3A: v9.0 için ortak 2019 (duyarlılık 2020) + CLSI->EUCAST geçişleri ayrı tanım olayı
 l2[, v9_ortak_gecis_yili := 2019L]
 l2[, v9_duyarlilik_yili  := 2020L]
-l2[, clsi_eucast_gecis_olayi := (!is.na(onceki_eucast) & onceki_eucast < 100 &
-                                  !is.na(eucast_yuzde) & (eucast_fark >= 5 | eucast_yuzde == 100))]
-l2[, clsi_gecis_aciklama := fifelse(
-  clsi_eucast_gecis_olayi,
+# CLSI -> EUCAST geçiş olayının eşiği ONAYLANMADI (notlar/18 madde 2). Üç aday kural yan yana yazılır;
+# hangisinin kullanılacağına Paket 4'te karar verilir. Hiçbiri şimdilik "birincil" değildir.
+#   aday_A_5puan       : önceki pay < 100 ve (artış >= 5 puan ya da pay = 100)  [06a'nın ilk sürümündeki kural]
+#   aday_B_buyuk_sicrama: önceki pay < 100 ve (artış >= 20 puan ya da pay %50 eşiğini aşağıdan yukarı geçti)
+#   aday_C_100e_ulasma : önceki pay < 100 ve pay = 100
+# 2019 bileşim olayı: ECDC ülke özetlerindeki dipnota göre 2019 verisinden itibaren EARS-Net yalnız EUCAST ya da
+# EUCAST uyumlu yöntem kullanan laboratuvarları kabul ediyor; 2019'da %100'e çıkış laboratuvar bileşimi değişikliğidir.
+l2[, onceki_var := !is.na(onceki_eucast) & !is.na(eucast_yuzde) & onceki_eucast < 100]
+l2[, aday_A_5puan        := onceki_var & (eucast_fark >= 5 | eucast_yuzde == 100)]
+l2[, aday_B_buyuk_sicrama := onceki_var & (eucast_fark >= 20 | (onceki_eucast < 50 & eucast_yuzde >= 50))]
+l2[, aday_C_100e_ulasma  := onceki_var & eucast_yuzde == 100]
+l2[, bilesim_olayi_2019  := onceki_var & yil == 2019L & eucast_yuzde == 100]
+l2[, onceki_var := NULL]
+l2[, gecis_aciklama := fifelse(
+  aday_A_5puan | aday_B_buyuk_sicrama | aday_C_100e_ulasma,
   sprintf("EUCAST payı %.1f%% -> %.1f%%", onceki_eucast, eucast_yuzde),
   ""
 )]
-l2[, denetim_durumu := "dogrulandi"]
 fwrite(l2, file.path(cikti, "02_eucast_gecis_yillari.csv"))
 
 # ==============================================================================
@@ -1064,7 +1088,15 @@ for (gi in seq_len(nrow(atlas_grup_esleme))) {
     aciklama                = not_str,
     kaynak_dosya            = "cassini/mmc1.pdf",
     kaynak_sayfa_ve_satir   = sat_str,
-    denetim_durumu          = "dogrulandi"
+    # Kanıt türü (notlar/18 madde 3): Cassini'de yalnız 3 birleşim ölçülmüş veriden tahmin edilmiştir
+    # (E. coli 3GC, K. pneumoniae 3GC, MRSA); diğerleri yazarların varsayımıdır (%100 ya da %0);
+    # "patojen_ortalamasi" satırları ölçülmüş bir tahmin ile varsayımların ortalamasıdır.
+    kanit_turu              = switch(esleme,
+                                     dogrudan_kombinasyon_tahmini = "olcumden_tahmin",
+                                     dogrudan_patojen_varsayimi   = "varsayim",
+                                     dogrudan_ilac_varsayimi      = "varsayim",
+                                     patojen_ortalamasi           = "turetilmis_olcum_ve_varsayim",
+                                     NA_character_)
   )
 }
 l3 <- rbindlist(l3_kayit)
@@ -1095,8 +1127,7 @@ for (ui in seq_len(nrow(ulke_sozluk))) {
         iso3 = iso3, atlas2 = a2, yil = yr,
         eurostat_asiri_olum_yuzde_ort = NA_real_, n_ay = 0L,
         durum = "bilinmiyor",
-        kaynak_dosya = "eurostat/demo_mexrt.tsv", kaynak_satir = NA_integer_,
-        denetim_durumu = "dogrulandi"
+        kaynak_dosya = "eurostat/demo_mexrt.tsv", kaynak_satir = NA_integer_
       )
     } else {
       cols <- grep(paste0("^", yr, "-"), colnames(c1_mat), value = TRUE)
@@ -1109,8 +1140,7 @@ for (ui in seq_len(nrow(ulke_sozluk))) {
         eurostat_asiri_olum_yuzde_ort = if (n_ok == 12L) mean(num_v) else NA_real_,
         n_ay = n_ok,
         durum = if (n_ok == 12L) "tam" else "bilinmiyor",
-        kaynak_dosya = "eurostat/demo_mexrt.tsv", kaynak_satir = ri + 1L,
-        denetim_durumu = "dogrulandi"
+        kaynak_dosya = "eurostat/demo_mexrt.tsv", kaynak_satir = ri + 1L
       )
     }
   }
@@ -1138,7 +1168,6 @@ l4b <- merge(l4b, c2_ozet, by = c("iso3", "yil"), all.x = TRUE)
 l4b[is.na(n_hafta), n_hafta := 0L]
 l4b[, durum := fifelse(n_hafta == 0L, "bilinmiyor", fifelse(n_hafta < 50L, "kismi_yil", "tam"))]
 l4b[, kaynak_dosya := "ecdc/hosp_icu_admission_rates.csv"]
-l4b[, denetim_durumu := "dogrulandi"]
 fwrite(l4b, file.path(cikti, "04b_covid_yuku_ecdc_icu.csv"))
 
 # 4c. DSÖ aşırı ölüm tahminleri (C4) — GLASS AB/AEA dışı tekrar kümesi (2020 ve 2021 yıllık P-skoru %, Bölüm 8.1)
@@ -1190,8 +1219,7 @@ l4c[is.na(n_ay), n_ay := 0L]
 l4c[, durum := fifelse(!is.na(dso_p_skoru_yuzde), "tam", "bilinmiyor")]
 l4c[, `:=`(
   kaynak_dosya = "who/2023-05-19_covid-19_gem.zip::WHO_COVID_Excess_Deaths_EstimatesByCountry.xlsx",
-  kaynak_sekme = "Deaths by year and month + Deaths by year",
-  denetim_durumu = "dogrulandi"
+  kaynak_sekme = "Deaths by year and month + Deaths by year"
 )]
 fwrite(l4c, file.path(cikti, "04c_covid_yuku_dso_glass.csv"))
 unlink(td, recursive = TRUE)
@@ -1210,4 +1238,10 @@ oturum_sat <- c(
   capture.output(sessionInfo())
 )
 writeLines(oturum_sat, file.path(cikti, "99_oturum_06a.txt"))
+
+# Türetilmiş listelerin SHA-256 özetleri (06a2 denetim betiği okumadan önce bunları denetler)
+csvler <- sort(list.files(cikti, pattern = "^0[0-9a-z_]+\\.csv$"))
+writeLines(paste0(vapply(file.path(cikti, csvler), function(f) digest(file = f, algo = "sha256"), character(1L)),
+                  "  ", csvler),
+           file.path(cikti, "SHA256SUMS_turetilmis.txt"))
 cat("Tamamlandı. Çıktılar:", cikti, "\n")
