@@ -1,0 +1,76 @@
+grup_etiket,yari,seri,yil_sayisi_medyan,yil_sayisi_en_kucuk,kesintili,egitim_yili_medyan_2000,egitim_yili_medyan_2005,egitimde_5_yildan_az_2005,egitimde_hic_yok
+Acinetobacter – Aminoglikozitler,dogrulama,15,14,11,1,5,5,5,0
+Acinetobacter – Aminoglikozitler,kesif,15,13,8,1,4,4,8,0
+Acinetobacter – Florokinolonlar,dogrulama,15,14,11,1,5,5,5,0
+Acinetobacter – Florokinolonlar,kesif,15,13,8,1,4,4,8,0
+Acinetobacter – Karbapenemler,dogrulama,15,14,11,1,5,5,5,0
+Acinetobacter – Karbapenemler,kesif,15,13,8,1,4,4,8,0
+E. coli – 3. kuşak sefalosporinler,bolme_disi,1,4,4,0,0,0,1,1
+E. coli – 3. kuşak sefalosporinler,dogrulama,15,25,21,1,16,12,0,0
+E. coli – 3. kuşak sefalosporinler,kesif,15,24,19,2,16,12,0,0
+E. coli – Aminoglikozitler,bolme_disi,1,4,4,0,0,0,1,1
+E. coli – Aminoglikozitler,dogrulama,15,25,21,1,16,12,0,0
+E. coli – Aminoglikozitler,kesif,15,24,19,2,16,12,0,0
+E. coli – Aminopenisilinler,bolme_disi,1,4,4,0,0,0,1,1
+E. coli – Aminopenisilinler,dogrulama,15,25,21,2,16,12,0,0
+E. coli – Aminopenisilinler,kesif,15,24,14,3,15,12,0,0
+E. coli – Florokinolonlar,bolme_disi,1,4,4,0,0,0,1,1
+E. coli – Florokinolonlar,dogrulama,15,25,21,1,16,12,0,0
+E. coli – Florokinolonlar,kesif,15,24,19,2,16,12,0,0
+E. coli – Karbapenemler,bolme_disi,1,4,4,0,0,0,1,1
+E. coli – Karbapenemler,dogrulama,15,25,19,3,16,12,0,0
+E. coli – Karbapenemler,kesif,15,22,14,3,13,11,0,0
+E. faecalis – Aminopenisilinler,bolme_disi,1,3,3,0,0,0,1,1
+E. faecalis – Aminopenisilinler,dogrulama,15,25,20,2,16,12,0,0
+E. faecalis – Aminopenisilinler,kesif,15,24,15,3,15,12,0,0
+E. faecalis – Vankomisin,bolme_disi,1,3,3,0,0,0,1,1
+E. faecalis – Vankomisin,dogrulama,15,25,20,1,16,12,0,0
+E. faecalis – Vankomisin,kesif,15,24,15,3,15,12,0,0
+E. faecalis – Yüksek düzey gentamisin,bolme_disi,1,3,3,0,0,0,1,1
+E. faecalis – Yüksek düzey gentamisin,dogrulama,15,25,8,1,16,12,1,0
+E. faecalis – Yüksek düzey gentamisin,kesif,15,23,10,7,14,11,0,0
+E. faecium – Aminopenisilinler,bolme_disi,1,1,1,0,0,0,1,1
+E. faecium – Aminopenisilinler,dogrulama,15,25,20,2,16,12,0,0
+E. faecium – Aminopenisilinler,kesif,15,24,15,3,15,12,0,0
+E. faecium – Vankomisin,bolme_disi,1,1,1,0,0,0,1,1
+E. faecium – Vankomisin,dogrulama,15,25,20,1,16,12,0,0
+E. faecium – Vankomisin,kesif,15,24,15,3,15,12,0,0
+E. faecium – Yüksek düzey gentamisin,bolme_disi,1,1,1,0,0,0,1,1
+E. faecium – Yüksek düzey gentamisin,dogrulama,15,25,8,1,16,12,1,0
+E. faecium – Yüksek düzey gentamisin,kesif,15,22,10,6,13,11,0,0
+K. pneumoniae – 3. kuşak sefalosporinler,bolme_disi,1,3,3,0,0,0,1,1
+K. pneumoniae – 3. kuşak sefalosporinler,dogrulama,15,21,20,1,12,12,0,0
+K. pneumoniae – 3. kuşak sefalosporinler,kesif,15,21,15,1,12,12,0,0
+K. pneumoniae – Aminoglikozitler,bolme_disi,1,3,3,0,0,0,1,1
+K. pneumoniae – Aminoglikozitler,dogrulama,15,21,20,1,12,12,0,0
+K. pneumoniae – Aminoglikozitler,kesif,15,21,15,1,12,12,0,0
+K. pneumoniae – Florokinolonlar,bolme_disi,1,3,3,0,0,0,1,1
+K. pneumoniae – Florokinolonlar,dogrulama,15,21,20,1,12,12,0,0
+K. pneumoniae – Florokinolonlar,kesif,15,21,15,1,12,12,0,0
+K. pneumoniae – Karbapenemler,bolme_disi,1,3,3,0,0,0,1,1
+K. pneumoniae – Karbapenemler,dogrulama,15,21,19,1,12,12,0,0
+K. pneumoniae – Karbapenemler,kesif,15,20,15,2,12,12,0,0
+P. aeruginosa – Aminoglikozitler,bolme_disi,1,2,2,1,0,0,1,1
+P. aeruginosa – Aminoglikozitler,dogrulama,15,21,19,1,12,12,0,0
+P. aeruginosa – Aminoglikozitler,kesif,15,20,14,3,12,12,0,0
+P. aeruginosa – Florokinolonlar,bolme_disi,1,2,2,1,0,0,1,1
+P. aeruginosa – Florokinolonlar,dogrulama,15,21,19,1,12,12,0,0
+P. aeruginosa – Florokinolonlar,kesif,15,20,15,2,12,12,0,0
+P. aeruginosa – Karbapenemler,bolme_disi,1,2,2,1,0,0,1,1
+P. aeruginosa – Karbapenemler,dogrulama,15,21,19,1,12,12,0,0
+P. aeruginosa – Karbapenemler,kesif,15,20,15,2,12,12,0,0
+P. aeruginosa – Piperasilin-tazobaktam,bolme_disi,1,2,2,1,0,0,1,1
+P. aeruginosa – Piperasilin-tazobaktam,dogrulama,15,21,18,2,12,12,0,0
+P. aeruginosa – Piperasilin-tazobaktam,kesif,15,20,7,4,11,11,1,0
+P. aeruginosa – Seftazidim,bolme_disi,1,2,2,1,0,0,1,1
+P. aeruginosa – Seftazidim,dogrulama,15,21,19,1,12,12,0,0
+P. aeruginosa – Seftazidim,kesif,15,20,15,2,12,12,0,0
+S. aureus – MRSA,bolme_disi,1,4,4,0,0,0,1,1
+S. aureus – MRSA,dogrulama,15,26,24,1,17,12,0,0
+S. aureus – MRSA,kesif,15,25,20,3,16,12,0,0
+S. pneumoniae – Makrolidler,bolme_disi,1,4,4,0,0,0,1,1
+S. pneumoniae – Makrolidler,dogrulama,15,21,20,1,12,12,0,0
+S. pneumoniae – Makrolidler,kesif,15,21,4,3,12,12,1,1
+S. pneumoniae – Penisilinler,bolme_disi,1,4,4,0,0,0,1,1
+S. pneumoniae – Penisilinler,dogrulama,15,21,21,0,12,12,0,0
+S. pneumoniae – Penisilinler,kesif,15,21,4,3,12,12,1,1

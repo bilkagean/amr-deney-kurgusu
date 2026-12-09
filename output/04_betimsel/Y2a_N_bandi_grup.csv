@@ -1,0 +1,27 @@
+grup_etiket,N<10,10-19,20-29,30+
+Acinetobacter – Aminoglikozitler,38,16,13,329
+Acinetobacter – Florokinolonlar,35,18,15,328
+Acinetobacter – Karbapenemler,36,16,14,330
+E. coli – 3. kuşak sefalosporinler,5,3,1,718
+E. coli – Aminoglikozitler,4,3,1,718
+E. coli – Aminopenisilinler,4,3,4,703
+E. coli – Florokinolonlar,5,3,1,718
+E. coli – Karbapenemler,16,8,1,661
+E. faecalis – Aminopenisilinler,11,21,27,658
+E. faecalis – Vankomisin,10,24,24,661
+E. faecalis – Yüksek düzey gentamisin,18,30,33,594
+E. faecium – Aminopenisilinler,51,53,39,573
+E. faecium – Vankomisin,50,52,39,576
+E. faecium – Yüksek düzey gentamisin,54,67,44,507
+K. pneumoniae – 3. kuşak sefalosporinler,7,8,18,577
+K. pneumoniae – Aminoglikozitler,8,9,19,575
+K. pneumoniae – Florokinolonlar,8,10,18,575
+K. pneumoniae – Karbapenemler,15,11,15,561
+P. aeruginosa – Aminoglikozitler,15,33,23,523
+P. aeruginosa – Florokinolonlar,12,28,21,546
+P. aeruginosa – Karbapenemler,10,31,23,543
+P. aeruginosa – Piperasilin-tazobaktam,14,21,24,529
+P. aeruginosa – Seftazidim,14,27,24,542
+S. aureus – MRSA,4,0,1,744
+S. pneumoniae – Makrolidler,19,35,35,513
+S. pneumoniae – Penisilinler,16,36,34,517

@@ -45,7 +45,7 @@ if (length(kesif) != 15L) stop("Keşif grubu 15 ülke değil")
 
 # ---- Yardımcılar -------------------------------------------------------------------------------
 ozet <- function(x) {
-  x <- x[!is.na(x)]; n <- length(x)
+  x <- as.numeric(x[!is.na(x)]); n <- length(x)
   if (n == 0) return(list(n = 0L, ortalama = NA_real_, ss = NA_real_, varyans = NA_real_, en_kucuk = NA_real_,
                           q1 = NA_real_, medyan = NA_real_, q3 = NA_real_, en_buyuk = NA_real_,
                           carpiklik = NA_real_, fazla_basiklik = NA_real_))
@@ -67,7 +67,9 @@ pat_kisa <- c("Acinetobacter spp." = "Acinetobacter", "Enterococcus faecalis" = 
               "Staphylococcus aureus" = "S. aureus", "Streptococcus pneumoniae" = "S. pneumoniae")
 etiket <- function(patojen, grup, yanit = "R/N")
   paste0(pat_kisa[patojen], " – ", grup_tr[grup], fifelse(yanit == "R/N", "", paste0(" [", yanit, "]")))
-grafik <- function(p, ad, w = 11, h = 8.5) ggsave(file.path(gdir, paste0(ad, ".pdf")), p, width = w, height = h, device = cairo_pdf)
+# Grafik aygıtı: bu makinede Cairo yüklenemiyor; Türkçe karakterleri doğru basan macOS quartz PDF aygıtı kullanılır
+qpdf <- function(filename, width, height, ...) grDevices::quartz(file = filename, type = "pdf", width = width, height = height)
+grafik <- function(p, ad, w = 11, h = 8.5) ggsave(file.path(gdir, paste0(ad, ".pdf")), p, width = w, height = h, device = qpdf)
 
 # =================================================================================================
 # A. YAPISAL BETİMSELLER (bütün ülkeler, bütün yıllar) — R, I, S, %R okunmaz
@@ -234,13 +236,13 @@ grafik(ggplot(dd, aes(N, p)) + geom_point(size = 0.4, alpha = 0.5) +
          geom_line(data = huni, aes(N, pmax(0, p_h - 3 * se)), inherit.aes = FALSE, colour = "steelblue", linetype = 2) +
          geom_line(data = huni, aes(N, pmin(1, p_h + 3 * se * sqrt(pmax(phi, 1)))), inherit.aes = FALSE, colour = "firebrick") +
          geom_line(data = huni, aes(N, pmax(0, p_h - 3 * se * sqrt(pmax(phi, 1)))), inherit.aes = FALSE, colour = "firebrick") +
-         geom_hline(data = huni_p, aes(yintercept = p_h), inherit.aes = FALSE, colour = "grey40") +
+         geom_hline(data = huni_p, aes(yintercept = p_h), colour = "grey40") +
          scale_x_log10() + facet_wrap(~gosterge, ncol = 5, scales = "free") + tema +
-         labs(x = "N (log ölçek)", y = "R/N", caption = "Mavi kesikli: yalnız binom örnekleme hatası, ±3 SH. Kırmızı: aşırı yayılımla genişletilmiş ±3 SH. Gri: grubun havuzlanmış oranı."),
+         labs(x = "N (log ölçek)", y = "R/N", caption = "Mavi kesikli: yalnız binom örnekleme hatası, ±3 SH.\nKırmızı: aşırı yayılımla genişletilmiş ±3 SH. Siyah yatay: grubun havuzlanmış oranı."),
        "D_g5_huni")
 grafik(ggplot(dd, aes(yil, p, group = iso3)) + geom_line(colour = "grey45", linewidth = 0.3) +
          facet_wrap(~gosterge, ncol = 5, scales = "free_y") + tema + labs(x = "Yıl", y = "R/N (her çizgi bir keşif ülkesi)"), "D_g6_seriler")
-grDevices::cairo_pdf(file.path(gdir, "D_g7_isi_haritasi.pdf"), width = 9, height = 6, onefile = TRUE)
+qpdf(file.path(gdir, "D_g7_isi_haritasi.pdf"), width = 9, height = 6)
 for (g in gosterge_sirasi) print(ggplot(dd[gosterge == g], aes(yil, iso3, fill = p)) + geom_tile() +
                                    scale_fill_viridis_c(limits = c(0, NA)) + theme_minimal(base_size = 10) +
                                    labs(title = g, x = "Yıl", y = NULL, fill = "R/N"))

@@ -1,0 +1,192 @@
+% rapor.tex -- XeLaTeX ile derlenir:  latexmk -xelatex rapor.tex
+% Tablolar R'dan üretilir:  Rscript scripts/r01_rapor_tablolar.R   (girdi: scripts/04_betimsel.R çıktıları)
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[turkish,shorthands=:!]{babel} % = etkin olmasın (includegraphics seçenekleri)
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+\setmainfont{Times New Roman}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\floatplacement{table}{H}
+\floatplacement{figure}{H}
+\setlist[description]{style=nextline,leftmargin=1.2em,itemsep=0.2em}
+\newcommand{\tnot}[1]{\par\vspace{-0.4em}{\footnotesize\textit{Tablonun okunuşu:} #1}\par\medskip}
+\newsavebox{\tabkutu}
+\newcommand{\sigdir}[1]{\sbox{\tabkutu}{#1}\ifdim\wd\tabkutu>\linewidth\resizebox{\linewidth}{!}{\usebox{\tabkutu}}\else\usebox{\tabkutu}\fi} % geniş tabloyu yalnız küçült
+\newcommand{\gnot}[1]{\par\vspace{-0.4em}{\footnotesize\textit{Grafiğin okunuşu:} #1}\par\medskip}
+
+\title{Antimikrobiyal direnç verisinin betimsel incelemesi:\\[0.3em]
+\large ATLAS (ECDC, EARS-Net) yapısal özetleri ve keşif grubunun eğitim dönemi}
+\author{Bilgekaan Kaplan}
+\date{9 Aralık 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Bu rapor çalışmanın 4. adımını, betimsel parametreleri sunar. İki kısımdan oluşur. \textbf{Yapısal kısım} bütün ülkeler ve bütün yıllar için yalnız test edilen izolat sayılarını, kapsamı ve seri yapısını özetler; direnç değerine bakmaz. \textbf{Direnç kısmı} yalnız keşif grubunun 15 ülkesinde ve 2017 öncesinde (2000--2016) direnç oranının dağılımını, ülkeler arası ve yıllar arası değişkenliğini özetler. Doğrulama grubunun ve 2017--2025 test döneminin direnç değerlerine bakılmamıştır. Hiçbir hipotez ya da varsayım testi yapılmamış, hiçbir model kurulmamış, hiçbir satır silinmemiştir. Bulgular, bir sonraki adımda model ailesinin ve yöntemlerin seçimine girdi olarak kullanılacaktır.
+\end{abstract}
+
+\section*{Terimler}
+\begin{description}
+  \item[İzolat, N] Bir hastadan üretilen tek bakteri örneği. N, bir hücrede duyarlılık testi yapılan izolat sayısıdır (payda).
+  \item[R, I, S] Dirençli; artırılmış maruziyette duyarlı (yüksek dozda işe yarar; 2019 öncesi adı ``orta''); duyarlı. R + I + S = N.
+  \item[Hücre] Ülke $\times$ yıl $\times$ patojen $\times$ ilaç grubu. ATLAS'ta 31 ülke, 26 patojen--ilaç grubu vardır.
+  \item[Seri] Bir ülkenin bir patojen--ilaç grubundaki hücrelerinin yıllar boyunca dizisi. Her ülkede 26 seri vardır.
+  \item[Gösterge] Betimsellerin hesaplandığı patojen--ilaç grubu. \emph{S. pneumoniae} penisilin grubunda iki gösterge vardır: R/N ve (R + I)/N (ATLAS bu grupta yayımlanan yüzdeyi (R + I)/N olarak verir).
+  \item[Direnç oranı $p$] $p = R / N$. Tablolarda yüzde olarak (\%) verilir.
+  \item[Ağırlıksız ortalama, havuzlanmış oran] Ağırlıksız ortalama: her hücrenin $p$'si bir gözlem sayılır (15 izolatlık hücre ile 5.000 izolatlık hücre eşit ağırlıkta). Havuzlanmış oran: $\sum R / \sum N$; büyük hücreler daha çok ağırlık alır.
+  \item[Logit, ampirik logit] Logit $= \log(p / (1 - p))$; 0--1 arasında sıkışık oranı bütün sayı doğrusuna açar, modeller bu ölçekte kurulur. $p = 0$ ya da 1 iken tanımsız olduğu için ampirik logit kullanıldı: $\log((R + 0{,}5) / (N - R + 0{,}5))$.
+  \item[Çarpıklık, fazla basıklık] Çarpıklık 0 ise dağılım simetriktir; mutlak değeri 1'den büyükse belirgin biçimde çarpıktır. Fazla basıklık = basıklık $-$ 3; normal dağılımda 0'dır, büyük pozitif değer kalın kuyruk (uç değerlerin sık olması) demektir.
+  \item[Binom örnekleme varyansı] Gerçek oran $p$ olan N izolatlık bir hücrede, yalnız örnekleme yüzünden gözlenen oranın varyansı $p(1-p)/N$'dir.
+  \item[Standartlaştırılmış değişim $z$] Bir serinin ardışık iki yılı arasındaki oran farkının, yalnız örnekleme hatası olsaydı beklenecek standart sapmaya bölünmüş hali: $z = (p_t - p_{t-1}) / \sqrt{\bar p (1-\bar p)(1/N_t + 1/N_{t-1})}$; $\bar p$ iki yılın havuzlanmış oranıdır.
+  \item[Aşırı yayılım oranı] $z^2$'nin ortalaması. Oran gerçekten sabit olsaydı ve değişim yalnız örnekleme hatasından gelseydi yaklaşık 1 olurdu. 1'in üstü, yıllar arası değişimin örnekleme hatasından büyük olduğunu gösterir. \textbf{Bu oran gerçek eğilimi (trend) ayırmaz}: düzenli artan bir seri de oranı büyütür. Bu raporda yalnız betimseldir; test değildir.
+  \item[Keşif ve doğrulama grubu] 3. adımda kurayla ayrılan 15'er ülke. Direnç betimselleri yalnız keşif grubundan çıkarılır.
+  \item[Eğitim ve test dönemi] Eğitim: 2017 öncesi (model burada kurulur). Test: 2017--2025 (hipotezler burada sınanır). Eğitimin başlangıç yılı (2000 mi 2005 mi) henüz açıktır; bu yüzden 2000--2004 ayrıca gösterilmiştir.
+\end{description}
+
+\section{Kapsam ve körlük}
+\begin{table}[H]
+\centering\small
+\caption{Bu raporda hangi verinin hangi bilgisine bakıldı}
+\begin{tabular}{p{5.2cm}p{4.6cm}p{4.6cm}}
+\toprule
+Veri & Yapısal bilgi (N, kapsam, seri) & Direnç bilgisi (R, I, S, $p$) \\
+\midrule
+ATLAS keşif grubu, 2000--2016 & Evet & \textbf{Evet} \\
+ATLAS keşif grubu, 2017--2025 & Evet & Hayır \\
+ATLAS doğrulama grubu, bütün yıllar & Evet & Hayır \\
+Lihtenştayn (2022--2025) & Evet & Hayır \\
+GLASS (2018--2024) & Evet & Hayır \\
+\bottomrule
+\end{tabular}
+\end{table}
+Yapısal kısımda betik direnç sütunlarını hiç okumamıştır. Direnç kısmında direnç sütunları okunur okunmaz keşif grubu ve 2017 öncesiyle sınırlanmış, sınır betiğin sonunda yeniden denetlenmiştir. Direnç kısmının kapsamı: 4.570 hücre (\emph{S. pneumoniae} penisilinin (R + I)/N göstergesiyle 4.730 gösterge--hücre), 4.258 ardışık yıl değişimi. Bunların 559'u 2000--2004'e aittir.
+
+\section{Yapısal betimseller (bütün ülkeler, bütün yıllar)}
+\subsection{Hücre başına test edilen izolat sayısı}
+\input{tablolar/t1_N_grup.tex}
+\tnot{Her satır bir patojen--ilaç grubu; değerler 31 ülkenin 2000--2025 bütün hücrelerinden. ``Medyan'', ``1. çeyrek'' ve ``3. çeyrek'' hücrelerin yarısının, dörtte birinin ve dörtte üçünün altında kaldığı N değeridir. Çarpıklık 3--6 arasındadır: N çok sağa çarpıktır (az sayıda çok büyük hücre); bu yüzden özet olarak ortalama değil medyan kullanılmıştır.}
+\begin{itemize}[nosep]
+  \item Hücre büyüklüğü gruplar arasında iki büyüklük mertebesi farklıdır: \emph{E. coli} gruplarında medyan N yaklaşık 1.200--1.400, \emph{Acinetobacter} gruplarında yaklaşık 94'tür. Binom örnekleme hatası N ile küçüldüğü için aynı büyüklükteki bir değişim, \emph{E. coli}'de \emph{Acinetobacter}'e göre çok daha anlamlıdır.
+  \item Keşif grubunun hücre başına medyan N'i 268, doğrulama grubununki 407'dir (3. adımda görülen büyüklük farkı; \texttt{Y1d}).
+  \item Bütün hücrelerin 479'unda N < 10, 566'sında 10--19, 511'inde 20--29, 14.819'unda N $\geq$ 30'dur (\texttt{Y2a}). Küçük hücreler 2000--2009'da daha sıktır (\texttt{Y2b}).
+\end{itemize}
+
+\subsection{Kompozisyon: raporlayan ülke sayısı ve toplam test hacmi}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{../../output/04_betimsel/grafikler/Y_kompozisyon.pdf}
+\caption{Yıl başına raporlayan ülke sayısı ve toplam test edilen izolat sayısı}\label{fig:kompozisyon}
+\end{figure}
+\gnot{Üst panel: o yıl en az bir hücresi olan ülke sayısı. Alt panel: o yıl bütün hücrelerin N toplamı. İki panel ayrı eksenlidir. Keşif grubunda 2000'de 8 ülke vardır, 15'e 2011'de ulaşır; doğrulama grubunda 2001'den itibaren 15 ülkenin hepsi vardır. Keşif grubundaki 2020 düşüşü Birleşik Krallık'ın ayrılmasıdır.}
+Test hacmi 2001'den 2025'e keşif grubunda yaklaşık 18, doğrulama grubunda yaklaşık 23 kat artmıştır. Bu, ağların büyüdüğünü ve hücre başına örnekleme hatasının yıllar içinde küçüldüğünü gösterir.
+
+\subsection{Seri yapısı}
+\input{tablolar/t2_seri.tex}
+\tnot{``Kesintili'': ilk ve son yılı arasında boş yıl olan seri. ``Eğitimde 5 yıldan az'': eğitim dönemi 2005'te başlarsa 2005--2016'da 5'ten az yılı olan seri. ``Eğitimde hiç yok'': 2017 öncesinde hiç verisi olmayan seri.}
+\begin{itemize}[nosep]
+  \item Keşif grubunda eğitimde 5 yıldan az verisi olan 27 serinin 24'ü \emph{Acinetobacter} serileridir: bu grubun serileri ATLAS'ta en erken 2012'de başlar, eğitim döneminde medyan 4 yılı vardır (\texttt{Y4}).
+  \item Lihtenştayn'ın 23 serisinin hiçbirinde eğitim verisi yoktur (3. adımdaki bölme dışı kararının gerekçesi).
+\end{itemize}
+
+\subsection{Toplam test hacmindeki sıçramalar}
+\input{tablolar/t3_N_sicrama.tex}
+\tnot{Her satır bir ülkenin bütün gruplarının N toplamının bir yıldan sonrakine değişimidir. ``Kat'': sonraki N / önceki N. Bunlar yalnız test hacmidir, direnç bilgisi değildir; doğrulama grubu ve test dönemi de bu yüzden tabloda yer alabilir.}
+\begin{itemize}[nosep]
+  \item \textbf{İsveç 2009:} toplam N 29.191'den 8'e düşüp 2010'da 30.187'ye dönmüştür. İsveç'in 2009 verisi neredeyse yoktur; 2009'daki birkaç hücre 1 izolattan oluşur (Tablo~\ref{tab:aykiri}).
+  \item \textbf{Fransa 2023} (2.362) ve \textbf{Yunanistan 2019} (0,17 kat) düşüşleri Ek 1'de ve deney kurgusu rehberinde bilinen kompozisyon olaylarıdır (Fransa'da 2023'te yalnız pnömokok raporlanması; Yunanistan'da laboratuvar sayısının düşmesi).
+  \item 2000--2001 sıçramaları ağın kuruluş yıllarıdır.
+\end{itemize}
+
+\subsection{Veri kalitesi ve GLASS}
+Yaş ve cinsiyet bilgisinin tamlığı hemen her ülke--yılda \%100'dür (yıllık medyanlar 2001'den itibaren \%100; \texttt{Y6a}). Bu gösterge ülkeler ve yıllar arasında değişmediği için kompozisyon kontrolünde açıklayıcı değişken olarak bilgi taşımaz.
+
+\input{tablolar/t4_glass.tex}
+\tnot{Yalnız kan verisi. ``Tekrar'': AB/AEA dışı ülkeler (tekrar kümesi); ``Uyum'': 20 AB/AEA ülkesi ve Birleşik Krallık 2018--2019. ``N medyanı'': hücre (ülke $\times$ yıl $\times$ patojen $\times$ ilaç) başına test edilen izolat sayısının medyanı. GLASS 10'dan küçük paydaları yayımlamaz.}
+GLASS tekrar kümesinde seri uzunluğunun medyanı 7 yıl, uyum kümesinde 6 yıldır (\texttt{Y7c}).
+
+\section{Direnç betimselleri (keşif grubu, 2000--2016)}
+\subsection{Direnç oranının dağılımı}
+\input{tablolar/t5_dagilim.tex}
+\tnot{Her satır bir gösterge; değerler keşif grubunun 2000--2016 hücrelerinden. ``Havuz.'': $\sum R / \sum N$. ``Ort.'', ``Medyan'', ``SS'': hücre oranlarının ağırlıksız ortalaması, medyanı ve standart sapması (yüzde puan). ``Çarp.'' ve ``Basık.'': yüzde ölçeğinde çarpıklık ve fazla basıklık. ``Logit SS'' ve ``Logit çarp.'': ampirik logit ölçeğinde standart sapma ve çarpıklık. ``R = 0'': hiç dirençli izolat olmayan hücre sayısı. 2000--2004 ve 2005--2016 ayrı değerleri \texttt{D1a} dosyasındadır.}
+\begin{itemize}[nosep]
+  \item \textbf{Düzeyler gruplar arasında çok farklıdır:} havuzlanmış oran \emph{E. coli} karbapenemde \%0,1, \emph{E. faecium} aminopenisilinde \%83,8'dir.
+  \item \textbf{Yüzde ölçeğinde dağılımlar çarpıktır} (çarpıklık 5'e, fazla basıklık 46'ya kadar). \textbf{Logit ölçeğinde} çarpıklık bütün göstergelerde $-$1,2 ile 0,5 arasına iner; dağılımlar belirgin biçimde daha simetriktir (Şekil~\ref{fig:qq}).
+  \item \textbf{Sıfır hücreler bazı gruplarda çoğunluktadır:} \emph{E. coli} karbapenemde hücrelerin \%61'i, \emph{E. faecalis} vankomisinde \%56'sı, \emph{K. pneumoniae} karbapenemde \%40'ı, \emph{E. faecium} vankomisinde \%32'si R = 0'dır (\texttt{D2}). Bu gruplarda logit ölçeği ve yıllar arası değişim ölçüsü sınırdadır.
+  \item \emph{S. pneumoniae} penisilinde (R + I)/N, R/N'in yaklaşık iki katıdır (havuzlanmış \%8,5 ve \%4,1).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../../output/04_betimsel/grafikler/D_g3_qq_logit.pdf}
+\caption{Ampirik logit ölçeğinde Q-Q grafikleri (keşif grubu, 2000--2016)}\label{fig:qq}
+\end{figure}
+\gnot{Her panel bir gösterge. Noktalar hücrelerin sıralı logit değerleri, gri çizgi normal dağılımın beklediği düzen. Noktalar çizgiye ne kadar yakınsa dağılım normale o kadar benzer. Bu grafik bir test değildir. Hücreler farklı ülke ve yıllardan geldiği için dağılım, ülkeler arası farkların ve zamanın karışımıdır.}
+
+\subsection{Ülkeler arası ve yıllar arası değişkenlik}
+\input{tablolar/t6_varyans.tex}
+\tnot{Logit ölçeğinde, 2000--2016. ``Seriler arası var.'': serilerin (ülkelerin) ortalamalarının varyansı. ``Seri içi var.'': her serinin kendi ortalaması etrafındaki varyansının ortalaması (eğilim dahil). ``Seri içi / binom'': seri içi varyansın, yalnız örnekleme hatasının öngördüğü varyansa oranı. Sonraki sütunlar 2005--2016'daki ardışık yıl değişimlerinden: ``Değişim'' sayısı; ``Ort. $z^2$'' aşırı yayılım oranı; ``Medyan $z^2$''; ``$|z|>1{,}96$ payı'' (yalnız örnekleme hatası olsaydı yaklaşık 0,05 beklenirdi); ``Seri ort. $z^2$ medyanı'': en az 5 değişimi olan serilerin kendi aşırı yayılım oranlarının medyanı (\emph{Acinetobacter}'de yeterli seri yok).}
+\begin{itemize}[nosep]
+  \item \textbf{Ülkeler arası fark, bir ülkenin yıllar içindeki değişiminden çoğu göstergede büyüktür} (27 göstergenin 22'sinde). Seriler arası varyans seri içi varyansın \emph{Acinetobacter}'de 10--17, MRSA'da 9, \emph{K. pneumoniae}'de 2--6 katıdır.
+  \item \textbf{Seri içi varyans} \emph{P. aeruginosa}'da ve enterokok vankomisinde örnekleme hatası düzeyindedir (oran 0,3--1,1). \emph{E. coli} 3. kuşak sefalosporin, aminoglikozit ve florokinolonda 4,8--6,1 kattır; bu gruplarda düzenli eğilimler de varyansa girer (Şekil~\ref{fig:seriler}).
+  \item \textbf{Aşırı yayılım oranı} 2005--2016'da bütün göstergelerde 1'in üstündedir (1,2--5,2). \textbf{Ancak medyan $z^2$ 0,58--1,40 arasındadır}: tipik bir yıllık değişim örnekleme hatası büyüklüğündedir; ortalamayı az sayıda çok büyük değişim yükseltir. Yani yıllar arası değişimin dağılımı kalın kuyrukludur. $|z|>1{,}96$ payı 0,05--0,23 arasındadır.
+  \item Bu oranlar eğilimi ayırmaz ve test değildir; yalnız 5. adımda model ailesinin (binom, aşırı yayılımlı binom, kalın kuyruklu dağılımlar) seçimine girdidir.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../../output/04_betimsel/grafikler/D_g5_huni.pdf}
+\caption{Huni grafikleri (keşif grubu, 2000--2016)}\label{fig:huni}
+\end{figure}
+\gnot{Her nokta bir hücre: yatayda N (logaritmik ölçek), dikeyde R/N. Siyah yatay çizgi grubun havuzlanmış oranı. Mavi kesikli çizgiler, bütün hücrelerde gerçek oran bu havuzlanmış oran olsaydı yalnız örnekleme hatasıyla noktaların \%99,7'sinin kalacağı sınırlar ($\pm 3$ standart hata). Kırmızı çizgiler aynı sınırların, hücrelerin bu ortalamadan gözlenen sapmasına göre genişletilmiş hali. Noktaların mavi sınırların çok dışına taşması, hücreler arası farkın (burada çoğunlukla ülke ve yıl farkı) örnekleme hatasından büyük olduğunu gösterir.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../../output/04_betimsel/grafikler/D_g6_seriler.pdf}
+\caption{Keşif ülkelerinin serileri (2000--2016)}\label{fig:seriler}
+\end{figure}
+\gnot{Her panel bir gösterge, her gri çizgi bir keşif ülkesinin R/N serisi. Dikey eksenler paneller arasında farklıdır. Ülkeler adlandırılmamıştır; ülke bazında değerler \texttt{D1c} dosyasında, ülke $\times$ yıl ısı haritaları \texttt{D\_g7\_isi\_haritasi.pdf} dosyasındadır.}
+
+\subsection{En büyük yıllar arası değişimler}
+\input{tablolar/t7_aykiri.tex}
+\tnot{Ardışık iki yıl arasındaki değişimler, kendi örnekleme hatasına bölünmüş halleriyle ($z$) mutlak değerce sıralanmıştır. Bu bir aykırı değer testi değildir ve hiçbir hücre silinmemiştir; liste, 7. adımda modelden yapılacak aykırı değer incelemesine ön bilgidir. İlk 50 değişim \texttt{D7} dosyasındadır.}
+\begin{itemize}[nosep]
+  \item En büyük 50 değişimin 11'i Birleşik Krallık, 9'u İtalya, 7'şer tanesi Yunanistan ve İspanya, 6'sı İsveç'e aittir.
+  \item Bazı değişimler tek yıllık zikzaklardır (ör. Birleşik Krallık \emph{E. faecalis} aminopenisilin 2014--2016: \%2,9 $\rightarrow$ \%35,1 $\rightarrow$ \%14,1; İspanya \emph{S. pneumoniae} penisilin 2009--2012). Bu desen kalıcı bir değişimden çok o yıla özgü bir ölçüm ya da raporlama olayına benzer; nedeni bu adımda incelenmemiştir.
+  \item İsveç 2009'daki 1 izolatlık hücreler (\%100 direnç) N'i çok küçük olduğu için modelde neredeyse ağırlık almaz; ama ham yüzdelerle yapılan özetleri (ör. \emph{E. coli} aminoglikozitteki 46'lık fazla basıklık) belirgin biçimde etkiler.
+\end{itemize}
+
+\subsection{Artırılmış maruziyette duyarlı (I) payı}
+\input{tablolar/t8_I_payi.tex}
+\tnot{I'nın tanımlı olduğu göstergeler (MRSA ve enterokok yüksek düzey gentamisinde I yoktur). ``I payı ort.'': yıllık ağırlıksız ortalamaların ortalaması; ``Yıllık en küçük / en büyük'': yıllık ortalamaların en küçüğü ve en büyüğü. 2016 öncesidir; EUCAST'ın 2019'daki I tanımı değişikliği bu dönemde yoktur.}
+Eğitim döneminde I payı çoğu göstergede \%5'in altındadır; en yüksek ortalama \emph{S. pneumoniae} penisilinde (\%7,5) ve \emph{Acinetobacter} karbapenemde (yıllık en çok \%15,2) görülür.
+
+\section{Bir sonraki adıma (yol seçimi) girdiler}
+Aşağıdakiler yalnız keşif grubunun eğitim döneminden ve bütün verinin yapısından çıkan gözlemlerdir; hipotezler hakkında bir sonuç değildir.
+\begin{enumerate}[nosep]
+  \item \textbf{Model ailesi.} Yıllar arası değişim bütün göstergelerde ortalamada örnekleme hatasından büyük, ama dağılımı kalın kuyruklu (tipik değişim örnekleme hatası kadar, az sayıda çok büyük değişim). Saf binom model yetmeyecek görünmektedir; aşırı yayılımlı ve uç değişimlere dayanıklı seçenekler yol seçiminde karşılaştırılmalıdır.
+  \item \textbf{Ölçek.} Logit ölçeğinde dağılımlar yüzde ölçeğine göre belirgin biçimde daha simetriktir. Sıfır hücrelerin çoğunlukta olduğu dört göstergede (\emph{E. coli} ve \emph{K. pneumoniae} karbapenem, iki enterokok vankomisin) logit ölçeği ve $z$ ölçüsü sınırdadır; bu göstergelerin ele alınışı ayrıca kararlaştırılmalıdır.
+  \item \textbf{Ülke etkisi.} Ülkeler arası fark çoğu grupta yıllar arası farktan büyüktür; ülke düzeyinde bir etki (ör. rastgele etki) modelin parçası olmalıdır.
+  \item \textbf{\emph{Acinetobacter}.} Eğitim döneminde serilerin medyan 4 yılı vardır (en erken başlangıç 2012); bu grubun temel modelde ve ayrışma (H3) analizinde nasıl kullanılacağı kararlaştırılmalıdır.
+  \item \textbf{Eğitim başlangıcı.} 2000--2004 hücrelerin yalnız \%12'sini oluşturur (559 / 4.730) ve keşif grubunda bu yıllarda 8--14 ülke vardır.
+  \item \textbf{Veri olayları.} İsveç 2009 neredeyse boştur; tek yıllık zikzaklar vardır. Hücreler silinmez; modelde nasıl ele alınacakları (küçük N ağırlığı, uç değişimlere dayanıklılık, duyarlılık analizi) yol seçiminde yazılır.
+  \item \textbf{Veri kalitesi göstergesi} (yaş ve cinsiyet tamlığı) neredeyse sabit \%100 olduğu için kompozisyon kontrolünde kullanılamaz; laboratuvar sayısı ve kapsam gibi dış metaveri gerekir.
+\end{enumerate}
+
+\section{Körlük kaydı}
+Bu adımda görülenler deney kurgusu belgesinin körlük beyanına (Bölüm 13.4) eklenmiştir: keşif grubunun 2000--2016 direnç değerleri ve bunlardan türetilen bütün özetler; bütün ülkelerin ve yılların yapısal özetleri. Doğrulama grubunun, 2017--2025 test döneminin, Lihtenştayn'ın ve GLASS'ın direnç değerleri görülmemiştir.
+
+\section*{Tekrarlanabilirlik}
+Bütün sayılar \url{scripts/04_betimsel.R} (tohum 20261209) ile üretilmiş ve \url{output/04_betimsel/} klasörüne yazılmıştır; tablo adlarındaki kısaltmalar (\texttt{Y1a}, \texttt{D5a} vb.) o klasördeki dosya adlarıdır. Rapor tabloları \url{scripts/r01_rapor_tablolar.R} ile biçimlendirilmiştir. Girdiler: \url{data/derived/} (2. adım; SHA-256 denetimli) ve \url{output/03_bolme/k1_bolme.csv} (3. adım; mühürlü).
+
+\end{document}

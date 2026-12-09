@@ -1,0 +1,28 @@
+gosterge,hucre,p_sifir,p_bir,p_sifir_oran,p_bir_oran
+Acinetobacter – Aminoglikozitler,65,9,0,0.138461538461538,0
+Acinetobacter – Karbapenemler,65,9,0,0.138461538461538,0
+Acinetobacter – Florokinolonlar,65,6,0,0.0923076923076923,0
+E. faecalis – Aminopenisilinler,217,47,0,0.216589861751152,0
+E. faecalis – Yüksek düzey gentamisin,202,4,1,0.0198019801980198,0.00495049504950495
+E. faecalis – Vankomisin,217,121,0,0.557603686635945,0
+E. faecium – Aminopenisilinler,217,0,18,0,0.0829493087557604
+E. faecium – Yüksek düzey gentamisin,202,14,3,0.0693069306930693,0.0148514851485149
+E. faecium – Vankomisin,217,70,0,0.32258064516129,0
+E. coli – Aminoglikozitler,221,0,1,0,0.00452488687782806
+E. coli – Aminopenisilinler,219,1,0,0.0045662100456621,0
+E. coli – Karbapenemler,194,118,0,0.608247422680412,0
+E. coli – Florokinolonlar,222,1,1,0.00450450450450451,0.00450450450450451
+E. coli – 3. kuşak sefalosporinler,222,7,1,0.0315315315315315,0.00450450450450451
+K. pneumoniae – Aminoglikozitler,167,14,1,0.0838323353293413,0.00598802395209581
+K. pneumoniae – Karbapenemler,162,65,0,0.401234567901235,0
+K. pneumoniae – Florokinolonlar,167,8,0,0.0479041916167665,0
+K. pneumoniae – 3. kuşak sefalosporinler,167,11,1,0.0658682634730539,0.00598802395209581
+P. aeruginosa – Aminoglikozitler,165,17,0,0.103030303030303,0
+P. aeruginosa – Karbapenemler,165,8,0,0.0484848484848485,0
+P. aeruginosa – Seftazidim,165,9,0,0.0545454545454545,0
+P. aeruginosa – Florokinolonlar,165,7,0,0.0424242424242424,0
+P. aeruginosa – Piperasilin-tazobaktam,152,3,0,0.0197368421052632,0
+S. aureus – MRSA,230,10,0,0.0434782608695652,0
+S. pneumoniae – Makrolidler,160,9,0,0.05625,0
+S. pneumoniae – Penisilinler,160,23,0,0.14375,0
+S. pneumoniae – Penisilinler [(R+I)/N],160,8,0,0.05,0
