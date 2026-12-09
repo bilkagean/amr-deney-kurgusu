@@ -45,3 +45,11 @@ Bu denetimde betik yeniden çalıştırılmadı. Kaynak dosyalarla bağımsız k
 
 ## 5. Sonuç
 Kural ihlali bulunmadı: ham veri, ön kayıt klasörü ve körlük korunmuş. Karşılaştırılan bütün değerler kaynaklarla tutuyor. Üç maddenin kullanıcı tarafından teyidi gerekiyor: Cassini ek dosyası, iki uygulama değişikliği ve betiğin çalıştırılması. "Denetlendi" sütunu yanıltıcı. Dört bulgu Paket 4'ün kararlarını doğrudan etkiliyor.
+
+## 5. Kullanıcı teyitleri (09.12.2026)
+Bölüm 1'de teyit bekleyen maddeler kullanıcı tarafından onaylandı ("2 maddeyi onayladım"):
+1. **`cassini/mmc1.pdf`:** Onaylı 21 dosyalık kaynak tablosunda yoktu; kullanıcı kendi tarayıcısıyla indirdi. Dosyanın listeye eklenmesi ve kullanımı onaylandı.
+2. **İki uygulama değişikliği:**
+   - (a) L5: GLASS tekrar kümesinde COVID yükü "100 bin kişi başına" yerine yıllık DSÖ P-skoru. Pay `excess.mean*`, payda `expected.mean`; `notlar/19` Karar 3A.
+   - (b) L4: Cassini'de doğrudan yer almayan *E. coli* ve *K. pneumoniae* gruplarında vaka-ağırlıklı ortalama. Onaylandı.
+3. **Betiğin çalıştırılması:** Kullanıcı 06a ve 06a2'nin çalıştırılmasını açıkça onayladı (09.12.2026, "Evet, çalıştır"). Gemini oturumundaki ilk çalıştırmanın çıktıları bu çalıştırmayla yenilendi.

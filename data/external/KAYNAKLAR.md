@@ -27,7 +27,7 @@ SHA-256 parmak izleri: `SHA256SUMS_external.txt`. Büyük ham dosyalar git dış
 | C2 | `ecdc/hosp_icu_admission_rates.csv` | ECDC opendata (özgün ad: `data.csv`) | 2026-12-09 | 2.275.510 | ✓ |
 | C3 | `ecdc/2021-01-13_Variable_Dictionary_and_Disclaimer_hosp_icu_all_data.pdf` | ECDC | 2026-12-09 | 559.415 | ✓ |
 | C4 | `who/2023-05-19_covid-19_gem.zip` | DSÖ | 2026-12-09 | 3.084.119 | ✓ (henüz açılmadı) |
-| D1-ek | `cassini/mmc1.pdf` | Cassini ve ark. (2019), *Lancet Infect Dis* 19:56–66 (`PMC6300481`), Supplementary appendix; kullanıcı tarayıcıyla indirdi, `~/Downloads`'tan kopyalandı | 2026-12-09 | 41.050.910 | ✓ Boyut PMC'nin bildirdiğiyle (39,1 MB) uyumlu |
+| D1-ek | `cassini/mmc1.pdf` | Cassini ve ark. (2019), *Lancet Infect Dis* 19:56–66 (`PMC6300481`), Supplementary appendix; kullanıcı tarayıcıyla indirdi, `~/Downloads`'tan kopyalandı | 2026-12-09 | 41.050.910 | ✓ Boyut PMC'nin bildirdiğiyle (39,1 MB) uyumlu. Kaynak tablosu dışı ek dosya; kullanıcı 09.12.2026'da teyit etti (`notlar/18`, Bölüm 5) |
 
 Web sayfası olarak okunacaklar (indirme yok): A12 EUCAST "Definition of S, I and R"; D1 Cassini ve ark. 2019 (ana makale).
 
