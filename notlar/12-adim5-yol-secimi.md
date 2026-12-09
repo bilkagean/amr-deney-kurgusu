@@ -162,157 +162,150 @@ Hipotez testlerinin hepsi frekansçı kalır: DiD, LRT, Holm. Bu, kurgu belgesin
 
 ---
 
-## 8. Senden beklenen kararlar
+## 8. Kararlar
 
-Her kararda iki öneri ayrı yazıldı:
-- **Rehberin önerisi:** Rehber 02'nin varsayılanı ya da Ek C'nin seçim ölçütü.
-- **Betimsel bulgulara göre öneri:** 4. adımın sonuçlarından çıkan öneri. Sayılar `output/04_betimsel/` dosyalarından ve Rapor 01'den.
+**Nasıl okunur.** Her karar aynı düzende:
+1. **Soru.**
+2. **Seçenekler tablosu.** Her seçenek için:
+   - Ne yapılacağı.
+   - Rehbere göre yorumu.
+   - Betimsel veriye göre yorumu.
+   - **Seçersen sonucu:** analizde neyin değişeceği, neyin kazanılıp neyin kaybedileceği.
+3. **Önerim** ve tek cümlelik gerekçesi.
+4. **Dayanak:** önerinin dayandığı sayılar ve dosyaları.
 
-İkisi farklıysa bunu açıkça belirttim. Ardından ikisini birleştiren önerim geliyor.
+İşaretler: ✓ uygun, ~ kısmen uygun, ✗ uygun değil.
 
-### Karar 1 · Ana paket
+---
 
-**Rehberin önerisi.** Karma, yani Paket 1. Ek C'nin seçim ölçütleri (C13):
-- Ders kapsamı öndeyse klasik karma model.
-- "Ne oldu, neden?" öndeyse ekonometrik yol.
-- Belirsizliği dürüstçe taşımak ve az veriyle çok şey söylemek isteniyorsa Bayesçi yol.
-- Makaleyle konuşmak isteniyorsa makalenin çerçevesi.
+### Karar 1 · Ana paket: temel model hangisi olacak?
 
-**Betimsel bulgulara göre öneri: Paket 1, iki ayarla.**
-1. *Kalın kuyruk.* Aşırı yayılım oranı 1,2–5,2, ama medyan z² 0,58–1,40. Kendi hatasına bölünmüş en büyük değişim 12,5 (`D5a`, `D7`). Beta-binom karma model bütün değişimleri tek bir ortalama yayılımla taşır: ya uç sıçramaları olağan sayar ya da tipik değişimi abartır. Yerel düzey modelinde geçici hata kalın kuyruklu bir dağılımla (Student-t) kurulabilir; tipik ve uç değişim birlikte taşınır. **Ayar 1: geçici hata kalın kuyruklu.**
-2. *Gruplara göre farklı varyans.* Seri içi varyansın binom beklentisine oranı *P. aeruginosa*'da 0,9–1,1, *E. coli* 3. kuşak sefalosporin, aminoglikozit ve florokinolonda 4,8–6,1 (`D3`). **Ayar 2: kalıcı ve geçici varyanslar patojen–grup başına ayrı kestirilir** (rehberin Bayesçi modeli zaten "türe göre" der).
-3. *Doğrusal olmayan eğilimler ve zikzaklar* (Rapor 01, Şekil 4). Karma model tahmin için eğilim varsayar; yerel düzey modeli varsaymaz.
-4. *Ülkeler arası fark çoğu göstergede yıllar arası farktan büyük* (27 göstergenin 22'sinde; `D3`). Bu, iki pakette de ülke düzeyinde etki gerektirir; paketler arasında ayırt etmez.
+**Soru.** Eğitim döneminde kurulacak, tahmin ve standartlaştırılmış hata (z) üretecek model hangisi? H1, H2 ve H3'ün testleri üç seçenekte de büyük ölçüde aynı (Bölüm 7). Asıl fark temel modelde.
 
-**İki öneri aynı yöne gidiyor.** Betimsel bulgular rehberin önerisini destekliyor ve iki ayar ekliyor.
+| | Ne yapılır | Rehbere göre | Betimsel veriye göre | Seçersen sonucu |
+|---|---|---|---|---|
+| **A** | **Paket 1.** Bayesçi hiyerarşik binom yerel düzey modeli. Kalıcı ve geçici değişim ayrı. Geçici hata kalın kuyruklu, varyanslar patojen–grup başına. Karma model yardımcı, makale modeli köprü | ✓ Rehberin varsayılanı | ✓ Kalın kuyruk, gruplar arası varyans farkı ve doğrusal olmayan eğilimlerin üçünü de doğrudan taşır | Araştırma sorusu (değişkenliğin yapısı) kalıcı ve geçici varyans olarak doğrudan kestirilir. Stan / CmdStan kurulur; bir model çalışması saatler sürebilir. Önseller ön kayıtta yazılıp savunulur. Raporda iki çıkarım dili olur: temel model Bayesçi, hipotez testleri frekansçı. Benzetimde Bayesçi kalibrasyon birkaç yüz tekrarla sınırlı. Çoklu evrende hızlı model olarak karma model kullanılır |
+| **B** | **Paket 2.** Beta-binom karma model (ülke ve seriye rastgele düzey ve eğim). Dispersiyon patojen–grup başına. Bayesçi model duyarlılık | ✓ Ek C'de geçerli. Seçim ölçütüne göre "ders kapsamı öndeyse" yol | ~ Grup farkı dispersiyonla taşınır. Kalın kuyruk tek dispersiyonla zayıf taşınır. Tahmin için doğrusal eğilim varsayar; seriler doğrusal değil | Her şey tek dilde (p-değeri, GA, Holm), hızlı, benzetimde ≥ 1000 tekrar kolay. Kalıcı ve geçici değişim ayrılmaz. **Risk:** doğrusal eğilimle tahmin iç doğrulama diliminde "iyi model" kuralını geçemezse rehber gereği sonuçlar keşifsel raporlanır |
+| **C** | **Paket 3.** Makalenin varyans modeli; birim yıllar arası değişim çifti | ~ Geçerli, ama farkların farkı ve sentetik kontrolle birleşemez | ✗ Değişim çiftleri örtüşür. R = 0 ağırlıklı göstergelerde değişimlerin %24–49'u tanımsız | Sonuçlar makaleyle birebir karşılaştırılır. H1 ve H2 nedensel değil betimsel sınanır. Doğrulayıcı tasarımın en güçlü kısmı (farkların farkı) kaybolur |
 
-| Seçenek | Not |
-|---|---|
-| **A. Paket 1 + Ayar 1 ve 2; karma model yardımcı; makale modeli köprü** | Önerim |
-| B. Paket 2. Kalın kuyruk ve grup farkı için karma modelde dispersiyon grup başına; Bayesçi model duyarlılık | Tek çıkarım dili, daha az hesap |
-| C. Paket 3 | Önermiyorum |
+**Önerim: A.** Rehber ve betimsel veri aynı yönde; araştırma sorusunu en doğrudan taşıyan model.
 
-### Karar 2 · Tamamlayıcı aileler
+**Dayanak.**
+- Aşırı yayılım oranı 1,2–5,2, ama medyan z² 0,58–1,40; en büyük |z| 12,5 (`D5a`, `D7`).
+- Seri içi varyansın binom beklentisine oranı *P. aeruginosa*'da 0,9–1,1, *E. coli* gruplarında 4,8–6,1 (`D3`).
+- Doğrusal olmayan eğilimler: Rapor 01, Şekil 4.
 
-**Rehberin önerisi.** Bu aileler birincil olmaz.
-- Varsayımlara güvenilmiyorsa her ana testin yanına permütasyon sürümü.
-- Hocanın önerisi için çok değişkenli aile bozulma ve H3'te ikincil.
-- Zaman serisi yalnız gösterim.
-- Makine öğrenmesi yalnız keşif.
+---
 
-**Betimsel bulgulara göre öneri.**
-- **Permütasyon: gerekli.** Değişimlerin %5–23'ünde |z| > 1,96, yani yalnız örnekleme hatası olsaydı beklenen %5'in dört katına kadar. Değişimler kalın kuyruklu ve uç değerler birkaç ülkede toplanmış: en büyük 50 değişimin 40'ı beş ülkede (Birleşik Krallık 11, İtalya 9, Yunanistan 7, İspanya 7, İsveç 6; `D7`). Normal yaklaşıma dayanan p-değerleri bu birkaç ülkeye duyarlı olur.
-- **Çok değişkenli: ikincil, ama eksik hücre sorunu var.** Ülke serilerinde ortak eğilimler görülüyor (ör. *E. coli* gruplarında artış; Şekil 4); bu, ortak hareket analizini anlamlı kılar. Ancak keşif grubunda 67 kesintili seri var ve *Acinetobacter* 2012'de başlıyor (`Y4`). Analiz eksik hücreleri tamamlamayı gerektirir, bu yüzden birincil olamaz.
-- **Zaman serisi: hayır.** 2005–2014 eğitimiyle seri başına en çok 10 yıl.
-- **Makine öğrenmesi: hayır.** 15 ülke.
+### Karar 2 · Tamamlayıcı aileler eklenecek mi?
 
-**İki öneri aynı.**
+**Soru.** Ana testlerin yanına varsayımsız (permütasyon) ve çok değişkenli analizler eklensin mi?
 
-| Seçenek | Not |
-|---|---|
-| **A. Permütasyon ekle (H1, H2, H3); çok değişkenli ikincil ve keşifsel; zaman serisi ve makine öğrenmesi yok** | Önerim |
-| B. Yalnız permütasyon | Daha sade |
-| C. Hiçbiri | — |
+| | Ne yapılır | Rehbere göre | Betimsel veriye göre | Seçersen sonucu |
+|---|---|---|---|---|
+| **A** | **Permütasyon** H1, H2 ve H3'ün yanında. **Çok değişkenli** analiz bozulma ve H3 için ikincil ve keşifsel. Zaman serisi ve makine öğrenmesi yok | ✓ "Varsayımlara güvenmiyorsan permütasyon"; "hocanın önerisi: çok değişkenli ikincil" | ✓ Kalın kuyruk ve beş ülkeye toplanmış uç değişimler permütasyonu gerekli kılar. Çok değişkenli analiz anlamlı (ortak eğilimler) ama eksik hücre ataması ister | Her birincil testin yanında dağılım varsayımı olmayan ikinci bir p-değeri olur; ikisi aynıysa dayanak güçlenir. Makalenin "tür içi ortak hareket" bulgusuyla konuşulur. Ek iş: eksik hücre ataması, faktör sayısı kuralı ön kayıtta |
+| **B** | Yalnız permütasyon | ✓ Kısmen | ✓ Permütasyon için aynı gerekçe | A'nın kazanımları var ama ortak hareket sorusu ve hocanın önerisi karşılanmaz |
+| **C** | Hiçbiri | ~ İzinli ama önerilmez | ✗ p-değerleri birkaç uç ülkeye duyarlı kalır, bu denetlenmez | En sade; sonuçların dağılım varsayımına bağlılığı bilinmez |
+
+**Önerim: A.** Rehberin iki önerisi de betimsel bulgularla destekleniyor.
+
+**Dayanak.**
+- Değişimlerin %5–23'ünde |z| > 1,96; yalnız örnekleme hatasında beklenen %5.
+- En büyük 50 değişimin 40'ı beş ülkede: Birleşik Krallık 11, İtalya 9, Yunanistan 7, İspanya 7, İsveç 6 (`D5a`, `D7`).
+- Keşif grubunda 67 kesintili seri (`Y4`).
+
+---
 
 ### Karar 3 · Eğitim döneminin başlangıcı ve iç doğrulama dilimi
 
-**Rehberin önerisi.** 2005–2014 eğitim, 2015–2016 iç doğrulama dilimi ("iyi model" kontrolü), 2017–2025 test; genişleyen pencere.
+**Soru.** Temel model hangi yıllarla kurulsun, "iyi model" kontrolü hangi yıllarda yapılsın?
 
-**Betimsel bulgulara göre öneri: 2005 başlangıç; iç dilimde olaylı ülke–yıllar işaretli.**
-- *2005 başlangıç:*
-  - 2000–2004 keşif hücrelerinin yalnız %12'si (559 / 4.730).
-  - Bu yıllarda keşif grubunda 8–14 ülke var (`Y3`).
-  - Yalnız 12 göstergede veri var: *E. coli*, MRSA ve enterokoklar. *K. pneumoniae*, *P. aeruginosa*, *S. pneumoniae* ve *Acinetobacter* 2005 ve sonrasında başlıyor (`D1b`).
-  - Küçük hücre oranı da yüksek: 2001'de hücrelerin yaklaşık %10'unda N < 10, 2014'te yaklaşık %2 (`Y2b`).
-  - 2000–2004'ü eklemek paneli gruplar ve ülkeler arasında dengesizleştirir.
-- *İç dilime dikkat:* 2015–2016 dilimi Birleşik Krallık'ın 2016 laboratuvar sıçramasını içeriyor; keşif grubunda MRSA N'i 2.757'den 6.717'ye çıkıyor (`D7`; Ek 1'de bilinen olay). "İyi model" kuralı bu dilimde sınandığı için olaylı ülke–yıllar hem dahil hem hariç raporlanmalı.
+| | Ne yapılır | Rehbere göre | Betimsel veriye göre | Seçersen sonucu |
+|---|---|---|---|---|
+| **A** | 2005–2014 eğitim, 2015–2016 iç dilim, 2017–2025 test. "İyi model" kuralı olaylı ülke–yıllar **dahil ve hariç** raporlanır | ✓ Rehberin varsayılanı + bir ek | ✓ Dengeli panel. İç dilimdeki Birleşik Krallık 2016 olayı ayrıca görülür | Eğitim 10 yıl; bütün göstergeler aynı dönemde başlar. "İyi model" kontrolü kompozisyon olayından etkilenirse bu ayırt edilir |
+| **B** | Aynı dönemler; ek yok | ✓ Rehberin varsayılanı | ~ Birleşik Krallık 2016 iç dilimde | "İyi model" kontrolü düşerse nedenin model mi kompozisyon olayı mı olduğu ayırt edilemez |
+| **C** | 2000–2014 eğitim | ~ Güç yetmezse kullanılacak yedek | ✗ 2000–2004'te yalnız 12 gösterge ve 8–14 ülke; küçük hücre oranı yüksek | Eğitim 15 yıl ama panel dengesiz: bazı göstergeler 5 yıl önde başlar. Erken yılların gürültüsü temel modele girer |
 
-**Aynı yön, bir ekle.**
+**Önerim: A.**
 
-| Seçenek | Not |
-|---|---|
-| **A. 2005 başlangıç; 2015–2016 iç dilim; "iyi model" kuralı olaylı ülke–yıllar dahil ve hariç raporlanır** | Önerim |
-| B. 2005 başlangıç; rehberin dilimi, ek yok | — |
-| C. 2000 başlangıç | Dengesiz panel |
+**Dayanak.**
+- 2000–2004 keşif hücrelerinin %12'si (559 / 4.730).
+- Bu yıllarda *K. pneumoniae*, *P. aeruginosa*, *S. pneumoniae* ve *Acinetobacter*'de veri yok (`D1b`).
+- N < 10 olan hücreler 2001'de yaklaşık %10, 2014'te yaklaşık %2 (`Y2b`).
+- Birleşik Krallık 2016: MRSA N'i 2.757'den 6.717'ye (`D7`).
+
+---
 
 ### Karar 4 · *Acinetobacter*
 
-**Rehberin önerisi.** Rehberde bu grup için özel bir kural yok. Hiyerarşik modellerde bilgi paylaşımı rehberin genel yaklaşımı. H2'nin öngörüsünde (hastane kaynaklı patojenlerde daha büyük COVID etkisi) önemli bir grup. Buna göre her analizde kalmalı.
+**Soru.** Serileri en erken 2012'de başlayan *Acinetobacter* hangi analizlerde kullanılsın?
 
-**Betimsel bulgulara göre öneri: temel modelde ve H2'de kalır; bozulma testi ve H3'ün birincil analizinden çıkar.**
-- Seriler 2012 (54 seri), 2013 (27), 2014 (6) ve 2015'te (3) başlıyor (bütün ülkeler). 2005–2014 eğitimiyle her seride en çok 3 yıl, çoğunda 1–2 yıl olur.
-- *Acinetobacter*'de seriler arası varyans çok büyük (logit 3,1–4,3), seri içi varyans binom düzeyinde (oran 0,6–0,9; `D3`). Yani bilgi büyük ölçüde ülkenin düzeyinde. Hiyerarşik model ülke düzeyini 1–3 yıldan öğrenebilir, ama kalıcı değişimin varyansını öğrenemez. Bu yüzden bu grubun varyansları kendi başına değil, diğer Gram-negatiflerle ortak kestirilmeli.
-- Bozulma testi ve H3 eğitim dönemindeki kalıcı değişime dayanır. 1–3 yılla "bozuldu" ya da "ayrıştı" denemez.
-- H2'nin farkların farkı karşılaştırması COVID öncesini 2012–2019'dan alır, bu dönem yeterli. Bu yüzden H2'de kalır.
+| | Ne yapılır | Rehbere göre | Betimsel veriye göre | Seçersen sonucu |
+|---|---|---|---|---|
+| **A** | Temel modelde kalır (varyansları diğer Gram-negatiflerle ortak). H2'de kalır. Bozulma testi ve H3'ün **birincil** analizinde yok, duyarlılıkta var | ~ Rehberde özel kural yok; hiyerarşik bilgi paylaşımıyla uyumlu | ✓ 1–3 eğitim yılıyla kalıcı değişim kestirilemez; H2 için COVID öncesi dönem (2012–2019) yeterli | Bozulma ve H3 birincilde 26 değil 23 grupla yapılır. H2'nin "hastane kaynaklı patojenlerde daha büyük etki" öngörüsü tam sınanır. *Acinetobacter* için ayrışma iddiası yalnız duyarlılıkta |
+| **B** | Her analizde kalır; kısa seri işaretlenir; hariç duyarlılık | ✓ Rehberin genel yaklaşımı | ~ Bozulma ve H3 sonuçlarına 1–3 yılla kestirilmiş seriler girer | Bütün gruplar birincilde. 3 grubun tahmin hataları belirsiz bir temele dayanır ve yanlış "bozulma" ya da "ayrışma" sinyali verebilir; benzetimde ayrıca denetlenmeli |
+| **C** | Tamamen dışarıda | ✗ | ✗ | H2'nin bir öngörüsü sınanamaz |
 
-**İki öneri farklı.** Rehberin genel yaklaşımına göre her yerde kalır; betimsel bulgulara göre bozulma ve H3'te birincilden çıkar.
+**Önerim: A.** Rehberin genel yaklaşımı B'ye yakın. Betimsel veri, bozulma ve H3 için bu grubun eğitim bilgisinin yetmediğini gösteriyor; bu yüzden A.
 
-| Seçenek | Not |
-|---|---|
-| **A. Temel modelde kalır (varyanslar diğer Gram-negatiflerle ortak); H2'de kalır; bozulma testi ve H3'ün birincil analizinde yok, duyarlılıkta var** | Önerim (betimsel öneri) |
-| B. Her analizde kalır; kısa seri işaretlenir; hariç duyarlılık | Rehberin genel yaklaşımı |
-| C. Tamamen dışarıda | H2'nin bir öngörüsü sınanamaz |
+**Dayanak.**
+- Seri başlangıçları: 2012'de 54, 2013'te 27, 2014'te 6, 2015'te 3 seri (`atlas_seri`). 2005–2014 eğitimiyle seri başına en çok 3 yıl kalıyor.
+- Seriler arası varyans logit ölçeğinde 3,1–4,3; seri içi varyans binom düzeyinde (oran 0,6–0,9; `D3`).
 
-### Karar 5 · Hücrelerin çoğunda R = 0 olan dört gösterge
+---
 
-**Rehberin önerisi.** Küçük ve sıfır hücreler sayımlarıyla modelde kalır; binom yapı bunları doğal taşır. Rehber, ampirik logitin R = 0 hücrelerinde 0,5 düzeltmesine çok bağlı kaldığını not eder.
+### Karar 5 · Hücrelerinin çoğunda R = 0 olan dört gösterge
 
-**Betimsel bulgulara göre öneri: binom tabanlı analizlerde kalır; logit düzeyle yapılan farkların farkı analizinin birincilinden çıkar.**
+**Soru.** *E. coli* karbapenem, *E. faecalis* vankomisin, *K. pneumoniae* karbapenem ve *E. faecium* vankomisin hangi analizlerde kullanılsın?
 
-| Gösterge | R = 0 hücre payı | İki yılı da sıfır olduğu için değişimi ölçülemeyen ardışık yıl payı |
+| | Ne yapılır | Rehbere göre | Betimsel veriye göre | Seçersen sonucu |
+|---|---|---|---|---|
+| **A** | Binom tabanlı analizlerde (temel model, z², H3) kalır. Logit düzeyli farkların farkı analizinin **birincilinden** çıkar, duyarlılıkta var | ~ Rehber küçük ve sıfır hücreleri modelde tutar; ampirik logitin sıfırlarda zayıf olduğunu da yazar | ✓ Model temelli z R = 0'da da tanımlı; ampirik logit bu düzeyde düzeltmeye bağlı | H1 ve H2'nin logit düzey yanıtı birincilde 27 değil 23 göstergeyle. z² yanıtında, bozulmada ve H3'te 27 gösterge. Karbapenem direnci H2'de z² ve doz-yanıtla sınanır |
+| **B** | Her analizde kalır; logit analizlerinde hariç duyarlılık | ✓ Rehbere en yakın | ~ *E. coli* karbapenemde ortalama logit −6; değer büyük ölçüde 0,5 düzeltmesinden gelir | Logit düzeyli farkların farkı sonucuna, düzeltmenin belirlediği dört gösterge girer. Etkisi yalnız duyarlılıkla görülür |
+| **C** | Tamamen dışarıda | ✗ | ✗ Binom tabanlı analizlerde sorun yok | Karbapenem direnci tamamen kaybolur; H2'nin *K. pneumoniae* karbapenem öngörüsü sınanamaz |
+
+**Önerim: A.**
+
+**Dayanak.**
+
+| Gösterge | R = 0 hücre payı | Değişimi tanımsız ardışık yıl payı |
 |---|---|---|
 | *E. coli* karbapenem | %61 | %49 |
 | *E. faecalis* vankomisin | %56 | %44 |
 | *K. pneumoniae* karbapenem | %40 | %30 |
 | *E. faecium* vankomisin | %32 | %24 |
 
-(`D2`, `D5c`)
-- *E. coli* karbapenemde havuzlanmış oran %0,1, ortalama logit −6,05 (`D1a`). Bu düzeyde ampirik logitin değeri büyük ölçüde 0,5 düzeltmesinden gelir.
-- Seri içi varyans binom beklentisine eşit (1,45 / 1,38; `D3`): bu göstergede örnekleme hatasının ötesinde bir değişim izi yok.
-- Temel modelin standartlaştırılmış hatası (z) model tahminine göre hesaplandığı için R = 0 iken de tanımlı. Bozulma testi, H1'in z² yanıtı ve H3 bu göstergeleri kullanabilir.
+(`D2`, `D5c`) *E. coli* karbapenemde seri içi varyans binom beklentisine eşit (1,45 / 1,38; `D3`).
 
-**İki öneri kısmen farklı.** Rehber her yerde tutar; betimsel bulgular logit düzeyli farkların farkı analizinde birincilden çıkarmayı öneriyor.
-
-| Seçenek | Not |
-|---|---|
-| **A. Binom tabanlı analizlerde (temel model, z², H3) kalır; logit düzeyli farkların farkı analizinin birincilinden çıkar, duyarlılıkta var** | Önerim (betimsel öneri) |
-| B. Her analizde kalır; logit analizlerinde hariç duyarlılık | Rehbere en yakın |
-| C. Tamamen dışarıda | Karbapenem direnci H2 için önemli |
+---
 
 ### Karar 6 · Çoklu evren çatalları
 
-**Rehberin önerisi.** Aday çatallar:
-- Dönem bölmesi, küçük N eşiği, kompozisyon kontrolü, H1 yöntemi, yanıt ölçeği, COVID göstergesi, ayrışma tanımı, yöntem ailesi.
-- "Kaynak" çatalı bizde uygulanmaz.
-- Hipotez başına 3–4 çatal.
-- En riskli üçü: kırılma yılı, küçük N eşiği, ayrışma eşiği.
-- Ağır modeller (Bayesçi model) çatal düzeyi olmaz; ayrı duyarlılık analizi olarak yapılır.
+**Soru.** Her hipotezin sonucunun yol seçimine ne kadar bağlı olduğunu göstermek için hangi kararlar alternatifleriyle tekrarlansın?
 
-**Önceki önerimde bir düzeltme.** Bu belgenin ilk sürümünde "model ailesi (Bayesçi / karma model)" çatalını önermiştim. Bu, rehberin son kuralına aykırı. Bayesçi ile karma modelin karşılaştırması çatal değil, ayrı bir duyarlılık analizi olmalı.
+| | Ne yapılır | Rehbere göre | Betimsel veriye göre | Seçersen sonucu |
+|---|---|---|---|---|
+| **A** | Rehberin aday listesinden hipotez başına 4 çatal (aşağıdaki tablo). **Uç değişim** çatalı eklenir. Kompozisyon olay listesine **İsveç 2009** eklenir | ✓ Hipotez başına 3–4 çatal; ağır model çatal değil | ✓ Kalın kuyruk ve beş ülkeye toplanmış uçlar; İsveç 2009'da N 29.191'den 8'e | Birleşim sayıları (uyumsuzlar elenmeden önce): bozulma 54, H1 54, H2 24, H3 54. Sonucun uç değişimlere bağlı olup olmadığı evrende görülür |
+| **B** | Rehberin listesi; betimsel eklemeler yok | ✓ | ~ Uç değişimlerin etkisi evrende görünmez; İsveç 2009 olay sayılmaz | Bozulma ve H3'te 27'şer birleşim. Uç değişimlere duyarlılık ayrı ve dağınık raporlanır |
+| **C** | Kendi listen | — | — | Formda yaz |
 
-**Betimsel bulgulara göre öneri.**
-- **Uç değişim çatalı ekle:** kalın kuyruklu hata ya da en büyük standartlaştırılmış değişimli ülke–yıllar dahil / hariç. Değişimler kalın kuyruklu ve uç değerler beş ülkede toplanıyor (`D7`).
-- **Küçük N çatalı önemli:** N < 30 olan hücreler *E. faecium* gruplarında %20–25, *Acinetobacter*'de %17, *S. pneumoniae*'da %14–15 (`Y2a`). "İki yılda da N ≥ 30" düzeyi bu grupların önemli bir kısmını düşürür.
-- **Kompozisyon çatalındaki olay listesine İsveç 2009'u ekle:** toplam N 29.191'den 8'e düşüyor (`Y5b`). Fransa 2023, Yunanistan 2019 ve Birleşik Krallık 2016 zaten listede.
-- **Yanıt ölçeği çatalı önemli:** R = 0 ağırlıklı göstergelerde logit düzeyi ile z² farklı sonuç verebilir (Karar 5).
+Önerilen çatallar (A):
 
-Önerilen çatallar:
+| Hipotez | Çatal 1 | Çatal 2 | Çatal 3 | Çatal 4 |
+|---|---|---|---|---|
+| Bozulma | Test başlangıcı: 2017 / 2019 / 2020–2021 hariç | Küçük N: yok / N ≥ 20 / iki yılda da N ≥ 30 | Kompozisyon: yok / log N / olaylı ülke–yıllar dışarıda | **Uç değişim:** kalın kuyruklu hata / uç ülke–yıllar hariç |
+| H1 | Yöntem: kademeli farkların farkı / karma model etkileşimi / makalenin ayrı parametreleri | Yanıt: z² / logit düzey | Kompozisyon (aynı 3 düzey) | Test başlangıcı (aynı 3 düzey) |
+| H2 | COVID göstergesi: Eurostat aşırı ölüm / ECDC yoğun bakım | COVID dönemi: 2020–2021 / 2020–2022 | Kompozisyon (aynı 3 düzey) | Yanıt: z² / logit düzey |
+| H3 | Ayrışma tanımı: eğim farkı / kırılma / ortak hareketten kopma | Küçük N (aynı 3 düzey) | Kompozisyon (aynı 3 düzey) | **Uç değişim** (aynı 2 düzey) |
+| GLASS tekrarı | İlaç → grup eşleme: temsilci ilaç / en dirençli ilaç | — | — | — |
 
-| Hipotez | Çatallar ve düzeyleri |
-|---|---|
-| Bozulma | Test başlangıcı (2017 / 2019 / 2020–2021 hariç) · küçük N eşiği (yok, model ağırlıklandırır / N ≥ 20 / iki yılda da N ≥ 30) · kompozisyon kontrolü (yok / log N / olaylı ülke–yıllar dışarıda) · uç değişim (kalın kuyruklu hata / uç ülke–yıllar hariç) |
-| H1 | H1 yöntemi (kademeli farkların farkı / karma model etkileşimi / makalenin ayrı parametreleri) · yanıt ölçeği (z² / logit düzey) · kompozisyon kontrolü · test başlangıcı |
-| H2 | COVID göstergesi (Eurostat aşırı ölüm / ECDC yoğun bakım) · COVID dönemi (2020–2021 / 2020–2022) · kompozisyon kontrolü · yanıt ölçeği |
-| H3 | Ayrışma tanımı (eğim farkı / kırılma / ortak hareketten kopma) · küçük N eşiği · kompozisyon kontrolü · uç değişim |
-| GLASS tekrarı (H2, H3) | İlaç → grup eşleme kuralı (temsilci ilaç / en dirençli ilaç) |
+Bayesçi ve karma modelin karşılaştırması çatal değil, ayrı duyarlılık analizidir (rehber kuralı). Bu belgenin ilk sürümündeki "model ailesi" çatalı bu yüzden çıkarıldı.
 
-Bayesçi ve karma modelin karşılaştırması çatal değil, ayrı duyarlılık analizidir.
+**Önerim: A.**
 
-| Seçenek | Not |
-|---|---|
-| **A. Yukarıdaki çatallar; olay listesine İsveç 2009 eklenir** | Önerim (rehber + betimsel) |
-| B. Rehberin listesi, betimsel eklemeler olmadan | — |
-| C. Değiştirmek istediğin çatallar | Formda yaz |
+**Dayanak.**
+- N < 30 olan hücreler: *E. faecium* gruplarında %20–25, *Acinetobacter*'de %17, *S. pneumoniae*'da %14–15 (`Y2a`). Küçük N çatalı bu gruplarda sonucu etkileyebilir.
+- İsveç 2009 (`Y5b`). En büyük 50 değişimin dağılımı (`D7`).
 
 ---
 
@@ -333,13 +326,15 @@ Seçilen yolların R paketleri henüz kurulu değil (glmmTMB, fixest, did, clubS
 
 ## 11. Karar formu
 
-| # | Karar | Rehberin önerisi | Betimsel bulgulara göre öneri | Önerim | Senin kararın |
-|---|---|---|---|---|---|
-| 1 | Ana paket | Paket 1 (karma) | Paket 1 + kalın kuyruklu geçici hata + grup başına varyans | A | |
-| 2 | Tamamlayıcı aileler | Permütasyon; çok değişkenli ikincil | Aynı (permütasyon gerekli; çok değişkenlide eksik hücre sorunu) | A | |
-| 3 | Eğitim başlangıcı | 2005; 2015–2016 iç dilim | Aynı + iç dilimde olaylı ülke–yıllar dahil/hariç | A | |
-| 4 | *Acinetobacter* | Her yerde kalır | Temel model ve H2'de kalır; bozulma ve H3 birincilinden çıkar | A (betimsel) | |
-| 5 | R = 0 ağırlıklı dört gösterge | Her yerde kalır | Binom tabanlıda kalır; logit düzeyli farkların farkı birincilinden çıkar | A (betimsel) | |
-| 6 | Çoklu evren çatalları | Rehberin aday listesi, hipotez başına 3–4 | + uç değişim çatalı; olay listesine İsveç 2009 | A | |
+Her satırda bir harfi işaretlemen (ya da "öneri" yazman) yeterli. Seçeneklerin anlamı ve sonuçları Bölüm 8'de.
+
+| # | Karar | A | B | C | Önerim | Seçimin |
+|---|---|---|---|---|---|---|
+| 1 | Ana paket | Bayesçi temel model (Paket 1) | Karma model (Paket 2) | Makale modeli (Paket 3) | **A** | [ ] A  [ ] B  [ ] C |
+| 2 | Tamamlayıcı aileler | Permütasyon + çok değişkenli | Yalnız permütasyon | Hiçbiri | **A** | [ ] A  [ ] B  [ ] C |
+| 3 | Eğitim dönemi | 2005; iç dilim; olaylı dahil/hariç | 2005; iç dilim | 2000 | **A** | [ ] A  [ ] B  [ ] C |
+| 4 | *Acinetobacter* | Bozulma ve H3 birincilinde yok | Her yerde | Dışarıda | **A** | [ ] A  [ ] B  [ ] C |
+| 5 | R = 0 ağırlıklı 4 gösterge | Logit farkların farkı birincilinde yok | Her yerde | Dışarıda | **A** | [ ] A  [ ] B  [ ] C |
+| 6 | Çoklu evren çatalları | Rehber + uç değişim + İsveç 2009 | Yalnız rehber | Kendi listen | **A** | [ ] A  [ ] B  [ ] C |
 
 Kararların sonra kurgu belgesinin 6., 7. ve 11. bölümlerine işlenir; ardından 6. adıma (ön kayıt ve kilit) geçilir.
