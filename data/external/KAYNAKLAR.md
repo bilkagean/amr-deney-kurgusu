@@ -6,7 +6,17 @@ SHA-256 parmak izleri: `SHA256SUMS_external.txt`. Büyük ham dosyalar git dış
 
 | # | Dosya | Kaynak | İndirme tarihi | Boyut (bayt) | Durum |
 |---|---|---|---|---|---|
-| A1–A11 | `eucast/` (11 kırılma noktası tablosu, v5.0–v15.0) | EUCAST Document Archive | — | — | **Bekliyor.** EUCAST sunucusu otomatik indirmeyi engelliyor (403); uygulamanın tarayıcı paneli de indiremiyor. Kullanıcı elle indirecek |
+| A1 | `eucast/v_5.0_Breakpoint_Table_01.xls` | EUCAST Document Archive; kullanıcı tarayıcıyla indirdi. projeye kopyalandı | 2026-12-09 | 1.973.760 | ✓ Boyut sunucunun bildirdiğiyle aynı |
+| A2 | `eucast/v_6.0_Breakpoint_table.xls` | EUCAST Document Archive; kullanıcı tarayıcıyla indirdi. projeye kopyalandı | 2026-12-09 | 2.066.432 | ✓ Boyut sunucunun bildirdiğiyle aynı |
+| A3 | `eucast/v_7.1_Breakpoint_Tables.xls` | EUCAST Document Archive; kullanıcı tarayıcıyla indirdi. projeye kopyalandı | 2026-12-09 | 2.506.752 | ✓ Boyut sunucunun bildirdiğiyle aynı |
+| A4 | `eucast/v_8.1_Breakpoint_Tables.xlsx` | EUCAST Document Archive; kullanıcı tarayıcıyla indirdi. projeye kopyalandı | 2026-12-09 | 2.088.113 | ✓ Boyut sunucunun bildirdiğiyle aynı |
+| A5 | `eucast/v_9.0_Breakpoint_Tables.xlsx` | EUCAST Document Archive; kullanıcı tarayıcıyla indirdi. projeye kopyalandı | 2026-12-09 | 2.775.130 | ✓ Boyut sunucunun bildirdiğiyle aynı |
+| A6 | `eucast/v_10.0_Breakpoint_Tables.xlsx` | EUCAST Document Archive; kullanıcı tarayıcıyla indirdi. projeye kopyalandı | 2026-12-09 | 3.655.584 | ✓ Boyut sunucunun bildirdiğiyle aynı |
+| A7 | `eucast/v_11.0_Breakpoint_Tables.xlsx` | EUCAST Document Archive; kullanıcı tarayıcıyla indirdi. projeye kopyalandı | 2026-12-09 | 4.641.173 | ✓ Boyut sunucunun bildirdiğiyle aynı |
+| A8 | `eucast/v_12.0_Breakpoint_Tables.xlsx` | EUCAST Document Archive; kullanıcı tarayıcıyla indirdi. projeye kopyalandı | 2026-12-09 | 2.488.378 | ✓ Boyut sunucunun bildirdiğiyle aynı |
+| A9 | `eucast/v_13.1_Breakpoint_Tables.xlsx` | EUCAST Document Archive; kullanıcı tarayıcıyla indirdi. projeye kopyalandı | 2026-12-09 | 2.559.213 | ✓ Boyut sunucunun bildirdiğiyle aynı |
+| A10 | `eucast/v_14.0_Breakpoint_Tables.xlsx` | EUCAST Document Archive; kullanıcı tarayıcıyla indirdi. projeye kopyalandı | 2026-12-09 | 2.575.688 | ✓ Boyut sunucunun bildirdiğiyle aynı |
+| A11 | `eucast/v_15.0_Breakpoint_Tables.xlsx` | EUCAST Document Archive; kullanıcı tarayıcıyla indirdi. projeye kopyalandı | 2026-12-09 | 2.598.334 | ✓ Boyut sunucunun bildirdiğiyle aynı |
 | A13 | `ecdc/EARS-Net-reporting-protocol-2020.pdf` | ECDC | 2026-12-09 | 1.327.980 | ✓ |
 | A14 | `ecdc/ears-net-reporting-protocol-2021.pdf` | ECDC | 2026-12-09 | 829.564 | ✓ |
 | B1 | `ecdc/Country_summaries-AER-EARS-Net_2019.pdf` | ECDC (özgün ad: `Country summaries-AER-EARS-Net 202019.pdf`) | 2026-12-09 | 29.817.907 | ✓ |
@@ -26,3 +36,5 @@ Web sayfası olarak okunacaklar (indirme yok): A12 EUCAST "Definition of S, I an
 | `atlas_official_2026-12-01.csv` | 2026-12-01 (dosya adından) |
 | `GLASS_AMR_timeseries_all_2026-12-02.csv` | 2026-12-02 (dosya adından) |
 | `dis-veriler/` (4 dosya) | Bilinmiyor (kullanıcıya soruldu) |
+
+Not (EUCAST): sunucu otomatik indirmeyi engellediği (403) için 11 dosyayı kullanıcı kendi tarayıcısıyla indirdi; `~/Downloads`'tan buraya kopyalandı. Her dosyanın boyutu, sunucunun indirmeden önce bildirdiği boyutla bayt bayt aynı.
