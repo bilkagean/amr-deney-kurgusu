@@ -11,10 +11,12 @@ dir.create(cikti, recursive = TRUE, showWarnings = FALSE)
 
 r   <- function(f) fread(file.path(girdi, f), encoding = "UTF-8")
 sy  <- function(x, d = 0) formatC(x, format = "f", digits = d, big.mark = ".", decimal.mark = ",")
-yaz <- function(df, ad, baslik, etiket, hiza, kucuk = FALSE) {
+yaz <- function(df, ad, baslik, etiket, hiza, kucuk = FALSE, ust = NULL) {
   tx <- kable(df, format = "latex", booktabs = TRUE, align = strsplit(hiza, "")[[1]], escape = FALSE,
               caption = baslik, label = etiket, linesep = "")
   if (kucuk) tx <- sub("\\centering", "\\centering\\footnotesize\\setlength{\\tabcolsep}{4pt}", tx, fixed = TRUE)
+  # İsteğe bağlı üst başlık satırı (ör. sütun gruplarının dönemi)
+  if (!is.null(ust)) tx <- sub("\\toprule", paste0("\\toprule\n", ust), tx, fixed = TRUE)
   # Sayfaya sığmayan geniş tablolar küçültülür (rapordaki \\sigdir komutu; dar tablolar büyütülmez)
   tx <- sub("\\begin{tabular}", "\\sigdir{\\begin{tabular}", tx, fixed = TRUE)
   tx <- sub("\\end{tabular}", "\\end{tabular}}", tx, fixed = TRUE)
@@ -66,13 +68,14 @@ d5b <- r("D5b_asiri_yayilim_seri_dagilimi.csv")
 t6 <- merge(d3[, .(gosterge, seriler_arasi_varyans, seri_ici_varyans_ort, seri_ici_gozlenen_bolu_beklenen)],
             d5[, .(gosterge, degisim, asiri_yayilim_orani, z2_medyan, abs_z_1_96_ustu_oran)], by = "gosterge", all.x = TRUE, sort = FALSE)
 t6 <- merge(t6, d5b[, .(gosterge, seri_medyan = medyan)], by = "gosterge", all.x = TRUE, sort = FALSE)
-t6 <- t6[, .(`Gösterge` = it(gosterge), `Arası var.$^{1}$` = sy(seriler_arasi_varyans, 2), `İçi var.$^{1}$` = sy(seri_ici_varyans_ort, 2),
-             `İçi / binom$^{1,*}$` = sy(seri_ici_gozlenen_bolu_beklenen, 1), `Değişim$^{2}$` = degisim,
-             `Ort. $z^2$$^{2}$` = sy(asiri_yayilim_orani, 1), `Medyan $z^2$$^{2}$` = sy(z2_medyan, 2),
-             `Ort./medyan$^{2}$` = sy(asiri_yayilim_orani / z2_medyan, 1),
-             `$|z|>1{,}96$$^{2}$` = sy(abs_z_1_96_ustu_oran, 2),
-             `Seri $z^2$ medyanı$^{2}$` = fifelse(is.na(seri_medyan), "--", sy(seri_medyan, 1)))]
-yaz(t6, "t6_varyans", "Seri içi ve seriler arası varyans (logit; 2000--2016) ve yıllar arası değişimin aşırı yayılım ölçüleri (2005--2016): keşif grubu", "varyans", "lrrrrrrrrr", TRUE)
+t6 <- t6[, .(`Gösterge` = it(gosterge), `Arası var.` = sy(seriler_arasi_varyans, 2), `İçi var.` = sy(seri_ici_varyans_ort, 2),
+             `İçi / binom*` = sy(seri_ici_gozlenen_bolu_beklenen, 1), `Değişim` = degisim,
+             `Ort. $z^2$` = sy(asiri_yayilim_orani, 1), `Medyan $z^2$` = sy(z2_medyan, 2),
+             `Ort./medyan` = sy(asiri_yayilim_orani / z2_medyan, 1),
+             `$|z|>1{,}96$` = sy(abs_z_1_96_ustu_oran, 2),
+             `Seri $z^2$ medyanı` = fifelse(is.na(seri_medyan), "--", sy(seri_medyan, 1)))]
+yaz(t6, "t6_varyans", "Seri içi ve seriler arası varyans (logit; 2000--2016) ve yıllar arası değişimin aşırı yayılım ölçüleri (2005--2016): keşif grubu", "varyans", "lrrrrrrrrr", TRUE,
+    ust = " & \\multicolumn{3}{c}{\\textbf{2000--2016}: seriler (logit)} & \\multicolumn{6}{c}{\\textbf{2005--2016}: ardışık yıl değişimleri (bütün hücreler)}\\\\\n\\cmidrule(lr){2-4}\\cmidrule(lr){5-10}")
 
 # T6b · N ≥ 30 alt sınırıyla aşırı yayılım ve toplamsal ölçüler (keşif)
 n30 <- r("D5a_N30_asiri_yayilim_gosterge.csv")[donem == "2005–2016"]
@@ -81,11 +84,11 @@ t6b <- merge(n30[, .(gosterge, degisim, asiri_yayilim_orani, z2_medyan, ort_bolu
              d3[, .(gosterge, fazla_med = seri_ici_fazla_varyans_medyan)], by = "gosterge", sort = FALSE)
 t6b <- merge(t6b, d5d[, .(gosterge, fazla_degisim = fazla_varyans)], by = "gosterge", sort = FALSE)
 t6b <- t6b[order(match(gosterge, d3$gosterge))]
-t6b <- t6b[, .(`Gösterge` = it(gosterge), `Değişim$^{2}$` = degisim, `Ort. $z^2$$^{2}$` = sy(asiri_yayilim_orani, 1),
-               `Medyan $z^2$$^{2}$` = sy(z2_medyan, 2), `Ort./medyan$^{2}$` = sy(ort_bolu_medyan, 1),
-               `$|z|>1{,}96$$^{2}$` = sy(abs_z_1_96_ustu_oran, 2),
-               `Seri içi fazla var.$^{1}$` = sy(fazla_med, 2), `Yıllık değişim fazla var.$^{2}$` = sy(fazla_degisim, 2))]
-yaz(t6b, "t6b_N30", "Aşırı yayılım ölçüleri ``iki yılda da N $\\geq$ 30'' alt sınırıyla ve gruplar arasında karşılaştırılabilir toplamsal ölçüler: keşif grubu", "N30", "lrrrrrrr", TRUE)
+t6b <- t6b[, .(`Gösterge` = it(gosterge), `Seri içi fazla var.` = sy(fazla_med, 2), `Değişim` = degisim, `Ort. $z^2$` = sy(asiri_yayilim_orani, 1),
+               `Medyan $z^2$` = sy(z2_medyan, 2), `Ort./medyan` = sy(ort_bolu_medyan, 1),
+               `$|z|>1{,}96$` = sy(abs_z_1_96_ustu_oran, 2), `Yıllık değişim fazla var.` = sy(fazla_degisim, 2))]
+yaz(t6b, "t6b_N30", "Aşırı yayılım ölçüleri ``iki yılda da N $\\geq$ 30'' alt sınırıyla ve gruplar arasında karşılaştırılabilir toplamsal ölçüler: keşif grubu", "N30", "lrrrrrrr", TRUE,
+    ust = " & \\multicolumn{1}{c}{\\textbf{2000--2016}} & \\multicolumn{6}{c}{\\textbf{2005--2016}: ardışık yıl değişimleri, iki yılda da N $\\geq$ 30}\\\\\n\\cmidrule(lr){2-2}\\cmidrule(lr){3-8}")
 
 # T7 · En büyük standartlaştırılmış yıllar arası değişimler (keşif, 2000--2016)
 t7 <- r("D7_en_buyuk_standart_degisimler.csv")[1:15, .(`Ülke` = iso3, `Gösterge` = it(gosterge), `Yıllar` = paste0(yil0, "--", yil),
