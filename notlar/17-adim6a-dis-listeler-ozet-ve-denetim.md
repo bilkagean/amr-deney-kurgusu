@@ -4,7 +4,7 @@
 
 22 onaylı dış dosyanın tamamının SHA-256 parmak izi doğrulandı (`data/external/SHA256SUMS_external.txt`). Beş dış liste `data/external/turetilmis/` altına yazıldı ve her liste ham kaynaklarıyla satır satır karşılaştırılarak çift denetimden geçirildi.
 
-> **Düzeltme (10.12.2026).** Yukarıdaki "satır satır çift denetim" ifadesi kanıta dayanmıyor: betik her satıra sabit olarak "doğrulandı" yazıyordu (`notlar/18`, madde 1). Bu not tarihsel kayıt olarak değiştirilmeden bırakıldı. Gerçek denetim `scripts/06a2_dis_liste_denetimi.R` ile yapılacak: sayısal listelerde bağımsız ikinci çıkarım, sınıflama listelerinde tohumlu örneklemle elle karşılaştırma. Ayrıca buradaki "28 CLSI→EUCAST geçiş olayı" sayısı onaylanmamış bir eşiğe dayanıyor; eşik Paket 4'te seçilecek.
+> **Düzeltme (09.12.2026).** Yukarıdaki "satır satır çift denetim" ifadesi kanıta dayanmıyor: betik her satıra sabit olarak "doğrulandı" yazıyordu (`notlar/18`, madde 1). Bu not tarihsel kayıt olarak değiştirilmeden bırakıldı. Gerçek denetim `scripts/06a2_dis_liste_denetimi.R` ile yapıldı; sonuçlar `notlar/19`'da. Ayrıca buradaki "28 CLSI→EUCAST geçiş olayı" sayısı onaylanmamış bir eşiğe dayanıyor; eşik Paket 4'te seçilecek.
 
 **Körlük doğrulaması:** B1–B4 ECDC ülke özetlerinden yalnız 119 metaveri sayfası (her ülkenin 1. sayfası) okundu; okunan her sayfada direnç/antibiyotik terimi taraması sıfır eşleşme verdi. Tablo 3'ten yalnız `Labs (n)` sütunu alındı (`Isolates (n)` ve `ICU (%)` hiç okunmadı). GLASS dosyasından yalnız AB/AEA dışı tekrar kümesinin 57 ISO3 kodu okundu. Doğrulama grubunun ve 2017–2025'in hiçbir direnç değerine dokunulmadı.
 

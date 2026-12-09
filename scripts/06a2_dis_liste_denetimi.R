@@ -1,5 +1,5 @@
 # 06a2_dis_liste_denetimi.R
-# 6. adım, 6a denetimi (notlar/18 madde 1 üzerine; kullanıcı onayıyla, 10.12.2026).
+# 6. adım, 6a denetimi (notlar/18 madde 1 üzerine; kullanıcı onayıyla, 09.12.2026).
 #
 # scripts/06a_dis_listeler.R'nin çıkardığı beş dış listeyi iki yolla denetler:
 #   1. BAĞIMSIZ İKİNCİ ÇIKARIM (sayısal listeler). Aynı kaynak dosyalar, 06a'nın hiçbir fonksiyonu
@@ -104,10 +104,14 @@ deger_mi <- function(t) grepl("^([0-9][0-9.,]*[*a-d]?|Unknown\\*?|ND|NA|High|Med
 dipnot_harfi <- function(t) grepl("^[a-d*]$", t)
 
 # Değer bölgesindeki sözcükleri en yakın yıl sütununa ata (en çok `tol` karakter uzaklık)
+# Düzeltme (ilk çalıştırma sonrası): satır düzeninde bitişik sütunlar kayabiliyor (ör. "Medium Medium").
+# Değer bölgesinde tam yıl sayısı kadar sözcük varsa sırayla atanır; yoksa en yakın yıl sütununa.
 yillara_ata <- function(satir, merkez, x0, tol = 9) {
+  satir <- gsub("(Low|Medium|High)\\s*[-–]\\s*(Low|Medium|High)", "\\1-\\2", satir)
   w <- sozcukler(satir)[bas >= x0 & !dipnot_harfi(t)]
   out <- rep(NA_character_, length(merkez))
   if (nrow(w) == 0L) return(out)
+  if (nrow(w) == length(merkez)) return(w$t)
   w[, mk := (bas + son) / 2]
   for (i in seq_len(nrow(w))) {
     d <- abs(merkez - w$mk[i]); k <- which.min(d)
@@ -133,6 +137,7 @@ std2 <- function(x, tip) {
 yil_basligi <- function(lay, bas, bit, yillar) {
   for (i in seq(bas, bit)) {
     w <- sozcukler(lay[i])
+    w[, t := sub("[a-d*]+$", "", t)]   # dipnotlu yıl başlığı (ör. B2 Lüksemburg "2020c")
     if (all(as.character(yillar) %in% w$t)) {
       w <- w[t %in% as.character(yillar)][!duplicated(t)]
       w <- w[match(as.character(yillar), t)]
@@ -168,7 +173,10 @@ for (r in rap2) {
   for (p in r$sayfalar) {
     lay <- system2(pdf_bin, c("-layout", "-f", p, "-l", p, shQuote(yol), "-"), stdout = TRUE)
     lay <- gsub("\f", "", lay, fixed = TRUE)
-    if (any(grepl(yasak2, lay, perl = TRUE))) stop("KÖRLÜK KORUMASI: ", r$dosya, " s.", p, " yasak terim içeriyor.")
+    # Tek muafiyet: Polonya sayfasındaki kurum adı (B1 s.45, satır 4, kurumlar bölümü; Tablo 1'in üstünde).
+    # İlk çalıştırmada koruma bu adda durdu; yalnız bu tam ifade çıkarılır, başka her eşleşmede betik yine durur.
+    lay_k <- gsub("National Reference Centre for Susceptibility Testing", "", lay, fixed = TRUE)
+    if (any(grepl(yasak2, lay_k, perl = TRUE))) stop("KÖRLÜK KORUMASI: ", r$dosya, " s.", p, " yasak terim içeriyor.")
     sayfa_sayac2 <- sayfa_sayac2 + 1L
     ilk <- trimws(lay[nzchar(trimws(lay))][1L])
     ad  <- names(ulke2)[tolower(names(ulke2)) == tolower(ilk)]
@@ -192,7 +200,7 @@ for (r in rap2) {
         if (grepl("^Estimated national population coverage", etiket)) { aktif <- "nufus_kapsami_yuzde"; tip <- "sayi"
         } else if (grepl("^Geographical representativeness", etiket)) { aktif <- "temsiliyet_cografi"; tip <- "temsiliyet"
         } else if (grepl("^Hospital representativeness", etiket)) { aktif <- "temsiliyet_hastane"; tip <- "temsiliyet"
-        } else if (grepl("^(Patient and isolate|Isolate) representativeness", etiket, ignore.case = TRUE)) { aktif <- "temsiliyet_izolat"; tip <- "temsiliyet"
+        } else if (grepl("^(Patient and )?isolate (sample )?representativeness", etiket, ignore.case = TRUE)) { aktif <- "temsiliyet_izolat"; tip <- "temsiliyet"
         } else if (grepl("^Blood culture", etiket)) { aktif <- "kan_kulturu_1000_hasta_gunu"; tip <- "sayi"
         } else if (grepl("^Laboratories collecting", etiket) && !is.na(aktif)) {
           ag <- if (grepl("pneumoniae", etiket)) "s_pneumoniae" else "diger_turler"
@@ -212,7 +220,7 @@ for (r in rap2) {
     if (!is.null(h2)) {
       for (dg in c("eucast_yuzde", "eqa_yuzde")) {
         re <- if (dg == "eucast_yuzde") "using EUCAST" else "participating in"
-        L <- grep(re, substr(lay[seq(h2$satir + 1L, t3 - 1L)], 1L, h2$x0 - 1L))[1L]
+        L <- grep(re, lay[seq(h2$satir + 1L, t3 - 1L)])[1L]   # tam satırda ara (etiket değer sınırını aşabilir)
         if (is.na(L)) next
         L <- h2$satir + L
         for (j in L:min(L + 2L, t3 - 1L)) {
@@ -231,8 +239,13 @@ for (r in rap2) {
     }
     if (is.na(hl)) { okunamayan_sayfalar <- c(okunamayan_sayfalar, paste(r$kod, p, "T3")); next }
     lb <- as.integer(gregexpr("Lab[s.]", lay[hl])[[1L]])[1:5]
-    lab_merkez <- lb + 1.5
     x0_3 <- lb[1L] - 3L
+    # Düzeltme (ilk çalıştırma sonrası): Lab değerleri başlığa göre kayabiliyor (ör. B4 2023).
+    # Yıl başlık satırından yıl blokları kurulur (sınırlar komşu yıl merkezlerinin ortası);
+    # her bloktaki en soldaki sözcük o yılın Lab değeridir (sütun sırası: Lab, izolat, yoğun bakım).
+    hy <- yil_basligi(lay, t3 + 1L, hl, r$yillar)
+    if (is.null(hy)) { okunamayan_sayfalar <- c(okunamayan_sayfalar, paste(r$kod, p, "T3 yıl")); next }
+    sinir <- c(x0_3, (head(hy$merkez, -1L) + tail(hy$merkez, -1L)) / 2, Inf)
     i <- hl + 1L
     while (i <= length(lay)) {
       # Etiket: satır başındaki ilk metin parçası (iki ya da daha çok boşluğa kadar); tür adları sütun sınırını aşabilir
@@ -242,11 +255,15 @@ for (r in rap2) {
       if (length(hangi) == 1L) {
         satir_v <- lay[i]
         w <- sozcukler(satir_v)[bas >= x0_3]
-        if (nrow(w) == 0L && i < length(lay)) satir_v <- lay[i + 1L]   # sarılmış etiket (ör. "Acinetobacter / spp.")
+        # Sarılmış etiket (ör. "Acinetobacter / spp."): değerler alt satırda ve alt satırın etiketi boşsa.
+        # Düzeltme: ilk sürüm etiketi dolu alt satırı da alıyordu (Yunanistan 2015 S. pneumoniae boş satırına
+        # E. faecalis değerini yazdı).
+        if (nrow(w) == 0L && i < length(lay) && !nzchar(trimws(substr(lay[i + 1L], 1L, x0_3 - 1L)))) satir_v <- lay[i + 1L]
         w <- sozcukler(satir_v)[bas >= x0_3 & !dipnot_harfi(t)]
         w[, mk := (bas + son) / 2]
-        labv <- vapply(lab_merkez, function(m) {
-          d <- abs(w$mk - m); if (length(d) == 0L || min(d) > 3) NA_character_ else w$t[which.min(d)]
+        labv <- vapply(1:5, function(k) {
+          b <- w[mk >= sinir[k] & mk < sinir[k + 1L]][order(bas)]
+          if (nrow(b) == 0L) NA_character_ else b$t[1L]
         }, character(1L))
         ekle2(r$kod, r$onc, iso, r$yillar, "genel", paste0("lab_sayisi_", hangi), labv, "sayi", p)
         rm(w, satir_v)   # Lab dışı sütunlar hiçbir değişkene atanmaz
@@ -349,9 +366,55 @@ fwrite(kars_D, file.path(turet, "90d_denetim_dso_iki_yol.csv"))
 # ==================================================================================================
 l1y <- oku("01_standart_etkilenen_gruplar_yillik.csv")
 esl <- oku("01a_atlas_grup_ilac_esleme.csv")
-syl <- oku("01c_eucast_sayisal_kirilma_noktalari.csv")
-syl[, imza := paste(mic_S_temiz, mic_R_temiz, sep = "/")]
-imza_yil <- syl[, .(imza = paste(sort(unique(imza)), collapse = " | ")), by = .(eucast_aile, ilac_kodu, yil = as.integer(yil))]
+# Düzeltme (ilk çalıştırma sonrası): çapraz denetim artık 06a'nın 01c tablosunu kullanmaz (01c'de dipnot
+# yapışık ilaç adları yüzünden eksik yıllar bulundu). EUCAST organizma sekmeleri burada ayrıca okunur.
+eu_dosya <- c("v_5.0_Breakpoint_Table_01.xls", "v_6.0_Breakpoint_table.xls", "v_7.1_Breakpoint_Tables.xls",
+              "v_8.1_Breakpoint_Tables.xlsx", "v_9.0_Breakpoint_Tables.xlsx", "v_10.0_Breakpoint_Tables.xlsx",
+              "v_11.0_Breakpoint_Tables.xlsx", "v_12.0_Breakpoint_Tables.xlsx", "v_13.1_Breakpoint_Tables.xlsx",
+              "v_14.0_Breakpoint_Tables.xlsx", "v_15.0_Breakpoint_Tables.xlsx")
+sekme_bas <- c(Enterobacterales = "enterobac", Pseudomonas = "pseud", Acinetobacter = "acinet",
+               Staphylococcus = "staph", Enterococcus = "enteroc", S.pneumoniae = "pneumo")
+ilac_ad <- c(AMP = "ampicillin", AMX = "amoxicillin", CIP = "ciprofloxacin", LVX = "levofloxacin", OFX = "ofloxacin",
+             CTX = "cefotaxime", CRO = "ceftriaxone", CAZ = "ceftazidime", GEN = "gentamicin", GEH = "gentamicin",
+             TOB = "tobramycin", NET = "netilmicin", IPM = "imipenem", MEM = "meropenem", TZP = "piperacillin-tazobactam",
+             FOX = "cefoxitin", OXA = "oxacillin", PEN = "benzylpenicillin", ERY = "erythromycin",
+             CLR = "clarithromycin", AZM = "azithromycin", VAN = "vancomycin")
+gecerli2 <- c("0.001", "0.002", "0.004", "0.008", "0.016", "0.03", "0.06", "0.125", "0.25", "0.5",
+              "1", "2", "4", "8", "16", "32", "64", "128", "256", "512")
+mic_temiz2 <- function(x) {          # dipnot rakamı yapışık değer (ör. "162" -> "16"): en uzun geçerli önek
+  x <- gsub("[()]", "", trimws(as.character(x)))
+  if (is.na(x) || !nzchar(x)) return(NA_character_)
+  if (!grepl("^[0-9.]+", x)) return(sub("[0-9,]+$", "", x))
+  on <- gecerli2[startsWith(x, gecerli2)]
+  if (length(on) == 0L) return(paste0("?", x))
+  on[which.max(nchar(on))]
+}
+kayit_e <- list()
+for (fi in seq_along(eu_dosya)) {
+  yol <- file.path(dis, "eucast", eu_dosya[fi]); shs <- excel_sheets(yol)
+  for (aile in names(sekme_bas)) {
+    sh <- shs[startsWith(tolower(shs), sekme_bas[[aile]]) | grepl(sekme_bas[[aile]], tolower(shs), fixed = TRUE)][1L]
+    d <- suppressMessages(read_excel(yol, sheet = sh, col_names = FALSE, col_types = "text"))
+    bas <- NA_integer_
+    for (r in seq_len(min(25L, nrow(d)))) if (any(gsub("\\s", "", unlist(d[r, ])) %in% "S≤")) { bas <- r; break }
+    if (is.na(bas)) stop("EUCAST başlığı yok: ", eu_dosya[fi], " / ", sh)
+    hucre <- gsub("\\s", "", unlist(d[bas, ]))
+    cs <- which(hucre == "S≤")[1L]; cr <- which(hucre == "R>")[1L]
+    et <- tolower(gsub("[\r\n]+", " ", d[[1L]]))
+    for (kod in names(ilac_ad)) {
+      ad <- ilac_ad[[kod]]
+      sat <- which(startsWith(et, ad) & !grepl("^[-/]", substring(et, nchar(ad) + 1L)))
+      sat <- sat[sat > bas]
+      for (r in sat) kayit_e[[length(kayit_e) + 1L]] <- data.table(
+        eucast_aile = aile, ilac_kodu = kod, yil = 2014L + fi, etiket = et[r],
+        S = mic_temiz2(d[[cs]][r]), R = mic_temiz2(d[[cr]][r]), sekme = sh, satir = r)
+    }
+  }
+}
+syl <- rbindlist(kayit_e)
+fwrite(syl, file.path(turet, "90e_denetim_eucast_sayisal_ikinci_okuma.csv"))
+syl[, imza := paste(S, R, sep = "/")]
+imza_yil <- syl[, .(imza = paste(sort(unique(imza)), collapse = " | ")), by = .(eucast_aile, ilac_kodu, yil)]
 setorder(imza_yil, eucast_aile, ilac_kodu, yil)
 imza_yil[, sayisal_degisti := yil > 2015L & imza != shift(imza), by = .(eucast_aile, ilac_kodu)]
 capraz <- l1y[, .(patojen, grup, yil = as.integer(yil), eucast_aile, mic1 = mic_degisikligi == "TRUE", sinif_L1A)]

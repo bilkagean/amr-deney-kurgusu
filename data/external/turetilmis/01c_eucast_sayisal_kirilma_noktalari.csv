@@ -4,6 +4,7 @@ yil,surum,eucast_aile,ilac_kodu,satir_etiketi,mic_S_ham,mic_R_ham,mic_S_temiz,mi
 2015,v5.0,Enterobacterales,NET,Netilmicin,2,4,2,4,15,12,eucast/v_5.0_Breakpoint_Table_01.xls,Enterobacteriaceae,79
 2015,v5.0,Enterobacterales,AMX,Amoxicillin,81,8,8,8,NoteC,NoteC,eucast/v_5.0_Breakpoint_Table_01.xls,Enterobacteriaceae,10
 2015,v5.0,Enterobacterales,AMP,Ampicillin,81,8,8,8,"14A,B",14B,eucast/v_5.0_Breakpoint_Table_01.xls,Enterobacteriaceae,8
+2015,v5.0,Enterobacterales,IPM,Imipenem2,2,8,2,8,22,16,eucast/v_5.0_Breakpoint_Table_01.xls,Enterobacteriaceae,53
 2015,v5.0,Enterobacterales,MEM,Meropenem,2,8,2,8,22,16,eucast/v_5.0_Breakpoint_Table_01.xls,Enterobacteriaceae,54
 2015,v5.0,Enterobacterales,CIP,Ciprofloxacin,0.5,1,0.5,1,22,19,eucast/v_5.0_Breakpoint_Table_01.xls,Enterobacteriaceae,64
 2015,v5.0,Enterobacterales,CIP,"Ciprofloxacin, Salmonella spp.1",0.06,0.06,0.06,0.06,NoteA,NoteA,eucast/v_5.0_Breakpoint_Table_01.xls,Enterobacteriaceae,65
@@ -20,6 +21,7 @@ yil,surum,eucast_aile,ilac_kodu,satir_etiketi,mic_S_ham,mic_R_ham,mic_S_temiz,mi
 2015,v5.0,Pseudomonas,CAZ,Ceftazidime,81,8,8,8,16,16,eucast/v_5.0_Breakpoint_Table_01.xls,Pseud,39
 2015,v5.0,Pseudomonas,CIP,Ciprofloxacin,0.5,1,0.5,1,25,22,eucast/v_5.0_Breakpoint_Table_01.xls,Pseud,62
 2015,v5.0,Pseudomonas,LVX,Levofloxacin,1,2,1,2,20,17,eucast/v_5.0_Breakpoint_Table_01.xls,Pseud,63
+2015,v5.0,Pseudomonas,TZP,Piperacillin-tazobactam1,162,162,16,16,18,18,eucast/v_5.0_Breakpoint_Table_01.xls,Pseud,13
 2015,v5.0,Acinetobacter,GEN,Gentamicin,4,4,4,4,17,17,eucast/v_5.0_Breakpoint_Table_01.xls,Acinetob,73
 2015,v5.0,Acinetobacter,TOB,Tobramycin,4,4,4,4,17,17,eucast/v_5.0_Breakpoint_Table_01.xls,Acinetob,75
 2015,v5.0,Acinetobacter,NET,Netilmicin,4,4,4,4,16,16,eucast/v_5.0_Breakpoint_Table_01.xls,Acinetob,74
@@ -30,12 +32,16 @@ yil,surum,eucast_aile,ilac_kodu,satir_etiketi,mic_S_ham,mic_R_ham,mic_S_temiz,mi
 2015,v5.0,Staphylococcus,FOX,"Cefoxitin (screen), S. aureus, S. lugdunensis and  S. saprophyticus",Note3,Note3,Note3,Note3,22A,22A,eucast/v_5.0_Breakpoint_Table_01.xls,Staphs,38
 2015,v5.0,Staphylococcus,FOX,"Cefoxitin (screen), Coagulase-negative staphylococci other than S. lugdunensis and S. saprophyticus",Note4,Note4,Note4,Note4,25A,25A,eucast/v_5.0_Breakpoint_Table_01.xls,Staphs,39
 2015,v5.0,Staphylococcus,FOX,"Cefoxitin (screen), S. pseudintermedius",Note4,Note4,Note4,Note4,35A,35A,eucast/v_5.0_Breakpoint_Table_01.xls,Staphs,40
+2015,v5.0,Staphylococcus,OXA,Oxacillin2,"Note1,2","Note1,2","Note1,2","Note1,2",NoteA,NoteA,eucast/v_5.0_Breakpoint_Table_01.xls,Staphs,21
+2015,v5.0,Enterococcus,AMX,Amoxicillin2,4,8,4,8,NoteA,NoteA,eucast/v_5.0_Breakpoint_Table_01.xls,Enterococcus,10
 2015,v5.0,Enterococcus,AMP,Ampicillin,4,8,4,8,10,8,eucast/v_5.0_Breakpoint_Table_01.xls,Enterococcus,8
 2015,v5.0,Enterococcus,GEH,Gentamicin  (test for high-level aminoglycoside resistance),Note2,Note2,Note2,Note2,NoteA,NoteA,eucast/v_5.0_Breakpoint_Table_01.xls,Enterococcus,73
 2015,v5.0,Enterococcus,VAN,Vancomycin,4,4,4,4,12A,12A,eucast/v_5.0_Breakpoint_Table_01.xls,Enterococcus,83
 2015,v5.0,S.pneumoniae,ERY,Erythromycin,0.251,0.51,0.25,0.5,22A,19A,eucast/v_5.0_Breakpoint_Table_01.xls,Pneumo,91
 2015,v5.0,S.pneumoniae,CLR,Clarithromycin,0.251,0.51,0.25,0.5,NoteA,NoteA,eucast/v_5.0_Breakpoint_Table_01.xls,Pneumo,90
 2015,v5.0,S.pneumoniae,AZM,Azithromycin,0.251,0.51,0.25,0.5,NoteA,NoteA,eucast/v_5.0_Breakpoint_Table_01.xls,Pneumo,89
+2015,v5.0,S.pneumoniae,PEN,Penicillins1,MIC breakpoint (mg/L),,MIC breakpoint (mg/L),,"Zone diameter breakpoint
+(mm)",,eucast/v_5.0_Breakpoint_Table_01.xls,Pneumo,5
 2015,v5.0,S.pneumoniae,PEN,Benzylpenicillin (infections other than meningitis),"0.061,2","21,2",0.06,2,NoteA,NoteA,eucast/v_5.0_Breakpoint_Table_01.xls,Pneumo,7
 2015,v5.0,S.pneumoniae,PEN,Benzylpenicillin (meningitis),0.061,0.061,0.06,0.06,NoteA,NoteA,eucast/v_5.0_Breakpoint_Table_01.xls,Pneumo,8
 2015,v5.0,S.pneumoniae,OXA,Oxacillin (screen),NA,NA,NA,NA,20C,NoteC,eucast/v_5.0_Breakpoint_Table_01.xls,Pneumo,20
@@ -44,6 +50,7 @@ yil,surum,eucast_aile,ilac_kodu,satir_etiketi,mic_S_ham,mic_R_ham,mic_S_temiz,mi
 2016,v6.0,Enterobacterales,NET,Netilmicin,2,4,2,4,15,12,eucast/v_6.0_Breakpoint_table.xls,Enterobacteriaceae,80
 2016,v6.0,Enterobacterales,AMX,Amoxicillin,81,8,8,8,NoteC,NoteC,eucast/v_6.0_Breakpoint_table.xls,Enterobacteriaceae,10
 2016,v6.0,Enterobacterales,AMP,Ampicillin,81,8,8,8,"14A,B",14B,eucast/v_6.0_Breakpoint_table.xls,Enterobacteriaceae,8
+2016,v6.0,Enterobacterales,IPM,Imipenem2,2,8,2,8,22,16,eucast/v_6.0_Breakpoint_table.xls,Enterobacteriaceae,54
 2016,v6.0,Enterobacterales,MEM,Meropenem,2,8,2,8,22,16,eucast/v_6.0_Breakpoint_table.xls,Enterobacteriaceae,55
 2016,v6.0,Enterobacterales,CIP,Ciprofloxacin,0.5,1,0.5,1,22,19,eucast/v_6.0_Breakpoint_table.xls,Enterobacteriaceae,65
 2016,v6.0,Enterobacterales,CIP,"Ciprofloxacin, Salmonella spp.1",0.06,0.06,0.06,0.06,NoteA,NoteA,eucast/v_6.0_Breakpoint_table.xls,Enterobacteriaceae,66
@@ -55,24 +62,32 @@ yil,surum,eucast_aile,ilac_kodu,satir_etiketi,mic_S_ham,mic_R_ham,mic_S_temiz,mi
 2016,v6.0,Pseudomonas,GEN,Gentamicin,4,4,4,4,15,15,eucast/v_6.0_Breakpoint_table.xls,Pseud,74
 2016,v6.0,Pseudomonas,TOB,Tobramycin,4,4,4,4,16,16,eucast/v_6.0_Breakpoint_table.xls,Pseud,76
 2016,v6.0,Pseudomonas,NET,Netilmicin,4,4,4,4,12,12,eucast/v_6.0_Breakpoint_table.xls,Pseud,75
+2016,v6.0,Pseudomonas,IPM,Imipenem2,4,8,4,8,20,17,eucast/v_6.0_Breakpoint_table.xls,Pseud,52
 2016,v6.0,Pseudomonas,MEM,Meropenem,2,8,2,8,24,18,eucast/v_6.0_Breakpoint_table.xls,Pseud,53
+2016,v6.0,Pseudomonas,CAZ,Ceftazidime2,8,8,8,8,17,17,eucast/v_6.0_Breakpoint_table.xls,Pseud,39
 2016,v6.0,Pseudomonas,CIP,Ciprofloxacin,0.5,1,0.5,1,25,22,eucast/v_6.0_Breakpoint_table.xls,Pseud,63
 2016,v6.0,Pseudomonas,LVX,Levofloxacin,1,2,1,2,20,17,eucast/v_6.0_Breakpoint_table.xls,Pseud,64
+2016,v6.0,Pseudomonas,TZP,Piperacillin-tazobactam1,162,162,16,16,18,18,eucast/v_6.0_Breakpoint_table.xls,Pseud,13
 2016,v6.0,Acinetobacter,GEN,Gentamicin,4,4,4,4,17,17,eucast/v_6.0_Breakpoint_table.xls,Acinetob,74
 2016,v6.0,Acinetobacter,TOB,Tobramycin,4,4,4,4,17,17,eucast/v_6.0_Breakpoint_table.xls,Acinetob,76
 2016,v6.0,Acinetobacter,NET,Netilmicin,4,4,4,4,16,16,eucast/v_6.0_Breakpoint_table.xls,Acinetob,75
+2016,v6.0,Acinetobacter,IPM,Imipenem2,2,8,2,8,23,17,eucast/v_6.0_Breakpoint_table.xls,Acinetob,52
 2016,v6.0,Acinetobacter,MEM,Meropenem,2,8,2,8,21,15,eucast/v_6.0_Breakpoint_table.xls,Acinetob,53
 2016,v6.0,Acinetobacter,CIP,Ciprofloxacin,1,1,1,1,21,21,eucast/v_6.0_Breakpoint_table.xls,Acinetob,63
 2016,v6.0,Acinetobacter,LVX,Levofloxacin,1,2,1,2,21,18,eucast/v_6.0_Breakpoint_table.xls,Acinetob,64
 2016,v6.0,Staphylococcus,FOX,"Cefoxitin (screen), S. aureus, S. lugdunensis and  S. saprophyticus",Note3,Note3,Note3,Note3,22A,22A,eucast/v_6.0_Breakpoint_table.xls,Staphs,38
 2016,v6.0,Staphylococcus,FOX,"Cefoxitin (screen), Coagulase-negative staphylococci other than S. lugdunensis and S. saprophyticus",Note4,Note4,Note4,Note4,25A,25A,eucast/v_6.0_Breakpoint_table.xls,Staphs,39
 2016,v6.0,Staphylococcus,FOX,"Cefoxitin (screen), S. pseudintermedius",Note4,Note4,Note4,Note4,35A,35A,eucast/v_6.0_Breakpoint_table.xls,Staphs,40
+2016,v6.0,Staphylococcus,OXA,Oxacillin4,"Note1,4","Note1,4","Note1,4","Note1,4",NoteA,NoteA,eucast/v_6.0_Breakpoint_table.xls,Staphs,21
+2016,v6.0,Enterococcus,AMX,Amoxicillin2,4,8,4,8,NoteA,NoteA,eucast/v_6.0_Breakpoint_table.xls,Enterococcus,10
 2016,v6.0,Enterococcus,AMP,Ampicillin,4,8,4,8,10,8,eucast/v_6.0_Breakpoint_table.xls,Enterococcus,8
 2016,v6.0,Enterococcus,GEH,Gentamicin  (test for high-level aminoglycoside resistance),Note2,Note2,Note2,Note2,NoteA,NoteA,eucast/v_6.0_Breakpoint_table.xls,Enterococcus,74
 2016,v6.0,Enterococcus,VAN,Vancomycin,4,4,4,4,12A,12A,eucast/v_6.0_Breakpoint_table.xls,Enterococcus,86
 2016,v6.0,S.pneumoniae,ERY,Erythromycin,0.251,0.51,0.25,0.5,22A,19A,eucast/v_6.0_Breakpoint_table.xls,Pneumo,94
 2016,v6.0,S.pneumoniae,CLR,Clarithromycin,0.251,0.51,0.25,0.5,NoteA,NoteA,eucast/v_6.0_Breakpoint_table.xls,Pneumo,93
 2016,v6.0,S.pneumoniae,AZM,Azithromycin,0.251,0.51,0.25,0.5,NoteA,NoteA,eucast/v_6.0_Breakpoint_table.xls,Pneumo,92
+2016,v6.0,S.pneumoniae,PEN,Penicillins1,MIC breakpoint (mg/L),,MIC breakpoint (mg/L),,"Zone diameter breakpoint
+(mm)",,eucast/v_6.0_Breakpoint_table.xls,Pneumo,5
 2016,v6.0,S.pneumoniae,PEN,Benzylpenicillin (infections other than meningitis)2,0.061,21,0.06,2,NoteA,NoteA,eucast/v_6.0_Breakpoint_table.xls,Pneumo,7
 2016,v6.0,S.pneumoniae,PEN,Benzylpenicillin (meningitis),0.061,0.061,0.06,0.06,NoteA,NoteA,eucast/v_6.0_Breakpoint_table.xls,Pneumo,8
 2016,v6.0,S.pneumoniae,OXA,Oxacillin (screen),NA,NA,NA,NA,20C,NoteC,eucast/v_6.0_Breakpoint_table.xls,Pneumo,20
@@ -81,6 +96,7 @@ yil,surum,eucast_aile,ilac_kodu,satir_etiketi,mic_S_ham,mic_R_ham,mic_S_temiz,mi
 2017,v7.1,Enterobacterales,NET,Netilmicin,2,4,2,4,15,12,eucast/v_7.1_Breakpoint_Tables.xls,Enterobacteriaceae,81
 2017,v7.1,Enterobacterales,AMX,Amoxicillin,81,8,8,8,NoteC,NoteC,eucast/v_7.1_Breakpoint_Tables.xls,Enterobacteriaceae,10
 2017,v7.1,Enterobacterales,AMP,Ampicillin,81,8,8,8,"14A,B",14B,eucast/v_7.1_Breakpoint_Tables.xls,Enterobacteriaceae,8
+2017,v7.1,Enterobacterales,IPM,Imipenem2,2,8,2,8,22,16,eucast/v_7.1_Breakpoint_Tables.xls,Enterobacteriaceae,55
 2017,v7.1,Enterobacterales,MEM,Meropenem,2,8,2,8,22,16,eucast/v_7.1_Breakpoint_Tables.xls,Enterobacteriaceae,56
 2017,v7.1,Enterobacterales,CIP,Ciprofloxacin,0.25,0.5,0.25,0.5,26,24,eucast/v_7.1_Breakpoint_Tables.xls,Enterobacteriaceae,66
 2017,v7.1,Enterobacterales,CIP,"Ciprofloxacin, Salmonella spp.1",0.06,0.06,0.06,0.06,NoteA,NoteA,eucast/v_7.1_Breakpoint_Tables.xls,Enterobacteriaceae,67
@@ -92,21 +108,32 @@ yil,surum,eucast_aile,ilac_kodu,satir_etiketi,mic_S_ham,mic_R_ham,mic_S_temiz,mi
 2017,v7.1,Pseudomonas,GEN,Gentamicin,4,4,4,4,15,15,eucast/v_7.1_Breakpoint_Tables.xls,Pseud,76
 2017,v7.1,Pseudomonas,TOB,Tobramycin,4,4,4,4,16,16,eucast/v_7.1_Breakpoint_Tables.xls,Pseud,78
 2017,v7.1,Pseudomonas,NET,Netilmicin,4,4,4,4,12,12,eucast/v_7.1_Breakpoint_Tables.xls,Pseud,77
+2017,v7.1,Pseudomonas,IPM,Imipenem2,4,8,4,8,20,17,eucast/v_7.1_Breakpoint_Tables.xls,Pseud,54
 2017,v7.1,Pseudomonas,MEM,Meropenem,2,8,2,8,24,18,eucast/v_7.1_Breakpoint_Tables.xls,Pseud,55
+2017,v7.1,Pseudomonas,CAZ,Ceftazidime2,8,8,8,8,17,17,eucast/v_7.1_Breakpoint_Tables.xls,Pseud,40
+2017,v7.1,Pseudomonas,CIP,Ciprofloxacin1,0.5,0.5,0.5,0.5,26,26,eucast/v_7.1_Breakpoint_Tables.xls,Pseud,65
+2017,v7.1,Pseudomonas,LVX,Levofloxacin2,1,1,1,1,22,22,eucast/v_7.1_Breakpoint_Tables.xls,Pseud,66
+2017,v7.1,Pseudomonas,TZP,Piperacillin-tazobactam1,162,162,16,16,18,18,eucast/v_7.1_Breakpoint_Tables.xls,Pseud,13
 2017,v7.1,Acinetobacter,GEN,Gentamicin,4,4,4,4,17,17,eucast/v_7.1_Breakpoint_Tables.xls,Acinetob,76
 2017,v7.1,Acinetobacter,TOB,Tobramycin,4,4,4,4,17,17,eucast/v_7.1_Breakpoint_Tables.xls,Acinetob,78
 2017,v7.1,Acinetobacter,NET,Netilmicin,4,4,4,4,16,16,eucast/v_7.1_Breakpoint_Tables.xls,Acinetob,77
+2017,v7.1,Acinetobacter,IPM,Imipenem2,2,8,2,8,23,17,eucast/v_7.1_Breakpoint_Tables.xls,Acinetob,54
 2017,v7.1,Acinetobacter,MEM,Meropenem,2,8,2,8,21,15,eucast/v_7.1_Breakpoint_Tables.xls,Acinetob,55
+2017,v7.1,Acinetobacter,CIP,Ciprofloxacin1,1,1,1,1,21,21,eucast/v_7.1_Breakpoint_Tables.xls,Acinetob,65
 2017,v7.1,Acinetobacter,LVX,Levofloxacin,0.5,1,0.5,1,23,20,eucast/v_7.1_Breakpoint_Tables.xls,Acinetob,66
 2017,v7.1,Staphylococcus,FOX,"Cefoxitin (screen), S. aureus and coagulase-negative staphylococci other than S. epidermidis","Note3,4","Note3,4","Note3,4","Note3,4","22A,B","22A,B",eucast/v_7.1_Breakpoint_Tables.xls,Staphs,39
 2017,v7.1,Staphylococcus,FOX,"Cefoxitin (screen), S. epidermidis",Note4,Note4,Note4,Note4,"25A,B","25A,B",eucast/v_7.1_Breakpoint_Tables.xls,Staphs,40
 2017,v7.1,Staphylococcus,FOX,"Cefoxitin (screen), S. pseudintermedius",NA,NA,NA,NA,NoteE,NoteE,eucast/v_7.1_Breakpoint_Tables.xls,Staphs,41
+2017,v7.1,Staphylococcus,OXA,Oxacillin4,"Note1,4","Note1,4","Note1,4","Note1,4",NoteA,NoteA,eucast/v_7.1_Breakpoint_Tables.xls,Staphs,22
+2017,v7.1,Enterococcus,AMX,Amoxicillin2,4,8,4,8,NoteA,NoteA,eucast/v_7.1_Breakpoint_Tables.xls,Enterococcus,10
 2017,v7.1,Enterococcus,AMP,Ampicillin,4,8,4,8,10,8,eucast/v_7.1_Breakpoint_Tables.xls,Enterococcus,8
 2017,v7.1,Enterococcus,GEH,Gentamicin  (test for high-level aminoglycoside resistance),Note2,Note2,Note2,Note2,NoteA,NoteA,eucast/v_7.1_Breakpoint_Tables.xls,Enterococcus,76
 2017,v7.1,Enterococcus,VAN,Vancomycin,4,4,4,4,12A,12A,eucast/v_7.1_Breakpoint_Tables.xls,Enterococcus,88
 2017,v7.1,S.pneumoniae,ERY,Erythromycin,0.251,0.51,0.25,0.5,22A,19A,eucast/v_7.1_Breakpoint_Tables.xls,Pneumo,96
 2017,v7.1,S.pneumoniae,CLR,Clarithromycin,0.251,0.51,0.25,0.5,NoteA,NoteA,eucast/v_7.1_Breakpoint_Tables.xls,Pneumo,95
 2017,v7.1,S.pneumoniae,AZM,Azithromycin,0.251,0.51,0.25,0.5,NoteA,NoteA,eucast/v_7.1_Breakpoint_Tables.xls,Pneumo,94
+2017,v7.1,S.pneumoniae,PEN,Penicillins1,MIC breakpoint (mg/L),,MIC breakpoint (mg/L),,"Zone diameter breakpoint
+(mm)",,eucast/v_7.1_Breakpoint_Tables.xls,Pneumo,5
 2017,v7.1,S.pneumoniae,PEN,Benzylpenicillin (infections other than meningitis)2,0.061,21,0.06,2,NoteA,NoteA,eucast/v_7.1_Breakpoint_Tables.xls,Pneumo,7
 2017,v7.1,S.pneumoniae,PEN,Benzylpenicillin (meningitis),0.061,0.061,0.06,0.06,NoteA,NoteA,eucast/v_7.1_Breakpoint_Tables.xls,Pneumo,8
 2017,v7.1,S.pneumoniae,OXA,Oxacillin (screen),NA,NA,NA,NA,20C,NoteC,eucast/v_7.1_Breakpoint_Tables.xls,Pneumo,21
@@ -115,6 +142,7 @@ yil,surum,eucast_aile,ilac_kodu,satir_etiketi,mic_S_ham,mic_R_ham,mic_S_temiz,mi
 2018,v8.1,Enterobacterales,NET,Netilmicin,2,4,2,4,15,12,eucast/v_8.1_Breakpoint_Tables.xlsx,Enterobacteriaceae,83
 2018,v8.1,Enterobacterales,AMX,Amoxicillin,81,8,8,8,NoteC,NoteC,eucast/v_8.1_Breakpoint_Tables.xlsx,Enterobacteriaceae,12
 2018,v8.1,Enterobacterales,AMP,Ampicillin,81,8,8,8,"14A,B",14B,eucast/v_8.1_Breakpoint_Tables.xlsx,Enterobacteriaceae,10
+2018,v8.1,Enterobacterales,IPM,Imipenem2,2,8,2,8,22,16,eucast/v_8.1_Breakpoint_Tables.xlsx,Enterobacteriaceae,57
 2018,v8.1,Enterobacterales,MEM,Meropenem,2,8,2,8,22,16,eucast/v_8.1_Breakpoint_Tables.xlsx,Enterobacteriaceae,58
 2018,v8.1,Enterobacterales,CIP,Ciprofloxacin,0.25,0.5,0.25,0.5,26,24,eucast/v_8.1_Breakpoint_Tables.xlsx,Enterobacteriaceae,68
 2018,v8.1,Enterobacterales,CIP,"Ciprofloxacin, Salmonella spp.1",0.06,0.06,0.06,0.06,NoteA,NoteA,eucast/v_8.1_Breakpoint_Tables.xlsx,Enterobacteriaceae,69
@@ -126,24 +154,38 @@ yil,surum,eucast_aile,ilac_kodu,satir_etiketi,mic_S_ham,mic_R_ham,mic_S_temiz,mi
 2018,v8.1,Pseudomonas,GEN,Gentamicin,4,4,4,4,15,15,eucast/v_8.1_Breakpoint_Tables.xlsx,Pseudomonas,76
 2018,v8.1,Pseudomonas,TOB,Tobramycin,4,4,4,4,16,16,eucast/v_8.1_Breakpoint_Tables.xlsx,Pseudomonas,78
 2018,v8.1,Pseudomonas,NET,Netilmicin,4,4,4,4,12,12,eucast/v_8.1_Breakpoint_Tables.xlsx,Pseudomonas,77
+2018,v8.1,Pseudomonas,IPM,Imipenem2,4,8,4,8,20,17,eucast/v_8.1_Breakpoint_Tables.xlsx,Pseudomonas,54
 2018,v8.1,Pseudomonas,MEM,Meropenem,2,8,2,8,24,18,eucast/v_8.1_Breakpoint_Tables.xlsx,Pseudomonas,55
+2018,v8.1,Pseudomonas,CAZ,Ceftazidime2,8,8,8,8,17,17,eucast/v_8.1_Breakpoint_Tables.xlsx,Pseudomonas,40
+2018,v8.1,Pseudomonas,CIP,Ciprofloxacin1,0.5,0.5,0.5,0.5,26,26,eucast/v_8.1_Breakpoint_Tables.xlsx,Pseudomonas,65
+2018,v8.1,Pseudomonas,LVX,Levofloxacin2,1,1,1,1,22,22,eucast/v_8.1_Breakpoint_Tables.xlsx,Pseudomonas,66
+2018,v8.1,Pseudomonas,TZP,Piperacillin-tazobactam1,162,162,16,16,18,18,eucast/v_8.1_Breakpoint_Tables.xlsx,Pseudomonas,13
 2018,v8.1,Acinetobacter,GEN,Gentamicin,4,4,4,4,17,17,eucast/v_8.1_Breakpoint_Tables.xlsx,Acinetobacter,76
 2018,v8.1,Acinetobacter,TOB,Tobramycin,4,4,4,4,17,17,eucast/v_8.1_Breakpoint_Tables.xlsx,Acinetobacter,78
 2018,v8.1,Acinetobacter,NET,Netilmicin,4,4,4,4,16,16,eucast/v_8.1_Breakpoint_Tables.xlsx,Acinetobacter,77
+2018,v8.1,Acinetobacter,IPM,Imipenem2,2,8,2,8,23,17,eucast/v_8.1_Breakpoint_Tables.xlsx,Acinetobacter,54
 2018,v8.1,Acinetobacter,MEM,Meropenem,2,8,2,8,21,15,eucast/v_8.1_Breakpoint_Tables.xlsx,Acinetobacter,55
+2018,v8.1,Acinetobacter,CIP,Ciprofloxacin1,1,1,1,1,21,21,eucast/v_8.1_Breakpoint_Tables.xlsx,Acinetobacter,65
 2018,v8.1,Acinetobacter,LVX,Levofloxacin,0.5,1,0.5,1,23,20,eucast/v_8.1_Breakpoint_Tables.xlsx,Acinetobacter,66
 2018,v8.1,Staphylococcus,FOX,"Cefoxitin (screen), S. aureus and coagulase-negative staphylococci other than S. epidermidis","Note3,4","Note3,4","Note3,4","Note3,4","22A,B","22A,B",eucast/v_8.1_Breakpoint_Tables.xlsx,Staphylococcus,40
 2018,v8.1,Staphylococcus,FOX,"Cefoxitin (screen), S. epidermidis",Note4,Note4,Note4,Note4,"25A,B","25A,B",eucast/v_8.1_Breakpoint_Tables.xlsx,Staphylococcus,41
 2018,v8.1,Staphylococcus,FOX,"Cefoxitin (screen), S. pseudintermedius",NA,NA,NA,NA,NoteC,NoteC,eucast/v_8.1_Breakpoint_Tables.xlsx,Staphylococcus,42
+2018,v8.1,Staphylococcus,OXA,Oxacillin4,"Note1,4","Note1,4","Note1,4","Note1,4","NoteA,C","NoteA, C",eucast/v_8.1_Breakpoint_Tables.xlsx,Staphylococcus,23
+2018,v8.1,Enterococcus,AMX,Amoxicillin3,4,8,4,8,NoteA,NoteA,eucast/v_8.1_Breakpoint_Tables.xlsx,Enterococcus,12
 2018,v8.1,Enterococcus,AMP,Ampicillin,4,82,4,8,10,82,eucast/v_8.1_Breakpoint_Tables.xlsx,Enterococcus,10
 2018,v8.1,Enterococcus,GEH,Gentamicin  (test for high-level aminoglycoside resistance),Note2,Note2,Note2,Note2,NoteA,NoteA,eucast/v_8.1_Breakpoint_Tables.xlsx,Enterococcus,78
 2018,v8.1,Enterococcus,VAN,Vancomycin,4,4,4,4,12A,12A,eucast/v_8.1_Breakpoint_Tables.xlsx,Enterococcus,90
 2018,v8.1,S.pneumoniae,ERY,Erythromycin,0.251,0.51,0.25,0.5,22A,19A,eucast/v_8.1_Breakpoint_Tables.xlsx,S.pneumoniae,96
 2018,v8.1,S.pneumoniae,CLR,Clarithromycin,0.251,0.51,0.25,0.5,NoteA,NoteA,eucast/v_8.1_Breakpoint_Tables.xlsx,S.pneumoniae,95
 2018,v8.1,S.pneumoniae,AZM,Azithromycin,0.251,0.51,0.25,0.5,NoteA,NoteA,eucast/v_8.1_Breakpoint_Tables.xlsx,S.pneumoniae,94
+2018,v8.1,S.pneumoniae,PEN,Penicillins1,MIC breakpoint (mg/L),,MIC breakpoint (mg/L),,"Zone diameter breakpoint
+(mm)",,eucast/v_8.1_Breakpoint_Tables.xlsx,S.pneumoniae,5
 2018,v8.1,S.pneumoniae,PEN,Benzylpenicillin (indications other than meningitis)2,0.061,21,0.06,2,NoteA,NoteA,eucast/v_8.1_Breakpoint_Tables.xlsx,S.pneumoniae,7
 2018,v8.1,S.pneumoniae,PEN,Benzylpenicillin (meningitis),0.061,0.061,0.06,0.06,NoteA,NoteA,eucast/v_8.1_Breakpoint_Tables.xlsx,S.pneumoniae,8
 2018,v8.1,S.pneumoniae,OXA,Oxacillin (screen),NA,NA,NA,NA,20C,NoteC,eucast/v_8.1_Breakpoint_Tables.xlsx,S.pneumoniae,21
+2019,v9.0,Enterobacterales,GEN,GentamicinHE,2,4,2,4,17,14,eucast/v_9.0_Breakpoint_Tables.xlsx,Enterobacterales,84
+2019,v9.0,Enterobacterales,TOB,TobramycinHE,2,4,2,4,17,14,eucast/v_9.0_Breakpoint_Tables.xlsx,Enterobacterales,86
+2019,v9.0,Enterobacterales,NET,NetilmicinHE,2,4,2,4,15,12,eucast/v_9.0_Breakpoint_Tables.xlsx,Enterobacterales,85
 2019,v9.0,Enterobacterales,AMX,Amoxicillin,81,8,8,8,NoteC,NoteC,eucast/v_9.0_Breakpoint_Tables.xlsx,Enterobacterales,13
 2019,v9.0,Enterobacterales,AMP,Ampicillin,81,8,8,8,"14A,B",14B,eucast/v_9.0_Breakpoint_Tables.xlsx,Enterobacterales,11
 2019,v9.0,Enterobacterales,IPM,Imipenem,2,4,2,4,22,17,eucast/v_9.0_Breakpoint_Tables.xlsx,Enterobacterales,58
@@ -156,7 +198,18 @@ yil,surum,eucast_aile,ilac_kodu,satir_etiketi,mic_S_ham,mic_R_ham,mic_S_temiz,mi
 2019,v9.0,Enterobacterales,CTX,Cefotaxime,1,2,1,2,20,17,eucast/v_9.0_Breakpoint_Tables.xlsx,Enterobacterales,40
 2019,v9.0,Enterobacterales,CRO,Ceftriaxone,1,2,1,2,25,22,eucast/v_9.0_Breakpoint_Tables.xlsx,Enterobacterales,49
 2019,v9.0,Enterobacterales,CAZ,Ceftazidime,1,4,1,4,22,19,eucast/v_9.0_Breakpoint_Tables.xlsx,Enterobacterales,44
+2019,v9.0,Pseudomonas,GEN,GentamicinHE,4,4,4,4,15,15,eucast/v_9.0_Breakpoint_Tables.xlsx,Pseudomonas,80
+2019,v9.0,Pseudomonas,TOB,TobramycinHE,4,4,4,4,16,16,eucast/v_9.0_Breakpoint_Tables.xlsx,Pseudomonas,82
+2019,v9.0,Pseudomonas,NET,NetilmicinHE,4,4,4,4,12,12,eucast/v_9.0_Breakpoint_Tables.xlsx,Pseudomonas,81
+2019,v9.0,Pseudomonas,IPM,ImipenemHE,4,4,4,4,20,20,eucast/v_9.0_Breakpoint_Tables.xlsx,Pseudomonas,57
 2019,v9.0,Pseudomonas,MEM,Meropenem,2,8,2,8,24,18,eucast/v_9.0_Breakpoint_Tables.xlsx,Pseudomonas,58
+2019,v9.0,Pseudomonas,CAZ,CeftazidimeHE,8,8,8,8,17,17,eucast/v_9.0_Breakpoint_Tables.xlsx,Pseudomonas,43
+2019,v9.0,Pseudomonas,CIP,CiprofloxacinHE,0.5,0.5,0.5,0.5,26,26,eucast/v_9.0_Breakpoint_Tables.xlsx,Pseudomonas,69
+2019,v9.0,Pseudomonas,LVX,LevofloxacinHE,1,1,1,1,22,22,eucast/v_9.0_Breakpoint_Tables.xlsx,Pseudomonas,70
+2019,v9.0,Pseudomonas,TZP,Piperacillin-tazobactamHE,161,161,16,16,18,18,eucast/v_9.0_Breakpoint_Tables.xlsx,Pseudomonas,16
+2019,v9.0,Acinetobacter,GEN,GentamicinHE,4,4,4,4,17,17,eucast/v_9.0_Breakpoint_Tables.xlsx,Acinetobacter,80
+2019,v9.0,Acinetobacter,TOB,TobramycinHE,4,4,4,4,17,17,eucast/v_9.0_Breakpoint_Tables.xlsx,Acinetobacter,82
+2019,v9.0,Acinetobacter,NET,NetilmicinHE,4,4,4,4,16,16,eucast/v_9.0_Breakpoint_Tables.xlsx,Acinetobacter,81
 2019,v9.0,Acinetobacter,IPM,Imipenem,2,4,2,4,24,21,eucast/v_9.0_Breakpoint_Tables.xlsx,Acinetobacter,57
 2019,v9.0,Acinetobacter,MEM,Meropenem,2,8,2,8,21,15,eucast/v_9.0_Breakpoint_Tables.xlsx,Acinetobacter,58
 2019,v9.0,Acinetobacter,CIP,Ciprofloxacin,0.06,1,0.06,1,50,21,eucast/v_9.0_Breakpoint_Tables.xlsx,Acinetobacter,69
@@ -164,12 +217,17 @@ yil,surum,eucast_aile,ilac_kodu,satir_etiketi,mic_S_ham,mic_R_ham,mic_S_temiz,mi
 2019,v9.0,Staphylococcus,FOX,"Cefoxitin (screen), S. aureus and coagulase-negative staphylococci other than S. epidermidis","Note2,3","Note2,3","Note2,3","Note2,3","22A,B","22A,B",eucast/v_9.0_Breakpoint_Tables.xlsx,Staphylococcus,43
 2019,v9.0,Staphylococcus,FOX,"Cefoxitin (screen), S. epidermidis",Note3,Note3,Note3,Note3,"25A,B","25A,B",eucast/v_9.0_Breakpoint_Tables.xlsx,Staphylococcus,44
 2019,v9.0,Staphylococcus,FOX,"Cefoxitin (screen), S. pseudintermedius",NA,NA,NA,NA,NoteC,NoteC,eucast/v_9.0_Breakpoint_Tables.xlsx,Staphylococcus,45
+2019,v9.0,Staphylococcus,OXA,Oxacillin4,"Note1,4","Note1,4","Note1,4","Note1,4","NoteA,E","NoteA,E",eucast/v_9.0_Breakpoint_Tables.xlsx,Staphylococcus,26
+2019,v9.0,Enterococcus,AMX,Amoxicillin3,4,8,4,8,NoteA,NoteA,eucast/v_9.0_Breakpoint_Tables.xlsx,Enterococcus,15
 2019,v9.0,Enterococcus,AMP,Ampicillin,4,82,4,8,10,82,eucast/v_9.0_Breakpoint_Tables.xlsx,Enterococcus,13
 2019,v9.0,Enterococcus,GEH,Gentamicin (test for high-level aminoglycoside resistance),Note2,Note2,Note2,Note2,NoteA,NoteA,eucast/v_9.0_Breakpoint_Tables.xlsx,Enterococcus,82
 2019,v9.0,Enterococcus,VAN,Vancomycin,4,4,4,4,12A,12A,eucast/v_9.0_Breakpoint_Tables.xlsx,Enterococcus,94
 2019,v9.0,S.pneumoniae,ERY,Erythromycin,0.251,0.51,0.25,0.5,22A,19A,eucast/v_9.0_Breakpoint_Tables.xlsx,S.pneumoniae,100
 2019,v9.0,S.pneumoniae,CLR,Clarithromycin,0.251,0.51,0.25,0.5,NoteA,NoteA,eucast/v_9.0_Breakpoint_Tables.xlsx,S.pneumoniae,99
 2019,v9.0,S.pneumoniae,AZM,Azithromycin,0.251,0.51,0.25,0.5,NoteA,NoteA,eucast/v_9.0_Breakpoint_Tables.xlsx,S.pneumoniae,98
+2019,v9.0,S.pneumoniae,PEN,"Penicillins1,2","MIC breakpoints 
+(mg/L)",,"MIC breakpoints 
+(mg/L)",,Zone diameter breakpoints (mm),,eucast/v_9.0_Breakpoint_Tables.xlsx,S.pneumoniae,6
 2019,v9.0,S.pneumoniae,PEN,Benzylpenicillin (indications other than meningitis)3,0.061,21,0.06,2,NoteA,NoteA,eucast/v_9.0_Breakpoint_Tables.xlsx,S.pneumoniae,8
 2019,v9.0,S.pneumoniae,PEN,Benzylpenicillin (meningitis),0.061,0.061,0.06,0.06,NoteA,NoteA,eucast/v_9.0_Breakpoint_Tables.xlsx,S.pneumoniae,9
 2019,v9.0,S.pneumoniae,OXA,Oxacillin (screen),NA,NA,NA,NA,20D,NoteD,eucast/v_9.0_Breakpoint_Tables.xlsx,S.pneumoniae,24
@@ -178,9 +236,13 @@ yil,surum,eucast_aile,ilac_kodu,satir_etiketi,mic_S_ham,mic_R_ham,mic_S_temiz,mi
 2020,v10.0,Enterobacterales,TOB,Tobramycin (systemic infections),(2)1,(2)1,(2),(2),(17)A,(17)A,eucast/v_10.0_Breakpoint_Tables.xlsx,Enterobacterales,91
 2020,v10.0,Enterobacterales,TOB,Tobramycin (infections originating from the urinary tract),2,2,2,2,17,17,eucast/v_10.0_Breakpoint_Tables.xlsx,Enterobacterales,92
 2020,v10.0,Enterobacterales,NET,Netilmicin,IE,IE,IE,IE,IE,IE,eucast/v_10.0_Breakpoint_Tables.xlsx,Enterobacterales,90
+2020,v10.0,Enterobacterales,AMX,Amoxicillin1,8,8,8,8,NoteB,NoteB,eucast/v_10.0_Breakpoint_Tables.xlsx,Enterobacterales,15
+2020,v10.0,Enterobacterales,AMP,Ampicillin1,8,8,8,8,14A,14A,eucast/v_10.0_Breakpoint_Tables.xlsx,Enterobacterales,13
 2020,v10.0,Enterobacterales,IPM,Imipenem,2,4,2,4,22,17,eucast/v_10.0_Breakpoint_Tables.xlsx,Enterobacterales,59
+2020,v10.0,Enterobacterales,IPM,"Imipenem2, Morganella morganii,Proteus spp. and Providencia spp.",0.001,4,0.001,4,50,17,eucast/v_10.0_Breakpoint_Tables.xlsx,Enterobacterales,60
 2020,v10.0,Enterobacterales,MEM,Meropenem,2,8,2,8,22,16,eucast/v_10.0_Breakpoint_Tables.xlsx,Enterobacterales,62
 2020,v10.0,Enterobacterales,CIP,Ciprofloxacin,0.25,0.5,0.25,0.5,25,22,eucast/v_10.0_Breakpoint_Tables.xlsx,Enterobacterales,73
+2020,v10.0,Enterobacterales,CIP,"Ciprofloxacin1, Salmonella spp.",0.06,0.06,0.06,0.06,NoteA,NoteA,eucast/v_10.0_Breakpoint_Tables.xlsx,Enterobacterales,74
 2020,v10.0,Enterobacterales,OFX,Ofloxacin,0.25,0.5,0.25,0.5,24,22,eucast/v_10.0_Breakpoint_Tables.xlsx,Enterobacterales,81
 2020,v10.0,Enterobacterales,LVX,Levofloxacin,0.5,1,0.5,1,23,19,eucast/v_10.0_Breakpoint_Tables.xlsx,Enterobacterales,77
 2020,v10.0,Enterobacterales,CTX,Cefotaxime,1,2,1,2,20,17,eucast/v_10.0_Breakpoint_Tables.xlsx,Enterobacterales,42
@@ -209,11 +271,17 @@ yil,surum,eucast_aile,ilac_kodu,satir_etiketi,mic_S_ham,mic_R_ham,mic_S_temiz,mi
 2020,v10.0,Staphylococcus,FOX,"Cefoxitin (screen only), S. aureus and coagulase-negative staphylococci other than S. epidermidis","Note3,4","Note3,4","Note3,4","Note3,4","22A,B","22A,B",eucast/v_10.0_Breakpoint_Tables.xlsx,Staphylococcus,45
 2020,v10.0,Staphylococcus,FOX,"Cefoxitin (screen only), S. epidermidis",Note4,Note4,Note4,Note4,"25A,B","25A,B",eucast/v_10.0_Breakpoint_Tables.xlsx,Staphylococcus,46
 2020,v10.0,Staphylococcus,FOX,"Cefoxitin (screen only), S. pseudintermedius and S. schleiferi",NA,NA,NA,NA,NoteC,NoteC,eucast/v_10.0_Breakpoint_Tables.xlsx,Staphylococcus,47
+2020,v10.0,Staphylococcus,OXA,Oxacillin4,"Note1,4","Note1,4","Note1,4","Note1,4","NoteA,E","NoteA,E",eucast/v_10.0_Breakpoint_Tables.xlsx,Staphylococcus,28
+2020,v10.0,Enterococcus,AMX,Amoxicillin1,42,82,4,8,NoteA,NoteA,eucast/v_10.0_Breakpoint_Tables.xlsx,Enterococcus,17
+2020,v10.0,Enterococcus,AMP,Ampicillin1,42,82,4,8,10A,8A,eucast/v_10.0_Breakpoint_Tables.xlsx,Enterococcus,15
 2020,v10.0,Enterococcus,GEH,Gentamicin (test for high-level aminoglycoside resistance),Note2,Note2,Note2,Note2,NoteA,NoteA,eucast/v_10.0_Breakpoint_Tables.xlsx,Enterococcus,85
 2020,v10.0,Enterococcus,VAN,Vancomycin,4,4,4,4,12A,12A,eucast/v_10.0_Breakpoint_Tables.xlsx,Enterococcus,97
 2020,v10.0,S.pneumoniae,ERY,Erythromycin,0.251,0.51,0.25,0.5,22A,19A,eucast/v_10.0_Breakpoint_Tables.xlsx,S.pneumoniae,103
 2020,v10.0,S.pneumoniae,CLR,Clarithromycin,0.251,0.51,0.25,0.5,NoteA,NoteA,eucast/v_10.0_Breakpoint_Tables.xlsx,S.pneumoniae,102
 2020,v10.0,S.pneumoniae,AZM,Azithromycin,0.251,0.51,0.25,0.5,NoteA,NoteA,eucast/v_10.0_Breakpoint_Tables.xlsx,S.pneumoniae,101
+2020,v10.0,S.pneumoniae,PEN,"Penicillins1,2","MIC breakpoints 
+(mg/L)",,"MIC breakpoints 
+(mg/L)",,Zone diameter breakpoints (mm),,eucast/v_10.0_Breakpoint_Tables.xlsx,S.pneumoniae,8
 2020,v10.0,S.pneumoniae,PEN,Benzylpenicillin (indications other than meningitis)3,0.061,21,0.06,2,NoteA,NoteA,eucast/v_10.0_Breakpoint_Tables.xlsx,S.pneumoniae,10
 2020,v10.0,S.pneumoniae,PEN,Benzylpenicillin (meningitis),0.061,0.061,0.06,0.06,NoteA,NoteA,eucast/v_10.0_Breakpoint_Tables.xlsx,S.pneumoniae,11
 2020,v10.0,S.pneumoniae,OXA,Oxacillin (screen only),NA,NA,NA,NA,20D,NoteD,eucast/v_10.0_Breakpoint_Tables.xlsx,S.pneumoniae,26
@@ -222,10 +290,14 @@ yil,surum,eucast_aile,ilac_kodu,satir_etiketi,mic_S_ham,mic_R_ham,mic_S_temiz,mi
 2021,v11.0,Enterobacterales,TOB,Tobramycin (systemic infections),(2)1,(2)1,(2),(2),(16)A,(16)A,eucast/v_11.0_Breakpoint_Tables.xlsx,Enterobacterales,93
 2021,v11.0,Enterobacterales,TOB,Tobramycin (infections originating from the urinary tract),2,2,2,2,16,16,eucast/v_11.0_Breakpoint_Tables.xlsx,Enterobacterales,94
 2021,v11.0,Enterobacterales,NET,Netilmicin,IE,IE,IE,IE,IE,IE,eucast/v_11.0_Breakpoint_Tables.xlsx,Enterobacterales,92
+2021,v11.0,Enterobacterales,AMX,Amoxicillin1,8,8,8,8,NoteB,NoteB,eucast/v_11.0_Breakpoint_Tables.xlsx,Enterobacterales,15
+2021,v11.0,Enterobacterales,AMP,Ampicillin1,8,8,8,8,14A,14A,eucast/v_11.0_Breakpoint_Tables.xlsx,Enterobacterales,13
 2021,v11.0,Enterobacterales,IPM,"Imipenem, Enterobacterales except Morganellaceae",2,4,2,4,22,19,eucast/v_11.0_Breakpoint_Tables.xlsx,Enterobacterales,60
+2021,v11.0,Enterobacterales,IPM,"Imipenem2, Morganellaceae",0.001,4,0.001,4,50,19,eucast/v_11.0_Breakpoint_Tables.xlsx,Enterobacterales,61
 2021,v11.0,Enterobacterales,MEM,Meropenem (indications other than meningitis),2,8,2,8,22,16,eucast/v_11.0_Breakpoint_Tables.xlsx,Enterobacterales,63
 2021,v11.0,Enterobacterales,MEM,Meropenem (meningitis),2,2,2,2,22,22,eucast/v_11.0_Breakpoint_Tables.xlsx,Enterobacterales,64
 2021,v11.0,Enterobacterales,CIP,Ciprofloxacin,0.25,0.5,0.25,0.5,25,22,eucast/v_11.0_Breakpoint_Tables.xlsx,Enterobacterales,75
+2021,v11.0,Enterobacterales,CIP,"Ciprofloxacin1, Salmonella spp.",0.06,0.06,0.06,0.06,NoteA,NoteA,eucast/v_11.0_Breakpoint_Tables.xlsx,Enterobacterales,76
 2021,v11.0,Enterobacterales,OFX,Ofloxacin,0.25,0.5,0.25,0.5,24,22,eucast/v_11.0_Breakpoint_Tables.xlsx,Enterobacterales,83
 2021,v11.0,Enterobacterales,LVX,Levofloxacin,0.5,1,0.5,1,23,19,eucast/v_11.0_Breakpoint_Tables.xlsx,Enterobacterales,79
 2021,v11.0,Enterobacterales,CTX,Cefotaxime (indications other than meningitis),1,2,1,2,20,17,eucast/v_11.0_Breakpoint_Tables.xlsx,Enterobacterales,40
@@ -259,11 +331,17 @@ yil,surum,eucast_aile,ilac_kodu,satir_etiketi,mic_S_ham,mic_R_ham,mic_S_temiz,mi
 2021,v11.0,Staphylococcus,FOX,"Cefoxitin (screen only), S. epidermidis",Note4,Note4,Note4,Note4,"25A,B","25A,B",eucast/v_11.0_Breakpoint_Tables.xlsx,Staphylococcus,45
 2021,v11.0,Staphylococcus,FOX,"Cefoxitin (screen only),  S. pseudintermedius and S. schleiferi",Note5,Note5,Note5,Note5,NoteC,NoteC,eucast/v_11.0_Breakpoint_Tables.xlsx,Staphylococcus,46
 2021,v11.0,Staphylococcus,OXA,"Oxacillin (screen only),  S. pseudintermedius and S. schleiferi",NA,NA,NA,NA,20E,20E,eucast/v_11.0_Breakpoint_Tables.xlsx,Staphylococcus,26
+2021,v11.0,Staphylococcus,OXA,"Oxacillin4,other staphylococci","Note1,4","Note1,4","Note1,4","Note1,4",NoteA,NoteA,eucast/v_11.0_Breakpoint_Tables.xlsx,Staphylococcus,27
+2021,v11.0,Enterococcus,AMX,Amoxicillin1,42,82,4,8,NoteA,NoteA,eucast/v_11.0_Breakpoint_Tables.xlsx,Enterococcus,17
+2021,v11.0,Enterococcus,AMP,Ampicillin1,42,82,4,8,10A,8A,eucast/v_11.0_Breakpoint_Tables.xlsx,Enterococcus,15
 2021,v11.0,Enterococcus,GEH,Gentamicin (test for high-level aminoglycoside resistance),Note2,Note2,Note2,Note2,NoteA,NoteA,eucast/v_11.0_Breakpoint_Tables.xlsx,Enterococcus,84
 2021,v11.0,Enterococcus,VAN,Vancomycin,4,4,4,4,12A,12A,eucast/v_11.0_Breakpoint_Tables.xlsx,Enterococcus,96
 2021,v11.0,S.pneumoniae,ERY,Erythromycin,0.251,0.51,0.25,0.5,22A,19A,eucast/v_11.0_Breakpoint_Tables.xlsx,S.pneumoniae,106
 2021,v11.0,S.pneumoniae,CLR,Clarithromycin,0.251,0.51,0.25,0.5,NoteA,NoteA,eucast/v_11.0_Breakpoint_Tables.xlsx,S.pneumoniae,105
 2021,v11.0,S.pneumoniae,AZM,Azithromycin,0.251,0.51,0.25,0.5,NoteA,NoteA,eucast/v_11.0_Breakpoint_Tables.xlsx,S.pneumoniae,104
+2021,v11.0,S.pneumoniae,PEN,Penicillins1,"MIC breakpoints 
+(mg/L)",,"MIC breakpoints 
+(mg/L)",,Zone diameter breakpoints (mm),,eucast/v_11.0_Breakpoint_Tables.xlsx,S.pneumoniae,8
 2021,v11.0,S.pneumoniae,PEN,Benzylpenicillin (indications other than meningitis)2,0.061,21,0.06,2,NoteA,NoteA,eucast/v_11.0_Breakpoint_Tables.xlsx,S.pneumoniae,10
 2021,v11.0,S.pneumoniae,PEN,Benzylpenicillin (meningitis),0.061,0.061,0.06,0.06,NoteA,NoteA,eucast/v_11.0_Breakpoint_Tables.xlsx,S.pneumoniae,11
 2021,v11.0,S.pneumoniae,OXA,Oxacillin (screen only),NA,NA,NA,NA,20E,NoteE,eucast/v_11.0_Breakpoint_Tables.xlsx,S.pneumoniae,26
@@ -272,10 +350,14 @@ yil,surum,eucast_aile,ilac_kodu,satir_etiketi,mic_S_ham,mic_R_ham,mic_S_temiz,mi
 2022,v12.0,Enterobacterales,TOB,Tobramycin (systemic infections),(2)1,(2)1,(2),(2),(16)A,(16)A,eucast/v_12.0_Breakpoint_Tables.xlsx,Enterobacterales,93
 2022,v12.0,Enterobacterales,TOB,Tobramycin (infections originating from the urinary tract),2,2,2,2,16,16,eucast/v_12.0_Breakpoint_Tables.xlsx,Enterobacterales,94
 2022,v12.0,Enterobacterales,NET,Netilmicin,IE,IE,IE,IE,IE,IE,eucast/v_12.0_Breakpoint_Tables.xlsx,Enterobacterales,92
+2022,v12.0,Enterobacterales,AMX,Amoxicillin1,8,8,8,8,NoteB,NoteB,eucast/v_12.0_Breakpoint_Tables.xlsx,Enterobacterales,15
+2022,v12.0,Enterobacterales,AMP,Ampicillin1,8,8,8,8,14A,14A,eucast/v_12.0_Breakpoint_Tables.xlsx,Enterobacterales,13
 2022,v12.0,Enterobacterales,IPM,"Imipenem, Enterobacterales except Morganellaceae",2,4,2,4,22,19,eucast/v_12.0_Breakpoint_Tables.xlsx,Enterobacterales,60
+2022,v12.0,Enterobacterales,IPM,"Imipenem2, Morganellaceae",0.001,4,0.001,4,50,19,eucast/v_12.0_Breakpoint_Tables.xlsx,Enterobacterales,61
 2022,v12.0,Enterobacterales,MEM,Meropenem (indications other than meningitis),2,8,2,8,22,16,eucast/v_12.0_Breakpoint_Tables.xlsx,Enterobacterales,63
 2022,v12.0,Enterobacterales,MEM,Meropenem (meningitis),2,2,2,2,22,22,eucast/v_12.0_Breakpoint_Tables.xlsx,Enterobacterales,64
 2022,v12.0,Enterobacterales,CIP,Ciprofloxacin,0.25,0.5,0.25,0.5,25,22,eucast/v_12.0_Breakpoint_Tables.xlsx,Enterobacterales,75
+2022,v12.0,Enterobacterales,CIP,"Ciprofloxacin1, Salmonella spp.",0.06,0.06,0.06,0.06,NoteA,NoteA,eucast/v_12.0_Breakpoint_Tables.xlsx,Enterobacterales,76
 2022,v12.0,Enterobacterales,OFX,Ofloxacin,0.25,0.5,0.25,0.5,24,22,eucast/v_12.0_Breakpoint_Tables.xlsx,Enterobacterales,83
 2022,v12.0,Enterobacterales,LVX,Levofloxacin,0.5,1,0.5,1,23,19,eucast/v_12.0_Breakpoint_Tables.xlsx,Enterobacterales,79
 2022,v12.0,Enterobacterales,CTX,Cefotaxime (indications other than meningitis),1,2,1,2,20,17,eucast/v_12.0_Breakpoint_Tables.xlsx,Enterobacterales,40
@@ -310,11 +392,17 @@ yil,surum,eucast_aile,ilac_kodu,satir_etiketi,mic_S_ham,mic_R_ham,mic_S_temiz,mi
 2022,v12.0,Staphylococcus,FOX,"Cefoxitin (screen only), S. epidermidis and S.lugdunensis",Note4,Note4,Note4,Note4,"27A,B","27A,B",eucast/v_12.0_Breakpoint_Tables.xlsx,Staphylococcus,45
 2022,v12.0,Staphylococcus,FOX,"Cefoxitin (screen only),  S. pseudintermedius, S. schleiferi and S. coagulans",Note5,Note5,Note5,Note5,NoteC,NoteC,eucast/v_12.0_Breakpoint_Tables.xlsx,Staphylococcus,46
 2022,v12.0,Staphylococcus,OXA,"Oxacillin (screen only), S. pseudinter-medius, S. schleiferi and S. coagulans",NA,NA,NA,NA,20E,20E,eucast/v_12.0_Breakpoint_Tables.xlsx,Staphylococcus,26
+2022,v12.0,Staphylococcus,OXA,"Oxacillin4,other staphylococci","Note1,4","Note1,4","Note1,4","Note1,4",NoteA,NoteA,eucast/v_12.0_Breakpoint_Tables.xlsx,Staphylococcus,27
+2022,v12.0,Enterococcus,AMX,Amoxicillin1,42,82,4,8,NoteA,NoteA,eucast/v_12.0_Breakpoint_Tables.xlsx,Enterococcus,17
+2022,v12.0,Enterococcus,AMP,Ampicillin1,42,82,4,8,10A,8A,eucast/v_12.0_Breakpoint_Tables.xlsx,Enterococcus,15
 2022,v12.0,Enterococcus,GEH,Gentamicin (test for high-level aminoglycoside resistance),Note2,Note2,Note2,Note2,NoteA,NoteA,eucast/v_12.0_Breakpoint_Tables.xlsx,Enterococcus,84
 2022,v12.0,Enterococcus,VAN,Vancomycin,4,4,4,4,12A,12A,eucast/v_12.0_Breakpoint_Tables.xlsx,Enterococcus,96
 2022,v12.0,S.pneumoniae,ERY,Erythromycin,0.251,0.51,0.25,0.5,22A,19A,eucast/v_12.0_Breakpoint_Tables.xlsx,S.pneumoniae,106
 2022,v12.0,S.pneumoniae,CLR,Clarithromycin,0.251,0.51,0.25,0.5,NoteA,NoteA,eucast/v_12.0_Breakpoint_Tables.xlsx,S.pneumoniae,105
 2022,v12.0,S.pneumoniae,AZM,Azithromycin,0.251,0.51,0.25,0.5,NoteA,NoteA,eucast/v_12.0_Breakpoint_Tables.xlsx,S.pneumoniae,104
+2022,v12.0,S.pneumoniae,PEN,Penicillins1,"MIC breakpoints 
+(mg/L)",,"MIC breakpoints 
+(mg/L)",,Zone diameter breakpoints (mm),,eucast/v_12.0_Breakpoint_Tables.xlsx,S.pneumoniae,8
 2022,v12.0,S.pneumoniae,PEN,Benzylpenicillin (indications other than meningitis)2,0.06,2,0.06,2,NoteA,NoteA,eucast/v_12.0_Breakpoint_Tables.xlsx,S.pneumoniae,10
 2022,v12.0,S.pneumoniae,PEN,Benzylpenicillin (meningitis),0.06,0.06,0.06,0.06,NoteA,NoteA,eucast/v_12.0_Breakpoint_Tables.xlsx,S.pneumoniae,11
 2022,v12.0,S.pneumoniae,OXA,Oxacillin (screen only)1,NA,NA,NA,NA,20D,NoteD,eucast/v_12.0_Breakpoint_Tables.xlsx,S.pneumoniae,26
@@ -330,6 +418,7 @@ yil,surum,eucast_aile,ilac_kodu,satir_etiketi,mic_S_ham,mic_R_ham,mic_S_temiz,mi
 2023,v13.1,Enterobacterales,AMP,Ampicillin iv1,8,8,8,8,14A,14A,eucast/v_13.1_Breakpoint_Tables.xlsx,Enterobacterales,12
 2023,v13.1,Enterobacterales,AMP,Ampicillin oral (uncomplicated UTI only)1,8,8,8,8,14A,14A,eucast/v_13.1_Breakpoint_Tables.xlsx,Enterobacterales,13
 2023,v13.1,Enterobacterales,IPM,"Imipenem, Enterobacterales except Morganellaceae",2,4,2,4,22,19,eucast/v_13.1_Breakpoint_Tables.xlsx,Enterobacterales,66
+2023,v13.1,Enterobacterales,IPM,"Imipenem2, Morganellaceae",0.001,4,0.001,4,50,19,eucast/v_13.1_Breakpoint_Tables.xlsx,Enterobacterales,67
 2023,v13.1,Enterobacterales,MEM,Meropenem (indications other than meningitis),2,8,2,8,22,16,eucast/v_13.1_Breakpoint_Tables.xlsx,Enterobacterales,69
 2023,v13.1,Enterobacterales,MEM,Meropenem (meningitis),2,2,2,2,22,22,eucast/v_13.1_Breakpoint_Tables.xlsx,Enterobacterales,70
 2023,v13.1,Enterobacterales,CIP,"Ciprofloxacin, Salmonella spp.1",0.06,0.06,0.06,0.06,NoteA,NoteA,eucast/v_13.1_Breakpoint_Tables.xlsx,Enterobacterales,81
@@ -369,11 +458,17 @@ yil,surum,eucast_aile,ilac_kodu,satir_etiketi,mic_S_ham,mic_R_ham,mic_S_temiz,mi
 2023,v13.1,Staphylococcus,FOX,"Cefoxitin (screen only), S. epidermidis and S. lugdunensis",Note4,Note4,Note4,Note4,"27A,B","27A,B",eucast/v_13.1_Breakpoint_Tables.xlsx,Staphylococcus,44
 2023,v13.1,Staphylococcus,FOX,"Cefoxitin (screen only),  S. pseudintermedius, S. schleiferi and S. coagulans",Note5,Note5,Note5,Note5,NoteC,NoteC,eucast/v_13.1_Breakpoint_Tables.xlsx,Staphylococcus,45
 2023,v13.1,Staphylococcus,OXA,"Oxacillin (screen only), S. pseudintermedius, S. schleiferi and S. coagulans",NA,NA,NA,NA,20E,20E,eucast/v_13.1_Breakpoint_Tables.xlsx,Staphylococcus,25
+2023,v13.1,Staphylococcus,OXA,"Oxacillin4,other staphylococci","Note1,4","Note1,4","Note1,4","Note1,4",NoteA,NoteA,eucast/v_13.1_Breakpoint_Tables.xlsx,Staphylococcus,26
+2023,v13.1,Enterococcus,AMX,Amoxicillin1,42,82,4,8,NoteA,NoteA,eucast/v_13.1_Breakpoint_Tables.xlsx,Enterococcus,16
+2023,v13.1,Enterococcus,AMP,Ampicillin1,42,82,4,8,10A,8A,eucast/v_13.1_Breakpoint_Tables.xlsx,Enterococcus,14
 2023,v13.1,Enterococcus,GEH,Gentamicin (test for high-level aminoglycoside resistance),Note2,Note2,Note2,Note2,NoteA,NoteA,eucast/v_13.1_Breakpoint_Tables.xlsx,Enterococcus,83
 2023,v13.1,Enterococcus,VAN,Vancomycin,4,4,4,4,12A,12A,eucast/v_13.1_Breakpoint_Tables.xlsx,Enterococcus,95
 2023,v13.1,S.pneumoniae,ERY,Erythromycin,0.251,0.251,0.25,0.25,22A,22A,eucast/v_13.1_Breakpoint_Tables.xlsx,S.pneumoniae,105
 2023,v13.1,S.pneumoniae,CLR,Clarithromycin,0.251,0.251,0.25,0.25,NoteA,NoteA,eucast/v_13.1_Breakpoint_Tables.xlsx,S.pneumoniae,104
 2023,v13.1,S.pneumoniae,AZM,Azithromycin,0.251,0.251,0.25,0.25,NoteA,NoteA,eucast/v_13.1_Breakpoint_Tables.xlsx,S.pneumoniae,103
+2023,v13.1,S.pneumoniae,PEN,Penicillins1,"MIC breakpoints 
+(mg/L)",,"MIC breakpoints 
+(mg/L)",,Zone diameter breakpoints (mm),,eucast/v_13.1_Breakpoint_Tables.xlsx,S.pneumoniae,7
 2023,v13.1,S.pneumoniae,PEN,Benzylpenicillin (indications other than meningitis)2,0.06,2,0.06,2,NoteA,NoteA,eucast/v_13.1_Breakpoint_Tables.xlsx,S.pneumoniae,9
 2023,v13.1,S.pneumoniae,PEN,Benzylpenicillin (meningitis),0.06,0.06,0.06,0.06,NoteA,NoteA,eucast/v_13.1_Breakpoint_Tables.xlsx,S.pneumoniae,10
 2023,v13.1,S.pneumoniae,OXA,Oxacillin (screen only)1,NA,NA,NA,NA,20C,20C,eucast/v_13.1_Breakpoint_Tables.xlsx,S.pneumoniae,25
@@ -389,6 +484,7 @@ yil,surum,eucast_aile,ilac_kodu,satir_etiketi,mic_S_ham,mic_R_ham,mic_S_temiz,mi
 2024,v14.0,Enterobacterales,AMP,Ampicillin iv1,8,8,8,8,14A,14A,eucast/v_14.0_Breakpoint_Tables.xlsx,Enterobacterales,12
 2024,v14.0,Enterobacterales,AMP,Ampicillin oral (uncomplicated UTI only)1,8,8,8,8,14A,14A,eucast/v_14.0_Breakpoint_Tables.xlsx,Enterobacterales,13
 2024,v14.0,Enterobacterales,IPM,"Imipenem, Enterobacterales except Morganellaceae",2,4,2,4,22,19,eucast/v_14.0_Breakpoint_Tables.xlsx,Enterobacterales,65
+2024,v14.0,Enterobacterales,IPM,"Imipenem2, Morganellaceae",0.001,4,0.001,4,50,19,eucast/v_14.0_Breakpoint_Tables.xlsx,Enterobacterales,66
 2024,v14.0,Enterobacterales,MEM,Meropenem (indications other than meningitis),2,8,2,8,22,16,eucast/v_14.0_Breakpoint_Tables.xlsx,Enterobacterales,68
 2024,v14.0,Enterobacterales,MEM,Meropenem (meningitis),2,2,2,2,22,22,eucast/v_14.0_Breakpoint_Tables.xlsx,Enterobacterales,69
 2024,v14.0,Enterobacterales,CIP,"Ciprofloxacin, Salmonella spp.1",0.06,0.06,0.06,0.06,NoteA,NoteA,eucast/v_14.0_Breakpoint_Tables.xlsx,Enterobacterales,80
@@ -428,11 +524,17 @@ yil,surum,eucast_aile,ilac_kodu,satir_etiketi,mic_S_ham,mic_R_ham,mic_S_temiz,mi
 2024,v14.0,Staphylococcus,FOX,"Cefoxitin (screen only), S. epidermidis and S. lugdunensis","Note3,4","Note3,4","Note3,4","Note3,4","27A,B","27A,B",eucast/v_14.0_Breakpoint_Tables.xlsx,Staphylococcus,43
 2024,v14.0,Staphylococcus,FOX,"Cefoxitin (screen only), S. pseudintermedius, S. intermedius, S. schleiferi and S. coagulans",Note5,Note5,Note5,Note5,NoteC,NoteC,eucast/v_14.0_Breakpoint_Tables.xlsx,Staphylococcus,44
 2024,v14.0,Staphylococcus,OXA,"Oxacillin (screen only), S. pseudintermedius, S. intermedius, S. schleiferi and S. coagulans",NA,NA,NA,NA,20E,20E,eucast/v_14.0_Breakpoint_Tables.xlsx,Staphylococcus,24
+2024,v14.0,Staphylococcus,OXA,"Oxacillin4,other staphylococci","Note1,4","Note1,4","Note1,4","Note1,4",NoteA,NoteA,eucast/v_14.0_Breakpoint_Tables.xlsx,Staphylococcus,25
+2024,v14.0,Enterococcus,AMX,Amoxicillin1,42,82,4,8,NoteA,NoteA,eucast/v_14.0_Breakpoint_Tables.xlsx,Enterococcus,16
+2024,v14.0,Enterococcus,AMP,Ampicillin1,42,82,4,8,10A,8A,eucast/v_14.0_Breakpoint_Tables.xlsx,Enterococcus,14
 2024,v14.0,Enterococcus,GEH,Gentamicin (test for acquired aminoglycoside-modifying enzyme),Note2,Note2,Note2,Note2,NoteA,NoteA,eucast/v_14.0_Breakpoint_Tables.xlsx,Enterococcus,82
 2024,v14.0,Enterococcus,VAN,"Vancomycin, enterococci other than E. casseliflavus and E. gallinarum",41,41,4,4,"12A,B","12A,B",eucast/v_14.0_Breakpoint_Tables.xlsx,Enterococcus,94
 2024,v14.0,S.pneumoniae,ERY,Erythromycin,0.251,0.251,0.25,0.25,22A,22A,eucast/v_14.0_Breakpoint_Tables.xlsx,S.pneumoniae,104
 2024,v14.0,S.pneumoniae,CLR,Clarithromycin,0.251,0.251,0.25,0.25,NoteA,NoteA,eucast/v_14.0_Breakpoint_Tables.xlsx,S.pneumoniae,103
 2024,v14.0,S.pneumoniae,AZM,Azithromycin,0.251,0.251,0.25,0.25,NoteA,NoteA,eucast/v_14.0_Breakpoint_Tables.xlsx,S.pneumoniae,102
+2024,v14.0,S.pneumoniae,PEN,Penicillins1,"MIC breakpoints 
+(mg/L)",,"MIC breakpoints 
+(mg/L)",,Zone diameter breakpoints (mm),,eucast/v_14.0_Breakpoint_Tables.xlsx,S.pneumoniae,7
 2024,v14.0,S.pneumoniae,PEN,Benzylpenicillin (indications other than meningitis)2,0.06,2,0.06,2,NoteA,NoteA,eucast/v_14.0_Breakpoint_Tables.xlsx,S.pneumoniae,9
 2024,v14.0,S.pneumoniae,PEN,Benzylpenicillin (meningitis),0.06,0.06,0.06,0.06,NoteA,NoteA,eucast/v_14.0_Breakpoint_Tables.xlsx,S.pneumoniae,10
 2024,v14.0,S.pneumoniae,OXA,Oxacillin (screen only)1,NA,NA,NA,NA,20C,20C,eucast/v_14.0_Breakpoint_Tables.xlsx,S.pneumoniae,24
@@ -448,6 +550,7 @@ yil,surum,eucast_aile,ilac_kodu,satir_etiketi,mic_S_ham,mic_R_ham,mic_S_temiz,mi
 2025,v15.0,Enterobacterales,AMP,Ampicillin iv1,8,8,8,8,14A,14A,eucast/v_15.0_Breakpoint_Tables.xlsx,Enterobacterales,11
 2025,v15.0,Enterobacterales,AMP,Ampicillin oral (uncomplicated UTI only)1,8,8,8,8,14A,14A,eucast/v_15.0_Breakpoint_Tables.xlsx,Enterobacterales,12
 2025,v15.0,Enterobacterales,IPM,"Imipenem, Enterobacterales except Morganellaceae",2,4,2,4,22,19,eucast/v_15.0_Breakpoint_Tables.xlsx,Enterobacterales,65
+2025,v15.0,Enterobacterales,IPM,"Imipenem2, Morganellaceae",0.001,4,0.001,4,50,19,eucast/v_15.0_Breakpoint_Tables.xlsx,Enterobacterales,66
 2025,v15.0,Enterobacterales,MEM,Meropenem (indications other than meningitis),2,8,2,8,22,16,eucast/v_15.0_Breakpoint_Tables.xlsx,Enterobacterales,68
 2025,v15.0,Enterobacterales,MEM,Meropenem (meningitis),2,2,2,2,22,22,eucast/v_15.0_Breakpoint_Tables.xlsx,Enterobacterales,69
 2025,v15.0,Enterobacterales,CIP,"Ciprofloxacin, Salmonella spp.1",0.06,0.06,0.06,0.06,NoteA,NoteA,eucast/v_15.0_Breakpoint_Tables.xlsx,Enterobacterales,81
@@ -487,6 +590,7 @@ yil,surum,eucast_aile,ilac_kodu,satir_etiketi,mic_S_ham,mic_R_ham,mic_S_temiz,mi
 2025,v15.0,Staphylococcus,FOX,"Cefoxitin (screen only), S. epidermidis and S. lugdunensis","Note4,5","Note4,5","Note4,5","Note4,5","27A,B","27A,B",eucast/v_15.0_Breakpoint_Tables.xlsx,Staphylococcus,43
 2025,v15.0,Staphylococcus,FOX,"Cefoxitin (screen only), S. pseudintermedius, S. intermedius, S. schleiferi and S. coagulans",Note6,Note6,Note6,Note6,NoteC,NoteC,eucast/v_15.0_Breakpoint_Tables.xlsx,Staphylococcus,44
 2025,v15.0,Staphylococcus,OXA,"Oxacillin (screen only), S. pseudintermedius, S. intermedius, S. schleiferi and S. coagulans",NA,NA,NA,NA,20E,20E,eucast/v_15.0_Breakpoint_Tables.xlsx,Staphylococcus,23
+2025,v15.0,Staphylococcus,OXA,"Oxacillin4,other staphylococci","Note1,4","Note1,4","Note1,4","Note1,4",NoteA,NoteA,eucast/v_15.0_Breakpoint_Tables.xlsx,Staphylococcus,24
 2025,v15.0,Enterococcus,AMX,Amoxicillin iv,41,41,4,4,NoteB,NoteB,eucast/v_15.0_Breakpoint_Tables.xlsx,Enterococcus,15
 2025,v15.0,Enterococcus,AMX,Amoxicillin oral (uncomplicated UTI only),41,41,4,4,NoteB,NoteB,eucast/v_15.0_Breakpoint_Tables.xlsx,Enterococcus,16
 2025,v15.0,Enterococcus,AMX,"Amoxicillin oral (other indications),E. faecalis","(0.001)3,4","(4)3,4",(0.001),(4),"NoteC,D","NoteC,D",eucast/v_15.0_Breakpoint_Tables.xlsx,Enterococcus,17
@@ -498,6 +602,9 @@ yil,surum,eucast_aile,ilac_kodu,satir_etiketi,mic_S_ham,mic_R_ham,mic_S_temiz,mi
 2025,v15.0,S.pneumoniae,ERY,Erythromycin,0.251,0.251,0.25,0.25,22A,22A,eucast/v_15.0_Breakpoint_Tables.xlsx,S.pneumoniae,106
 2025,v15.0,S.pneumoniae,CLR,Clarithromycin,0.251,0.251,0.25,0.25,NoteA,NoteA,eucast/v_15.0_Breakpoint_Tables.xlsx,S.pneumoniae,105
 2025,v15.0,S.pneumoniae,AZM,Azithromycin,0.251,0.251,0.25,0.25,NoteA,NoteA,eucast/v_15.0_Breakpoint_Tables.xlsx,S.pneumoniae,104
+2025,v15.0,S.pneumoniae,PEN,Penicillins1,"MIC breakpoints 
+(mg/L)",,"MIC breakpoints 
+(mg/L)",,Zone diameter breakpoints (mm),,eucast/v_15.0_Breakpoint_Tables.xlsx,S.pneumoniae,6
 2025,v15.0,S.pneumoniae,PEN,Benzylpenicillin (indications other than endocarditis and meningitis),0.06,1,0.06,1,"NoteA,B","NoteA,B",eucast/v_15.0_Breakpoint_Tables.xlsx,S.pneumoniae,8
 2025,v15.0,S.pneumoniae,PEN,Benzylpenicillin (endocarditis and meningitis),0.06,0.06,0.06,0.06,NoteB,NoteB,eucast/v_15.0_Breakpoint_Tables.xlsx,S.pneumoniae,9
 2025,v15.0,S.pneumoniae,OXA,Oxacillin (screen only)1,NA,NA,NA,NA,20D,20D,eucast/v_15.0_Breakpoint_Tables.xlsx,S.pneumoniae,23

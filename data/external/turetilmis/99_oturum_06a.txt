@@ -1,5 +1,5 @@
 Betik: scripts/06a_dis_listeler.R
-Tarih: 2026-12-09 18:26:52 MSK
+Tarih: 2026-12-09 19:56:53 MSK
 Tohum: 20261209
 SHA-256 doğrulanan dış dosya sayısı: 22
 B1–B4 körlük denetiminden geçen metaveri sayfası sayısı: 119 (0 direnç terimi)
@@ -14,7 +14,7 @@ BLAS:   /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRbla
 LAPACK: /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
 
 locale:
-[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
+[1] tr_TR/tr_TR/tr_TR/C/tr_TR/tr_TR
 
 time zone: Europe/Moscow
 tzcode source: internal

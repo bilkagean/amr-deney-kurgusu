@@ -1,0 +1,287 @@
+patojen,grup,yil,eucast_aile,mic1,sinif_L1A,ilaclar_2019,ilaclar_2020,sayisal_degisen_ilaclar,sayisal,sonuc
+Acinetobacter spp.,Aminoglycosides,2015,Acinetobacter,FALSE,etkilenmeyen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Acinetobacter spp.,Aminoglycosides,2016,Acinetobacter,FALSE,etkilenmeyen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Acinetobacter spp.,Aminoglycosides,2017,Acinetobacter,FALSE,etkilenmeyen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Acinetobacter spp.,Aminoglycosides,2018,Acinetobacter,FALSE,etkilenmeyen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Acinetobacter spp.,Aminoglycosides,2019,Acinetobacter,FALSE,kismen_etkilenen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Acinetobacter spp.,Aminoglycosides,2020,Acinetobacter,TRUE,etkilenen,"GEN, TOB, NET","GEN, TOB","",FALSE,changes_var_sayisal_yok
+Acinetobacter spp.,Aminoglycosides,2021,Acinetobacter,FALSE,etkilenmeyen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Acinetobacter spp.,Aminoglycosides,2022,Acinetobacter,FALSE,kismen_etkilenen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Acinetobacter spp.,Aminoglycosides,2023,Acinetobacter,FALSE,etkilenmeyen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Acinetobacter spp.,Aminoglycosides,2024,Acinetobacter,FALSE,etkilenmeyen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Acinetobacter spp.,Aminoglycosides,2025,Acinetobacter,FALSE,etkilenmeyen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Acinetobacter spp.,Carbapenems,2015,Acinetobacter,FALSE,etkilenmeyen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Acinetobacter spp.,Carbapenems,2016,Acinetobacter,FALSE,kismen_etkilenen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Acinetobacter spp.,Carbapenems,2017,Acinetobacter,FALSE,etkilenmeyen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Acinetobacter spp.,Carbapenems,2018,Acinetobacter,FALSE,etkilenmeyen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Acinetobacter spp.,Carbapenems,2019,Acinetobacter,TRUE,etkilenen,"IPM, MEM","IPM, MEM",IPM,TRUE,ayni
+Acinetobacter spp.,Carbapenems,2020,Acinetobacter,FALSE,kismen_etkilenen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Acinetobacter spp.,Carbapenems,2021,Acinetobacter,TRUE,etkilenen,"IPM, MEM","IPM, MEM",MEM,TRUE,ayni
+Acinetobacter spp.,Carbapenems,2022,Acinetobacter,FALSE,etkilenmeyen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Acinetobacter spp.,Carbapenems,2023,Acinetobacter,FALSE,etkilenmeyen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Acinetobacter spp.,Carbapenems,2024,Acinetobacter,FALSE,kismen_etkilenen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Acinetobacter spp.,Carbapenems,2025,Acinetobacter,FALSE,etkilenmeyen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Acinetobacter spp.,Fluoroquinolones,2015,Acinetobacter,FALSE,etkilenmeyen,"CIP, LVX","CIP, LVX","",FALSE,ayni
+Acinetobacter spp.,Fluoroquinolones,2016,Acinetobacter,FALSE,etkilenmeyen,"CIP, LVX","CIP, LVX","",FALSE,ayni
+Acinetobacter spp.,Fluoroquinolones,2017,Acinetobacter,TRUE,etkilenen,"CIP, LVX","CIP, LVX",LVX,TRUE,ayni
+Acinetobacter spp.,Fluoroquinolones,2018,Acinetobacter,FALSE,etkilenmeyen,"CIP, LVX","CIP, LVX","",FALSE,ayni
+Acinetobacter spp.,Fluoroquinolones,2019,Acinetobacter,TRUE,etkilenen,"CIP, LVX","CIP, LVX",CIP,TRUE,ayni
+Acinetobacter spp.,Fluoroquinolones,2020,Acinetobacter,TRUE,etkilenen,"CIP, LVX","CIP, LVX",CIP,TRUE,ayni
+Acinetobacter spp.,Fluoroquinolones,2021,Acinetobacter,FALSE,etkilenmeyen,"CIP, LVX","CIP, LVX","",FALSE,ayni
+Acinetobacter spp.,Fluoroquinolones,2022,Acinetobacter,FALSE,etkilenmeyen,"CIP, LVX","CIP, LVX","",FALSE,ayni
+Acinetobacter spp.,Fluoroquinolones,2023,Acinetobacter,FALSE,etkilenmeyen,"CIP, LVX","CIP, LVX","",FALSE,ayni
+Acinetobacter spp.,Fluoroquinolones,2024,Acinetobacter,FALSE,etkilenmeyen,"CIP, LVX","CIP, LVX","",FALSE,ayni
+Acinetobacter spp.,Fluoroquinolones,2025,Acinetobacter,FALSE,etkilenmeyen,"CIP, LVX","CIP, LVX","",FALSE,ayni
+Enterococcus faecalis,Aminopenicillins,2015,Enterococcus,FALSE,etkilenmeyen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Enterococcus faecalis,Aminopenicillins,2016,Enterococcus,FALSE,etkilenmeyen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Enterococcus faecalis,Aminopenicillins,2017,Enterococcus,FALSE,etkilenmeyen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Enterococcus faecalis,Aminopenicillins,2018,Enterococcus,FALSE,kismen_etkilenen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Enterococcus faecalis,Aminopenicillins,2019,Enterococcus,FALSE,etkilenmeyen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Enterococcus faecalis,Aminopenicillins,2020,Enterococcus,FALSE,kismen_etkilenen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Enterococcus faecalis,Aminopenicillins,2021,Enterococcus,FALSE,etkilenmeyen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Enterococcus faecalis,Aminopenicillins,2022,Enterococcus,FALSE,etkilenmeyen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Enterococcus faecalis,Aminopenicillins,2023,Enterococcus,FALSE,kismen_etkilenen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Enterococcus faecalis,Aminopenicillins,2024,Enterococcus,FALSE,etkilenmeyen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Enterococcus faecalis,Aminopenicillins,2025,Enterococcus,TRUE,etkilenen,"AMX, AMP","AMX, AMP",AMP;AMX,TRUE,ayni
+Enterococcus faecalis,High-level gentamicin,2015,Enterococcus,FALSE,kismen_etkilenen,GEH,GEH,"",FALSE,ayni
+Enterococcus faecalis,High-level gentamicin,2016,Enterococcus,FALSE,kismen_etkilenen,GEH,GEH,"",FALSE,ayni
+Enterococcus faecalis,High-level gentamicin,2017,Enterococcus,FALSE,etkilenmeyen,GEH,GEH,"",FALSE,ayni
+Enterococcus faecalis,High-level gentamicin,2018,Enterococcus,FALSE,etkilenmeyen,GEH,GEH,"",FALSE,ayni
+Enterococcus faecalis,High-level gentamicin,2019,Enterococcus,FALSE,etkilenmeyen,GEH,GEH,"",FALSE,ayni
+Enterococcus faecalis,High-level gentamicin,2020,Enterococcus,FALSE,etkilenmeyen,GEH,GEH,"",FALSE,ayni
+Enterococcus faecalis,High-level gentamicin,2021,Enterococcus,FALSE,etkilenmeyen,GEH,GEH,"",FALSE,ayni
+Enterococcus faecalis,High-level gentamicin,2022,Enterococcus,FALSE,etkilenmeyen,GEH,GEH,"",FALSE,ayni
+Enterococcus faecalis,High-level gentamicin,2023,Enterococcus,FALSE,etkilenmeyen,GEH,GEH,"",FALSE,ayni
+Enterococcus faecalis,High-level gentamicin,2024,Enterococcus,FALSE,etkilenmeyen,GEH,GEH,"",FALSE,ayni
+Enterococcus faecalis,High-level gentamicin,2025,Enterococcus,FALSE,etkilenmeyen,GEH,GEH,"",FALSE,ayni
+Enterococcus faecalis,Vancomycin,2015,Enterococcus,FALSE,kismen_etkilenen,VAN,VAN,"",FALSE,ayni
+Enterococcus faecalis,Vancomycin,2016,Enterococcus,FALSE,kismen_etkilenen,VAN,VAN,"",FALSE,ayni
+Enterococcus faecalis,Vancomycin,2017,Enterococcus,FALSE,etkilenmeyen,VAN,VAN,"",FALSE,ayni
+Enterococcus faecalis,Vancomycin,2018,Enterococcus,FALSE,etkilenmeyen,VAN,VAN,"",FALSE,ayni
+Enterococcus faecalis,Vancomycin,2019,Enterococcus,FALSE,etkilenmeyen,VAN,VAN,"",FALSE,ayni
+Enterococcus faecalis,Vancomycin,2020,Enterococcus,FALSE,etkilenmeyen,VAN,VAN,"",FALSE,ayni
+Enterococcus faecalis,Vancomycin,2021,Enterococcus,FALSE,etkilenmeyen,VAN,VAN,"",FALSE,ayni
+Enterococcus faecalis,Vancomycin,2022,Enterococcus,FALSE,etkilenmeyen,VAN,VAN,"",FALSE,ayni
+Enterococcus faecalis,Vancomycin,2023,Enterococcus,FALSE,etkilenmeyen,VAN,VAN,"",FALSE,ayni
+Enterococcus faecalis,Vancomycin,2024,Enterococcus,FALSE,kismen_etkilenen,VAN,VAN,"",FALSE,ayni
+Enterococcus faecalis,Vancomycin,2025,Enterococcus,FALSE,kismen_etkilenen,VAN,VAN,VAN,TRUE,sayisal_var_changes_yok
+Enterococcus faecium,Aminopenicillins,2015,Enterococcus,FALSE,etkilenmeyen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Enterococcus faecium,Aminopenicillins,2016,Enterococcus,FALSE,etkilenmeyen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Enterococcus faecium,Aminopenicillins,2017,Enterococcus,FALSE,etkilenmeyen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Enterococcus faecium,Aminopenicillins,2018,Enterococcus,FALSE,kismen_etkilenen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Enterococcus faecium,Aminopenicillins,2019,Enterococcus,FALSE,etkilenmeyen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Enterococcus faecium,Aminopenicillins,2020,Enterococcus,FALSE,kismen_etkilenen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Enterococcus faecium,Aminopenicillins,2021,Enterococcus,FALSE,etkilenmeyen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Enterococcus faecium,Aminopenicillins,2022,Enterococcus,FALSE,etkilenmeyen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Enterococcus faecium,Aminopenicillins,2023,Enterococcus,FALSE,kismen_etkilenen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Enterococcus faecium,Aminopenicillins,2024,Enterococcus,FALSE,etkilenmeyen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Enterococcus faecium,Aminopenicillins,2025,Enterococcus,TRUE,etkilenen,"AMX, AMP","AMX, AMP",AMP;AMX,TRUE,ayni
+Enterococcus faecium,High-level gentamicin,2015,Enterococcus,FALSE,kismen_etkilenen,GEH,GEH,"",FALSE,ayni
+Enterococcus faecium,High-level gentamicin,2016,Enterococcus,FALSE,kismen_etkilenen,GEH,GEH,"",FALSE,ayni
+Enterococcus faecium,High-level gentamicin,2017,Enterococcus,FALSE,etkilenmeyen,GEH,GEH,"",FALSE,ayni
+Enterococcus faecium,High-level gentamicin,2018,Enterococcus,FALSE,etkilenmeyen,GEH,GEH,"",FALSE,ayni
+Enterococcus faecium,High-level gentamicin,2019,Enterococcus,FALSE,etkilenmeyen,GEH,GEH,"",FALSE,ayni
+Enterococcus faecium,High-level gentamicin,2020,Enterococcus,FALSE,etkilenmeyen,GEH,GEH,"",FALSE,ayni
+Enterococcus faecium,High-level gentamicin,2021,Enterococcus,FALSE,etkilenmeyen,GEH,GEH,"",FALSE,ayni
+Enterococcus faecium,High-level gentamicin,2022,Enterococcus,FALSE,etkilenmeyen,GEH,GEH,"",FALSE,ayni
+Enterococcus faecium,High-level gentamicin,2023,Enterococcus,FALSE,etkilenmeyen,GEH,GEH,"",FALSE,ayni
+Enterococcus faecium,High-level gentamicin,2024,Enterococcus,FALSE,etkilenmeyen,GEH,GEH,"",FALSE,ayni
+Enterococcus faecium,High-level gentamicin,2025,Enterococcus,FALSE,etkilenmeyen,GEH,GEH,"",FALSE,ayni
+Enterococcus faecium,Vancomycin,2015,Enterococcus,FALSE,kismen_etkilenen,VAN,VAN,"",FALSE,ayni
+Enterococcus faecium,Vancomycin,2016,Enterococcus,FALSE,kismen_etkilenen,VAN,VAN,"",FALSE,ayni
+Enterococcus faecium,Vancomycin,2017,Enterococcus,FALSE,etkilenmeyen,VAN,VAN,"",FALSE,ayni
+Enterococcus faecium,Vancomycin,2018,Enterococcus,FALSE,etkilenmeyen,VAN,VAN,"",FALSE,ayni
+Enterococcus faecium,Vancomycin,2019,Enterococcus,FALSE,etkilenmeyen,VAN,VAN,"",FALSE,ayni
+Enterococcus faecium,Vancomycin,2020,Enterococcus,FALSE,etkilenmeyen,VAN,VAN,"",FALSE,ayni
+Enterococcus faecium,Vancomycin,2021,Enterococcus,FALSE,etkilenmeyen,VAN,VAN,"",FALSE,ayni
+Enterococcus faecium,Vancomycin,2022,Enterococcus,FALSE,etkilenmeyen,VAN,VAN,"",FALSE,ayni
+Enterococcus faecium,Vancomycin,2023,Enterococcus,FALSE,etkilenmeyen,VAN,VAN,"",FALSE,ayni
+Enterococcus faecium,Vancomycin,2024,Enterococcus,FALSE,kismen_etkilenen,VAN,VAN,"",FALSE,ayni
+Enterococcus faecium,Vancomycin,2025,Enterococcus,FALSE,kismen_etkilenen,VAN,VAN,VAN,TRUE,sayisal_var_changes_yok
+Escherichia coli,Aminoglycosides,2015,Enterobacterales,FALSE,etkilenmeyen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Escherichia coli,Aminoglycosides,2016,Enterobacterales,FALSE,etkilenmeyen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Escherichia coli,Aminoglycosides,2017,Enterobacterales,FALSE,etkilenmeyen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Escherichia coli,Aminoglycosides,2018,Enterobacterales,FALSE,kismen_etkilenen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Escherichia coli,Aminoglycosides,2019,Enterobacterales,FALSE,kismen_etkilenen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Escherichia coli,Aminoglycosides,2020,Enterobacterales,TRUE,etkilenen,"GEN, TOB, NET","GEN, TOB",GEN;TOB,TRUE,ayni
+Escherichia coli,Aminoglycosides,2021,Enterobacterales,FALSE,kismen_etkilenen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Escherichia coli,Aminoglycosides,2022,Enterobacterales,FALSE,kismen_etkilenen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Escherichia coli,Aminoglycosides,2023,Enterobacterales,FALSE,etkilenmeyen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Escherichia coli,Aminoglycosides,2024,Enterobacterales,FALSE,etkilenmeyen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Escherichia coli,Aminoglycosides,2025,Enterobacterales,FALSE,kismen_etkilenen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Escherichia coli,Aminopenicillins,2015,Enterobacterales,FALSE,etkilenmeyen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Escherichia coli,Aminopenicillins,2016,Enterobacterales,FALSE,etkilenmeyen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Escherichia coli,Aminopenicillins,2017,Enterobacterales,FALSE,kismen_etkilenen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Escherichia coli,Aminopenicillins,2018,Enterobacterales,FALSE,kismen_etkilenen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Escherichia coli,Aminopenicillins,2019,Enterobacterales,FALSE,etkilenmeyen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Escherichia coli,Aminopenicillins,2020,Enterobacterales,FALSE,kismen_etkilenen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Escherichia coli,Aminopenicillins,2021,Enterobacterales,FALSE,kismen_etkilenen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Escherichia coli,Aminopenicillins,2022,Enterobacterales,FALSE,etkilenmeyen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Escherichia coli,Aminopenicillins,2023,Enterobacterales,TRUE,etkilenen,"AMX, AMP","AMX, AMP",AMX,TRUE,ayni
+Escherichia coli,Aminopenicillins,2024,Enterobacterales,FALSE,etkilenmeyen,"AMX, AMP","AMX, AMP","",FALSE,ayni
+Escherichia coli,Aminopenicillins,2025,Enterobacterales,TRUE,etkilenen,"AMX, AMP","AMX, AMP","",FALSE,changes_var_sayisal_yok
+Escherichia coli,Carbapenems,2015,Enterobacterales,FALSE,etkilenmeyen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Escherichia coli,Carbapenems,2016,Enterobacterales,FALSE,kismen_etkilenen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Escherichia coli,Carbapenems,2017,Enterobacterales,FALSE,etkilenmeyen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Escherichia coli,Carbapenems,2018,Enterobacterales,FALSE,kismen_etkilenen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Escherichia coli,Carbapenems,2019,Enterobacterales,TRUE,etkilenen,"IPM, MEM","IPM, MEM",IPM,TRUE,ayni
+Escherichia coli,Carbapenems,2020,Enterobacterales,FALSE,kismen_etkilenen,"IPM, MEM","IPM, MEM",IPM,TRUE,sayisal_var_changes_yok
+Escherichia coli,Carbapenems,2021,Enterobacterales,TRUE,etkilenen,"IPM, MEM","IPM, MEM",MEM,TRUE,ayni
+Escherichia coli,Carbapenems,2022,Enterobacterales,FALSE,kismen_etkilenen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Escherichia coli,Carbapenems,2023,Enterobacterales,FALSE,etkilenmeyen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Escherichia coli,Carbapenems,2024,Enterobacterales,FALSE,etkilenmeyen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Escherichia coli,Carbapenems,2025,Enterobacterales,FALSE,etkilenmeyen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Escherichia coli,Fluoroquinolones,2015,Enterobacterales,FALSE,etkilenmeyen,"CIP, OFX, LVX","CIP, OFX, LVX","",FALSE,ayni
+Escherichia coli,Fluoroquinolones,2016,Enterobacterales,FALSE,etkilenmeyen,"CIP, OFX, LVX","CIP, OFX, LVX","",FALSE,ayni
+Escherichia coli,Fluoroquinolones,2017,Enterobacterales,TRUE,etkilenen,"CIP, OFX, LVX","CIP, OFX, LVX",CIP;LVX;OFX,TRUE,ayni
+Escherichia coli,Fluoroquinolones,2018,Enterobacterales,FALSE,etkilenmeyen,"CIP, OFX, LVX","CIP, OFX, LVX","",FALSE,ayni
+Escherichia coli,Fluoroquinolones,2019,Enterobacterales,FALSE,kismen_etkilenen,"CIP, OFX, LVX","CIP, OFX, LVX","",FALSE,ayni
+Escherichia coli,Fluoroquinolones,2020,Enterobacterales,FALSE,kismen_etkilenen,"CIP, OFX, LVX","CIP, OFX, LVX","",FALSE,ayni
+Escherichia coli,Fluoroquinolones,2021,Enterobacterales,FALSE,etkilenmeyen,"CIP, OFX, LVX","CIP, OFX, LVX","",FALSE,ayni
+Escherichia coli,Fluoroquinolones,2022,Enterobacterales,FALSE,etkilenmeyen,"CIP, OFX, LVX","CIP, OFX, LVX","",FALSE,ayni
+Escherichia coli,Fluoroquinolones,2023,Enterobacterales,TRUE,etkilenen,"CIP, OFX, LVX","CIP, OFX, LVX",CIP,TRUE,ayni
+Escherichia coli,Fluoroquinolones,2024,Enterobacterales,FALSE,kismen_etkilenen,"CIP, OFX, LVX","CIP, OFX, LVX","",FALSE,ayni
+Escherichia coli,Fluoroquinolones,2025,Enterobacterales,FALSE,etkilenmeyen,"CIP, OFX, LVX","CIP, OFX, LVX","",FALSE,ayni
+Escherichia coli,Third-generation cephalosporins,2015,Enterobacterales,FALSE,etkilenmeyen,"CTX, CRO, CAZ","CTX, CRO, CAZ","",FALSE,ayni
+Escherichia coli,Third-generation cephalosporins,2016,Enterobacterales,FALSE,kismen_etkilenen,"CTX, CRO, CAZ","CTX, CRO, CAZ","",FALSE,ayni
+Escherichia coli,Third-generation cephalosporins,2017,Enterobacterales,FALSE,kismen_etkilenen,"CTX, CRO, CAZ","CTX, CRO, CAZ","",FALSE,ayni
+Escherichia coli,Third-generation cephalosporins,2018,Enterobacterales,FALSE,etkilenmeyen,"CTX, CRO, CAZ","CTX, CRO, CAZ","",FALSE,ayni
+Escherichia coli,Third-generation cephalosporins,2019,Enterobacterales,FALSE,etkilenmeyen,"CTX, CRO, CAZ","CTX, CRO, CAZ","",FALSE,ayni
+Escherichia coli,Third-generation cephalosporins,2020,Enterobacterales,FALSE,etkilenmeyen,"CTX, CRO, CAZ","CTX, CRO, CAZ","",FALSE,ayni
+Escherichia coli,Third-generation cephalosporins,2021,Enterobacterales,TRUE,etkilenen,"CTX, CRO, CAZ","CTX, CRO, CAZ",CRO;CTX,TRUE,ayni
+Escherichia coli,Third-generation cephalosporins,2022,Enterobacterales,FALSE,etkilenmeyen,"CTX, CRO, CAZ","CTX, CRO, CAZ","",FALSE,ayni
+Escherichia coli,Third-generation cephalosporins,2023,Enterobacterales,FALSE,etkilenmeyen,"CTX, CRO, CAZ","CTX, CRO, CAZ","",FALSE,ayni
+Escherichia coli,Third-generation cephalosporins,2024,Enterobacterales,FALSE,etkilenmeyen,"CTX, CRO, CAZ","CTX, CRO, CAZ","",FALSE,ayni
+Escherichia coli,Third-generation cephalosporins,2025,Enterobacterales,FALSE,kismen_etkilenen,"CTX, CRO, CAZ","CTX, CRO, CAZ","",FALSE,ayni
+Klebsiella pneumoniae,Aminoglycosides,2015,Enterobacterales,FALSE,etkilenmeyen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Klebsiella pneumoniae,Aminoglycosides,2016,Enterobacterales,FALSE,etkilenmeyen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Klebsiella pneumoniae,Aminoglycosides,2017,Enterobacterales,FALSE,etkilenmeyen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Klebsiella pneumoniae,Aminoglycosides,2018,Enterobacterales,FALSE,kismen_etkilenen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Klebsiella pneumoniae,Aminoglycosides,2019,Enterobacterales,FALSE,kismen_etkilenen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Klebsiella pneumoniae,Aminoglycosides,2020,Enterobacterales,TRUE,etkilenen,"GEN, TOB, NET","GEN, TOB",GEN;TOB,TRUE,ayni
+Klebsiella pneumoniae,Aminoglycosides,2021,Enterobacterales,FALSE,kismen_etkilenen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Klebsiella pneumoniae,Aminoglycosides,2022,Enterobacterales,FALSE,kismen_etkilenen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Klebsiella pneumoniae,Aminoglycosides,2023,Enterobacterales,FALSE,etkilenmeyen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Klebsiella pneumoniae,Aminoglycosides,2024,Enterobacterales,FALSE,etkilenmeyen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Klebsiella pneumoniae,Aminoglycosides,2025,Enterobacterales,FALSE,kismen_etkilenen,"GEN, TOB, NET","GEN, TOB","",FALSE,ayni
+Klebsiella pneumoniae,Carbapenems,2015,Enterobacterales,FALSE,etkilenmeyen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Klebsiella pneumoniae,Carbapenems,2016,Enterobacterales,FALSE,kismen_etkilenen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Klebsiella pneumoniae,Carbapenems,2017,Enterobacterales,FALSE,etkilenmeyen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Klebsiella pneumoniae,Carbapenems,2018,Enterobacterales,FALSE,kismen_etkilenen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Klebsiella pneumoniae,Carbapenems,2019,Enterobacterales,TRUE,etkilenen,"IPM, MEM","IPM, MEM",IPM,TRUE,ayni
+Klebsiella pneumoniae,Carbapenems,2020,Enterobacterales,FALSE,kismen_etkilenen,"IPM, MEM","IPM, MEM",IPM,TRUE,sayisal_var_changes_yok
+Klebsiella pneumoniae,Carbapenems,2021,Enterobacterales,TRUE,etkilenen,"IPM, MEM","IPM, MEM",MEM,TRUE,ayni
+Klebsiella pneumoniae,Carbapenems,2022,Enterobacterales,FALSE,kismen_etkilenen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Klebsiella pneumoniae,Carbapenems,2023,Enterobacterales,FALSE,etkilenmeyen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Klebsiella pneumoniae,Carbapenems,2024,Enterobacterales,FALSE,etkilenmeyen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Klebsiella pneumoniae,Carbapenems,2025,Enterobacterales,FALSE,etkilenmeyen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Klebsiella pneumoniae,Fluoroquinolones,2015,Enterobacterales,FALSE,etkilenmeyen,"CIP, OFX, LVX","CIP, OFX, LVX","",FALSE,ayni
+Klebsiella pneumoniae,Fluoroquinolones,2016,Enterobacterales,FALSE,etkilenmeyen,"CIP, OFX, LVX","CIP, OFX, LVX","",FALSE,ayni
+Klebsiella pneumoniae,Fluoroquinolones,2017,Enterobacterales,TRUE,etkilenen,"CIP, OFX, LVX","CIP, OFX, LVX",CIP;LVX;OFX,TRUE,ayni
+Klebsiella pneumoniae,Fluoroquinolones,2018,Enterobacterales,FALSE,etkilenmeyen,"CIP, OFX, LVX","CIP, OFX, LVX","",FALSE,ayni
+Klebsiella pneumoniae,Fluoroquinolones,2019,Enterobacterales,FALSE,kismen_etkilenen,"CIP, OFX, LVX","CIP, OFX, LVX","",FALSE,ayni
+Klebsiella pneumoniae,Fluoroquinolones,2020,Enterobacterales,FALSE,kismen_etkilenen,"CIP, OFX, LVX","CIP, OFX, LVX","",FALSE,ayni
+Klebsiella pneumoniae,Fluoroquinolones,2021,Enterobacterales,FALSE,etkilenmeyen,"CIP, OFX, LVX","CIP, OFX, LVX","",FALSE,ayni
+Klebsiella pneumoniae,Fluoroquinolones,2022,Enterobacterales,FALSE,etkilenmeyen,"CIP, OFX, LVX","CIP, OFX, LVX","",FALSE,ayni
+Klebsiella pneumoniae,Fluoroquinolones,2023,Enterobacterales,TRUE,etkilenen,"CIP, OFX, LVX","CIP, OFX, LVX",CIP,TRUE,ayni
+Klebsiella pneumoniae,Fluoroquinolones,2024,Enterobacterales,FALSE,kismen_etkilenen,"CIP, OFX, LVX","CIP, OFX, LVX","",FALSE,ayni
+Klebsiella pneumoniae,Fluoroquinolones,2025,Enterobacterales,FALSE,etkilenmeyen,"CIP, OFX, LVX","CIP, OFX, LVX","",FALSE,ayni
+Klebsiella pneumoniae,Third-generation cephalosporins,2015,Enterobacterales,FALSE,etkilenmeyen,"CTX, CRO, CAZ","CTX, CRO, CAZ","",FALSE,ayni
+Klebsiella pneumoniae,Third-generation cephalosporins,2016,Enterobacterales,FALSE,kismen_etkilenen,"CTX, CRO, CAZ","CTX, CRO, CAZ","",FALSE,ayni
+Klebsiella pneumoniae,Third-generation cephalosporins,2017,Enterobacterales,FALSE,kismen_etkilenen,"CTX, CRO, CAZ","CTX, CRO, CAZ","",FALSE,ayni
+Klebsiella pneumoniae,Third-generation cephalosporins,2018,Enterobacterales,FALSE,etkilenmeyen,"CTX, CRO, CAZ","CTX, CRO, CAZ","",FALSE,ayni
+Klebsiella pneumoniae,Third-generation cephalosporins,2019,Enterobacterales,FALSE,etkilenmeyen,"CTX, CRO, CAZ","CTX, CRO, CAZ","",FALSE,ayni
+Klebsiella pneumoniae,Third-generation cephalosporins,2020,Enterobacterales,FALSE,etkilenmeyen,"CTX, CRO, CAZ","CTX, CRO, CAZ","",FALSE,ayni
+Klebsiella pneumoniae,Third-generation cephalosporins,2021,Enterobacterales,TRUE,etkilenen,"CTX, CRO, CAZ","CTX, CRO, CAZ",CRO;CTX,TRUE,ayni
+Klebsiella pneumoniae,Third-generation cephalosporins,2022,Enterobacterales,FALSE,etkilenmeyen,"CTX, CRO, CAZ","CTX, CRO, CAZ","",FALSE,ayni
+Klebsiella pneumoniae,Third-generation cephalosporins,2023,Enterobacterales,FALSE,etkilenmeyen,"CTX, CRO, CAZ","CTX, CRO, CAZ","",FALSE,ayni
+Klebsiella pneumoniae,Third-generation cephalosporins,2024,Enterobacterales,FALSE,etkilenmeyen,"CTX, CRO, CAZ","CTX, CRO, CAZ","",FALSE,ayni
+Klebsiella pneumoniae,Third-generation cephalosporins,2025,Enterobacterales,FALSE,kismen_etkilenen,"CTX, CRO, CAZ","CTX, CRO, CAZ","",FALSE,ayni
+Pseudomonas aeruginosa,Aminoglycosides,2015,Pseudomonas,FALSE,etkilenmeyen,"GEN, TOB, NET",TOB,"",FALSE,ayni
+Pseudomonas aeruginosa,Aminoglycosides,2016,Pseudomonas,FALSE,etkilenmeyen,"GEN, TOB, NET",TOB,"",FALSE,ayni
+Pseudomonas aeruginosa,Aminoglycosides,2017,Pseudomonas,FALSE,etkilenmeyen,"GEN, TOB, NET",TOB,"",FALSE,ayni
+Pseudomonas aeruginosa,Aminoglycosides,2018,Pseudomonas,FALSE,etkilenmeyen,"GEN, TOB, NET",TOB,"",FALSE,ayni
+Pseudomonas aeruginosa,Aminoglycosides,2019,Pseudomonas,FALSE,kismen_etkilenen,"GEN, TOB, NET",TOB,"",FALSE,ayni
+Pseudomonas aeruginosa,Aminoglycosides,2020,Pseudomonas,TRUE,etkilenen,"GEN, TOB, NET",TOB,TOB,TRUE,ayni
+Pseudomonas aeruginosa,Aminoglycosides,2021,Pseudomonas,FALSE,etkilenmeyen,"GEN, TOB, NET",TOB,"",FALSE,ayni
+Pseudomonas aeruginosa,Aminoglycosides,2022,Pseudomonas,FALSE,kismen_etkilenen,"GEN, TOB, NET",TOB,"",FALSE,ayni
+Pseudomonas aeruginosa,Aminoglycosides,2023,Pseudomonas,FALSE,etkilenmeyen,"GEN, TOB, NET",TOB,"",FALSE,ayni
+Pseudomonas aeruginosa,Aminoglycosides,2024,Pseudomonas,FALSE,etkilenmeyen,"GEN, TOB, NET",TOB,"",FALSE,ayni
+Pseudomonas aeruginosa,Aminoglycosides,2025,Pseudomonas,FALSE,etkilenmeyen,"GEN, TOB, NET",TOB,"",FALSE,ayni
+Pseudomonas aeruginosa,Carbapenems,2015,Pseudomonas,FALSE,etkilenmeyen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Pseudomonas aeruginosa,Carbapenems,2016,Pseudomonas,FALSE,kismen_etkilenen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Pseudomonas aeruginosa,Carbapenems,2017,Pseudomonas,FALSE,etkilenmeyen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Pseudomonas aeruginosa,Carbapenems,2018,Pseudomonas,FALSE,etkilenmeyen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Pseudomonas aeruginosa,Carbapenems,2019,Pseudomonas,TRUE,etkilenen,"IPM, MEM","IPM, MEM",IPM,TRUE,ayni
+Pseudomonas aeruginosa,Carbapenems,2020,Pseudomonas,TRUE,etkilenen,"IPM, MEM","IPM, MEM",IPM,TRUE,ayni
+Pseudomonas aeruginosa,Carbapenems,2021,Pseudomonas,TRUE,etkilenen,"IPM, MEM","IPM, MEM",MEM,TRUE,ayni
+Pseudomonas aeruginosa,Carbapenems,2022,Pseudomonas,FALSE,kismen_etkilenen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Pseudomonas aeruginosa,Carbapenems,2023,Pseudomonas,FALSE,etkilenmeyen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Pseudomonas aeruginosa,Carbapenems,2024,Pseudomonas,FALSE,etkilenmeyen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Pseudomonas aeruginosa,Carbapenems,2025,Pseudomonas,FALSE,etkilenmeyen,"IPM, MEM","IPM, MEM","",FALSE,ayni
+Pseudomonas aeruginosa,Ceftazidime,2015,Pseudomonas,FALSE,etkilenmeyen,CAZ,CAZ,"",FALSE,ayni
+Pseudomonas aeruginosa,Ceftazidime,2016,Pseudomonas,FALSE,kismen_etkilenen,CAZ,CAZ,"",FALSE,ayni
+Pseudomonas aeruginosa,Ceftazidime,2017,Pseudomonas,FALSE,kismen_etkilenen,CAZ,CAZ,"",FALSE,ayni
+Pseudomonas aeruginosa,Ceftazidime,2018,Pseudomonas,FALSE,etkilenmeyen,CAZ,CAZ,"",FALSE,ayni
+Pseudomonas aeruginosa,Ceftazidime,2019,Pseudomonas,FALSE,etkilenmeyen,CAZ,CAZ,"",FALSE,ayni
+Pseudomonas aeruginosa,Ceftazidime,2020,Pseudomonas,TRUE,etkilenen,CAZ,CAZ,CAZ,TRUE,ayni
+Pseudomonas aeruginosa,Ceftazidime,2021,Pseudomonas,FALSE,kismen_etkilenen,CAZ,CAZ,"",FALSE,ayni
+Pseudomonas aeruginosa,Ceftazidime,2022,Pseudomonas,FALSE,etkilenmeyen,CAZ,CAZ,"",FALSE,ayni
+Pseudomonas aeruginosa,Ceftazidime,2023,Pseudomonas,FALSE,etkilenmeyen,CAZ,CAZ,"",FALSE,ayni
+Pseudomonas aeruginosa,Ceftazidime,2024,Pseudomonas,FALSE,etkilenmeyen,CAZ,CAZ,"",FALSE,ayni
+Pseudomonas aeruginosa,Ceftazidime,2025,Pseudomonas,FALSE,kismen_etkilenen,CAZ,CAZ,"",FALSE,ayni
+Pseudomonas aeruginosa,Fluoroquinolones,2015,Pseudomonas,FALSE,etkilenmeyen,"CIP, LVX","CIP, LVX","",FALSE,ayni
+Pseudomonas aeruginosa,Fluoroquinolones,2016,Pseudomonas,FALSE,etkilenmeyen,"CIP, LVX","CIP, LVX","",FALSE,ayni
+Pseudomonas aeruginosa,Fluoroquinolones,2017,Pseudomonas,TRUE,etkilenen,"CIP, LVX","CIP, LVX",CIP;LVX,TRUE,ayni
+Pseudomonas aeruginosa,Fluoroquinolones,2018,Pseudomonas,FALSE,etkilenmeyen,"CIP, LVX","CIP, LVX","",FALSE,ayni
+Pseudomonas aeruginosa,Fluoroquinolones,2019,Pseudomonas,FALSE,etkilenmeyen,"CIP, LVX","CIP, LVX","",FALSE,ayni
+Pseudomonas aeruginosa,Fluoroquinolones,2020,Pseudomonas,TRUE,etkilenen,"CIP, LVX","CIP, LVX",CIP;LVX,TRUE,ayni
+Pseudomonas aeruginosa,Fluoroquinolones,2021,Pseudomonas,FALSE,etkilenmeyen,"CIP, LVX","CIP, LVX","",FALSE,ayni
+Pseudomonas aeruginosa,Fluoroquinolones,2022,Pseudomonas,TRUE,etkilenen,"CIP, LVX","CIP, LVX",LVX,TRUE,ayni
+Pseudomonas aeruginosa,Fluoroquinolones,2023,Pseudomonas,FALSE,etkilenmeyen,"CIP, LVX","CIP, LVX","",FALSE,ayni
+Pseudomonas aeruginosa,Fluoroquinolones,2024,Pseudomonas,FALSE,etkilenmeyen,"CIP, LVX","CIP, LVX","",FALSE,ayni
+Pseudomonas aeruginosa,Fluoroquinolones,2025,Pseudomonas,FALSE,etkilenmeyen,"CIP, LVX","CIP, LVX","",FALSE,ayni
+Pseudomonas aeruginosa,PiperacillinTazobactam,2015,Pseudomonas,FALSE,etkilenmeyen,TZP,TZP,"",FALSE,ayni
+Pseudomonas aeruginosa,PiperacillinTazobactam,2016,Pseudomonas,FALSE,kismen_etkilenen,TZP,TZP,"",FALSE,ayni
+Pseudomonas aeruginosa,PiperacillinTazobactam,2017,Pseudomonas,FALSE,etkilenmeyen,TZP,TZP,"",FALSE,ayni
+Pseudomonas aeruginosa,PiperacillinTazobactam,2018,Pseudomonas,FALSE,kismen_etkilenen,TZP,TZP,"",FALSE,ayni
+Pseudomonas aeruginosa,PiperacillinTazobactam,2019,Pseudomonas,FALSE,kismen_etkilenen,TZP,TZP,"",FALSE,ayni
+Pseudomonas aeruginosa,PiperacillinTazobactam,2020,Pseudomonas,TRUE,etkilenen,TZP,TZP,TZP,TRUE,ayni
+Pseudomonas aeruginosa,PiperacillinTazobactam,2021,Pseudomonas,FALSE,etkilenmeyen,TZP,TZP,"",FALSE,ayni
+Pseudomonas aeruginosa,PiperacillinTazobactam,2022,Pseudomonas,FALSE,etkilenmeyen,TZP,TZP,"",FALSE,ayni
+Pseudomonas aeruginosa,PiperacillinTazobactam,2023,Pseudomonas,FALSE,etkilenmeyen,TZP,TZP,"",FALSE,ayni
+Pseudomonas aeruginosa,PiperacillinTazobactam,2024,Pseudomonas,FALSE,etkilenmeyen,TZP,TZP,"",FALSE,ayni
+Pseudomonas aeruginosa,PiperacillinTazobactam,2025,Pseudomonas,FALSE,etkilenmeyen,TZP,TZP,"",FALSE,ayni
+Staphylococcus aureus,Meticillin (MRSA),2015,Staphylococcus,FALSE,kismen_etkilenen,"FOX, OXA","FOX, OXA","",FALSE,ayni
+Staphylococcus aureus,Meticillin (MRSA),2016,Staphylococcus,FALSE,kismen_etkilenen,"FOX, OXA","FOX, OXA","",FALSE,ayni
+Staphylococcus aureus,Meticillin (MRSA),2017,Staphylococcus,FALSE,kismen_etkilenen,"FOX, OXA","FOX, OXA",FOX,TRUE,sayisal_var_changes_yok
+Staphylococcus aureus,Meticillin (MRSA),2018,Staphylococcus,FALSE,kismen_etkilenen,"FOX, OXA","FOX, OXA","",FALSE,ayni
+Staphylococcus aureus,Meticillin (MRSA),2019,Staphylococcus,FALSE,etkilenmeyen,"FOX, OXA","FOX, OXA","",FALSE,ayni
+Staphylococcus aureus,Meticillin (MRSA),2020,Staphylococcus,FALSE,kismen_etkilenen,"FOX, OXA","FOX, OXA","",FALSE,ayni
+Staphylococcus aureus,Meticillin (MRSA),2021,Staphylococcus,FALSE,kismen_etkilenen,"FOX, OXA","FOX, OXA",FOX;OXA,TRUE,sayisal_var_changes_yok
+Staphylococcus aureus,Meticillin (MRSA),2022,Staphylococcus,FALSE,kismen_etkilenen,"FOX, OXA","FOX, OXA","",FALSE,ayni
+Staphylococcus aureus,Meticillin (MRSA),2023,Staphylococcus,FALSE,kismen_etkilenen,"FOX, OXA","FOX, OXA","",FALSE,ayni
+Staphylococcus aureus,Meticillin (MRSA),2024,Staphylococcus,FALSE,kismen_etkilenen,"FOX, OXA","FOX, OXA","",FALSE,ayni
+Staphylococcus aureus,Meticillin (MRSA),2025,Staphylococcus,FALSE,kismen_etkilenen,"FOX, OXA","FOX, OXA","",FALSE,ayni
+Streptococcus pneumoniae,Macrolides,2015,S.pneumoniae,FALSE,etkilenmeyen,"ERY, CLR, AZM","ERY, CLR, AZM","",FALSE,ayni
+Streptococcus pneumoniae,Macrolides,2016,S.pneumoniae,FALSE,etkilenmeyen,"ERY, CLR, AZM","ERY, CLR, AZM","",FALSE,ayni
+Streptococcus pneumoniae,Macrolides,2017,S.pneumoniae,FALSE,etkilenmeyen,"ERY, CLR, AZM","ERY, CLR, AZM","",FALSE,ayni
+Streptococcus pneumoniae,Macrolides,2018,S.pneumoniae,FALSE,kismen_etkilenen,"ERY, CLR, AZM","ERY, CLR, AZM","",FALSE,ayni
+Streptococcus pneumoniae,Macrolides,2019,S.pneumoniae,FALSE,etkilenmeyen,"ERY, CLR, AZM","ERY, CLR, AZM","",FALSE,ayni
+Streptococcus pneumoniae,Macrolides,2020,S.pneumoniae,FALSE,etkilenmeyen,"ERY, CLR, AZM","ERY, CLR, AZM","",FALSE,ayni
+Streptococcus pneumoniae,Macrolides,2021,S.pneumoniae,FALSE,etkilenmeyen,"ERY, CLR, AZM","ERY, CLR, AZM","",FALSE,ayni
+Streptococcus pneumoniae,Macrolides,2022,S.pneumoniae,FALSE,etkilenmeyen,"ERY, CLR, AZM","ERY, CLR, AZM","",FALSE,ayni
+Streptococcus pneumoniae,Macrolides,2023,S.pneumoniae,TRUE,etkilenen,"ERY, CLR, AZM","ERY, CLR, AZM",AZM;CLR;ERY,TRUE,ayni
+Streptococcus pneumoniae,Macrolides,2024,S.pneumoniae,FALSE,etkilenmeyen,"ERY, CLR, AZM","ERY, CLR, AZM","",FALSE,ayni
+Streptococcus pneumoniae,Macrolides,2025,S.pneumoniae,FALSE,etkilenmeyen,"ERY, CLR, AZM","ERY, CLR, AZM","",FALSE,ayni
+Streptococcus pneumoniae,Penicillins,2015,S.pneumoniae,FALSE,etkilenmeyen,"PEN, OXA","PEN, OXA","",FALSE,ayni
+Streptococcus pneumoniae,Penicillins,2016,S.pneumoniae,FALSE,etkilenmeyen,"PEN, OXA","PEN, OXA","",FALSE,ayni
+Streptococcus pneumoniae,Penicillins,2017,S.pneumoniae,FALSE,etkilenmeyen,"PEN, OXA","PEN, OXA",OXA,TRUE,sayisal_var_changes_yok
+Streptococcus pneumoniae,Penicillins,2018,S.pneumoniae,FALSE,kismen_etkilenen,"PEN, OXA","PEN, OXA","",FALSE,ayni
+Streptococcus pneumoniae,Penicillins,2019,S.pneumoniae,FALSE,kismen_etkilenen,"PEN, OXA","PEN, OXA","",FALSE,ayni
+Streptococcus pneumoniae,Penicillins,2020,S.pneumoniae,FALSE,kismen_etkilenen,"PEN, OXA","PEN, OXA","",FALSE,ayni
+Streptococcus pneumoniae,Penicillins,2021,S.pneumoniae,FALSE,kismen_etkilenen,"PEN, OXA","PEN, OXA","",FALSE,ayni
+Streptococcus pneumoniae,Penicillins,2022,S.pneumoniae,FALSE,kismen_etkilenen,"PEN, OXA","PEN, OXA","",FALSE,ayni
+Streptococcus pneumoniae,Penicillins,2023,S.pneumoniae,FALSE,kismen_etkilenen,"PEN, OXA","PEN, OXA","",FALSE,ayni
+Streptococcus pneumoniae,Penicillins,2024,S.pneumoniae,FALSE,etkilenmeyen,"PEN, OXA","PEN, OXA","",FALSE,ayni
+Streptococcus pneumoniae,Penicillins,2025,S.pneumoniae,TRUE,etkilenen,"PEN, OXA","PEN, OXA",OXA;PEN,TRUE,ayni

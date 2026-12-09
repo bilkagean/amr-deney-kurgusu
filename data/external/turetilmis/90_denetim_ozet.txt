@@ -1,0 +1,38 @@
+Betik: scripts/06a2_dis_liste_denetimi.R
+Tarih: 2026-12-09 19:58:24 MSK
+Tohum: 20261210
+
+A Metaveri (Liste 5), iki yöntem: ayni 5000  [toplam 5000]
+  körlük denetiminden geçen sayfa: 119; okunamayan sayfa/tablo: yok
+B Eurostat (Liste 4a), iki yöntem: ayni 93
+C ECDC yoğun bakım (Liste 4b), iki yöntem: ayni 93
+D DSÖ P-skoru (Liste 4c), iki yol: ayni 77, farkli 37
+E EUCAST Changes ile sayısal tablo: ayni 277, changes_var_sayisal_yok 2, sayisal_var_changes_yok 7
+
+Elle denetim formu: 247 satır (iki_bolum_ayristi 9, orneklem_20_etkilenmeyen 20, orneklem_20_kismen 20, orneklem_30_ayni 30, orneklem_40 40, orneklem_5 15, tamami 52, tamami_aday_isaretli 28, tamami_etkilenen 33)
+
+--- sessionInfo() ---
+R version 4.5.1 (2025-06-13)
+Platform: aarch64-apple-darwin20
+Running under: macOS 27.0.1
+
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRblas.0.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+
+locale:
+[1] tr_TR/tr_TR/tr_TR/C/tr_TR/tr_TR
+
+time zone: Europe/Moscow
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] digest_0.6.37     readxl_1.4.5      data.table_1.17.0
+
+loaded via a namespace (and not attached):
+ [1] compiler_4.5.1   magrittr_2.0.3   cli_3.6.5        tools_4.5.1     
+ [5] pillar_1.10.2    glue_1.8.0       tibble_3.2.1     cellranger_1.1.0
+ [9] vctrs_0.6.5      lifecycle_1.0.4  pkgconfig_2.0.3  rlang_1.1.6     

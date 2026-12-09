@@ -15,7 +15,7 @@
 #   ICU yüzdesi okunmaz, yazılmaz. Direnç tablolarının bulunduğu sayfalar hiç açılmaz.
 #   GLASS temiz tablosundan yalnız AB/AEA dışı tekrar ülkelerinin ISO3 listesi okunur (R/%R/N yok).
 #
-# DÜZELTMELER (10.12.2026, notlar/18 denetimi üzerine; kullanıcı onayıyla):
+# DÜZELTMELER (09.12.2026, notlar/18 denetimi üzerine; kullanıcı onayıyla):
 #   - Her satıra sabit yazılan "denetim_durumu = dogrulandi" sütunu kaldırıldı. Denetim artık ayrı betikte
 #     (scripts/06a2_dis_liste_denetimi.R): bağımsız ikinci çıkarım + tohumlu örneklemle elle karşılaştırma.
 #   - Liste 3'e "kanit_turu" sütunu eklendi (Cassini'de ölçülmüş tahmin mi, varsayım mı, türetilmiş mi).
@@ -335,8 +335,13 @@ for (fi in seq_len(nrow(eucast_dosyalar))) {
           ""
         )
         sinif_eslesme <- FALSE
+        # Düzeltme (09.12.2026, 06a2 elle denetimi): sınıf adıyla eşleştirme yalnız yorum başlıklarında yapılıyordu.
+        # v15.0 Enterococcus "Revised breakpoints • Several penicillin breakpoints (including new indications)"
+        # satırı ilaç adı içermediği için kaçırılıyordu (bağımsız sayısal okuma: ampisilin/amoksisilin iv R 8 -> 4).
+        # Artık kırılma noktası başlığı altında, metin açıkça "breakpoint(s)" diyorsa sınıf eşleştirmesi de yapılır.
         if (length(eslesen_ilaclar) == 0L && nzchar(sinif_re) &&
-            grepl("comment", yerel_baslik, ignore.case = TRUE) &&
+            (grepl("comment", yerel_baslik, ignore.case = TRUE) ||
+             (grepl("breakpoint", yerel_baslik, ignore.case = TRUE) && grepl("(?i)\\bbreakpoints?\\b", madde, perl = TRUE))) &&
             grepl(sinif_re, madde, perl = TRUE)) {
           sinif_eslesme <- TRUE
           eslesen_ilaclar <- paste0("SINIF:", alt_g$grup[gi])
@@ -452,7 +457,9 @@ for (fi in seq_len(nrow(eucast_dosyalar))) {
       if (ik == "GEH") {
         idx <- grep("(?i)^gentamicin", c1_vec, perl = TRUE)
       } else {
-        idx <- grep(paste0("^", sub("^\\(\\?i\\)\\\\b", "", ilac_regex[[ik]])), c1_vec, ignore.case = TRUE, perl = TRUE)
+        # Düzeltme (09.12.2026, 06a2 denetimi): eski sürümlerde ilaç adına dipnot yapışık yazılmış
+        # ("Piperacillin-tazobactam1", "PiperacillinHE"); sondaki \\b bu satırları kaçırıyordu. Tüm \\b'ler atılır.
+        idx <- grep(paste0("^", gsub("\\\\b", "", sub("^\\(\\?i\\)", "", ilac_regex[[ik]]))), c1_vec, ignore.case = TRUE, perl = TRUE)
       }
       for (r in idx) {
         ms_ham <- if (!is.na(col_mic_s)) as.character(d[[col_mic_s]][r]) else NA_character_

@@ -1,0 +1,1747 @@
+eucast_aile,ilac_kodu,yil,etiket,S,R,sekme,satir
+Enterobacterales,AMP,2015,ampicillin,8,8,Enterobacteriaceae,8
+Enterobacterales,AMX,2015,amoxicillin,8,8,Enterobacteriaceae,10
+Enterobacterales,CIP,2015,ciprofloxacin,0.5,1,Enterobacteriaceae,64
+Enterobacterales,CIP,2015,"ciprofloxacin, salmonella spp.1",0.06,0.06,Enterobacteriaceae,65
+Enterobacterales,LVX,2015,levofloxacin,1,2,Enterobacteriaceae,67
+Enterobacterales,OFX,2015,ofloxacin,0.5,1,Enterobacteriaceae,71
+Enterobacterales,CTX,2015,cefotaxime,1,2,Enterobacteriaceae,36
+Enterobacterales,CRO,2015,ceftriaxone,1,2,Enterobacteriaceae,43
+Enterobacterales,CAZ,2015,ceftazidime,1,4,Enterobacteriaceae,40
+Enterobacterales,GEN,2015,gentamicin,2,4,Enterobacteriaceae,78
+Enterobacterales,GEH,2015,gentamicin,2,4,Enterobacteriaceae,78
+Enterobacterales,TOB,2015,tobramycin,2,4,Enterobacteriaceae,80
+Enterobacterales,NET,2015,netilmicin,2,4,Enterobacteriaceae,79
+Enterobacterales,IPM,2015,imipenem2,2,8,Enterobacteriaceae,53
+Enterobacterales,MEM,2015,meropenem,2,8,Enterobacteriaceae,54
+Enterobacterales,TZP,2015,piperacillin-tazobactam,8,16,Enterobacteriaceae,14
+Enterobacterales,FOX,2015,cefoxitin (screen)2,NA,NA,Enterobacteriaceae,37
+Enterobacterales,OXA,2015,oxacillin,-,-,Enterobacteriaceae,20
+Enterobacterales,PEN,2015,benzylpenicillin,-,-,Enterobacteriaceae,7
+Enterobacterales,ERY,2015,erythromycin,-,-,Enterobacteriaceae,95
+Enterobacterales,CLR,2015,clarithromycin,-,-,Enterobacteriaceae,94
+Enterobacterales,AZM,2015,azithromycin1,-,-,Enterobacteriaceae,93
+Enterobacterales,VAN,2015,vancomycin,-,-,Enterobacteriaceae,88
+Pseudomonas,AMP,2015,ampicillin,-,-,Pseud,8
+Pseudomonas,AMX,2015,amoxicillin,-,-,Pseud,10
+Pseudomonas,CIP,2015,ciprofloxacin,0.5,1,Pseud,62
+Pseudomonas,LVX,2015,levofloxacin,1,2,Pseud,63
+Pseudomonas,OFX,2015,ofloxacin,-,-,Pseud,67
+Pseudomonas,CTX,2015,cefotaxime,-,-,Pseud,35
+Pseudomonas,CRO,2015,ceftriaxone,-,-,Pseud,42
+Pseudomonas,CAZ,2015,ceftazidime,8,8,Pseud,39
+Pseudomonas,GEN,2015,gentamicin,4,4,Pseud,73
+Pseudomonas,GEH,2015,gentamicin,4,4,Pseud,73
+Pseudomonas,TOB,2015,tobramycin,4,4,Pseud,75
+Pseudomonas,NET,2015,netilmicin,4,4,Pseud,74
+Pseudomonas,IPM,2015,imipenem,4,8,Pseud,51
+Pseudomonas,MEM,2015,meropenem,2,8,Pseud,52
+Pseudomonas,TZP,2015,piperacillin-tazobactam1,16,16,Pseud,13
+Pseudomonas,FOX,2015,cefoxitin,NA,NA,Pseud,36
+Pseudomonas,OXA,2015,oxacillin,-,-,Pseud,19
+Pseudomonas,PEN,2015,benzylpenicillin,-,-,Pseud,7
+Pseudomonas,ERY,2015,erythromycin,-,-,Pseud,89
+Pseudomonas,CLR,2015,clarithromycin,-,-,Pseud,88
+Pseudomonas,AZM,2015,azithromycin,-,-,Pseud,87
+Pseudomonas,VAN,2015,vancomycin,-,-,Pseud,82
+Acinetobacter,AMP,2015,ampicillin,-,-,Acinetob,8
+Acinetobacter,AMX,2015,amoxicillin,-,-,Acinetob,10
+Acinetobacter,CIP,2015,ciprofloxacin,1,1,Acinetob,62
+Acinetobacter,LVX,2015,levofloxacin,1,2,Acinetob,63
+Acinetobacter,OFX,2015,ofloxacin,-,-,Acinetob,67
+Acinetobacter,CTX,2015,cefotaxime,-,-,Acinetob,35
+Acinetobacter,CRO,2015,ceftriaxone,-,-,Acinetob,42
+Acinetobacter,CAZ,2015,ceftazidime,-,-,Acinetob,39
+Acinetobacter,GEN,2015,gentamicin,4,4,Acinetob,73
+Acinetobacter,GEH,2015,gentamicin,4,4,Acinetob,73
+Acinetobacter,TOB,2015,tobramycin,4,4,Acinetob,75
+Acinetobacter,NET,2015,netilmicin,4,4,Acinetob,74
+Acinetobacter,IPM,2015,imipenem,2,8,Acinetob,51
+Acinetobacter,MEM,2015,meropenem,2,8,Acinetob,52
+Acinetobacter,TZP,2015,piperacillin-tazobactam,IE,IE,Acinetob,13
+Acinetobacter,FOX,2015,cefoxitin,-,-,Acinetob,36
+Acinetobacter,OXA,2015,oxacillin,-,-,Acinetob,19
+Acinetobacter,PEN,2015,benzylpenicillin,-,-,Acinetob,7
+Acinetobacter,ERY,2015,erythromycin,-,-,Acinetob,89
+Acinetobacter,CLR,2015,clarithromycin,-,-,Acinetob,88
+Acinetobacter,AZM,2015,azithromycin,-,-,Acinetob,87
+Acinetobacter,VAN,2015,vancomycin,-,-,Acinetob,82
+Staphylococcus,AMP,2015,"ampicillin, s. saprophyticus",Note,Note,Staphs,10
+Staphylococcus,AMX,2015,amoxicillin,Note,Note,Staphs,12
+Staphylococcus,CIP,2015,ciprofloxacin2,1,1,Staphs,66
+Staphylococcus,LVX,2015,levofloxacin,1,2,Staphs,67
+Staphylococcus,OFX,2015,ofloxacin2,1,1,Staphs,71
+Staphylococcus,CTX,2015,cefotaxime,Note,Note,Staphs,37
+Staphylococcus,CRO,2015,ceftriaxone,Note,Note,Staphs,46
+Staphylococcus,CAZ,2015,ceftazidime,-,-,Staphs,43
+Staphylococcus,GEN,2015,"gentamicin, s. aureus",1,1,Staphs,78
+Staphylococcus,GEN,2015,"gentamicin, coagulase-negative staphylococci",1,1,Staphs,79
+Staphylococcus,GEH,2015,"gentamicin, s. aureus",1,1,Staphs,78
+Staphylococcus,GEH,2015,"gentamicin, coagulase-negative staphylococci",1,1,Staphs,79
+Staphylococcus,TOB,2015,"tobramycin, s. aureus",1,1,Staphs,82
+Staphylococcus,TOB,2015,"tobramycin, coagulase-negative staphylococci",1,1,Staphs,83
+Staphylococcus,NET,2015,"netilmicin, s. aureus",1,1,Staphs,80
+Staphylococcus,NET,2015,"netilmicin, coagulase-negative staphylococci",1,1,Staphs,81
+Staphylococcus,IPM,2015,imipenem,Note,Note,Staphs,55
+Staphylococcus,MEM,2015,meropenem,Note,Note,Staphs,56
+Staphylococcus,TZP,2015,piperacillin-tazobactam,Note,Note,Staphs,15
+Staphylococcus,FOX,2015,"cefoxitin (screen), s. aureus, s. lugdunensis and  s. saprophyticus",Note,Note,Staphs,38
+Staphylococcus,FOX,2015,"cefoxitin (screen), coagulase-negative staphylococci other than s. lugdunensis and s. saprophyticus",Note,Note,Staphs,39
+Staphylococcus,FOX,2015,"cefoxitin (screen), s. pseudintermedius",Note,Note,Staphs,40
+Staphylococcus,OXA,2015,oxacillin2,Note,Note,Staphs,21
+Staphylococcus,PEN,2015,"benzylpenicillin, s. aureus",0.125,0.125,Staphs,7
+Staphylococcus,PEN,2015,"benzylpenicillin, s. lugdunensis",0.125,0.125,Staphs,8
+Staphylococcus,PEN,2015,"benzylpenicillin, coagulase-negative staphylococci",-,-,Staphs,9
+Staphylococcus,ERY,2015,erythromycin,1,2,Staphs,99
+Staphylococcus,CLR,2015,clarithromycin,1,2,Staphs,98
+Staphylococcus,AZM,2015,azithromycin,1,2,Staphs,97
+Staphylococcus,VAN,2015,"vancomycin, s. aureus",2,2,Staphs,91
+Staphylococcus,VAN,2015,"vancomycin, coagulase-negative staphylococci",4,4,Staphs,92
+Enterococcus,AMP,2015,ampicillin,4,8,Enterococcus,8
+Enterococcus,AMX,2015,amoxicillin2,4,8,Enterococcus,10
+Enterococcus,CIP,2015,ciprofloxacin (uncomplicated uti only),4,4,Enterococcus,62
+Enterococcus,LVX,2015,levofloxacin (uncomplicated uti only),4,4,Enterococcus,63
+Enterococcus,OFX,2015,ofloxacin,-,-,Enterococcus,67
+Enterococcus,CTX,2015,cefotaxime,-,-,Enterococcus,35
+Enterococcus,CRO,2015,ceftriaxone,-,-,Enterococcus,42
+Enterococcus,CAZ,2015,ceftazidime,-,-,Enterococcus,39
+Enterococcus,GEN,2015,gentamicin  (test for high-level aminoglycoside resistance),Note,Note,Enterococcus,73
+Enterococcus,GEH,2015,gentamicin  (test for high-level aminoglycoside resistance),Note,Note,Enterococcus,73
+Enterococcus,TOB,2015,tobramycin,Note,Note,Enterococcus,76
+Enterococcus,NET,2015,netilmicin,Note,Note,Enterococcus,74
+Enterococcus,IPM,2015,imipenem,4,8,Enterococcus,51
+Enterococcus,MEM,2015,meropenem,-,-,Enterococcus,52
+Enterococcus,TZP,2015,piperacillin-tazobactam2,Note,Note,Enterococcus,13
+Enterococcus,FOX,2015,cefoxitin,-,-,Enterococcus,36
+Enterococcus,OXA,2015,oxacillin,-,-,Enterococcus,19
+Enterococcus,PEN,2015,benzylpenicillin,-,-,Enterococcus,7
+Enterococcus,ERY,2015,erythromycin,-,-,Enterococcus,90
+Enterococcus,CLR,2015,clarithromycin,-,-,Enterococcus,89
+Enterococcus,AZM,2015,azithromycin,-,-,Enterococcus,88
+Enterococcus,VAN,2015,vancomycin,4,4,Enterococcus,83
+S.pneumoniae,AMP,2015,ampicillin,0.5,2,Pneumo,9
+S.pneumoniae,AMX,2015,amoxicillin,Note,Note,Pneumo,11
+S.pneumoniae,CIP,2015,ciprofloxacin1,0.125,2,Pneumo,64
+S.pneumoniae,LVX,2015,levofloxacin2,2,2,Pneumo,65
+S.pneumoniae,OFX,2015,ofloxacin3,0.125,4,Pneumo,69
+S.pneumoniae,CTX,2015,cefotaxime,0.5,2,Pneumo,36
+S.pneumoniae,CRO,2015,ceftriaxone,0.5,2,Pneumo,43
+S.pneumoniae,CAZ,2015,ceftazidime,-,-,Pneumo,40
+S.pneumoniae,GEN,2015,gentamicin,-,-,Pneumo,75
+S.pneumoniae,GEH,2015,gentamicin,-,-,Pneumo,75
+S.pneumoniae,TOB,2015,tobramycin,-,-,Pneumo,77
+S.pneumoniae,NET,2015,netilmicin,-,-,Pneumo,76
+S.pneumoniae,IPM,2015,imipenem1,2,2,Pneumo,52
+S.pneumoniae,MEM,2015,meropenem3 (infections other than meningitis),2,2,Pneumo,53
+S.pneumoniae,MEM,2015,meropenem3 (meningitis),0.25,1,Pneumo,54
+S.pneumoniae,TZP,2015,piperacillin-tazobactam,Note,Note,Pneumo,14
+S.pneumoniae,FOX,2015,cefoxitin,NA,NA,Pneumo,37
+S.pneumoniae,OXA,2015,oxacillin (screen),NA,NA,Pneumo,20
+S.pneumoniae,OXA,2015,oxacillin 1 μg disk zone diameter,Antimicrobial agent,,Pneumo,128
+S.pneumoniae,PEN,2015,benzylpenicillin (infections other than meningitis),0.06,2,Pneumo,7
+S.pneumoniae,PEN,2015,benzylpenicillin (meningitis),0.06,0.06,Pneumo,8
+S.pneumoniae,ERY,2015,erythromycin,0.25,0.5,Pneumo,91
+S.pneumoniae,CLR,2015,clarithromycin,0.25,0.5,Pneumo,90
+S.pneumoniae,AZM,2015,azithromycin,0.25,0.5,Pneumo,89
+S.pneumoniae,VAN,2015,vancomycin,2,2,Pneumo,84
+Enterobacterales,AMP,2016,ampicillin,8,8,Enterobacteriaceae,8
+Enterobacterales,AMX,2016,amoxicillin,8,8,Enterobacteriaceae,10
+Enterobacterales,CIP,2016,ciprofloxacin,0.5,1,Enterobacteriaceae,65
+Enterobacterales,CIP,2016,"ciprofloxacin, salmonella spp.1",0.06,0.06,Enterobacteriaceae,66
+Enterobacterales,LVX,2016,levofloxacin,1,2,Enterobacteriaceae,68
+Enterobacterales,OFX,2016,ofloxacin,0.5,1,Enterobacteriaceae,72
+Enterobacterales,CTX,2016,cefotaxime,1,2,Enterobacteriaceae,36
+Enterobacterales,CRO,2016,ceftriaxone,1,2,Enterobacteriaceae,44
+Enterobacterales,CAZ,2016,ceftazidime,1,4,Enterobacteriaceae,40
+Enterobacterales,GEN,2016,gentamicin,2,4,Enterobacteriaceae,79
+Enterobacterales,GEH,2016,gentamicin,2,4,Enterobacteriaceae,79
+Enterobacterales,TOB,2016,tobramycin,2,4,Enterobacteriaceae,81
+Enterobacterales,NET,2016,netilmicin,2,4,Enterobacteriaceae,80
+Enterobacterales,IPM,2016,imipenem2,2,8,Enterobacteriaceae,54
+Enterobacterales,MEM,2016,meropenem,2,8,Enterobacteriaceae,55
+Enterobacterales,TZP,2016,piperacillin-tazobactam,8,16,Enterobacteriaceae,14
+Enterobacterales,FOX,2016,cefoxitin (screen)2,NA,NA,Enterobacteriaceae,37
+Enterobacterales,OXA,2016,oxacillin,-,-,Enterobacteriaceae,20
+Enterobacterales,PEN,2016,benzylpenicillin,-,-,Enterobacteriaceae,7
+Enterobacterales,ERY,2016,erythromycin,-,-,Enterobacteriaceae,97
+Enterobacterales,CLR,2016,clarithromycin,-,-,Enterobacteriaceae,96
+Enterobacterales,AZM,2016,azithromycin1,-,-,Enterobacteriaceae,95
+Enterobacterales,VAN,2016,vancomycin,-,-,Enterobacteriaceae,90
+Pseudomonas,AMP,2016,ampicillin,-,-,Pseud,8
+Pseudomonas,AMX,2016,amoxicillin,-,-,Pseud,10
+Pseudomonas,CIP,2016,ciprofloxacin,0.5,1,Pseud,63
+Pseudomonas,LVX,2016,levofloxacin,1,2,Pseud,64
+Pseudomonas,OFX,2016,ofloxacin,-,-,Pseud,68
+Pseudomonas,CTX,2016,cefotaxime,-,-,Pseud,35
+Pseudomonas,CRO,2016,ceftriaxone,-,-,Pseud,43
+Pseudomonas,CAZ,2016,ceftazidime2,8,8,Pseud,39
+Pseudomonas,GEN,2016,gentamicin,4,4,Pseud,74
+Pseudomonas,GEH,2016,gentamicin,4,4,Pseud,74
+Pseudomonas,TOB,2016,tobramycin,4,4,Pseud,76
+Pseudomonas,NET,2016,netilmicin,4,4,Pseud,75
+Pseudomonas,IPM,2016,imipenem2,4,8,Pseud,52
+Pseudomonas,MEM,2016,meropenem,2,8,Pseud,53
+Pseudomonas,TZP,2016,piperacillin-tazobactam1,16,16,Pseud,13
+Pseudomonas,FOX,2016,cefoxitin,NA,NA,Pseud,36
+Pseudomonas,OXA,2016,oxacillin,-,-,Pseud,19
+Pseudomonas,PEN,2016,benzylpenicillin,-,-,Pseud,7
+Pseudomonas,ERY,2016,erythromycin,-,-,Pseud,92
+Pseudomonas,CLR,2016,clarithromycin,-,-,Pseud,91
+Pseudomonas,AZM,2016,azithromycin,-,-,Pseud,90
+Pseudomonas,VAN,2016,vancomycin,-,-,Pseud,85
+Acinetobacter,AMP,2016,ampicillin,-,-,Acinetob,8
+Acinetobacter,AMX,2016,amoxicillin,-,-,Acinetob,10
+Acinetobacter,CIP,2016,ciprofloxacin,1,1,Acinetob,63
+Acinetobacter,LVX,2016,levofloxacin,1,2,Acinetob,64
+Acinetobacter,OFX,2016,ofloxacin,-,-,Acinetob,68
+Acinetobacter,CTX,2016,cefotaxime,-,-,Acinetob,35
+Acinetobacter,CRO,2016,ceftriaxone,-,-,Acinetob,43
+Acinetobacter,CAZ,2016,ceftazidime,-,-,Acinetob,39
+Acinetobacter,GEN,2016,gentamicin,4,4,Acinetob,74
+Acinetobacter,GEH,2016,gentamicin,4,4,Acinetob,74
+Acinetobacter,TOB,2016,tobramycin,4,4,Acinetob,76
+Acinetobacter,NET,2016,netilmicin,4,4,Acinetob,75
+Acinetobacter,IPM,2016,imipenem2,2,8,Acinetob,52
+Acinetobacter,MEM,2016,meropenem,2,8,Acinetob,53
+Acinetobacter,TZP,2016,piperacillin-tazobactam,IE,IE,Acinetob,13
+Acinetobacter,FOX,2016,cefoxitin,-,-,Acinetob,36
+Acinetobacter,OXA,2016,oxacillin,-,-,Acinetob,19
+Acinetobacter,PEN,2016,benzylpenicillin,-,-,Acinetob,7
+Acinetobacter,ERY,2016,erythromycin,-,-,Acinetob,92
+Acinetobacter,CLR,2016,clarithromycin,-,-,Acinetob,91
+Acinetobacter,AZM,2016,azithromycin,-,-,Acinetob,90
+Acinetobacter,VAN,2016,vancomycin,-,-,Acinetob,85
+Staphylococcus,AMP,2016,"ampicillin, s. saprophyticus",Note,Note,Staphs,10
+Staphylococcus,AMX,2016,amoxicillin,Note,Note,Staphs,12
+Staphylococcus,CIP,2016,ciprofloxacin2,1,1,Staphs,67
+Staphylococcus,LVX,2016,levofloxacin,1,2,Staphs,68
+Staphylococcus,OFX,2016,ofloxacin3,1,1,Staphs,72
+Staphylococcus,CTX,2016,cefotaxime,Note,Note,Staphs,37
+Staphylococcus,CRO,2016,ceftriaxone,Note,Note,Staphs,47
+Staphylococcus,CAZ,2016,ceftazidime,-,-,Staphs,43
+Staphylococcus,GEN,2016,"gentamicin, s. aureus",1,1,Staphs,79
+Staphylococcus,GEN,2016,"gentamicin, coagulase-negative staphylococci",1,1,Staphs,80
+Staphylococcus,GEH,2016,"gentamicin, s. aureus",1,1,Staphs,79
+Staphylococcus,GEH,2016,"gentamicin, coagulase-negative staphylococci",1,1,Staphs,80
+Staphylococcus,TOB,2016,"tobramycin, s. aureus",1,1,Staphs,83
+Staphylococcus,TOB,2016,"tobramycin, coagulase-negative staphylococci",1,1,Staphs,84
+Staphylococcus,NET,2016,"netilmicin, s. aureus",1,1,Staphs,81
+Staphylococcus,NET,2016,"netilmicin, coagulase-negative staphylococci",1,1,Staphs,82
+Staphylococcus,IPM,2016,imipenem,Note,Note,Staphs,56
+Staphylococcus,MEM,2016,meropenem,Note,Note,Staphs,57
+Staphylococcus,TZP,2016,piperacillin-tazobactam,Note,Note,Staphs,15
+Staphylococcus,FOX,2016,"cefoxitin (screen), s. aureus, s. lugdunensis and  s. saprophyticus",Note,Note,Staphs,38
+Staphylococcus,FOX,2016,"cefoxitin (screen), coagulase-negative staphylococci other than s. lugdunensis and s. saprophyticus",Note,Note,Staphs,39
+Staphylococcus,FOX,2016,"cefoxitin (screen), s. pseudintermedius",Note,Note,Staphs,40
+Staphylococcus,OXA,2016,oxacillin4,Note,Note,Staphs,21
+Staphylococcus,PEN,2016,"benzylpenicillin, s. aureus",0.125,0.125,Staphs,7
+Staphylococcus,PEN,2016,"benzylpenicillin, s. lugdunensis",0.125,0.125,Staphs,8
+Staphylococcus,PEN,2016,"benzylpenicillin, coagulase-negative staphylococci",-,-,Staphs,9
+Staphylococcus,ERY,2016,erythromycin,1,2,Staphs,102
+Staphylococcus,CLR,2016,clarithromycin,1,2,Staphs,101
+Staphylococcus,AZM,2016,azithromycin,1,2,Staphs,100
+Staphylococcus,VAN,2016,"vancomycin, s. aureus2",2,2,Staphs,94
+Staphylococcus,VAN,2016,"vancomycin, coagulase-negative staphylococci2",4,4,Staphs,95
+Enterococcus,AMP,2016,ampicillin,4,8,Enterococcus,8
+Enterococcus,AMX,2016,amoxicillin2,4,8,Enterococcus,10
+Enterococcus,CIP,2016,ciprofloxacin (uncomplicated uti only),4,4,Enterococcus,63
+Enterococcus,LVX,2016,levofloxacin (uncomplicated uti only),4,4,Enterococcus,64
+Enterococcus,OFX,2016,ofloxacin,-,-,Enterococcus,68
+Enterococcus,CTX,2016,cefotaxime,-,-,Enterococcus,35
+Enterococcus,CRO,2016,ceftriaxone,-,-,Enterococcus,43
+Enterococcus,CAZ,2016,ceftazidime,-,-,Enterococcus,39
+Enterococcus,GEN,2016,gentamicin  (test for high-level aminoglycoside resistance),Note,Note,Enterococcus,74
+Enterococcus,GEH,2016,gentamicin  (test for high-level aminoglycoside resistance),Note,Note,Enterococcus,74
+Enterococcus,TOB,2016,tobramycin,Note,Note,Enterococcus,77
+Enterococcus,NET,2016,netilmicin,Note,Note,Enterococcus,75
+Enterococcus,IPM,2016,imipenem,4,8,Enterococcus,52
+Enterococcus,MEM,2016,meropenem,-,-,Enterococcus,53
+Enterococcus,TZP,2016,piperacillin-tazobactam2,Note,Note,Enterococcus,13
+Enterococcus,FOX,2016,cefoxitin,-,-,Enterococcus,36
+Enterococcus,OXA,2016,oxacillin,-,-,Enterococcus,19
+Enterococcus,PEN,2016,benzylpenicillin,-,-,Enterococcus,7
+Enterococcus,ERY,2016,erythromycin,-,-,Enterococcus,93
+Enterococcus,CLR,2016,clarithromycin,-,-,Enterococcus,92
+Enterococcus,AZM,2016,azithromycin,-,-,Enterococcus,91
+Enterococcus,VAN,2016,vancomycin,4,4,Enterococcus,86
+S.pneumoniae,AMP,2016,ampicillin,0.5,2,Pneumo,9
+S.pneumoniae,AMX,2016,amoxicillin,Note,Note,Pneumo,11
+S.pneumoniae,CIP,2016,ciprofloxacin1,0.125,2,Pneumo,65
+S.pneumoniae,LVX,2016,levofloxacin2,2,2,Pneumo,66
+S.pneumoniae,OFX,2016,ofloxacin3,0.125,4,Pneumo,70
+S.pneumoniae,CTX,2016,cefotaxime,0.5,2,Pneumo,36
+S.pneumoniae,CRO,2016,ceftriaxone,0.5,2,Pneumo,44
+S.pneumoniae,CAZ,2016,ceftazidime,-,-,Pneumo,40
+S.pneumoniae,GEN,2016,gentamicin,-,-,Pneumo,76
+S.pneumoniae,GEH,2016,gentamicin,-,-,Pneumo,76
+S.pneumoniae,TOB,2016,tobramycin,-,-,Pneumo,78
+S.pneumoniae,NET,2016,netilmicin,-,-,Pneumo,77
+S.pneumoniae,IPM,2016,imipenem1,2,2,Pneumo,53
+S.pneumoniae,MEM,2016,meropenem1 (infections other than meningitis),2,2,Pneumo,54
+S.pneumoniae,MEM,2016,meropenem2 (meningitis),0.25,1,Pneumo,55
+S.pneumoniae,TZP,2016,piperacillin-tazobactam,Note,Note,Pneumo,14
+S.pneumoniae,FOX,2016,cefoxitin,NA,NA,Pneumo,37
+S.pneumoniae,OXA,2016,oxacillin (screen),NA,NA,Pneumo,20
+S.pneumoniae,OXA,2016,oxacillin 1 μg zone diameter,Antimicrobial agent,,Pneumo,136
+S.pneumoniae,PEN,2016,benzylpenicillin (infections other than meningitis)2,0.06,2,Pneumo,7
+S.pneumoniae,PEN,2016,benzylpenicillin (meningitis),0.06,0.06,Pneumo,8
+S.pneumoniae,ERY,2016,erythromycin,0.25,0.5,Pneumo,94
+S.pneumoniae,CLR,2016,clarithromycin,0.25,0.5,Pneumo,93
+S.pneumoniae,AZM,2016,azithromycin,0.25,0.5,Pneumo,92
+S.pneumoniae,VAN,2016,vancomycin1,2,2,Pneumo,87
+Enterobacterales,AMP,2017,ampicillin,8,8,Enterobacteriaceae,8
+Enterobacterales,AMX,2017,amoxicillin,8,8,Enterobacteriaceae,10
+Enterobacterales,CIP,2017,ciprofloxacin,0.25,0.5,Enterobacteriaceae,66
+Enterobacterales,CIP,2017,"ciprofloxacin, salmonella spp.1",0.06,0.06,Enterobacteriaceae,67
+Enterobacterales,LVX,2017,levofloxacin,0.5,1,Enterobacteriaceae,69
+Enterobacterales,OFX,2017,ofloxacin,0.25,0.5,Enterobacteriaceae,73
+Enterobacterales,CTX,2017,cefotaxime,1,2,Enterobacteriaceae,37
+Enterobacterales,CRO,2017,ceftriaxone,1,2,Enterobacteriaceae,46
+Enterobacterales,CAZ,2017,ceftazidime,1,4,Enterobacteriaceae,41
+Enterobacterales,GEN,2017,gentamicin,2,4,Enterobacteriaceae,80
+Enterobacterales,GEH,2017,gentamicin,2,4,Enterobacteriaceae,80
+Enterobacterales,TOB,2017,tobramycin,2,4,Enterobacteriaceae,82
+Enterobacterales,NET,2017,netilmicin,2,4,Enterobacteriaceae,81
+Enterobacterales,IPM,2017,imipenem2,2,8,Enterobacteriaceae,55
+Enterobacterales,MEM,2017,meropenem,2,8,Enterobacteriaceae,56
+Enterobacterales,TZP,2017,piperacillin-tazobactam,8,16,Enterobacteriaceae,14
+Enterobacterales,FOX,2017,cefoxitin (screen)2,NA,NA,Enterobacteriaceae,38
+Enterobacterales,OXA,2017,oxacillin,-,-,Enterobacteriaceae,21
+Enterobacterales,PEN,2017,benzylpenicillin,-,-,Enterobacteriaceae,7
+Enterobacterales,ERY,2017,erythromycin,-,-,Enterobacteriaceae,98
+Enterobacterales,CLR,2017,clarithromycin,-,-,Enterobacteriaceae,97
+Enterobacterales,AZM,2017,azithromycin1,-,-,Enterobacteriaceae,96
+Enterobacterales,VAN,2017,vancomycin,-,-,Enterobacteriaceae,91
+Pseudomonas,AMP,2017,ampicillin,-,-,Pseud,8
+Pseudomonas,AMX,2017,amoxicillin,-,-,Pseud,10
+Pseudomonas,CIP,2017,ciprofloxacin1,0.5,0.5,Pseud,65
+Pseudomonas,LVX,2017,levofloxacin2,1,1,Pseud,66
+Pseudomonas,OFX,2017,ofloxacin,-,-,Pseud,70
+Pseudomonas,CTX,2017,cefotaxime,-,-,Pseud,36
+Pseudomonas,CRO,2017,ceftriaxone,-,-,Pseud,45
+Pseudomonas,CAZ,2017,ceftazidime2,8,8,Pseud,40
+Pseudomonas,GEN,2017,gentamicin,4,4,Pseud,76
+Pseudomonas,GEH,2017,gentamicin,4,4,Pseud,76
+Pseudomonas,TOB,2017,tobramycin,4,4,Pseud,78
+Pseudomonas,NET,2017,netilmicin,4,4,Pseud,77
+Pseudomonas,IPM,2017,imipenem2,4,8,Pseud,54
+Pseudomonas,MEM,2017,meropenem,2,8,Pseud,55
+Pseudomonas,TZP,2017,piperacillin-tazobactam1,16,16,Pseud,13
+Pseudomonas,FOX,2017,cefoxitin,NA,NA,Pseud,37
+Pseudomonas,OXA,2017,oxacillin,-,-,Pseud,20
+Pseudomonas,PEN,2017,benzylpenicillin,-,-,Pseud,7
+Pseudomonas,ERY,2017,erythromycin,-,-,Pseud,94
+Pseudomonas,CLR,2017,clarithromycin,-,-,Pseud,93
+Pseudomonas,AZM,2017,azithromycin,-,-,Pseud,92
+Pseudomonas,VAN,2017,vancomycin,-,-,Pseud,87
+Acinetobacter,AMP,2017,ampicillin,-,-,Acinetob,8
+Acinetobacter,AMX,2017,amoxicillin,-,-,Acinetob,10
+Acinetobacter,CIP,2017,ciprofloxacin1,1,1,Acinetob,65
+Acinetobacter,LVX,2017,levofloxacin,0.5,1,Acinetob,66
+Acinetobacter,OFX,2017,ofloxacin,-,-,Acinetob,70
+Acinetobacter,CTX,2017,cefotaxime,-,-,Acinetob,36
+Acinetobacter,CRO,2017,ceftriaxone,-,-,Acinetob,45
+Acinetobacter,CAZ,2017,ceftazidime,-,-,Acinetob,40
+Acinetobacter,GEN,2017,gentamicin,4,4,Acinetob,76
+Acinetobacter,GEH,2017,gentamicin,4,4,Acinetob,76
+Acinetobacter,TOB,2017,tobramycin,4,4,Acinetob,78
+Acinetobacter,NET,2017,netilmicin,4,4,Acinetob,77
+Acinetobacter,IPM,2017,imipenem2,2,8,Acinetob,54
+Acinetobacter,MEM,2017,meropenem,2,8,Acinetob,55
+Acinetobacter,TZP,2017,piperacillin-tazobactam,IE,IE,Acinetob,13
+Acinetobacter,FOX,2017,cefoxitin,-,-,Acinetob,37
+Acinetobacter,OXA,2017,oxacillin,-,-,Acinetob,20
+Acinetobacter,PEN,2017,benzylpenicillin,-,-,Acinetob,7
+Acinetobacter,ERY,2017,erythromycin,-,-,Acinetob,94
+Acinetobacter,CLR,2017,clarithromycin,-,-,Acinetob,93
+Acinetobacter,AZM,2017,azithromycin,-,-,Acinetob,92
+Acinetobacter,VAN,2017,vancomycin,-,-,Acinetob,87
+Staphylococcus,AMP,2017,"ampicillin, s. saprophyticus",Note,Note,Staphs,10
+Staphylococcus,AMX,2017,amoxicillin,Note,Note,Staphs,12
+Staphylococcus,CIP,2017,"ciprofloxacin2, s. aureus",1,1,Staphs,69
+Staphylococcus,CIP,2017,"ciprofloxacin2, coagulase-negative staphylococci",1,1,Staphs,70
+Staphylococcus,LVX,2017,"levofloxacin, s. aureus",1,1,Staphs,71
+Staphylococcus,LVX,2017,"levofloxacin, coagulase-negative staphylococci",1,1,Staphs,72
+Staphylococcus,OFX,2017,"ofloxacin3, s. aureus",1,1,Staphs,77
+Staphylococcus,OFX,2017,"ofloxacin3, coagulase-negative staphylococci",1,1,Staphs,78
+Staphylococcus,CTX,2017,cefotaxime,Note,Note,Staphs,38
+Staphylococcus,CRO,2017,ceftriaxone,Note,Note,Staphs,49
+Staphylococcus,CAZ,2017,ceftazidime,-,-,Staphs,44
+Staphylococcus,GEN,2017,"gentamicin, s. aureus",1,1,Staphs,85
+Staphylococcus,GEN,2017,"gentamicin, coagulase-negative staphylococci",1,1,Staphs,86
+Staphylococcus,GEH,2017,"gentamicin, s. aureus",1,1,Staphs,85
+Staphylococcus,GEH,2017,"gentamicin, coagulase-negative staphylococci",1,1,Staphs,86
+Staphylococcus,TOB,2017,"tobramycin, s. aureus",1,1,Staphs,89
+Staphylococcus,TOB,2017,"tobramycin, coagulase-negative staphylococci",1,1,Staphs,90
+Staphylococcus,NET,2017,"netilmicin, s. aureus",1,1,Staphs,87
+Staphylococcus,NET,2017,"netilmicin, coagulase-negative staphylococci",1,1,Staphs,88
+Staphylococcus,IPM,2017,imipenem,Note,Note,Staphs,58
+Staphylococcus,MEM,2017,meropenem,Note,Note,Staphs,59
+Staphylococcus,TZP,2017,piperacillin-tazobactam,Note,Note,Staphs,15
+Staphylococcus,FOX,2017,"cefoxitin (screen), s. aureus and coagulase-negative staphylococci other than s. epidermidis",Note,Note,Staphs,39
+Staphylococcus,FOX,2017,"cefoxitin (screen), s. epidermidis",Note,Note,Staphs,40
+Staphylococcus,FOX,2017,"cefoxitin (screen), s. pseudintermedius",NA,NA,Staphs,41
+Staphylococcus,OXA,2017,oxacillin4,Note,Note,Staphs,22
+Staphylococcus,PEN,2017,"benzylpenicillin, s. aureus",0.125,0.125,Staphs,7
+Staphylococcus,PEN,2017,"benzylpenicillin, s. lugdunensis",0.125,0.125,Staphs,8
+Staphylococcus,PEN,2017,"benzylpenicillin, coagulase-negative staphylococci",-,-,Staphs,9
+Staphylococcus,ERY,2017,erythromycin,1,2,Staphs,108
+Staphylococcus,CLR,2017,clarithromycin,1,2,Staphs,107
+Staphylococcus,AZM,2017,azithromycin,1,2,Staphs,106
+Staphylococcus,VAN,2017,"vancomycin, s. aureus2",2,2,Staphs,100
+Staphylococcus,VAN,2017,"vancomycin, coagulase-negative staphylococci2",4,4,Staphs,101
+Enterococcus,AMP,2017,ampicillin,4,8,Enterococcus,8
+Enterococcus,AMX,2017,amoxicillin2,4,8,Enterococcus,10
+Enterococcus,CIP,2017,ciprofloxacin (uncomplicated uti only),4,4,Enterococcus,65
+Enterococcus,LVX,2017,levofloxacin (uncomplicated uti only),4,4,Enterococcus,66
+Enterococcus,OFX,2017,ofloxacin,-,-,Enterococcus,70
+Enterococcus,CTX,2017,cefotaxime,-,-,Enterococcus,36
+Enterococcus,CRO,2017,ceftriaxone,-,-,Enterococcus,45
+Enterococcus,CAZ,2017,ceftazidime,-,-,Enterococcus,40
+Enterococcus,GEN,2017,gentamicin  (test for high-level aminoglycoside resistance),Note,Note,Enterococcus,76
+Enterococcus,GEH,2017,gentamicin  (test for high-level aminoglycoside resistance),Note,Note,Enterococcus,76
+Enterococcus,TOB,2017,tobramycin,Note,Note,Enterococcus,79
+Enterococcus,NET,2017,netilmicin,Note,Note,Enterococcus,77
+Enterococcus,IPM,2017,imipenem,4,8,Enterococcus,54
+Enterococcus,MEM,2017,meropenem,-,-,Enterococcus,55
+Enterococcus,TZP,2017,piperacillin-tazobactam2,Note,Note,Enterococcus,13
+Enterococcus,FOX,2017,cefoxitin,-,-,Enterococcus,37
+Enterococcus,OXA,2017,oxacillin,-,-,Enterococcus,20
+Enterococcus,PEN,2017,benzylpenicillin,-,-,Enterococcus,7
+Enterococcus,ERY,2017,erythromycin,-,-,Enterococcus,95
+Enterococcus,CLR,2017,clarithromycin,-,-,Enterococcus,94
+Enterococcus,AZM,2017,azithromycin,-,-,Enterococcus,93
+Enterococcus,VAN,2017,vancomycin,4,4,Enterococcus,88
+S.pneumoniae,AMP,2017,ampicillin,0.5,2,Pneumo,9
+S.pneumoniae,AMX,2017,amoxicillin,Note,Note,Pneumo,11
+S.pneumoniae,CIP,2017,ciprofloxacin,-,-,Pneumo,67
+S.pneumoniae,LVX,2017,levofloxacin1,2,2,Pneumo,68
+S.pneumoniae,OFX,2017,ofloxacin,-,-,Pneumo,72
+S.pneumoniae,CTX,2017,cefotaxime,0.5,2,Pneumo,37
+S.pneumoniae,CRO,2017,ceftriaxone,0.5,2,Pneumo,46
+S.pneumoniae,CAZ,2017,ceftazidime,-,-,Pneumo,41
+S.pneumoniae,GEN,2017,gentamicin,-,-,Pneumo,78
+S.pneumoniae,GEH,2017,gentamicin,-,-,Pneumo,78
+S.pneumoniae,TOB,2017,tobramycin,-,-,Pneumo,80
+S.pneumoniae,NET,2017,netilmicin,-,-,Pneumo,79
+S.pneumoniae,IPM,2017,imipenem1,2,2,Pneumo,55
+S.pneumoniae,MEM,2017,meropenem1 (infections other than meningitis),2,2,Pneumo,56
+S.pneumoniae,MEM,2017,meropenem2 (meningitis),0.25,1,Pneumo,57
+S.pneumoniae,TZP,2017,piperacillin-tazobactam,Note,Note,Pneumo,14
+S.pneumoniae,FOX,2017,cefoxitin,NA,NA,Pneumo,38
+S.pneumoniae,OXA,2017,oxacillin (screen),NA,NA,Pneumo,21
+S.pneumoniae,PEN,2017,benzylpenicillin (infections other than meningitis)2,0.06,2,Pneumo,7
+S.pneumoniae,PEN,2017,benzylpenicillin (meningitis),0.06,0.06,Pneumo,8
+S.pneumoniae,ERY,2017,erythromycin,0.25,0.5,Pneumo,96
+S.pneumoniae,CLR,2017,clarithromycin,0.25,0.5,Pneumo,95
+S.pneumoniae,AZM,2017,azithromycin,0.25,0.5,Pneumo,94
+S.pneumoniae,VAN,2017,vancomycin1,2,2,Pneumo,89
+Enterobacterales,AMP,2018,ampicillin,8,8,Enterobacteriaceae,10
+Enterobacterales,AMX,2018,amoxicillin,8,8,Enterobacteriaceae,12
+Enterobacterales,CIP,2018,ciprofloxacin,0.25,0.5,Enterobacteriaceae,68
+Enterobacterales,CIP,2018,"ciprofloxacin, salmonella spp.1",0.06,0.06,Enterobacteriaceae,69
+Enterobacterales,LVX,2018,levofloxacin,0.5,1,Enterobacteriaceae,71
+Enterobacterales,OFX,2018,ofloxacin,0.25,0.5,Enterobacteriaceae,75
+Enterobacterales,CTX,2018,cefotaxime,1,2,Enterobacteriaceae,39
+Enterobacterales,CRO,2018,ceftriaxone,1,2,Enterobacteriaceae,48
+Enterobacterales,CAZ,2018,ceftazidime,1,4,Enterobacteriaceae,43
+Enterobacterales,GEN,2018,gentamicin,2,4,Enterobacteriaceae,82
+Enterobacterales,GEH,2018,gentamicin,2,4,Enterobacteriaceae,82
+Enterobacterales,TOB,2018,tobramycin,2,4,Enterobacteriaceae,84
+Enterobacterales,NET,2018,netilmicin,2,4,Enterobacteriaceae,83
+Enterobacterales,IPM,2018,imipenem2,2,8,Enterobacteriaceae,57
+Enterobacterales,MEM,2018,meropenem,2,8,Enterobacteriaceae,58
+Enterobacterales,TZP,2018,piperacillin-tazobactam,8,16,Enterobacteriaceae,16
+Enterobacterales,FOX,2018,cefoxitin (screen)2,NA,NA,Enterobacteriaceae,40
+Enterobacterales,OXA,2018,oxacillin,-,-,Enterobacteriaceae,23
+Enterobacterales,PEN,2018,benzylpenicillin,-,-,Enterobacteriaceae,9
+Enterobacterales,ERY,2018,erythromycin,-,-,Enterobacteriaceae,100
+Enterobacterales,CLR,2018,clarithromycin,-,-,Enterobacteriaceae,99
+Enterobacterales,AZM,2018,azithromycin1,-,-,Enterobacteriaceae,98
+Enterobacterales,VAN,2018,vancomycin,-,-,Enterobacteriaceae,93
+Pseudomonas,AMP,2018,ampicillin,-,-,Pseudomonas,8
+Pseudomonas,AMX,2018,amoxicillin,-,-,Pseudomonas,10
+Pseudomonas,CIP,2018,ciprofloxacin1,0.5,0.5,Pseudomonas,65
+Pseudomonas,LVX,2018,levofloxacin2,1,1,Pseudomonas,66
+Pseudomonas,OFX,2018,ofloxacin,-,-,Pseudomonas,70
+Pseudomonas,CTX,2018,cefotaxime,-,-,Pseudomonas,36
+Pseudomonas,CRO,2018,ceftriaxone,-,-,Pseudomonas,45
+Pseudomonas,CAZ,2018,ceftazidime2,8,8,Pseudomonas,40
+Pseudomonas,GEN,2018,gentamicin,4,4,Pseudomonas,76
+Pseudomonas,GEH,2018,gentamicin,4,4,Pseudomonas,76
+Pseudomonas,TOB,2018,tobramycin,4,4,Pseudomonas,78
+Pseudomonas,NET,2018,netilmicin,4,4,Pseudomonas,77
+Pseudomonas,IPM,2018,imipenem2,4,8,Pseudomonas,54
+Pseudomonas,MEM,2018,meropenem,2,8,Pseudomonas,55
+Pseudomonas,TZP,2018,piperacillin-tazobactam1,16,16,Pseudomonas,13
+Pseudomonas,FOX,2018,cefoxitin,NA,NA,Pseudomonas,37
+Pseudomonas,OXA,2018,oxacillin,-,-,Pseudomonas,20
+Pseudomonas,PEN,2018,benzylpenicillin,-,-,Pseudomonas,7
+Pseudomonas,ERY,2018,erythromycin,-,-,Pseudomonas,94
+Pseudomonas,CLR,2018,clarithromycin,-,-,Pseudomonas,93
+Pseudomonas,AZM,2018,azithromycin,-,-,Pseudomonas,92
+Pseudomonas,VAN,2018,vancomycin,-,-,Pseudomonas,87
+Acinetobacter,AMP,2018,ampicillin,-,-,Acinetobacter,8
+Acinetobacter,AMX,2018,amoxicillin,-,-,Acinetobacter,10
+Acinetobacter,CIP,2018,ciprofloxacin1,1,1,Acinetobacter,65
+Acinetobacter,LVX,2018,levofloxacin,0.5,1,Acinetobacter,66
+Acinetobacter,OFX,2018,ofloxacin,-,-,Acinetobacter,70
+Acinetobacter,CTX,2018,cefotaxime,-,-,Acinetobacter,36
+Acinetobacter,CRO,2018,ceftriaxone,-,-,Acinetobacter,45
+Acinetobacter,CAZ,2018,ceftazidime,-,-,Acinetobacter,40
+Acinetobacter,GEN,2018,gentamicin,4,4,Acinetobacter,76
+Acinetobacter,GEH,2018,gentamicin,4,4,Acinetobacter,76
+Acinetobacter,TOB,2018,tobramycin,4,4,Acinetobacter,78
+Acinetobacter,NET,2018,netilmicin,4,4,Acinetobacter,77
+Acinetobacter,IPM,2018,imipenem2,2,8,Acinetobacter,54
+Acinetobacter,MEM,2018,meropenem,2,8,Acinetobacter,55
+Acinetobacter,TZP,2018,piperacillin-tazobactam,IE,IE,Acinetobacter,13
+Acinetobacter,FOX,2018,cefoxitin,-,-,Acinetobacter,37
+Acinetobacter,OXA,2018,oxacillin,-,-,Acinetobacter,20
+Acinetobacter,PEN,2018,benzylpenicillin,-,-,Acinetobacter,7
+Acinetobacter,ERY,2018,erythromycin,-,-,Acinetobacter,94
+Acinetobacter,CLR,2018,clarithromycin,-,-,Acinetobacter,93
+Acinetobacter,AZM,2018,azithromycin,-,-,Acinetobacter,92
+Acinetobacter,VAN,2018,vancomycin,-,-,Acinetobacter,87
+Staphylococcus,AMP,2018,"ampicillin,s. saprophyticus",Note,Note,Staphylococcus,10
+Staphylococcus,AMX,2018,amoxicillin,Note,Note,Staphylococcus,12
+Staphylococcus,CIP,2018,"ciprofloxacin2, s. aureus",1,1,Staphylococcus,71
+Staphylococcus,CIP,2018,"ciprofloxacin2, coagulase-negative staphylococci",1,1,Staphylococcus,72
+Staphylococcus,LVX,2018,"levofloxacin, s. aureus",1,1,Staphylococcus,73
+Staphylococcus,LVX,2018,"levofloxacin, coagulase-negative staphylococci",1,1,Staphylococcus,74
+Staphylococcus,OFX,2018,"ofloxacin3, s. aureus",1,1,Staphylococcus,79
+Staphylococcus,OFX,2018,"ofloxacin3, coagulase-negative staphylococci",1,1,Staphylococcus,80
+Staphylococcus,CTX,2018,cefotaxime,Note,Note,Staphylococcus,39
+Staphylococcus,CRO,2018,ceftriaxone,Note,Note,Staphylococcus,51
+Staphylococcus,CAZ,2018,ceftazidime,-,-,Staphylococcus,46
+Staphylococcus,GEN,2018,"gentamicin, s. aureus",1,1,Staphylococcus,87
+Staphylococcus,GEN,2018,"gentamicin, coagulase-negative staphylococci",1,1,Staphylococcus,88
+Staphylococcus,GEH,2018,"gentamicin, s. aureus",1,1,Staphylococcus,87
+Staphylococcus,GEH,2018,"gentamicin, coagulase-negative staphylococci",1,1,Staphylococcus,88
+Staphylococcus,TOB,2018,"tobramycin, s. aureus",1,1,Staphylococcus,91
+Staphylococcus,TOB,2018,"tobramycin, coagulase-negative staphylococci",1,1,Staphylococcus,92
+Staphylococcus,NET,2018,"netilmicin, s. aureus",1,1,Staphylococcus,89
+Staphylococcus,NET,2018,"netilmicin, coagulase-negative staphylococci",1,1,Staphylococcus,90
+Staphylococcus,IPM,2018,imipenem,Note,Note,Staphylococcus,60
+Staphylococcus,MEM,2018,meropenem,Note,Note,Staphylococcus,61
+Staphylococcus,TZP,2018,piperacillin-tazobactam,Note,Note,Staphylococcus,15
+Staphylococcus,FOX,2018,"cefoxitin (screen), s. aureus and coagulase-negative staphylococci other than s. epidermidis",Note,Note,Staphylococcus,40
+Staphylococcus,FOX,2018,"cefoxitin (screen), s. epidermidis",Note,Note,Staphylococcus,41
+Staphylococcus,FOX,2018,"cefoxitin (screen), s. pseudintermedius",NA,NA,Staphylococcus,42
+Staphylococcus,OXA,2018,oxacillin4,Note,Note,Staphylococcus,23
+Staphylococcus,PEN,2018,"benzylpenicillin,s. aureus",0.125,0.125,Staphylococcus,7
+Staphylococcus,PEN,2018,"benzylpenicillin,s. lugdunensis",0.125,0.125,Staphylococcus,8
+Staphylococcus,PEN,2018,"benzylpenicillin, coagulase-negative staphylococci",-,-,Staphylococcus,9
+Staphylococcus,ERY,2018,erythromycin,1,2,Staphylococcus,110
+Staphylococcus,CLR,2018,clarithromycin,1,2,Staphylococcus,109
+Staphylococcus,AZM,2018,azithromycin,1,2,Staphylococcus,108
+Staphylococcus,VAN,2018,"vancomycin, s. aureus2",2,2,Staphylococcus,102
+Staphylococcus,VAN,2018,"vancomycin, coagulase-negative staphylococci2",4,4,Staphylococcus,103
+Enterococcus,AMP,2018,ampicillin,4,8,Enterococcus,10
+Enterococcus,AMX,2018,amoxicillin3,4,8,Enterococcus,12
+Enterococcus,CIP,2018,ciprofloxacin (uncomplicated uti only),4,4,Enterococcus,67
+Enterococcus,LVX,2018,levofloxacin (uncomplicated uti only),4,4,Enterococcus,68
+Enterococcus,OFX,2018,ofloxacin,-,-,Enterococcus,72
+Enterococcus,CTX,2018,cefotaxime,-,-,Enterococcus,38
+Enterococcus,CRO,2018,ceftriaxone,-,-,Enterococcus,47
+Enterococcus,CAZ,2018,ceftazidime,-,-,Enterococcus,42
+Enterococcus,GEN,2018,gentamicin  (test for high-level aminoglycoside resistance),Note,Note,Enterococcus,78
+Enterococcus,GEH,2018,gentamicin  (test for high-level aminoglycoside resistance),Note,Note,Enterococcus,78
+Enterococcus,TOB,2018,tobramycin,Note,Note,Enterococcus,81
+Enterococcus,NET,2018,netilmicin,Note,Note,Enterococcus,79
+Enterococcus,IPM,2018,imipenem,4,8,Enterococcus,56
+Enterococcus,MEM,2018,meropenem,-,-,Enterococcus,57
+Enterococcus,TZP,2018,piperacillin-tazobactam3,Note,Note,Enterococcus,15
+Enterococcus,FOX,2018,cefoxitin,-,-,Enterococcus,39
+Enterococcus,OXA,2018,oxacillin,-,-,Enterococcus,22
+Enterococcus,PEN,2018,benzylpenicillin,-,-,Enterococcus,9
+Enterococcus,ERY,2018,erythromycin,-,-,Enterococcus,97
+Enterococcus,CLR,2018,clarithromycin,-,-,Enterococcus,96
+Enterococcus,AZM,2018,azithromycin,-,-,Enterococcus,95
+Enterococcus,VAN,2018,vancomycin,4,4,Enterococcus,90
+S.pneumoniae,AMP,2018,ampicillin,0.5,2,S.pneumoniae,9
+S.pneumoniae,AMX,2018,amoxicillin,Note,Note,S.pneumoniae,11
+S.pneumoniae,CIP,2018,ciprofloxacin,-,-,S.pneumoniae,67
+S.pneumoniae,LVX,2018,levofloxacin1,2,2,S.pneumoniae,68
+S.pneumoniae,OFX,2018,ofloxacin,-,-,S.pneumoniae,72
+S.pneumoniae,CTX,2018,cefotaxime,0.5,2,S.pneumoniae,37
+S.pneumoniae,CRO,2018,ceftriaxone,0.5,2,S.pneumoniae,46
+S.pneumoniae,CAZ,2018,ceftazidime,-,-,S.pneumoniae,41
+S.pneumoniae,GEN,2018,gentamicin,-,-,S.pneumoniae,78
+S.pneumoniae,GEH,2018,gentamicin,-,-,S.pneumoniae,78
+S.pneumoniae,TOB,2018,tobramycin,-,-,S.pneumoniae,80
+S.pneumoniae,NET,2018,netilmicin,-,-,S.pneumoniae,79
+S.pneumoniae,IPM,2018,imipenem1,2,2,S.pneumoniae,55
+S.pneumoniae,MEM,2018,meropenem1 (indications other than meningitis),2,2,S.pneumoniae,56
+S.pneumoniae,MEM,2018,meropenem2(meningitis),0.25,1,S.pneumoniae,57
+S.pneumoniae,TZP,2018,piperacillin-tazobactam,Note,Note,S.pneumoniae,14
+S.pneumoniae,FOX,2018,cefoxitin,NA,NA,S.pneumoniae,38
+S.pneumoniae,OXA,2018,oxacillin (screen),NA,NA,S.pneumoniae,21
+S.pneumoniae,PEN,2018,benzylpenicillin (indications other than meningitis)2,0.06,2,S.pneumoniae,7
+S.pneumoniae,PEN,2018,benzylpenicillin (meningitis),0.06,0.06,S.pneumoniae,8
+S.pneumoniae,ERY,2018,erythromycin,0.25,0.5,S.pneumoniae,96
+S.pneumoniae,CLR,2018,clarithromycin,0.25,0.5,S.pneumoniae,95
+S.pneumoniae,AZM,2018,azithromycin,0.25,0.5,S.pneumoniae,94
+S.pneumoniae,VAN,2018,vancomycin1,2,2,S.pneumoniae,89
+Enterobacterales,AMP,2019,ampicillin,8,8,Enterobacterales,11
+Enterobacterales,AMX,2019,amoxicillin,8,8,Enterobacterales,13
+Enterobacterales,CIP,2019,ciprofloxacin,0.25,0.5,Enterobacterales,71
+Enterobacterales,CIP,2019,"ciprofloxacin, salmonella spp.1",0.06,0.06,Enterobacterales,72
+Enterobacterales,LVX,2019,levofloxacin,0.5,1,Enterobacterales,74
+Enterobacterales,OFX,2019,ofloxacin,0.25,0.5,Enterobacterales,78
+Enterobacterales,CTX,2019,cefotaxime,1,2,Enterobacterales,40
+Enterobacterales,CRO,2019,ceftriaxone,1,2,Enterobacterales,49
+Enterobacterales,CAZ,2019,ceftazidime,1,4,Enterobacterales,44
+Enterobacterales,GEN,2019,gentamicinhe,2,4,Enterobacterales,84
+Enterobacterales,GEH,2019,gentamicinhe,2,4,Enterobacterales,84
+Enterobacterales,TOB,2019,tobramycinhe,2,4,Enterobacterales,86
+Enterobacterales,NET,2019,netilmicinhe,2,4,Enterobacterales,85
+Enterobacterales,IPM,2019,imipenem,2,4,Enterobacterales,58
+Enterobacterales,IPM,2019,"imipenem, morganella morganii,proteus spp. and providencia spp.2",0.125,4,Enterobacterales,59
+Enterobacterales,MEM,2019,meropenem,2,8,Enterobacterales,60
+Enterobacterales,TZP,2019,piperacillin-tazobactam,8,16,Enterobacterales,17
+Enterobacterales,FOX,2019,cefoxitin (screen)2,NA,NA,Enterobacterales,41
+Enterobacterales,OXA,2019,oxacillin,-,-,Enterobacterales,24
+Enterobacterales,PEN,2019,benzylpenicillin,-,-,Enterobacterales,10
+Enterobacterales,ERY,2019,erythromycin,-,-,Enterobacterales,102
+Enterobacterales,CLR,2019,clarithromycin,-,-,Enterobacterales,101
+Enterobacterales,AZM,2019,azithromycin1,-,-,Enterobacterales,100
+Enterobacterales,VAN,2019,vancomycin,-,-,Enterobacterales,95
+Pseudomonas,AMP,2019,ampicillin,-,-,Pseudomonas,11
+Pseudomonas,AMX,2019,amoxicillin,-,-,Pseudomonas,13
+Pseudomonas,CIP,2019,ciprofloxacinhe,0.5,0.5,Pseudomonas,69
+Pseudomonas,LVX,2019,levofloxacinhe,1,1,Pseudomonas,70
+Pseudomonas,OFX,2019,ofloxacin,-,-,Pseudomonas,74
+Pseudomonas,CTX,2019,cefotaxime,-,-,Pseudomonas,39
+Pseudomonas,CRO,2019,ceftriaxone,-,-,Pseudomonas,48
+Pseudomonas,CAZ,2019,ceftazidimehe,8,8,Pseudomonas,43
+Pseudomonas,GEN,2019,gentamicinhe,4,4,Pseudomonas,80
+Pseudomonas,GEH,2019,gentamicinhe,4,4,Pseudomonas,80
+Pseudomonas,TOB,2019,tobramycinhe,4,4,Pseudomonas,82
+Pseudomonas,NET,2019,netilmicinhe,4,4,Pseudomonas,81
+Pseudomonas,IPM,2019,imipenemhe,4,4,Pseudomonas,57
+Pseudomonas,MEM,2019,meropenem,2,8,Pseudomonas,58
+Pseudomonas,TZP,2019,piperacillin-tazobactamhe,16,16,Pseudomonas,16
+Pseudomonas,FOX,2019,cefoxitin,NA,NA,Pseudomonas,40
+Pseudomonas,OXA,2019,oxacillin,-,-,Pseudomonas,23
+Pseudomonas,PEN,2019,benzylpenicillin,-,-,Pseudomonas,10
+Pseudomonas,ERY,2019,erythromycin,-,-,Pseudomonas,98
+Pseudomonas,CLR,2019,clarithromycin,-,-,Pseudomonas,97
+Pseudomonas,AZM,2019,azithromycin,-,-,Pseudomonas,96
+Pseudomonas,VAN,2019,vancomycin,-,-,Pseudomonas,91
+Acinetobacter,AMP,2019,ampicillin,-,-,Acinetobacter,11
+Acinetobacter,AMX,2019,amoxicillin,-,-,Acinetobacter,13
+Acinetobacter,CIP,2019,ciprofloxacin,0.06,1,Acinetobacter,69
+Acinetobacter,LVX,2019,levofloxacin,0.5,1,Acinetobacter,70
+Acinetobacter,OFX,2019,ofloxacin,-,-,Acinetobacter,74
+Acinetobacter,CTX,2019,cefotaxime,-,-,Acinetobacter,39
+Acinetobacter,CRO,2019,ceftriaxone,-,-,Acinetobacter,48
+Acinetobacter,CAZ,2019,ceftazidime,-,-,Acinetobacter,43
+Acinetobacter,GEN,2019,gentamicinhe,4,4,Acinetobacter,80
+Acinetobacter,GEH,2019,gentamicinhe,4,4,Acinetobacter,80
+Acinetobacter,TOB,2019,tobramycinhe,4,4,Acinetobacter,82
+Acinetobacter,NET,2019,netilmicinhe,4,4,Acinetobacter,81
+Acinetobacter,IPM,2019,imipenem,2,4,Acinetobacter,57
+Acinetobacter,MEM,2019,meropenem,2,8,Acinetobacter,58
+Acinetobacter,TZP,2019,piperacillin-tazobactam,IE,IE,Acinetobacter,16
+Acinetobacter,FOX,2019,cefoxitin,-,-,Acinetobacter,40
+Acinetobacter,OXA,2019,oxacillin,-,-,Acinetobacter,23
+Acinetobacter,PEN,2019,benzylpenicillin,-,-,Acinetobacter,10
+Acinetobacter,ERY,2019,erythromycin,-,-,Acinetobacter,98
+Acinetobacter,CLR,2019,clarithromycin,-,-,Acinetobacter,97
+Acinetobacter,AZM,2019,azithromycin,-,-,Acinetobacter,96
+Acinetobacter,VAN,2019,vancomycin,-,-,Acinetobacter,91
+Staphylococcus,AMP,2019,"ampicillin,s. saprophyticus",Note,Note,Staphylococcus,13
+Staphylococcus,AMX,2019,amoxicillin,Note,Note,Staphylococcus,15
+Staphylococcus,CIP,2019,"ciprofloxacinhe, s. aureus",1,1,Staphylococcus,75
+Staphylococcus,CIP,2019,"ciprofloxacinhe,  coagulase-negative staphylococci",1,1,Staphylococcus,76
+Staphylococcus,LVX,2019,"levofloxacin, s. aureus",1,1,Staphylococcus,77
+Staphylococcus,LVX,2019,"levofloxacin,  coagulase-negative staphylococci",1,1,Staphylococcus,78
+Staphylococcus,OFX,2019,"ofloxacinhe, s. aureus",1,1,Staphylococcus,83
+Staphylococcus,OFX,2019,"ofloxacinhe,  coagulase-negative staphylococci",1,1,Staphylococcus,84
+Staphylococcus,CTX,2019,cefotaximehe,Note,Note,Staphylococcus,42
+Staphylococcus,CRO,2019,ceftriaxonehe,Note,Note,Staphylococcus,54
+Staphylococcus,CAZ,2019,ceftazidime,-,-,Staphylococcus,49
+Staphylococcus,GEN,2019,"gentamicin, s. aureus",1,1,Staphylococcus,91
+Staphylococcus,GEN,2019,"gentamicin,  coagulase-negative staphylococci",1,1,Staphylococcus,92
+Staphylococcus,GEH,2019,"gentamicin, s. aureus",1,1,Staphylococcus,91
+Staphylococcus,GEH,2019,"gentamicin,  coagulase-negative staphylococci",1,1,Staphylococcus,92
+Staphylococcus,TOB,2019,"tobramycin, s. aureus",1,1,Staphylococcus,95
+Staphylococcus,TOB,2019,"tobramycin,  coagulase-negative staphylococci",1,1,Staphylococcus,96
+Staphylococcus,NET,2019,"netilmicin, s. aureus",1,1,Staphylococcus,93
+Staphylococcus,NET,2019,"netilmicin,  coagulase-negative staphylococci",1,1,Staphylococcus,94
+Staphylococcus,IPM,2019,imipenem,Note,Note,Staphylococcus,63
+Staphylococcus,MEM,2019,meropenem,Note,Note,Staphylococcus,64
+Staphylococcus,TZP,2019,piperacillin-tazobactam,Note,Note,Staphylococcus,18
+Staphylococcus,FOX,2019,"cefoxitin (screen), s. aureus and coagulase-negative staphylococci other than s. epidermidis",Note,Note,Staphylococcus,43
+Staphylococcus,FOX,2019,"cefoxitin (screen), s. epidermidis",Note,Note,Staphylococcus,44
+Staphylococcus,FOX,2019,"cefoxitin (screen), s. pseudintermedius",NA,NA,Staphylococcus,45
+Staphylococcus,OXA,2019,oxacillin4,Note,Note,Staphylococcus,26
+Staphylococcus,PEN,2019,"benzylpenicillin,s. aureus",0.125,0.125,Staphylococcus,10
+Staphylococcus,PEN,2019,"benzylpenicillin,s. lugdunensis",0.125,0.125,Staphylococcus,11
+Staphylococcus,PEN,2019,"benzylpenicillin,  coagulase-negative staphylococci",-,-,Staphylococcus,12
+Staphylococcus,ERY,2019,erythromycin,1,2,Staphylococcus,114
+Staphylococcus,CLR,2019,clarithromycin,1,2,Staphylococcus,113
+Staphylococcus,AZM,2019,azithromycin,1,2,Staphylococcus,112
+Staphylococcus,VAN,2019,"vancomycin, s. aureus2",2,2,Staphylococcus,106
+Staphylococcus,VAN,2019,"vancomycin,  coagulase-negative staphylococci2",4,4,Staphylococcus,107
+Enterococcus,AMP,2019,ampicillin,4,8,Enterococcus,13
+Enterococcus,AMX,2019,amoxicillin3,4,8,Enterococcus,15
+Enterococcus,CIP,2019,ciprofloxacin (uncomplicated uti only),4,4,Enterococcus,71
+Enterococcus,LVX,2019,levofloxacin (uncomplicated uti only),4,4,Enterococcus,72
+Enterococcus,OFX,2019,ofloxacin,-,-,Enterococcus,76
+Enterococcus,CTX,2019,cefotaxime,-,-,Enterococcus,41
+Enterococcus,CRO,2019,ceftriaxone,-,-,Enterococcus,50
+Enterococcus,CAZ,2019,ceftazidime,-,-,Enterococcus,45
+Enterococcus,GEN,2019,gentamicin (test for high-level aminoglycoside resistance),Note,Note,Enterococcus,82
+Enterococcus,GEH,2019,gentamicin (test for high-level aminoglycoside resistance),Note,Note,Enterococcus,82
+Enterococcus,TOB,2019,tobramycin,Note,Note,Enterococcus,85
+Enterococcus,NET,2019,netilmicin,Note,Note,Enterococcus,83
+Enterococcus,IPM,2019,imipenem,4,8,Enterococcus,59
+Enterococcus,MEM,2019,meropenem,-,-,Enterococcus,60
+Enterococcus,TZP,2019,piperacillin-tazobactam3,Note,Note,Enterococcus,18
+Enterococcus,FOX,2019,cefoxitin,-,-,Enterococcus,42
+Enterococcus,OXA,2019,oxacillin,-,-,Enterococcus,25
+Enterococcus,PEN,2019,benzylpenicillin,-,-,Enterococcus,12
+Enterococcus,ERY,2019,erythromycin,-,-,Enterococcus,101
+Enterococcus,CLR,2019,clarithromycin,-,-,Enterococcus,100
+Enterococcus,AZM,2019,azithromycin,-,-,Enterococcus,99
+Enterococcus,VAN,2019,vancomycin,4,4,Enterococcus,94
+S.pneumoniae,AMP,2019,ampicillin,0.5,2,S.pneumoniae,10
+S.pneumoniae,AMX,2019,amoxicillin iv,Note,Note,S.pneumoniae,12
+S.pneumoniae,AMX,2019,amoxicillin oral,0.5,1,S.pneumoniae,13
+S.pneumoniae,CIP,2019,ciprofloxacin,-,-,S.pneumoniae,71
+S.pneumoniae,LVX,2019,levofloxacinhe,2,2,S.pneumoniae,72
+S.pneumoniae,OFX,2019,ofloxacin,-,-,S.pneumoniae,76
+S.pneumoniae,CTX,2019,cefotaxime,0.5,2,S.pneumoniae,40
+S.pneumoniae,CRO,2019,ceftriaxone,0.5,2,S.pneumoniae,49
+S.pneumoniae,CAZ,2019,ceftazidime,-,-,S.pneumoniae,44
+S.pneumoniae,GEN,2019,gentamicin,-,-,S.pneumoniae,82
+S.pneumoniae,GEH,2019,gentamicin,-,-,S.pneumoniae,82
+S.pneumoniae,TOB,2019,tobramycin,-,-,S.pneumoniae,84
+S.pneumoniae,NET,2019,netilmicin,-,-,S.pneumoniae,83
+S.pneumoniae,IPM,2019,imipenem2,2,2,S.pneumoniae,58
+S.pneumoniae,MEM,2019,meropenem2 (indications other than meningitis),2,2,S.pneumoniae,59
+S.pneumoniae,MEM,2019,meropenem3(meningitis),0.25,0.25,S.pneumoniae,60
+S.pneumoniae,TZP,2019,piperacillin-tazobactam,Note,Note,S.pneumoniae,17
+S.pneumoniae,FOX,2019,cefoxitin,NA,NA,S.pneumoniae,41
+S.pneumoniae,OXA,2019,oxacillin (screen),NA,NA,S.pneumoniae,24
+S.pneumoniae,PEN,2019,benzylpenicillin (indications other than meningitis)3,0.06,2,S.pneumoniae,8
+S.pneumoniae,PEN,2019,benzylpenicillin (meningitis),0.06,0.06,S.pneumoniae,9
+S.pneumoniae,ERY,2019,erythromycin,0.25,0.5,S.pneumoniae,100
+S.pneumoniae,CLR,2019,clarithromycin,0.25,0.5,S.pneumoniae,99
+S.pneumoniae,AZM,2019,azithromycin,0.25,0.5,S.pneumoniae,98
+S.pneumoniae,VAN,2019,vancomycin1,2,2,S.pneumoniae,93
+Enterobacterales,AMP,2020,ampicillin1,8,8,Enterobacterales,13
+Enterobacterales,AMX,2020,amoxicillin1,8,8,Enterobacterales,15
+Enterobacterales,CIP,2020,ciprofloxacin,0.25,0.5,Enterobacterales,73
+Enterobacterales,CIP,2020,"ciprofloxacin1, salmonella spp.",0.06,0.06,Enterobacterales,74
+Enterobacterales,LVX,2020,levofloxacin,0.5,1,Enterobacterales,77
+Enterobacterales,OFX,2020,ofloxacin,0.25,0.5,Enterobacterales,81
+Enterobacterales,CTX,2020,cefotaxime,1,2,Enterobacterales,42
+Enterobacterales,CRO,2020,ceftriaxone,1,2,Enterobacterales,51
+Enterobacterales,CAZ,2020,ceftazidime,1,4,Enterobacterales,46
+Enterobacterales,GEN,2020,gentamicin (systemic infections),2,2,Enterobacterales,88
+Enterobacterales,GEN,2020,gentamicin (infections originating from the urinary tract),2,2,Enterobacterales,89
+Enterobacterales,GEH,2020,gentamicin (systemic infections),2,2,Enterobacterales,88
+Enterobacterales,GEH,2020,gentamicin (infections originating from the urinary tract),2,2,Enterobacterales,89
+Enterobacterales,TOB,2020,tobramycin (systemic infections),2,2,Enterobacterales,91
+Enterobacterales,TOB,2020,tobramycin (infections originating from the urinary tract),2,2,Enterobacterales,92
+Enterobacterales,NET,2020,netilmicin,IE,IE,Enterobacterales,90
+Enterobacterales,IPM,2020,imipenem,2,4,Enterobacterales,59
+Enterobacterales,IPM,2020,"imipenem2, morganella morganii,proteus spp. and providencia spp.",0.001,4,Enterobacterales,60
+Enterobacterales,MEM,2020,meropenem,2,8,Enterobacterales,62
+Enterobacterales,TZP,2020,piperacillin-tazobactam,8,16,Enterobacterales,19
+Enterobacterales,FOX,2020,cefoxitin (screen only)2,NA,NA,Enterobacterales,43
+Enterobacterales,OXA,2020,oxacillin,-,-,Enterobacterales,26
+Enterobacterales,PEN,2020,benzylpenicillin,-,-,Enterobacterales,12
+Enterobacterales,ERY,2020,erythromycin,-,-,Enterobacterales,108
+Enterobacterales,CLR,2020,clarithromycin,-,-,Enterobacterales,107
+Enterobacterales,AZM,2020,azithromycin1,-,-,Enterobacterales,106
+Enterobacterales,VAN,2020,vancomycin,-,-,Enterobacterales,101
+Pseudomonas,AMP,2020,ampicillin,-,-,Pseudomonas,13
+Pseudomonas,AMX,2020,amoxicillin,-,-,Pseudomonas,15
+Pseudomonas,CIP,2020,ciprofloxacin,0.001,0.5,Pseudomonas,71
+Pseudomonas,LVX,2020,levofloxacin,0.001,1,Pseudomonas,73
+Pseudomonas,OFX,2020,ofloxacin,-,-,Pseudomonas,77
+Pseudomonas,CTX,2020,cefotaxime,-,-,Pseudomonas,41
+Pseudomonas,CRO,2020,ceftriaxone,-,-,Pseudomonas,50
+Pseudomonas,CAZ,2020,ceftazidime,0.001,8,Pseudomonas,45
+Pseudomonas,GEN,2020,gentamicin (systemic infections),IE,IE,Pseudomonas,84
+Pseudomonas,GEN,2020,gentamicin (infections originating from the urinary tract),IE,IE,Pseudomonas,85
+Pseudomonas,GEH,2020,gentamicin (systemic infections),IE,IE,Pseudomonas,84
+Pseudomonas,GEH,2020,gentamicin (infections originating from the urinary tract),IE,IE,Pseudomonas,85
+Pseudomonas,TOB,2020,tobramycin (systemic infections),2,2,Pseudomonas,87
+Pseudomonas,TOB,2020,tobramycin (infections originating from the urinary tract),2,2,Pseudomonas,88
+Pseudomonas,NET,2020,netilmicin,IE,IE,Pseudomonas,86
+Pseudomonas,IPM,2020,imipenem,0.001,4,Pseudomonas,58
+Pseudomonas,MEM,2020,meropenem,2,8,Pseudomonas,60
+Pseudomonas,TZP,2020,piperacillin-tazobactam,0.001,16,Pseudomonas,18
+Pseudomonas,FOX,2020,cefoxitin,NA,NA,Pseudomonas,42
+Pseudomonas,OXA,2020,oxacillin,-,-,Pseudomonas,25
+Pseudomonas,PEN,2020,benzylpenicillin,-,-,Pseudomonas,12
+Pseudomonas,ERY,2020,erythromycin,-,-,Pseudomonas,104
+Pseudomonas,CLR,2020,clarithromycin,-,-,Pseudomonas,103
+Pseudomonas,AZM,2020,azithromycin,-,-,Pseudomonas,102
+Pseudomonas,VAN,2020,vancomycin,-,-,Pseudomonas,97
+Acinetobacter,AMP,2020,ampicillin,-,-,Acinetobacter,11
+Acinetobacter,AMX,2020,amoxicillin,-,-,Acinetobacter,13
+Acinetobacter,CIP,2020,ciprofloxacin,0.001,1,Acinetobacter,69
+Acinetobacter,LVX,2020,levofloxacin,0.5,1,Acinetobacter,71
+Acinetobacter,OFX,2020,ofloxacin,-,-,Acinetobacter,75
+Acinetobacter,CTX,2020,cefotaxime,-,-,Acinetobacter,39
+Acinetobacter,CRO,2020,ceftriaxone,-,-,Acinetobacter,48
+Acinetobacter,CAZ,2020,ceftazidime,-,-,Acinetobacter,43
+Acinetobacter,GEN,2020,gentamicin (systemic infections),4,4,Acinetobacter,82
+Acinetobacter,GEN,2020,gentamicin (infections originating from the urinary tract),4,4,Acinetobacter,83
+Acinetobacter,GEH,2020,gentamicin (systemic infections),4,4,Acinetobacter,82
+Acinetobacter,GEH,2020,gentamicin (infections originating from the urinary tract),4,4,Acinetobacter,83
+Acinetobacter,TOB,2020,tobramycin (systemic infections),4,4,Acinetobacter,85
+Acinetobacter,TOB,2020,tobramycin (infections originating from the urinary tract),4,4,Acinetobacter,86
+Acinetobacter,NET,2020,netilmicin,IE,IE,Acinetobacter,84
+Acinetobacter,IPM,2020,imipenem,2,4,Acinetobacter,56
+Acinetobacter,MEM,2020,meropenem,2,8,Acinetobacter,58
+Acinetobacter,TZP,2020,piperacillin-tazobactam,IE,IE,Acinetobacter,16
+Acinetobacter,FOX,2020,cefoxitin,-,-,Acinetobacter,40
+Acinetobacter,OXA,2020,oxacillin,-,-,Acinetobacter,23
+Acinetobacter,PEN,2020,benzylpenicillin,-,-,Acinetobacter,10
+Acinetobacter,ERY,2020,erythromycin,-,-,Acinetobacter,102
+Acinetobacter,CLR,2020,clarithromycin,-,-,Acinetobacter,101
+Acinetobacter,AZM,2020,azithromycin,-,-,Acinetobacter,100
+Acinetobacter,VAN,2020,vancomycin,-,-,Acinetobacter,95
+Staphylococcus,AMP,2020,"ampicillin,s. saprophyticus",Note,Note,Staphylococcus,15
+Staphylococcus,AMX,2020,amoxicillin,Note,Note,Staphylococcus,17
+Staphylococcus,CIP,2020,"ciprofloxacin, s. aureus",0.001,1,Staphylococcus,77
+Staphylococcus,CIP,2020,"ciprofloxacin,  coagulase-negative staphylococci",0.001,1,Staphylococcus,78
+Staphylococcus,LVX,2020,"levofloxacin, s. aureus",0.001,1,Staphylococcus,80
+Staphylococcus,LVX,2020,"levofloxacin,  coagulase-negative staphylococci",0.001,1,Staphylococcus,81
+Staphylococcus,OFX,2020,"ofloxacin, s. aureus",0.001,1,Staphylococcus,86
+Staphylococcus,OFX,2020,"ofloxacin,  coagulase-negative staphylococci",0.001,1,Staphylococcus,87
+Staphylococcus,CTX,2020,cefotaxime2,Note,Note,Staphylococcus,44
+Staphylococcus,CRO,2020,ceftriaxone2,Note,Note,Staphylococcus,56
+Staphylococcus,CAZ,2020,ceftazidime,-,-,Staphylococcus,51
+Staphylococcus,GEN,2020,"gentamicin, s. aureus",1,1,Staphylococcus,94
+Staphylococcus,GEN,2020,"gentamicin,coagulase-negative staphylococci",1,1,Staphylococcus,95
+Staphylococcus,GEH,2020,"gentamicin, s. aureus",1,1,Staphylococcus,94
+Staphylococcus,GEH,2020,"gentamicin,coagulase-negative staphylococci",1,1,Staphylococcus,95
+Staphylococcus,TOB,2020,"tobramycin, s. aureus",1,1,Staphylococcus,97
+Staphylococcus,TOB,2020,"tobramycin, coagulase-negative staphylococci",1,1,Staphylococcus,98
+Staphylococcus,NET,2020,netilmicin,IE,IE,Staphylococcus,96
+Staphylococcus,IPM,2020,imipenem,Note,Note,Staphylococcus,64
+Staphylococcus,MEM,2020,meropenem,Note,Note,Staphylococcus,66
+Staphylococcus,TZP,2020,piperacillin-tazobactam,Note,Note,Staphylococcus,20
+Staphylococcus,FOX,2020,"cefoxitin (screen only), s. aureus and coagulase-negative staphylococci other than s. epidermidis",Note,Note,Staphylococcus,45
+Staphylococcus,FOX,2020,"cefoxitin (screen only), s. epidermidis",Note,Note,Staphylococcus,46
+Staphylococcus,FOX,2020,"cefoxitin (screen only), s. pseudintermedius and s. schleiferi",NA,NA,Staphylococcus,47
+Staphylococcus,OXA,2020,oxacillin4,Note,Note,Staphylococcus,28
+Staphylococcus,PEN,2020,"benzylpenicillin,s. aureus",0.125,0.125,Staphylococcus,12
+Staphylococcus,PEN,2020,"benzylpenicillin,s. lugdunensis",0.125,0.125,Staphylococcus,13
+Staphylococcus,PEN,2020,"benzylpenicillin,  coagulase-negative staphylococci",-,-,Staphylococcus,14
+Staphylococcus,ERY,2020,erythromycin,1,2,Staphylococcus,116
+Staphylococcus,CLR,2020,clarithromycin,1,2,Staphylococcus,115
+Staphylococcus,AZM,2020,azithromycin,1,2,Staphylococcus,114
+Staphylococcus,VAN,2020,"vancomycin2, s. aureus",2,2,Staphylococcus,108
+Staphylococcus,VAN,2020,"vancomycin2,  coagulase-negative staphylococci",4,4,Staphylococcus,109
+Enterococcus,AMP,2020,ampicillin1,4,8,Enterococcus,15
+Enterococcus,AMX,2020,amoxicillin1,4,8,Enterococcus,17
+Enterococcus,CIP,2020,ciprofloxacin (uncomplicated uti only),4,4,Enterococcus,73
+Enterococcus,LVX,2020,levofloxacin (uncomplicated uti only),4,4,Enterococcus,75
+Enterococcus,OFX,2020,ofloxacin,-,-,Enterococcus,79
+Enterococcus,CTX,2020,cefotaxime,-,-,Enterococcus,43
+Enterococcus,CRO,2020,ceftriaxone,-,-,Enterococcus,52
+Enterococcus,CAZ,2020,ceftazidime,-,-,Enterococcus,47
+Enterococcus,GEN,2020,gentamicin (test for high-level aminoglycoside resistance),Note,Note,Enterococcus,85
+Enterococcus,GEH,2020,gentamicin (test for high-level aminoglycoside resistance),Note,Note,Enterococcus,85
+Enterococcus,TOB,2020,tobramycin,Note,Note,Enterococcus,88
+Enterococcus,NET,2020,netilmicin,Note,Note,Enterococcus,86
+Enterococcus,IPM,2020,imipenem,0.001,4,Enterococcus,60
+Enterococcus,MEM,2020,meropenem,-,-,Enterococcus,62
+Enterococcus,TZP,2020,piperacillin-tazobactam,Note,Note,Enterococcus,20
+Enterococcus,FOX,2020,cefoxitin,-,-,Enterococcus,44
+Enterococcus,OXA,2020,oxacillin,-,-,Enterococcus,27
+Enterococcus,PEN,2020,benzylpenicillin,-,-,Enterococcus,14
+Enterococcus,ERY,2020,erythromycin,-,-,Enterococcus,104
+Enterococcus,CLR,2020,clarithromycin,-,-,Enterococcus,103
+Enterococcus,AZM,2020,azithromycin,-,-,Enterococcus,102
+Enterococcus,VAN,2020,vancomycin,4,4,Enterococcus,97
+S.pneumoniae,AMP,2020,ampicillin,0.5,2,S.pneumoniae,12
+S.pneumoniae,AMX,2020,amoxicillin iv,Note,Note,S.pneumoniae,14
+S.pneumoniae,AMX,2020,amoxicillin oral,0.5,1,S.pneumoniae,15
+S.pneumoniae,CIP,2020,ciprofloxacin,-,-,S.pneumoniae,73
+S.pneumoniae,LVX,2020,levofloxacin,0.001,2,S.pneumoniae,75
+S.pneumoniae,OFX,2020,ofloxacin,-,-,S.pneumoniae,79
+S.pneumoniae,CTX,2020,cefotaxime,0.5,2,S.pneumoniae,42
+S.pneumoniae,CRO,2020,ceftriaxone,0.5,2,S.pneumoniae,51
+S.pneumoniae,CAZ,2020,ceftazidime,-,-,S.pneumoniae,46
+S.pneumoniae,GEN,2020,gentamicin,-,-,S.pneumoniae,85
+S.pneumoniae,GEH,2020,gentamicin,-,-,S.pneumoniae,85
+S.pneumoniae,TOB,2020,tobramycin,-,-,S.pneumoniae,87
+S.pneumoniae,NET,2020,netilmicin,-,-,S.pneumoniae,86
+S.pneumoniae,IPM,2020,imipenem,2,2,S.pneumoniae,59
+S.pneumoniae,MEM,2020,meropenem (indications other than meningitis),2,2,S.pneumoniae,61
+S.pneumoniae,MEM,2020,meropenem(meningitis),0.25,0.25,S.pneumoniae,62
+S.pneumoniae,TZP,2020,piperacillin-tazobactam4,Note,Note,S.pneumoniae,19
+S.pneumoniae,FOX,2020,cefoxitin,NA,NA,S.pneumoniae,43
+S.pneumoniae,OXA,2020,oxacillin (screen only),NA,NA,S.pneumoniae,26
+S.pneumoniae,PEN,2020,benzylpenicillin (indications other than meningitis)3,0.06,2,S.pneumoniae,10
+S.pneumoniae,PEN,2020,benzylpenicillin (meningitis),0.06,0.06,S.pneumoniae,11
+S.pneumoniae,ERY,2020,erythromycin,0.25,0.5,S.pneumoniae,103
+S.pneumoniae,CLR,2020,clarithromycin,0.25,0.5,S.pneumoniae,102
+S.pneumoniae,AZM,2020,azithromycin,0.25,0.5,S.pneumoniae,101
+S.pneumoniae,VAN,2020,vancomycin1,2,2,S.pneumoniae,96
+Enterobacterales,AMP,2021,ampicillin1,8,8,Enterobacterales,13
+Enterobacterales,AMX,2021,amoxicillin1,8,8,Enterobacterales,15
+Enterobacterales,CIP,2021,ciprofloxacin,0.25,0.5,Enterobacterales,75
+Enterobacterales,CIP,2021,"ciprofloxacin1, salmonella spp.",0.06,0.06,Enterobacterales,76
+Enterobacterales,LVX,2021,levofloxacin,0.5,1,Enterobacterales,79
+Enterobacterales,OFX,2021,ofloxacin,0.25,0.5,Enterobacterales,83
+Enterobacterales,CTX,2021,cefotaxime (indications other than meningitis),1,2,Enterobacterales,40
+Enterobacterales,CTX,2021,cefotaxime (meningitis),1,1,Enterobacterales,41
+Enterobacterales,CRO,2021,ceftriaxone (indications other than meningitis),1,2,Enterobacterales,50
+Enterobacterales,CRO,2021,ceftriaxone (meningitis),1,1,Enterobacterales,51
+Enterobacterales,CAZ,2021,ceftazidime,1,4,Enterobacterales,45
+Enterobacterales,GEN,2021,gentamicin (systemic infections),2,2,Enterobacterales,90
+Enterobacterales,GEN,2021,gentamicin (infections originating from the urinary tract),2,2,Enterobacterales,91
+Enterobacterales,GEH,2021,gentamicin (systemic infections),2,2,Enterobacterales,90
+Enterobacterales,GEH,2021,gentamicin (infections originating from the urinary tract),2,2,Enterobacterales,91
+Enterobacterales,TOB,2021,tobramycin (systemic infections),2,2,Enterobacterales,93
+Enterobacterales,TOB,2021,tobramycin (infections originating from the urinary tract),2,2,Enterobacterales,94
+Enterobacterales,NET,2021,netilmicin,IE,IE,Enterobacterales,92
+Enterobacterales,IPM,2021,"imipenem, enterobacterales except morganellaceae",2,4,Enterobacterales,60
+Enterobacterales,IPM,2021,"imipenem2, morganellaceae",0.001,4,Enterobacterales,61
+Enterobacterales,MEM,2021,meropenem (indications other than meningitis),2,8,Enterobacterales,63
+Enterobacterales,MEM,2021,meropenem (meningitis),2,2,Enterobacterales,64
+Enterobacterales,TZP,2021,piperacillin-tazobactam,8,8,Enterobacterales,19
+Enterobacterales,FOX,2021,cefoxitin (screen only)4,Note,Note,Enterobacterales,42
+Enterobacterales,OXA,2021,oxacillin,-,-,Enterobacterales,24
+Enterobacterales,PEN,2021,benzylpenicillin,-,-,Enterobacterales,12
+Enterobacterales,ERY,2021,erythromycin,-,-,Enterobacterales,110
+Enterobacterales,CLR,2021,clarithromycin,-,-,Enterobacterales,109
+Enterobacterales,AZM,2021,azithromycin1,-,-,Enterobacterales,108
+Enterobacterales,VAN,2021,vancomycin,-,-,Enterobacterales,103
+Pseudomonas,AMP,2021,ampicillin,-,-,Pseudomonas,13
+Pseudomonas,AMX,2021,amoxicillin,-,-,Pseudomonas,15
+Pseudomonas,CIP,2021,ciprofloxacin,0.001,0.5,Pseudomonas,71
+Pseudomonas,LVX,2021,levofloxacin,0.001,1,Pseudomonas,73
+Pseudomonas,OFX,2021,ofloxacin,-,-,Pseudomonas,77
+Pseudomonas,CTX,2021,cefotaxime,-,-,Pseudomonas,39
+Pseudomonas,CRO,2021,ceftriaxone,-,-,Pseudomonas,48
+Pseudomonas,CAZ,2021,ceftazidime,0.001,8,Pseudomonas,43
+Pseudomonas,GEN,2021,gentamicin (systemic infections),IE,IE,Pseudomonas,84
+Pseudomonas,GEN,2021,gentamicin (infections originating from the urinary tract),IE,IE,Pseudomonas,85
+Pseudomonas,GEH,2021,gentamicin (systemic infections),IE,IE,Pseudomonas,84
+Pseudomonas,GEH,2021,gentamicin (infections originating from the urinary tract),IE,IE,Pseudomonas,85
+Pseudomonas,TOB,2021,tobramycin (systemic infections),2,2,Pseudomonas,87
+Pseudomonas,TOB,2021,tobramycin (infections originating from the urinary tract),2,2,Pseudomonas,88
+Pseudomonas,NET,2021,netilmicin,IE,IE,Pseudomonas,86
+Pseudomonas,IPM,2021,imipenem,0.001,4,Pseudomonas,57
+Pseudomonas,MEM,2021,meropenem (indications other than meningitis),2,8,Pseudomonas,59
+Pseudomonas,MEM,2021,meropenem (meningitis),2,2,Pseudomonas,60
+Pseudomonas,TZP,2021,piperacillin-tazobactam,0.001,16,Pseudomonas,18
+Pseudomonas,FOX,2021,cefoxitin,-,-,Pseudomonas,40
+Pseudomonas,OXA,2021,oxacillin,-,-,Pseudomonas,23
+Pseudomonas,PEN,2021,benzylpenicillin,-,-,Pseudomonas,12
+Pseudomonas,ERY,2021,erythromycin,-,-,Pseudomonas,104
+Pseudomonas,CLR,2021,clarithromycin,-,-,Pseudomonas,103
+Pseudomonas,AZM,2021,azithromycin,-,-,Pseudomonas,102
+Pseudomonas,VAN,2021,vancomycin,-,-,Pseudomonas,97
+Acinetobacter,AMP,2021,ampicillin,-,-,Acinetobacter,13
+Acinetobacter,AMX,2021,amoxicillin,-,-,Acinetobacter,15
+Acinetobacter,CIP,2021,ciprofloxacin,0.001,1,Acinetobacter,71
+Acinetobacter,LVX,2021,levofloxacin,0.5,1,Acinetobacter,73
+Acinetobacter,OFX,2021,ofloxacin,-,-,Acinetobacter,77
+Acinetobacter,CTX,2021,cefotaxime,-,-,Acinetobacter,39
+Acinetobacter,CRO,2021,ceftriaxone,-,-,Acinetobacter,48
+Acinetobacter,CAZ,2021,ceftazidime,-,-,Acinetobacter,43
+Acinetobacter,GEN,2021,gentamicin (systemic infections),4,4,Acinetobacter,84
+Acinetobacter,GEN,2021,gentamicin (infections originating from the urinary tract),4,4,Acinetobacter,85
+Acinetobacter,GEH,2021,gentamicin (systemic infections),4,4,Acinetobacter,84
+Acinetobacter,GEH,2021,gentamicin (infections originating from the urinary tract),4,4,Acinetobacter,85
+Acinetobacter,TOB,2021,tobramycin (systemic infections),4,4,Acinetobacter,87
+Acinetobacter,TOB,2021,tobramycin (infections originating from the urinary tract),4,4,Acinetobacter,88
+Acinetobacter,NET,2021,netilmicin,IE,IE,Acinetobacter,86
+Acinetobacter,IPM,2021,imipenem,2,4,Acinetobacter,57
+Acinetobacter,MEM,2021,meropenem (indications other than meningitis),2,8,Acinetobacter,59
+Acinetobacter,MEM,2021,meropenem (meningitis),2,2,Acinetobacter,60
+Acinetobacter,TZP,2021,piperacillin-tazobactam,IE,IE,Acinetobacter,18
+Acinetobacter,FOX,2021,cefoxitin,-,-,Acinetobacter,40
+Acinetobacter,OXA,2021,oxacillin,-,-,Acinetobacter,23
+Acinetobacter,PEN,2021,benzylpenicillin,-,-,Acinetobacter,12
+Acinetobacter,ERY,2021,erythromycin,-,-,Acinetobacter,104
+Acinetobacter,CLR,2021,clarithromycin,-,-,Acinetobacter,103
+Acinetobacter,AZM,2021,azithromycin,-,-,Acinetobacter,102
+Acinetobacter,VAN,2021,vancomycin,-,-,Acinetobacter,97
+Staphylococcus,AMP,2021,"ampicillin,s. saprophyticus",Note,Note,Staphylococcus,15
+Staphylococcus,AMX,2021,amoxicillin,Note,Note,Staphylococcus,17
+Staphylococcus,CIP,2021,"ciprofloxacin, s. aureus",0.001,1,Staphylococcus,77
+Staphylococcus,CIP,2021,"ciprofloxacin,  coagulase-negative staphylococci",0.001,1,Staphylococcus,78
+Staphylococcus,LVX,2021,"levofloxacin, s. aureus",0.001,1,Staphylococcus,80
+Staphylococcus,LVX,2021,"levofloxacin,  coagulase-negative staphylococci",0.001,1,Staphylococcus,81
+Staphylococcus,OFX,2021,ofloxacin,Note,Note,Staphylococcus,86
+Staphylococcus,CTX,2021,cefotaxime2,Note,Note,Staphylococcus,43
+Staphylococcus,CRO,2021,ceftriaxone2,Note,Note,Staphylococcus,55
+Staphylococcus,CAZ,2021,ceftazidime,-,-,Staphylococcus,50
+Staphylococcus,GEN,2021,"gentamicin, s. aureus",1,1,Staphylococcus,93
+Staphylococcus,GEN,2021,"gentamicin,coagulase-negative staphylococci",1,1,Staphylococcus,94
+Staphylococcus,GEH,2021,"gentamicin, s. aureus",1,1,Staphylococcus,93
+Staphylococcus,GEH,2021,"gentamicin,coagulase-negative staphylococci",1,1,Staphylococcus,94
+Staphylococcus,TOB,2021,"tobramycin, s. aureus",1,1,Staphylococcus,96
+Staphylococcus,TOB,2021,"tobramycin, coagulase-negative staphylococci",1,1,Staphylococcus,97
+Staphylococcus,NET,2021,netilmicin,IE,IE,Staphylococcus,95
+Staphylococcus,IPM,2021,imipenem,Note,Note,Staphylococcus,64
+Staphylococcus,MEM,2021,meropenem,Note,Note,Staphylococcus,66
+Staphylococcus,TZP,2021,piperacillin-tazobactam,Note,Note,Staphylococcus,20
+Staphylococcus,FOX,2021,"cefoxitin (screen only), s. aureus and coagulase-negative staphylococci other than s. epidermidis",Note,Note,Staphylococcus,44
+Staphylococcus,FOX,2021,"cefoxitin (screen only), s. epidermidis",Note,Note,Staphylococcus,45
+Staphylococcus,FOX,2021,"cefoxitin (screen only),  s. pseudintermedius and s. schleiferi",Note,Note,Staphylococcus,46
+Staphylococcus,OXA,2021,"oxacillin (screen only),  s. pseudintermedius and s. schleiferi",NA,NA,Staphylococcus,26
+Staphylococcus,OXA,2021,"oxacillin4,other staphylococci",Note,Note,Staphylococcus,27
+Staphylococcus,PEN,2021,"benzylpenicillin,s. aureus",0.125,0.125,Staphylococcus,12
+Staphylococcus,PEN,2021,"benzylpenicillin,s. lugdunensis",0.125,0.125,Staphylococcus,13
+Staphylococcus,PEN,2021,"benzylpenicillin,  coagulase-negative staphylococci",Note,Note,Staphylococcus,14
+Staphylococcus,ERY,2021,erythromycin,1,2,Staphylococcus,115
+Staphylococcus,CLR,2021,clarithromycin,1,2,Staphylococcus,114
+Staphylococcus,AZM,2021,azithromycin,1,2,Staphylococcus,113
+Staphylococcus,VAN,2021,"vancomycin2, s. aureus",2,2,Staphylococcus,107
+Staphylococcus,VAN,2021,"vancomycin2,  coagulase-negative staphylococci",4,4,Staphylococcus,108
+Enterococcus,AMP,2021,ampicillin1,4,8,Enterococcus,15
+Enterococcus,AMX,2021,amoxicillin1,4,8,Enterococcus,17
+Enterococcus,CIP,2021,ciprofloxacin (uncomplicated uti only),4,4,Enterococcus,72
+Enterococcus,LVX,2021,levofloxacin (uncomplicated uti only),4,4,Enterococcus,74
+Enterococcus,OFX,2021,ofloxacin,-,-,Enterococcus,78
+Enterococcus,CTX,2021,cefotaxime,-,-,Enterococcus,41
+Enterococcus,CRO,2021,ceftriaxone,-,-,Enterococcus,50
+Enterococcus,CAZ,2021,ceftazidime,-,-,Enterococcus,45
+Enterococcus,GEN,2021,gentamicin (test for high-level aminoglycoside resistance),Note,Note,Enterococcus,84
+Enterococcus,GEH,2021,gentamicin (test for high-level aminoglycoside resistance),Note,Note,Enterococcus,84
+Enterococcus,TOB,2021,tobramycin,Note,Note,Enterococcus,87
+Enterococcus,NET,2021,netilmicin,Note,Note,Enterococcus,85
+Enterococcus,IPM,2021,imipenem,0.001,4,Enterococcus,59
+Enterococcus,MEM,2021,meropenem,-,-,Enterococcus,61
+Enterococcus,TZP,2021,piperacillin-tazobactam,Note,Note,Enterococcus,20
+Enterococcus,FOX,2021,cefoxitin,-,-,Enterococcus,42
+Enterococcus,OXA,2021,oxacillin,-,-,Enterococcus,25
+Enterococcus,PEN,2021,benzylpenicillin,-,-,Enterococcus,14
+Enterococcus,ERY,2021,erythromycin,-,-,Enterococcus,103
+Enterococcus,CLR,2021,clarithromycin,-,-,Enterococcus,102
+Enterococcus,AZM,2021,azithromycin,-,-,Enterococcus,101
+Enterococcus,VAN,2021,vancomycin,4,4,Enterococcus,96
+S.pneumoniae,AMP,2021,ampicillin (indications other than meningitis),0.5,2,S.pneumoniae,12
+S.pneumoniae,AMP,2021,ampicillin (meningitis),0.5,0.5,S.pneumoniae,13
+S.pneumoniae,AMX,2021,amoxicillin iv (indications other than meningitis),Note,Note,S.pneumoniae,15
+S.pneumoniae,AMX,2021,amoxicillin iv (meningitis),0.5,0.5,S.pneumoniae,16
+S.pneumoniae,AMX,2021,amoxicillin oral,0.5,1,S.pneumoniae,17
+S.pneumoniae,CIP,2021,ciprofloxacin,-,-,S.pneumoniae,76
+S.pneumoniae,LVX,2021,levofloxacin,0.001,2,S.pneumoniae,78
+S.pneumoniae,OFX,2021,ofloxacin,-,-,S.pneumoniae,82
+S.pneumoniae,CTX,2021,cefotaxime (indications other than meningitis),0.5,2,S.pneumoniae,42
+S.pneumoniae,CTX,2021,cefotaxime (meningitis),0.5,0.5,S.pneumoniae,43
+S.pneumoniae,CRO,2021,ceftriaxone (indications other than meningitis),0.5,2,S.pneumoniae,52
+S.pneumoniae,CRO,2021,ceftriaxone (meningitis),0.5,0.5,S.pneumoniae,53
+S.pneumoniae,CAZ,2021,ceftazidime,-,-,S.pneumoniae,47
+S.pneumoniae,GEN,2021,gentamicin,-,-,S.pneumoniae,88
+S.pneumoniae,GEH,2021,gentamicin,-,-,S.pneumoniae,88
+S.pneumoniae,TOB,2021,tobramycin,-,-,S.pneumoniae,90
+S.pneumoniae,NET,2021,netilmicin,-,-,S.pneumoniae,89
+S.pneumoniae,IPM,2021,imipenem,2,2,S.pneumoniae,62
+S.pneumoniae,MEM,2021,meropenem (indications other than meningitis),2,2,S.pneumoniae,64
+S.pneumoniae,MEM,2021,meropenem(meningitis),0.25,0.25,S.pneumoniae,65
+S.pneumoniae,TZP,2021,piperacillin-tazobactam3,Note,Note,S.pneumoniae,21
+S.pneumoniae,FOX,2021,cefoxitin,IE,IE,S.pneumoniae,44
+S.pneumoniae,OXA,2021,oxacillin (screen only),NA,NA,S.pneumoniae,26
+S.pneumoniae,PEN,2021,benzylpenicillin (indications other than meningitis)2,0.06,2,S.pneumoniae,10
+S.pneumoniae,PEN,2021,benzylpenicillin (meningitis),0.06,0.06,S.pneumoniae,11
+S.pneumoniae,ERY,2021,erythromycin,0.25,0.5,S.pneumoniae,106
+S.pneumoniae,CLR,2021,clarithromycin,0.25,0.5,S.pneumoniae,105
+S.pneumoniae,AZM,2021,azithromycin,0.25,0.5,S.pneumoniae,104
+S.pneumoniae,VAN,2021,vancomycin1,2,2,S.pneumoniae,99
+Enterobacterales,AMP,2022,ampicillin1,8,8,Enterobacterales,13
+Enterobacterales,AMX,2022,amoxicillin1,8,8,Enterobacterales,15
+Enterobacterales,CIP,2022,ciprofloxacin,0.25,0.5,Enterobacterales,75
+Enterobacterales,CIP,2022,"ciprofloxacin1, salmonella spp.",0.06,0.06,Enterobacterales,76
+Enterobacterales,LVX,2022,levofloxacin,0.5,1,Enterobacterales,79
+Enterobacterales,OFX,2022,ofloxacin,0.25,0.5,Enterobacterales,83
+Enterobacterales,CTX,2022,cefotaxime (indications other than meningitis),1,2,Enterobacterales,40
+Enterobacterales,CTX,2022,cefotaxime (meningitis),1,1,Enterobacterales,41
+Enterobacterales,CRO,2022,ceftriaxone (indications other than meningitis),1,2,Enterobacterales,50
+Enterobacterales,CRO,2022,ceftriaxone (meningitis),1,1,Enterobacterales,51
+Enterobacterales,CAZ,2022,ceftazidime,1,4,Enterobacterales,45
+Enterobacterales,GEN,2022,gentamicin (systemic infections),2,2,Enterobacterales,90
+Enterobacterales,GEN,2022,gentamicin (infections originating from the urinary tract),2,2,Enterobacterales,91
+Enterobacterales,GEH,2022,gentamicin (systemic infections),2,2,Enterobacterales,90
+Enterobacterales,GEH,2022,gentamicin (infections originating from the urinary tract),2,2,Enterobacterales,91
+Enterobacterales,TOB,2022,tobramycin (systemic infections),2,2,Enterobacterales,93
+Enterobacterales,TOB,2022,tobramycin (infections originating from the urinary tract),2,2,Enterobacterales,94
+Enterobacterales,NET,2022,netilmicin,IE,IE,Enterobacterales,92
+Enterobacterales,IPM,2022,"imipenem, enterobacterales except morganellaceae",2,4,Enterobacterales,60
+Enterobacterales,IPM,2022,"imipenem2, morganellaceae",0.001,4,Enterobacterales,61
+Enterobacterales,MEM,2022,meropenem (indications other than meningitis),2,8,Enterobacterales,63
+Enterobacterales,MEM,2022,meropenem (meningitis),2,2,Enterobacterales,64
+Enterobacterales,TZP,2022,piperacillin-tazobactam,8,8,Enterobacterales,19
+Enterobacterales,FOX,2022,cefoxitin (screen only)4,Note,Note,Enterobacterales,42
+Enterobacterales,OXA,2022,oxacillin,-,-,Enterobacterales,24
+Enterobacterales,PEN,2022,benzylpenicillin,-,-,Enterobacterales,12
+Enterobacterales,ERY,2022,erythromycin,-,-,Enterobacterales,110
+Enterobacterales,CLR,2022,clarithromycin,-,-,Enterobacterales,109
+Enterobacterales,AZM,2022,azithromycin1,-,-,Enterobacterales,108
+Enterobacterales,VAN,2022,vancomycin,-,-,Enterobacterales,103
+Pseudomonas,AMP,2022,ampicillin,-,-,Pseudomonas,13
+Pseudomonas,AMX,2022,amoxicillin,-,-,Pseudomonas,15
+Pseudomonas,CIP,2022,ciprofloxacin,0.001,0.5,Pseudomonas,72
+Pseudomonas,LVX,2022,levofloxacin,0.001,2,Pseudomonas,74
+Pseudomonas,OFX,2022,ofloxacin,-,-,Pseudomonas,78
+Pseudomonas,CTX,2022,cefotaxime,-,-,Pseudomonas,39
+Pseudomonas,CRO,2022,ceftriaxone,-,-,Pseudomonas,48
+Pseudomonas,CAZ,2022,ceftazidime,0.001,8,Pseudomonas,43
+Pseudomonas,GEN,2022,gentamicin (systemic infections),IE,IE,Pseudomonas,85
+Pseudomonas,GEN,2022,gentamicin (infections originating from the urinary tract),IE,IE,Pseudomonas,86
+Pseudomonas,GEH,2022,gentamicin (systemic infections),IE,IE,Pseudomonas,85
+Pseudomonas,GEH,2022,gentamicin (infections originating from the urinary tract),IE,IE,Pseudomonas,86
+Pseudomonas,TOB,2022,tobramycin (systemic infections),2,2,Pseudomonas,88
+Pseudomonas,TOB,2022,tobramycin (infections originating from the urinary tract),2,2,Pseudomonas,89
+Pseudomonas,NET,2022,netilmicin,IE,IE,Pseudomonas,87
+Pseudomonas,IPM,2022,imipenem,0.001,4,Pseudomonas,57
+Pseudomonas,MEM,2022,"meropenem (indications other than meningitis), p. aeruginosa",2,8,Pseudomonas,59
+Pseudomonas,MEM,2022,"meropenem(indications other than meningitis),pseudomonas other than p. aeruginosa",2,8,Pseudomonas,60
+Pseudomonas,MEM,2022,"meropenem (meningitis), p. aeruginosa",2,2,Pseudomonas,61
+Pseudomonas,TZP,2022,piperacillin-tazobactam,0.001,16,Pseudomonas,18
+Pseudomonas,FOX,2022,cefoxitin,-,-,Pseudomonas,40
+Pseudomonas,OXA,2022,oxacillin,-,-,Pseudomonas,23
+Pseudomonas,PEN,2022,benzylpenicillin,-,-,Pseudomonas,12
+Pseudomonas,ERY,2022,erythromycin,-,-,Pseudomonas,105
+Pseudomonas,CLR,2022,clarithromycin,-,-,Pseudomonas,104
+Pseudomonas,AZM,2022,azithromycin,-,-,Pseudomonas,103
+Pseudomonas,VAN,2022,vancomycin,-,-,Pseudomonas,98
+Acinetobacter,AMP,2022,ampicillin,-,-,Acinetobacter,13
+Acinetobacter,AMX,2022,amoxicillin,-,-,Acinetobacter,15
+Acinetobacter,CIP,2022,ciprofloxacin,0.001,1,Acinetobacter,71
+Acinetobacter,LVX,2022,levofloxacin,0.5,1,Acinetobacter,73
+Acinetobacter,OFX,2022,ofloxacin,-,-,Acinetobacter,77
+Acinetobacter,CTX,2022,cefotaxime,-,-,Acinetobacter,39
+Acinetobacter,CRO,2022,ceftriaxone,-,-,Acinetobacter,48
+Acinetobacter,CAZ,2022,ceftazidime,-,-,Acinetobacter,43
+Acinetobacter,GEN,2022,gentamicin (systemic infections),4,4,Acinetobacter,84
+Acinetobacter,GEN,2022,gentamicin (infections originating from the urinary tract),4,4,Acinetobacter,85
+Acinetobacter,GEH,2022,gentamicin (systemic infections),4,4,Acinetobacter,84
+Acinetobacter,GEH,2022,gentamicin (infections originating from the urinary tract),4,4,Acinetobacter,85
+Acinetobacter,TOB,2022,tobramycin (systemic infections),4,4,Acinetobacter,87
+Acinetobacter,TOB,2022,tobramycin (infections originating from the urinary tract),4,4,Acinetobacter,88
+Acinetobacter,NET,2022,netilmicin,IE,IE,Acinetobacter,86
+Acinetobacter,IPM,2022,imipenem,2,4,Acinetobacter,57
+Acinetobacter,MEM,2022,meropenem (indications other than meningitis),2,8,Acinetobacter,59
+Acinetobacter,MEM,2022,meropenem (meningitis),2,2,Acinetobacter,60
+Acinetobacter,TZP,2022,piperacillin-tazobactam,IE,IE,Acinetobacter,18
+Acinetobacter,FOX,2022,cefoxitin,-,-,Acinetobacter,40
+Acinetobacter,OXA,2022,oxacillin,-,-,Acinetobacter,23
+Acinetobacter,PEN,2022,benzylpenicillin,-,-,Acinetobacter,12
+Acinetobacter,ERY,2022,erythromycin,-,-,Acinetobacter,104
+Acinetobacter,CLR,2022,clarithromycin,-,-,Acinetobacter,103
+Acinetobacter,AZM,2022,azithromycin,-,-,Acinetobacter,102
+Acinetobacter,VAN,2022,vancomycin,-,-,Acinetobacter,97
+Staphylococcus,AMP,2022,"ampicillin,s. saprophyticus",Note,Note,Staphylococcus,15
+Staphylococcus,AMX,2022,amoxicillin,Note,Note,Staphylococcus,17
+Staphylococcus,CIP,2022,"ciprofloxacin, s. aureus",0.001,1,Staphylococcus,77
+Staphylococcus,CIP,2022,"ciprofloxacin,  coagulase-negative staphylococci",0.001,1,Staphylococcus,78
+Staphylococcus,LVX,2022,"levofloxacin, s. aureus",0.001,1,Staphylococcus,81
+Staphylococcus,LVX,2022,"levofloxacin,  coagulase-negative staphylococci",0.001,1,Staphylococcus,82
+Staphylococcus,OFX,2022,ofloxacin,Note,Note,Staphylococcus,87
+Staphylococcus,CTX,2022,cefotaxime2,Note,Note,Staphylococcus,43
+Staphylococcus,CRO,2022,ceftriaxone2,Note,Note,Staphylococcus,55
+Staphylococcus,CAZ,2022,ceftazidime,-,-,Staphylococcus,50
+Staphylococcus,GEN,2022,"gentamicin, s. aureus",2,2,Staphylococcus,94
+Staphylococcus,GEN,2022,"gentamicin, coagulase-negative staphylococci",2,2,Staphylococcus,95
+Staphylococcus,GEH,2022,"gentamicin, s. aureus",2,2,Staphylococcus,94
+Staphylococcus,GEH,2022,"gentamicin, coagulase-negative staphylococci",2,2,Staphylococcus,95
+Staphylococcus,TOB,2022,"tobramycin, s. aureus",2,2,Staphylococcus,97
+Staphylococcus,TOB,2022,"tobramycin,  coagulase-negative staphylococci",2,2,Staphylococcus,98
+Staphylococcus,NET,2022,netilmicin,IE,IE,Staphylococcus,96
+Staphylococcus,IPM,2022,imipenem,Note,Note,Staphylococcus,64
+Staphylococcus,MEM,2022,meropenem,Note,Note,Staphylococcus,66
+Staphylococcus,TZP,2022,piperacillin-tazobactam,Note,Note,Staphylococcus,20
+Staphylococcus,FOX,2022,"cefoxitin (screen only), s. aureus and coagulase-negative staphylococci except s. epidermidis and s. lugdunensis",Note,Note,Staphylococcus,44
+Staphylococcus,FOX,2022,"cefoxitin (screen only), s. epidermidis and s.lugdunensis",Note,Note,Staphylococcus,45
+Staphylococcus,FOX,2022,"cefoxitin (screen only),  s. pseudintermedius, s. schleiferi and s. coagulans",Note,Note,Staphylococcus,46
+Staphylococcus,OXA,2022,"oxacillin (screen only), s. pseudinter-medius, s. schleiferi and s. coagulans",NA,NA,Staphylococcus,26
+Staphylococcus,OXA,2022,"oxacillin4,other staphylococci",Note,Note,Staphylococcus,27
+Staphylococcus,PEN,2022,"benzylpenicillin, s. aureus",0.125,0.125,Staphylococcus,12
+Staphylococcus,PEN,2022,"benzylpenicillin, s. lugdunensis",0.125,0.125,Staphylococcus,13
+Staphylococcus,PEN,2022,"benzylpenicillin, other staphylococci",Note,Note,Staphylococcus,14
+Staphylococcus,ERY,2022,erythromycin,1,2,Staphylococcus,116
+Staphylococcus,ERY,2022,erythromycin (screen only),1,1,Staphylococcus,117
+Staphylococcus,CLR,2022,clarithromycin,1,2,Staphylococcus,115
+Staphylococcus,AZM,2022,azithromycin,2,2,Staphylococcus,114
+Staphylococcus,VAN,2022,"vancomycin2, s. aureus",2,2,Staphylococcus,108
+Staphylococcus,VAN,2022,"vancomycin2,  coagulase-negative staphylococci",4,4,Staphylococcus,109
+Enterococcus,AMP,2022,ampicillin1,4,8,Enterococcus,15
+Enterococcus,AMX,2022,amoxicillin1,4,8,Enterococcus,17
+Enterococcus,CIP,2022,ciprofloxacin (uncomplicated uti only),4,4,Enterococcus,72
+Enterococcus,LVX,2022,levofloxacin (uncomplicated uti only),4,4,Enterococcus,74
+Enterococcus,OFX,2022,ofloxacin,-,-,Enterococcus,78
+Enterococcus,CTX,2022,cefotaxime,-,-,Enterococcus,41
+Enterococcus,CRO,2022,ceftriaxone,-,-,Enterococcus,50
+Enterococcus,CAZ,2022,ceftazidime,-,-,Enterococcus,45
+Enterococcus,GEN,2022,gentamicin (test for high-level aminoglycoside resistance),Note,Note,Enterococcus,84
+Enterococcus,GEH,2022,gentamicin (test for high-level aminoglycoside resistance),Note,Note,Enterococcus,84
+Enterococcus,TOB,2022,tobramycin,Note,Note,Enterococcus,87
+Enterococcus,NET,2022,netilmicin,Note,Note,Enterococcus,85
+Enterococcus,IPM,2022,imipenem,0.001,4,Enterococcus,59
+Enterococcus,MEM,2022,meropenem,-,-,Enterococcus,61
+Enterococcus,TZP,2022,piperacillin-tazobactam,Note,Note,Enterococcus,20
+Enterococcus,FOX,2022,cefoxitin,-,-,Enterococcus,42
+Enterococcus,OXA,2022,oxacillin,-,-,Enterococcus,25
+Enterococcus,PEN,2022,benzylpenicillin,-,-,Enterococcus,14
+Enterococcus,ERY,2022,erythromycin,-,-,Enterococcus,103
+Enterococcus,CLR,2022,clarithromycin,-,-,Enterococcus,102
+Enterococcus,AZM,2022,azithromycin,-,-,Enterococcus,101
+Enterococcus,VAN,2022,vancomycin,4,4,Enterococcus,96
+S.pneumoniae,AMP,2022,ampicillin (indications other than meningitis),0.5,1,S.pneumoniae,12
+S.pneumoniae,AMP,2022,ampicillin (meningitis),0.5,0.5,S.pneumoniae,13
+S.pneumoniae,AMX,2022,amoxicillin iv (indications other than meningitis),Note,Note,S.pneumoniae,15
+S.pneumoniae,AMX,2022,amoxicillin iv (meningitis),0.5,0.5,S.pneumoniae,16
+S.pneumoniae,AMX,2022,amoxicillin oral,0.5,1,S.pneumoniae,17
+S.pneumoniae,CIP,2022,ciprofloxacin,-,-,S.pneumoniae,76
+S.pneumoniae,LVX,2022,levofloxacin,0.001,2,S.pneumoniae,78
+S.pneumoniae,OFX,2022,ofloxacin,-,-,S.pneumoniae,82
+S.pneumoniae,CTX,2022,cefotaxime (indications other than meningitis),0.5,2,S.pneumoniae,42
+S.pneumoniae,CTX,2022,cefotaxime (meningitis),0.5,0.5,S.pneumoniae,43
+S.pneumoniae,CRO,2022,ceftriaxone (indications other than meningitis),0.5,2,S.pneumoniae,52
+S.pneumoniae,CRO,2022,ceftriaxone (meningitis),0.5,0.5,S.pneumoniae,53
+S.pneumoniae,CAZ,2022,ceftazidime,-,-,S.pneumoniae,47
+S.pneumoniae,GEN,2022,gentamicin,-,-,S.pneumoniae,88
+S.pneumoniae,GEH,2022,gentamicin,-,-,S.pneumoniae,88
+S.pneumoniae,TOB,2022,tobramycin,-,-,S.pneumoniae,90
+S.pneumoniae,NET,2022,netilmicin,-,-,S.pneumoniae,89
+S.pneumoniae,IPM,2022,imipenem,2,2,S.pneumoniae,62
+S.pneumoniae,MEM,2022,meropenem (indications other than meningitis),2,2,S.pneumoniae,64
+S.pneumoniae,MEM,2022,meropenem (meningitis),0.25,0.25,S.pneumoniae,65
+S.pneumoniae,TZP,2022,piperacillin-tazobactam3,Note,Note,S.pneumoniae,21
+S.pneumoniae,FOX,2022,cefoxitin,IE,IE,S.pneumoniae,44
+S.pneumoniae,OXA,2022,oxacillin (screen only)1,NA,NA,S.pneumoniae,26
+S.pneumoniae,PEN,2022,benzylpenicillin (indications other than meningitis)2,0.06,2,S.pneumoniae,10
+S.pneumoniae,PEN,2022,benzylpenicillin (meningitis),0.06,0.06,S.pneumoniae,11
+S.pneumoniae,ERY,2022,erythromycin,0.25,0.5,S.pneumoniae,106
+S.pneumoniae,CLR,2022,clarithromycin,0.25,0.5,S.pneumoniae,105
+S.pneumoniae,AZM,2022,azithromycin,0.25,0.5,S.pneumoniae,104
+S.pneumoniae,VAN,2022,vancomycin1,2,2,S.pneumoniae,99
+Enterobacterales,AMP,2023,ampicillin iv1,8,8,Enterobacterales,12
+Enterobacterales,AMP,2023,ampicillin oral (uncomplicated uti only)1,8,8,Enterobacterales,13
+Enterobacterales,AMX,2023,amoxicillin iv1,8,8,Enterobacterales,16
+Enterobacterales,AMX,2023,amoxicillin oral (infections originating from the urinary tract)1,0.001,8,Enterobacterales,17
+Enterobacterales,AMX,2023,amoxicillin oral (uncomplicated uti only)1,8,8,Enterobacterales,18
+Enterobacterales,AMX,2023,amoxicillin oral (other indications)1,8,8,Enterobacterales,19
+Enterobacterales,CIP,2023,"ciprofloxacin, salmonella spp.1",0.06,0.06,Enterobacterales,81
+Enterobacterales,CIP,2023,ciprofloxacin (indications other than meningitis),0.25,0.5,Enterobacterales,82
+Enterobacterales,CIP,2023,ciprofloxacin (meningitis)2,0.125,0.125,Enterobacterales,83
+Enterobacterales,LVX,2023,levofloxacin,0.5,1,Enterobacterales,86
+Enterobacterales,OFX,2023,ofloxacin,0.25,0.5,Enterobacterales,90
+Enterobacterales,CTX,2023,cefotaxime (indications other than meningitis),1,2,Enterobacterales,46
+Enterobacterales,CTX,2023,cefotaxime (meningitis),1,1,Enterobacterales,47
+Enterobacterales,CRO,2023,ceftriaxone (indications other than meningitis),1,2,Enterobacterales,56
+Enterobacterales,CRO,2023,ceftriaxone (meningitis),1,1,Enterobacterales,57
+Enterobacterales,CAZ,2023,ceftazidime,1,4,Enterobacterales,51
+Enterobacterales,GEN,2023,gentamicin (systemic infections),2,2,Enterobacterales,97
+Enterobacterales,GEN,2023,gentamicin (infections originating from the urinary tract),2,2,Enterobacterales,98
+Enterobacterales,GEH,2023,gentamicin (systemic infections),2,2,Enterobacterales,97
+Enterobacterales,GEH,2023,gentamicin (infections originating from the urinary tract),2,2,Enterobacterales,98
+Enterobacterales,TOB,2023,tobramycin (systemic infections),2,2,Enterobacterales,100
+Enterobacterales,TOB,2023,tobramycin (infections originating from the urinary tract),2,2,Enterobacterales,101
+Enterobacterales,NET,2023,netilmicin,IE,IE,Enterobacterales,99
+Enterobacterales,IPM,2023,"imipenem, enterobacterales except morganellaceae",2,4,Enterobacterales,66
+Enterobacterales,IPM,2023,"imipenem2, morganellaceae",0.001,4,Enterobacterales,67
+Enterobacterales,MEM,2023,meropenem (indications other than meningitis),2,8,Enterobacterales,69
+Enterobacterales,MEM,2023,meropenem (meningitis),2,2,Enterobacterales,70
+Enterobacterales,TZP,2023,piperacillin-tazobactam,8,8,Enterobacterales,25
+Enterobacterales,FOX,2023,cefoxitin (screen only)4,Note,Note,Enterobacterales,48
+Enterobacterales,OXA,2023,oxacillin,-,-,Enterobacterales,30
+Enterobacterales,PEN,2023,benzylpenicillin,-,-,Enterobacterales,11
+Enterobacterales,ERY,2023,erythromycin,-,-,Enterobacterales,117
+Enterobacterales,CLR,2023,clarithromycin,-,-,Enterobacterales,116
+Enterobacterales,AZM,2023,azithromycin1,-,-,Enterobacterales,115
+Enterobacterales,VAN,2023,vancomycin,-,-,Enterobacterales,110
+Pseudomonas,AMP,2023,ampicillin,-,-,Pseudomonas,12
+Pseudomonas,AMX,2023,amoxicillin,-,-,Pseudomonas,14
+Pseudomonas,CIP,2023,ciprofloxacin,0.001,0.5,Pseudomonas,71
+Pseudomonas,LVX,2023,levofloxacin,0.001,2,Pseudomonas,73
+Pseudomonas,OFX,2023,ofloxacin,-,-,Pseudomonas,77
+Pseudomonas,CTX,2023,cefotaxime,-,-,Pseudomonas,38
+Pseudomonas,CRO,2023,ceftriaxone,-,-,Pseudomonas,47
+Pseudomonas,CAZ,2023,ceftazidime,0.001,8,Pseudomonas,42
+Pseudomonas,GEN,2023,gentamicin (systemic infections),IE,IE,Pseudomonas,84
+Pseudomonas,GEN,2023,gentamicin (infections originating from the urinary tract),IE,IE,Pseudomonas,85
+Pseudomonas,GEH,2023,gentamicin (systemic infections),IE,IE,Pseudomonas,84
+Pseudomonas,GEH,2023,gentamicin (infections originating from the urinary tract),IE,IE,Pseudomonas,85
+Pseudomonas,TOB,2023,tobramycin (systemic infections),2,2,Pseudomonas,87
+Pseudomonas,TOB,2023,tobramycin (infections originating from the urinary tract),2,2,Pseudomonas,88
+Pseudomonas,NET,2023,netilmicin,IE,IE,Pseudomonas,86
+Pseudomonas,IPM,2023,imipenem,0.001,4,Pseudomonas,56
+Pseudomonas,MEM,2023,"meropenem (indications other than meningitis), p. aeruginosa",2,8,Pseudomonas,58
+Pseudomonas,MEM,2023,"meropenem(indications other than meningitis),pseudomonas other than p. aeruginosa",2,8,Pseudomonas,59
+Pseudomonas,MEM,2023,"meropenem (meningitis), p. aeruginosa",2,2,Pseudomonas,60
+Pseudomonas,TZP,2023,piperacillin-tazobactam,0.001,16,Pseudomonas,17
+Pseudomonas,FOX,2023,cefoxitin,-,-,Pseudomonas,39
+Pseudomonas,OXA,2023,oxacillin,-,-,Pseudomonas,22
+Pseudomonas,PEN,2023,benzylpenicillin,-,-,Pseudomonas,11
+Pseudomonas,ERY,2023,erythromycin,-,-,Pseudomonas,104
+Pseudomonas,CLR,2023,clarithromycin,-,-,Pseudomonas,103
+Pseudomonas,AZM,2023,azithromycin,-,-,Pseudomonas,102
+Pseudomonas,VAN,2023,vancomycin,-,-,Pseudomonas,97
+Acinetobacter,AMP,2023,ampicillin,-,-,Acinetobacter,12
+Acinetobacter,AMX,2023,amoxicillin,-,-,Acinetobacter,14
+Acinetobacter,CIP,2023,ciprofloxacin,0.001,1,Acinetobacter,70
+Acinetobacter,LVX,2023,levofloxacin,0.5,1,Acinetobacter,72
+Acinetobacter,OFX,2023,ofloxacin,-,-,Acinetobacter,76
+Acinetobacter,CTX,2023,cefotaxime,-,-,Acinetobacter,38
+Acinetobacter,CRO,2023,ceftriaxone,-,-,Acinetobacter,47
+Acinetobacter,CAZ,2023,ceftazidime,-,-,Acinetobacter,42
+Acinetobacter,GEN,2023,gentamicin (systemic infections),4,4,Acinetobacter,83
+Acinetobacter,GEN,2023,gentamicin (infections originating from the urinary tract),4,4,Acinetobacter,84
+Acinetobacter,GEH,2023,gentamicin (systemic infections),4,4,Acinetobacter,83
+Acinetobacter,GEH,2023,gentamicin (infections originating from the urinary tract),4,4,Acinetobacter,84
+Acinetobacter,TOB,2023,tobramycin (systemic infections),4,4,Acinetobacter,86
+Acinetobacter,TOB,2023,tobramycin (infections originating from the urinary tract),4,4,Acinetobacter,87
+Acinetobacter,NET,2023,netilmicin,IE,IE,Acinetobacter,85
+Acinetobacter,IPM,2023,imipenem,2,4,Acinetobacter,56
+Acinetobacter,MEM,2023,meropenem (indications other than meningitis),2,8,Acinetobacter,58
+Acinetobacter,MEM,2023,meropenem (meningitis),2,2,Acinetobacter,59
+Acinetobacter,TZP,2023,piperacillin-tazobactam,IE,IE,Acinetobacter,17
+Acinetobacter,FOX,2023,cefoxitin,-,-,Acinetobacter,39
+Acinetobacter,OXA,2023,oxacillin,-,-,Acinetobacter,22
+Acinetobacter,PEN,2023,benzylpenicillin,-,-,Acinetobacter,11
+Acinetobacter,ERY,2023,erythromycin,-,-,Acinetobacter,103
+Acinetobacter,CLR,2023,clarithromycin,-,-,Acinetobacter,102
+Acinetobacter,AZM,2023,azithromycin,-,-,Acinetobacter,101
+Acinetobacter,VAN,2023,vancomycin,-,-,Acinetobacter,96
+Staphylococcus,AMP,2023,"ampicillin,s. saprophyticus",Note,Note,Staphylococcus,14
+Staphylococcus,AMX,2023,amoxicillin,Note,Note,Staphylococcus,16
+Staphylococcus,CIP,2023,"ciprofloxacin, s. aureus",0.001,1,Staphylococcus,76
+Staphylococcus,CIP,2023,"ciprofloxacin,  coagulase-negative staphylococci",0.001,1,Staphylococcus,77
+Staphylococcus,LVX,2023,"levofloxacin, s. aureus",0.001,1,Staphylococcus,80
+Staphylococcus,LVX,2023,"levofloxacin,  coagulase-negative staphylococci",0.001,1,Staphylococcus,81
+Staphylococcus,OFX,2023,ofloxacin,Note,Note,Staphylococcus,86
+Staphylococcus,CTX,2023,cefotaxime2,Note,Note,Staphylococcus,42
+Staphylococcus,CRO,2023,ceftriaxone2,Note,Note,Staphylococcus,54
+Staphylococcus,CAZ,2023,ceftazidime,-,-,Staphylococcus,49
+Staphylococcus,GEN,2023,"gentamicin, s. aureus",2,2,Staphylococcus,93
+Staphylococcus,GEN,2023,"gentamicin, coagulase-negative staphylococci",2,2,Staphylococcus,94
+Staphylococcus,GEH,2023,"gentamicin, s. aureus",2,2,Staphylococcus,93
+Staphylococcus,GEH,2023,"gentamicin, coagulase-negative staphylococci",2,2,Staphylococcus,94
+Staphylococcus,TOB,2023,"tobramycin, s. aureus",2,2,Staphylococcus,96
+Staphylococcus,TOB,2023,"tobramycin,  coagulase-negative staphylococci",2,2,Staphylococcus,97
+Staphylococcus,NET,2023,netilmicin,IE,IE,Staphylococcus,95
+Staphylococcus,IPM,2023,imipenem,Note,Note,Staphylococcus,63
+Staphylococcus,MEM,2023,meropenem,Note,Note,Staphylococcus,65
+Staphylococcus,TZP,2023,piperacillin-tazobactam,Note,Note,Staphylococcus,19
+Staphylococcus,FOX,2023,"cefoxitin (screen only), s. aureus and coagulase-negative staphylococci except s. epidermidis and s. lugdunensis",Note,Note,Staphylococcus,43
+Staphylococcus,FOX,2023,"cefoxitin (screen only), s. epidermidis and s. lugdunensis",Note,Note,Staphylococcus,44
+Staphylococcus,FOX,2023,"cefoxitin (screen only),  s. pseudintermedius, s. schleiferi and s. coagulans",Note,Note,Staphylococcus,45
+Staphylococcus,OXA,2023,"oxacillin (screen only), s. pseudintermedius, s. schleiferi and s. coagulans",NA,NA,Staphylococcus,25
+Staphylococcus,OXA,2023,"oxacillin4,other staphylococci",Note,Note,Staphylococcus,26
+Staphylococcus,PEN,2023,"benzylpenicillin, s. aureus",0.125,0.125,Staphylococcus,11
+Staphylococcus,PEN,2023,"benzylpenicillin, s. lugdunensis",0.125,0.125,Staphylococcus,12
+Staphylococcus,PEN,2023,"benzylpenicillin, other staphylococci",Note,Note,Staphylococcus,13
+Staphylococcus,ERY,2023,erythromycin,1,1,Staphylococcus,115
+Staphylococcus,ERY,2023,erythromycin (screen only),,,Staphylococcus,116
+Staphylococcus,CLR,2023,clarithromycin,1,1,Staphylococcus,114
+Staphylococcus,AZM,2023,azithromycin,2,2,Staphylococcus,113
+Staphylococcus,VAN,2023,"vancomycin2, s. aureus",2,2,Staphylococcus,107
+Staphylococcus,VAN,2023,"vancomycin2,  coagulase-negative staphylococci",4,4,Staphylococcus,108
+Enterococcus,AMP,2023,ampicillin1,4,8,Enterococcus,14
+Enterococcus,AMX,2023,amoxicillin1,4,8,Enterococcus,16
+Enterococcus,CIP,2023,ciprofloxacin (uncomplicated uti only),4,4,Enterococcus,71
+Enterococcus,LVX,2023,levofloxacin (uncomplicated uti only),4,4,Enterococcus,73
+Enterococcus,OFX,2023,ofloxacin,-,-,Enterococcus,77
+Enterococcus,CTX,2023,cefotaxime,-,-,Enterococcus,40
+Enterococcus,CRO,2023,ceftriaxone,-,-,Enterococcus,49
+Enterococcus,CAZ,2023,ceftazidime,-,-,Enterococcus,44
+Enterococcus,GEN,2023,gentamicin (test for high-level aminoglycoside resistance),Note,Note,Enterococcus,83
+Enterococcus,GEH,2023,gentamicin (test for high-level aminoglycoside resistance),Note,Note,Enterococcus,83
+Enterococcus,TOB,2023,tobramycin,Note,Note,Enterococcus,86
+Enterococcus,NET,2023,netilmicin,Note,Note,Enterococcus,84
+Enterococcus,IPM,2023,imipenem,0.001,4,Enterococcus,58
+Enterococcus,MEM,2023,meropenem,-,-,Enterococcus,60
+Enterococcus,TZP,2023,piperacillin-tazobactam,Note,Note,Enterococcus,19
+Enterococcus,FOX,2023,cefoxitin,-,-,Enterococcus,41
+Enterococcus,OXA,2023,oxacillin,-,-,Enterococcus,24
+Enterococcus,PEN,2023,benzylpenicillin,-,-,Enterococcus,13
+Enterococcus,ERY,2023,erythromycin,-,-,Enterococcus,102
+Enterococcus,CLR,2023,clarithromycin,-,-,Enterococcus,101
+Enterococcus,AZM,2023,azithromycin,-,-,Enterococcus,100
+Enterococcus,VAN,2023,vancomycin,4,4,Enterococcus,95
+S.pneumoniae,AMP,2023,ampicillin (indications other than meningitis),0.5,1,S.pneumoniae,11
+S.pneumoniae,AMP,2023,ampicillin (meningitis),0.5,0.5,S.pneumoniae,12
+S.pneumoniae,AMX,2023,amoxicillin iv (indications other than meningitis),Note,Note,S.pneumoniae,14
+S.pneumoniae,AMX,2023,amoxicillin iv (meningitis),0.5,0.5,S.pneumoniae,15
+S.pneumoniae,AMX,2023,amoxicillin oral,0.5,1,S.pneumoniae,16
+S.pneumoniae,CIP,2023,ciprofloxacin,-,-,S.pneumoniae,75
+S.pneumoniae,LVX,2023,levofloxacin,0.001,2,S.pneumoniae,77
+S.pneumoniae,OFX,2023,ofloxacin,-,-,S.pneumoniae,81
+S.pneumoniae,CTX,2023,cefotaxime (indications other than meningitis),0.5,2,S.pneumoniae,41
+S.pneumoniae,CTX,2023,cefotaxime (meningitis),0.5,0.5,S.pneumoniae,42
+S.pneumoniae,CRO,2023,ceftriaxone (indications other than meningitis),0.5,2,S.pneumoniae,51
+S.pneumoniae,CRO,2023,ceftriaxone (meningitis),0.5,0.5,S.pneumoniae,52
+S.pneumoniae,CAZ,2023,ceftazidime,-,-,S.pneumoniae,46
+S.pneumoniae,GEN,2023,gentamicin,-,-,S.pneumoniae,87
+S.pneumoniae,GEH,2023,gentamicin,-,-,S.pneumoniae,87
+S.pneumoniae,TOB,2023,tobramycin,-,-,S.pneumoniae,89
+S.pneumoniae,NET,2023,netilmicin,-,-,S.pneumoniae,88
+S.pneumoniae,IPM,2023,imipenem,2,2,S.pneumoniae,61
+S.pneumoniae,MEM,2023,meropenem (indications other than meningitis),2,2,S.pneumoniae,63
+S.pneumoniae,MEM,2023,meropenem (meningitis),0.25,0.25,S.pneumoniae,64
+S.pneumoniae,TZP,2023,piperacillin-tazobactam3,Note,Note,S.pneumoniae,20
+S.pneumoniae,FOX,2023,cefoxitin,IE,IE,S.pneumoniae,43
+S.pneumoniae,OXA,2023,oxacillin (screen only)1,NA,NA,S.pneumoniae,25
+S.pneumoniae,PEN,2023,benzylpenicillin (indications other than meningitis)2,0.06,2,S.pneumoniae,9
+S.pneumoniae,PEN,2023,benzylpenicillin (meningitis),0.06,0.06,S.pneumoniae,10
+S.pneumoniae,ERY,2023,erythromycin,0.25,0.25,S.pneumoniae,105
+S.pneumoniae,CLR,2023,clarithromycin,0.25,0.25,S.pneumoniae,104
+S.pneumoniae,AZM,2023,azithromycin,0.25,0.25,S.pneumoniae,103
+S.pneumoniae,VAN,2023,vancomycin1,2,2,S.pneumoniae,98
+Enterobacterales,AMP,2024,ampicillin iv1,8,8,Enterobacterales,12
+Enterobacterales,AMP,2024,ampicillin oral (uncomplicated uti only)1,8,8,Enterobacterales,13
+Enterobacterales,AMX,2024,amoxicillin iv1,8,8,Enterobacterales,16
+Enterobacterales,AMX,2024,amoxicillin oral (infections originating from the urinary tract)1,0.001,8,Enterobacterales,17
+Enterobacterales,AMX,2024,amoxicillin oral (uncomplicated uti only)1,8,8,Enterobacterales,18
+Enterobacterales,AMX,2024,amoxicillin oral (other indications)1,8,8,Enterobacterales,19
+Enterobacterales,CIP,2024,"ciprofloxacin, salmonella spp.1",0.06,0.06,Enterobacterales,80
+Enterobacterales,CIP,2024,ciprofloxacin (indications other than meningitis),0.25,0.5,Enterobacterales,81
+Enterobacterales,CIP,2024,ciprofloxacin (meningitis)2,0.125,0.125,Enterobacterales,82
+Enterobacterales,LVX,2024,levofloxacin,0.5,1,Enterobacterales,85
+Enterobacterales,OFX,2024,ofloxacin,0.25,0.5,Enterobacterales,89
+Enterobacterales,CTX,2024,cefotaxime (indications other than meningitis),1,2,Enterobacterales,45
+Enterobacterales,CTX,2024,cefotaxime (meningitis),1,1,Enterobacterales,46
+Enterobacterales,CRO,2024,ceftriaxone (indications other than meningitis),1,2,Enterobacterales,55
+Enterobacterales,CRO,2024,ceftriaxone (meningitis),1,1,Enterobacterales,56
+Enterobacterales,CAZ,2024,ceftazidime,1,4,Enterobacterales,50
+Enterobacterales,GEN,2024,gentamicin (systemic infections),2,2,Enterobacterales,96
+Enterobacterales,GEN,2024,gentamicin (infections originating from the urinary tract),2,2,Enterobacterales,97
+Enterobacterales,GEH,2024,gentamicin (systemic infections),2,2,Enterobacterales,96
+Enterobacterales,GEH,2024,gentamicin (infections originating from the urinary tract),2,2,Enterobacterales,97
+Enterobacterales,TOB,2024,tobramycin (systemic infections),2,2,Enterobacterales,99
+Enterobacterales,TOB,2024,tobramycin (infections originating from the urinary tract),2,2,Enterobacterales,100
+Enterobacterales,NET,2024,netilmicin,IE,IE,Enterobacterales,98
+Enterobacterales,IPM,2024,"imipenem, enterobacterales except morganellaceae",2,4,Enterobacterales,65
+Enterobacterales,IPM,2024,"imipenem2, morganellaceae",0.001,4,Enterobacterales,66
+Enterobacterales,MEM,2024,meropenem (indications other than meningitis),2,8,Enterobacterales,68
+Enterobacterales,MEM,2024,meropenem (meningitis),2,2,Enterobacterales,69
+Enterobacterales,TZP,2024,piperacillin-tazobactam,8,8,Enterobacterales,25
+Enterobacterales,FOX,2024,cefoxitin (screen only)4,Note,Note,Enterobacterales,47
+Enterobacterales,OXA,2024,oxacillin,-,-,Enterobacterales,29
+Enterobacterales,PEN,2024,benzylpenicillin,-,-,Enterobacterales,11
+Enterobacterales,ERY,2024,erythromycin,-,-,Enterobacterales,116
+Enterobacterales,CLR,2024,clarithromycin,-,-,Enterobacterales,115
+Enterobacterales,AZM,2024,azithromycin1,-,-,Enterobacterales,114
+Enterobacterales,VAN,2024,vancomycin,-,-,Enterobacterales,109
+Pseudomonas,AMP,2024,ampicillin,-,-,Pseudomonas,12
+Pseudomonas,AMX,2024,amoxicillin,-,-,Pseudomonas,14
+Pseudomonas,CIP,2024,ciprofloxacin,0.001,0.5,Pseudomonas,70
+Pseudomonas,LVX,2024,levofloxacin,0.001,2,Pseudomonas,72
+Pseudomonas,OFX,2024,ofloxacin,-,-,Pseudomonas,76
+Pseudomonas,CTX,2024,cefotaxime,-,-,Pseudomonas,37
+Pseudomonas,CRO,2024,ceftriaxone,-,-,Pseudomonas,46
+Pseudomonas,CAZ,2024,ceftazidime,0.001,8,Pseudomonas,41
+Pseudomonas,GEN,2024,gentamicin (systemic infections),IE,IE,Pseudomonas,83
+Pseudomonas,GEN,2024,gentamicin (infections originating from the urinary tract),IE,IE,Pseudomonas,84
+Pseudomonas,GEH,2024,gentamicin (systemic infections),IE,IE,Pseudomonas,83
+Pseudomonas,GEH,2024,gentamicin (infections originating from the urinary tract),IE,IE,Pseudomonas,84
+Pseudomonas,TOB,2024,tobramycin (systemic infections),2,2,Pseudomonas,86
+Pseudomonas,TOB,2024,tobramycin (infections originating from the urinary tract),2,2,Pseudomonas,87
+Pseudomonas,NET,2024,netilmicin,IE,IE,Pseudomonas,85
+Pseudomonas,IPM,2024,imipenem,0.001,4,Pseudomonas,55
+Pseudomonas,MEM,2024,"meropenem (indications other than meningitis), p. aeruginosa",2,8,Pseudomonas,57
+Pseudomonas,MEM,2024,"meropenem(indications other than meningitis),pseudomonas other than p. aeruginosa",2,8,Pseudomonas,58
+Pseudomonas,MEM,2024,"meropenem (meningitis), p. aeruginosa",2,2,Pseudomonas,59
+Pseudomonas,TZP,2024,piperacillin-tazobactam,0.001,16,Pseudomonas,17
+Pseudomonas,FOX,2024,cefoxitin,-,-,Pseudomonas,38
+Pseudomonas,OXA,2024,oxacillin,-,-,Pseudomonas,21
+Pseudomonas,PEN,2024,benzylpenicillin,-,-,Pseudomonas,11
+Pseudomonas,ERY,2024,erythromycin,-,-,Pseudomonas,103
+Pseudomonas,CLR,2024,clarithromycin,-,-,Pseudomonas,102
+Pseudomonas,AZM,2024,azithromycin,-,-,Pseudomonas,101
+Pseudomonas,VAN,2024,vancomycin,-,-,Pseudomonas,96
+Acinetobacter,AMP,2024,ampicillin,-,-,Acinetobacter,12
+Acinetobacter,AMX,2024,amoxicillin,-,-,Acinetobacter,14
+Acinetobacter,CIP,2024,ciprofloxacin,0.001,1,Acinetobacter,69
+Acinetobacter,LVX,2024,levofloxacin,0.5,1,Acinetobacter,71
+Acinetobacter,OFX,2024,ofloxacin,-,-,Acinetobacter,75
+Acinetobacter,CTX,2024,cefotaxime,-,-,Acinetobacter,37
+Acinetobacter,CRO,2024,ceftriaxone,-,-,Acinetobacter,46
+Acinetobacter,CAZ,2024,ceftazidime,-,-,Acinetobacter,41
+Acinetobacter,GEN,2024,gentamicin (systemic infections),4,4,Acinetobacter,82
+Acinetobacter,GEN,2024,gentamicin (infections originating from the urinary tract),4,4,Acinetobacter,83
+Acinetobacter,GEH,2024,gentamicin (systemic infections),4,4,Acinetobacter,82
+Acinetobacter,GEH,2024,gentamicin (infections originating from the urinary tract),4,4,Acinetobacter,83
+Acinetobacter,TOB,2024,tobramycin (systemic infections),4,4,Acinetobacter,85
+Acinetobacter,TOB,2024,tobramycin (infections originating from the urinary tract),4,4,Acinetobacter,86
+Acinetobacter,NET,2024,netilmicin,IE,IE,Acinetobacter,84
+Acinetobacter,IPM,2024,imipenem,2,4,Acinetobacter,55
+Acinetobacter,MEM,2024,meropenem (indications other than meningitis),2,8,Acinetobacter,57
+Acinetobacter,MEM,2024,meropenem (meningitis),2,2,Acinetobacter,58
+Acinetobacter,TZP,2024,piperacillin-tazobactam,IE,IE,Acinetobacter,17
+Acinetobacter,FOX,2024,cefoxitin,-,-,Acinetobacter,38
+Acinetobacter,OXA,2024,oxacillin,-,-,Acinetobacter,21
+Acinetobacter,PEN,2024,benzylpenicillin,-,-,Acinetobacter,11
+Acinetobacter,ERY,2024,erythromycin,-,-,Acinetobacter,102
+Acinetobacter,CLR,2024,clarithromycin,-,-,Acinetobacter,101
+Acinetobacter,AZM,2024,azithromycin,-,-,Acinetobacter,100
+Acinetobacter,VAN,2024,vancomycin,-,-,Acinetobacter,95
+Staphylococcus,AMP,2024,"ampicillin,s. saprophyticus",Note,Note,Staphylococcus,14
+Staphylococcus,AMX,2024,amoxicillin,Note,Note,Staphylococcus,16
+Staphylococcus,CIP,2024,"ciprofloxacin, s. aureus",0.001,2,Staphylococcus,75
+Staphylococcus,CIP,2024,"ciprofloxacin,  coagulase-negative staphylococci",0.001,2,Staphylococcus,76
+Staphylococcus,LVX,2024,"levofloxacin, s. aureus",0.001,1,Staphylococcus,79
+Staphylococcus,LVX,2024,"levofloxacin,  coagulase-negative staphylococci",0.001,1,Staphylococcus,80
+Staphylococcus,OFX,2024,ofloxacin,Note,Note,Staphylococcus,85
+Staphylococcus,CTX,2024,cefotaxime2,Note,Note,Staphylococcus,41
+Staphylococcus,CRO,2024,ceftriaxone2,Note,Note,Staphylococcus,53
+Staphylococcus,CAZ,2024,ceftazidime,-,-,Staphylococcus,48
+Staphylococcus,GEN,2024,"gentamicin, s. aureus",2,2,Staphylococcus,92
+Staphylococcus,GEN,2024,"gentamicin, coagulase-negative staphylococci",2,2,Staphylococcus,93
+Staphylococcus,GEH,2024,"gentamicin, s. aureus",2,2,Staphylococcus,92
+Staphylococcus,GEH,2024,"gentamicin, coagulase-negative staphylococci",2,2,Staphylococcus,93
+Staphylococcus,TOB,2024,"tobramycin, s. aureus",2,2,Staphylococcus,95
+Staphylococcus,TOB,2024,"tobramycin,  coagulase-negative staphylococci",2,2,Staphylococcus,96
+Staphylococcus,NET,2024,netilmicin,IE,IE,Staphylococcus,94
+Staphylococcus,IPM,2024,imipenem,Note,Note,Staphylococcus,62
+Staphylococcus,MEM,2024,meropenem,Note,Note,Staphylococcus,64
+Staphylococcus,TZP,2024,piperacillin-tazobactam,Note,Note,Staphylococcus,19
+Staphylococcus,FOX,2024,"cefoxitin (screen only), s. aureus and coagulase-negative staphylococci except s. epidermidis and s. lugdunensis",Note,Note,Staphylococcus,42
+Staphylococcus,FOX,2024,"cefoxitin (screen only), s. epidermidis and s. lugdunensis",Note,Note,Staphylococcus,43
+Staphylococcus,FOX,2024,"cefoxitin (screen only), s. pseudintermedius, s. intermedius, s. schleiferi and s. coagulans",Note,Note,Staphylococcus,44
+Staphylococcus,OXA,2024,"oxacillin (screen only), s. pseudintermedius, s. intermedius, s. schleiferi and s. coagulans",NA,NA,Staphylococcus,24
+Staphylococcus,OXA,2024,"oxacillin4,other staphylococci",Note,Note,Staphylococcus,25
+Staphylococcus,PEN,2024,"benzylpenicillin, s. aureus",0.125,0.125,Staphylococcus,11
+Staphylococcus,PEN,2024,"benzylpenicillin, s. lugdunensis",0.125,0.125,Staphylococcus,12
+Staphylococcus,PEN,2024,"benzylpenicillin, other staphylococci",Note,Note,Staphylococcus,13
+Staphylococcus,ERY,2024,erythromycin,1,1,Staphylococcus,114
+Staphylococcus,CLR,2024,clarithromycin,1,1,Staphylococcus,113
+Staphylococcus,AZM,2024,azithromycin,2,2,Staphylococcus,112
+Staphylococcus,VAN,2024,"vancomycin2, s. aureus",2,2,Staphylococcus,106
+Staphylococcus,VAN,2024,"vancomycin2,  coagulase-negative staphylococci",4,4,Staphylococcus,107
+Enterococcus,AMP,2024,ampicillin1,4,8,Enterococcus,14
+Enterococcus,AMX,2024,amoxicillin1,4,8,Enterococcus,16
+Enterococcus,CIP,2024,ciprofloxacin (uncomplicated uti only),4,4,Enterococcus,70
+Enterococcus,LVX,2024,levofloxacin (uncomplicated uti only),4,4,Enterococcus,72
+Enterococcus,OFX,2024,ofloxacin,-,-,Enterococcus,76
+Enterococcus,CTX,2024,cefotaxime,-,-,Enterococcus,39
+Enterococcus,CRO,2024,ceftriaxone,-,-,Enterococcus,48
+Enterococcus,CAZ,2024,ceftazidime,-,-,Enterococcus,43
+Enterococcus,GEN,2024,gentamicin (test for acquired aminoglycoside-modifying enzyme),Note,Note,Enterococcus,82
+Enterococcus,GEH,2024,gentamicin (test for acquired aminoglycoside-modifying enzyme),Note,Note,Enterococcus,82
+Enterococcus,TOB,2024,tobramycin,Note,Note,Enterococcus,85
+Enterococcus,NET,2024,netilmicin,Note,Note,Enterococcus,83
+Enterococcus,IPM,2024,imipenem,0.001,4,Enterococcus,57
+Enterococcus,MEM,2024,meropenem,-,-,Enterococcus,59
+Enterococcus,TZP,2024,piperacillin-tazobactam,Note,Note,Enterococcus,19
+Enterococcus,FOX,2024,cefoxitin,-,-,Enterococcus,40
+Enterococcus,OXA,2024,oxacillin,-,-,Enterococcus,23
+Enterococcus,PEN,2024,benzylpenicillin,-,-,Enterococcus,13
+Enterococcus,ERY,2024,erythromycin,-,-,Enterococcus,101
+Enterococcus,CLR,2024,clarithromycin,-,-,Enterococcus,100
+Enterococcus,AZM,2024,azithromycin,-,-,Enterococcus,99
+Enterococcus,VAN,2024,"vancomycin, enterococci other than e. casseliflavus and e. gallinarum",4,4,Enterococcus,94
+S.pneumoniae,AMP,2024,ampicillin (indications other than meningitis),0.5,1,S.pneumoniae,11
+S.pneumoniae,AMP,2024,ampicillin (meningitis),0.5,0.5,S.pneumoniae,12
+S.pneumoniae,AMX,2024,amoxicillin iv (indications other than meningitis),Note,Note,S.pneumoniae,14
+S.pneumoniae,AMX,2024,amoxicillin iv (meningitis),0.5,0.5,S.pneumoniae,15
+S.pneumoniae,AMX,2024,amoxicillin oral,0.5,1,S.pneumoniae,16
+S.pneumoniae,CIP,2024,ciprofloxacin,-,-,S.pneumoniae,74
+S.pneumoniae,LVX,2024,levofloxacin,0.001,2,S.pneumoniae,76
+S.pneumoniae,OFX,2024,ofloxacin,-,-,S.pneumoniae,80
+S.pneumoniae,CTX,2024,cefotaxime (indications other than meningitis),0.5,2,S.pneumoniae,40
+S.pneumoniae,CTX,2024,cefotaxime (meningitis),0.5,0.5,S.pneumoniae,41
+S.pneumoniae,CRO,2024,ceftriaxone (indications other than meningitis),0.5,2,S.pneumoniae,50
+S.pneumoniae,CRO,2024,ceftriaxone (meningitis),0.5,0.5,S.pneumoniae,51
+S.pneumoniae,CAZ,2024,ceftazidime,-,-,S.pneumoniae,45
+S.pneumoniae,GEN,2024,gentamicin,-,-,S.pneumoniae,86
+S.pneumoniae,GEH,2024,gentamicin,-,-,S.pneumoniae,86
+S.pneumoniae,TOB,2024,tobramycin,-,-,S.pneumoniae,88
+S.pneumoniae,NET,2024,netilmicin,-,-,S.pneumoniae,87
+S.pneumoniae,IPM,2024,imipenem,2,2,S.pneumoniae,60
+S.pneumoniae,MEM,2024,meropenem (indications other than meningitis),2,2,S.pneumoniae,62
+S.pneumoniae,MEM,2024,meropenem (meningitis),0.25,0.25,S.pneumoniae,63
+S.pneumoniae,TZP,2024,piperacillin-tazobactam3,Note,Note,S.pneumoniae,20
+S.pneumoniae,FOX,2024,cefoxitin,IE,IE,S.pneumoniae,42
+S.pneumoniae,OXA,2024,oxacillin (screen only)1,NA,NA,S.pneumoniae,24
+S.pneumoniae,PEN,2024,benzylpenicillin (indications other than meningitis)2,0.06,2,S.pneumoniae,9
+S.pneumoniae,PEN,2024,benzylpenicillin (meningitis),0.06,0.06,S.pneumoniae,10
+S.pneumoniae,ERY,2024,erythromycin,0.25,0.25,S.pneumoniae,104
+S.pneumoniae,CLR,2024,clarithromycin,0.25,0.25,S.pneumoniae,103
+S.pneumoniae,AZM,2024,azithromycin,0.25,0.25,S.pneumoniae,102
+S.pneumoniae,VAN,2024,vancomycin1,2,2,S.pneumoniae,97
+Enterobacterales,AMP,2025,ampicillin iv1,8,8,Enterobacterales,11
+Enterobacterales,AMP,2025,ampicillin oral (uncomplicated uti only)1,8,8,Enterobacterales,12
+Enterobacterales,AMX,2025,amoxicillin iv1,8,8,Enterobacterales,15
+Enterobacterales,AMX,2025,amoxicillin oral (infections originating from the urinary tract)1,0.001,8,Enterobacterales,16
+Enterobacterales,AMX,2025,amoxicillin oral (uncomplicated uti only)1,8,8,Enterobacterales,17
+Enterobacterales,AMX,2025,amoxicillin oral (other indications)1,0.001,8,Enterobacterales,18
+Enterobacterales,CIP,2025,"ciprofloxacin, salmonella spp.1",0.06,0.06,Enterobacterales,81
+Enterobacterales,CIP,2025,ciprofloxacin (indications other than meningitis),0.25,0.5,Enterobacterales,82
+Enterobacterales,CIP,2025,ciprofloxacin (meningitis)2,0.125,0.125,Enterobacterales,83
+Enterobacterales,LVX,2025,levofloxacin,0.5,1,Enterobacterales,86
+Enterobacterales,OFX,2025,ofloxacin,0.25,0.5,Enterobacterales,90
+Enterobacterales,CTX,2025,cefotaxime (indications other than meningitis),1,2,Enterobacterales,45
+Enterobacterales,CTX,2025,cefotaxime (meningitis),1,1,Enterobacterales,46
+Enterobacterales,CRO,2025,ceftriaxone (indications other than meningitis),1,2,Enterobacterales,55
+Enterobacterales,CRO,2025,ceftriaxone (meningitis),1,1,Enterobacterales,56
+Enterobacterales,CAZ,2025,ceftazidime,1,4,Enterobacterales,50
+Enterobacterales,GEN,2025,gentamicin (systemic infections),2,2,Enterobacterales,97
+Enterobacterales,GEN,2025,gentamicin (infections originating from the urinary tract),2,2,Enterobacterales,98
+Enterobacterales,GEH,2025,gentamicin (systemic infections),2,2,Enterobacterales,97
+Enterobacterales,GEH,2025,gentamicin (infections originating from the urinary tract),2,2,Enterobacterales,98
+Enterobacterales,TOB,2025,tobramycin (systemic infections),2,2,Enterobacterales,100
+Enterobacterales,TOB,2025,tobramycin (infections originating from the urinary tract),2,2,Enterobacterales,101
+Enterobacterales,NET,2025,netilmicin,IE,IE,Enterobacterales,99
+Enterobacterales,IPM,2025,"imipenem, enterobacterales except morganellaceae",2,4,Enterobacterales,65
+Enterobacterales,IPM,2025,"imipenem2, morganellaceae",0.001,4,Enterobacterales,66
+Enterobacterales,MEM,2025,meropenem (indications other than meningitis),2,8,Enterobacterales,68
+Enterobacterales,MEM,2025,meropenem (meningitis),2,2,Enterobacterales,69
+Enterobacterales,TZP,2025,piperacillin-tazobactam,8,8,Enterobacterales,24
+Enterobacterales,FOX,2025,cefoxitin (screen only)5,Note,Note,Enterobacterales,47
+Enterobacterales,OXA,2025,oxacillin,-,-,Enterobacterales,28
+Enterobacterales,PEN,2025,benzylpenicillin,-,-,Enterobacterales,10
+Enterobacterales,ERY,2025,erythromycin,-,-,Enterobacterales,117
+Enterobacterales,CLR,2025,clarithromycin,-,-,Enterobacterales,116
+Enterobacterales,AZM,2025,azithromycin1,Note,Note,Enterobacterales,115
+Enterobacterales,VAN,2025,vancomycin,-,-,Enterobacterales,110
+Pseudomonas,AMP,2025,ampicillin,-,-,Pseudomonas,11
+Pseudomonas,AMX,2025,amoxicillin,-,-,Pseudomonas,13
+Pseudomonas,CIP,2025,ciprofloxacin,0.001,0.5,Pseudomonas,71
+Pseudomonas,LVX,2025,levofloxacin,0.001,2,Pseudomonas,73
+Pseudomonas,OFX,2025,ofloxacin,-,-,Pseudomonas,77
+Pseudomonas,CTX,2025,cefotaxime,-,-,Pseudomonas,37
+Pseudomonas,CRO,2025,ceftriaxone,-,-,Pseudomonas,46
+Pseudomonas,CAZ,2025,ceftazidime,0.001,8,Pseudomonas,41
+Pseudomonas,GEN,2025,gentamicin (systemic infections),IE,IE,Pseudomonas,84
+Pseudomonas,GEN,2025,gentamicin (infections originating from the urinary tract),IE,IE,Pseudomonas,85
+Pseudomonas,GEH,2025,gentamicin (systemic infections),IE,IE,Pseudomonas,84
+Pseudomonas,GEH,2025,gentamicin (infections originating from the urinary tract),IE,IE,Pseudomonas,85
+Pseudomonas,TOB,2025,tobramycin (systemic infections),2,2,Pseudomonas,87
+Pseudomonas,TOB,2025,tobramycin (infections originating from the urinary tract),2,2,Pseudomonas,88
+Pseudomonas,NET,2025,netilmicin,IE,IE,Pseudomonas,86
+Pseudomonas,IPM,2025,imipenem,0.001,4,Pseudomonas,55
+Pseudomonas,MEM,2025,"meropenem (indications other than meningitis), p. aeruginosa",2,8,Pseudomonas,57
+Pseudomonas,MEM,2025,"meropenem(indications other than meningitis),pseudomonas other than p. aeruginosa",2,8,Pseudomonas,58
+Pseudomonas,MEM,2025,"meropenem (meningitis), p. aeruginosa",2,2,Pseudomonas,59
+Pseudomonas,TZP,2025,piperacillin-tazobactam,0.001,16,Pseudomonas,16
+Pseudomonas,FOX,2025,cefoxitin,-,-,Pseudomonas,38
+Pseudomonas,OXA,2025,oxacillin,-,-,Pseudomonas,20
+Pseudomonas,PEN,2025,benzylpenicillin,-,-,Pseudomonas,10
+Pseudomonas,ERY,2025,erythromycin,-,-,Pseudomonas,104
+Pseudomonas,CLR,2025,clarithromycin,-,-,Pseudomonas,103
+Pseudomonas,AZM,2025,azithromycin,-,-,Pseudomonas,102
+Pseudomonas,VAN,2025,vancomycin,-,-,Pseudomonas,97
+Acinetobacter,AMP,2025,ampicillin,-,-,Acinetobacter,11
+Acinetobacter,AMX,2025,amoxicillin,-,-,Acinetobacter,13
+Acinetobacter,CIP,2025,ciprofloxacin,0.001,1,Acinetobacter,70
+Acinetobacter,LVX,2025,levofloxacin,0.5,1,Acinetobacter,72
+Acinetobacter,OFX,2025,ofloxacin,-,-,Acinetobacter,76
+Acinetobacter,CTX,2025,cefotaxime,-,-,Acinetobacter,37
+Acinetobacter,CRO,2025,ceftriaxone,-,-,Acinetobacter,46
+Acinetobacter,CAZ,2025,ceftazidime,-,-,Acinetobacter,41
+Acinetobacter,GEN,2025,gentamicin (systemic infections),4,4,Acinetobacter,83
+Acinetobacter,GEN,2025,gentamicin (infections originating from the urinary tract),4,4,Acinetobacter,84
+Acinetobacter,GEH,2025,gentamicin (systemic infections),4,4,Acinetobacter,83
+Acinetobacter,GEH,2025,gentamicin (infections originating from the urinary tract),4,4,Acinetobacter,84
+Acinetobacter,TOB,2025,tobramycin (systemic infections),4,4,Acinetobacter,86
+Acinetobacter,TOB,2025,tobramycin (infections originating from the urinary tract),4,4,Acinetobacter,87
+Acinetobacter,NET,2025,netilmicin,IE,IE,Acinetobacter,85
+Acinetobacter,IPM,2025,imipenem,2,4,Acinetobacter,55
+Acinetobacter,MEM,2025,meropenem (indications other than meningitis),2,8,Acinetobacter,57
+Acinetobacter,MEM,2025,meropenem (meningitis),2,2,Acinetobacter,58
+Acinetobacter,TZP,2025,piperacillin-tazobactam,IE,IE,Acinetobacter,16
+Acinetobacter,FOX,2025,cefoxitin,-,-,Acinetobacter,38
+Acinetobacter,OXA,2025,oxacillin,-,-,Acinetobacter,20
+Acinetobacter,PEN,2025,benzylpenicillin,-,-,Acinetobacter,10
+Acinetobacter,ERY,2025,erythromycin,-,-,Acinetobacter,103
+Acinetobacter,CLR,2025,clarithromycin,-,-,Acinetobacter,102
+Acinetobacter,AZM,2025,azithromycin,-,-,Acinetobacter,101
+Acinetobacter,VAN,2025,vancomycin,-,-,Acinetobacter,96
+Staphylococcus,AMP,2025,"ampicillin,s. saprophyticus",Note,Note,Staphylococcus,13
+Staphylococcus,AMX,2025,amoxicillin,Note,Note,Staphylococcus,15
+Staphylococcus,CIP,2025,"ciprofloxacin, s. aureus",0.001,2,Staphylococcus,76
+Staphylococcus,CIP,2025,"ciprofloxacin,  coagulase-negative staphylococci",0.001,2,Staphylococcus,77
+Staphylococcus,LVX,2025,"levofloxacin, s. aureus",0.001,1,Staphylococcus,80
+Staphylococcus,LVX,2025,"levofloxacin,  coagulase-negative staphylococci",0.001,1,Staphylococcus,81
+Staphylococcus,OFX,2025,ofloxacin,Note,Note,Staphylococcus,86
+Staphylococcus,CTX,2025,cefotaxime2,Note,Note,Staphylococcus,41
+Staphylococcus,CRO,2025,ceftriaxone2,Note,Note,Staphylococcus,53
+Staphylococcus,CAZ,2025,ceftazidime,-,-,Staphylococcus,48
+Staphylococcus,GEN,2025,"gentamicin, s. aureus",2,2,Staphylococcus,93
+Staphylococcus,GEN,2025,"gentamicin, coagulase-negative staphylococci",2,2,Staphylococcus,94
+Staphylococcus,GEH,2025,"gentamicin, s. aureus",2,2,Staphylococcus,93
+Staphylococcus,GEH,2025,"gentamicin, coagulase-negative staphylococci",2,2,Staphylococcus,94
+Staphylococcus,TOB,2025,"tobramycin, s. aureus",2,2,Staphylococcus,96
+Staphylococcus,TOB,2025,"tobramycin,  coagulase-negative staphylococci",2,2,Staphylococcus,97
+Staphylococcus,NET,2025,netilmicin,IE,IE,Staphylococcus,95
+Staphylococcus,IPM,2025,imipenem,Note,Note,Staphylococcus,62
+Staphylococcus,MEM,2025,meropenem,Note,Note,Staphylococcus,64
+Staphylococcus,TZP,2025,piperacillin-tazobactam,Note,Note,Staphylococcus,18
+Staphylococcus,FOX,2025,"cefoxitin (screen only), s. aureus and coagulase-negative staphylococci except s. epidermidis and s. lugdunensis",Note,Note,Staphylococcus,42
+Staphylococcus,FOX,2025,"cefoxitin (screen only), s. epidermidis and s. lugdunensis",Note,Note,Staphylococcus,43
+Staphylococcus,FOX,2025,"cefoxitin (screen only), s. pseudintermedius, s. intermedius, s. schleiferi and s. coagulans",Note,Note,Staphylococcus,44
+Staphylococcus,OXA,2025,"oxacillin (screen only), s. pseudintermedius, s. intermedius, s. schleiferi and s. coagulans",NA,NA,Staphylococcus,23
+Staphylococcus,OXA,2025,"oxacillin4,other staphylococci",Note,Note,Staphylococcus,24
+Staphylococcus,PEN,2025,"benzylpenicillin, s. aureus",0.125,0.125,Staphylococcus,10
+Staphylococcus,PEN,2025,"benzylpenicillin, s. lugdunensis",0.125,0.125,Staphylococcus,11
+Staphylococcus,PEN,2025,"benzylpenicillin, other staphylococci",Note,Note,Staphylococcus,12
+Staphylococcus,ERY,2025,erythromycin,1,1,Staphylococcus,115
+Staphylococcus,CLR,2025,clarithromycin,1,1,Staphylococcus,114
+Staphylococcus,AZM,2025,azithromycin,2,2,Staphylococcus,113
+Staphylococcus,VAN,2025,"vancomycin2, s. aureus",2,2,Staphylococcus,107
+Staphylococcus,VAN,2025,"vancomycin2,  coagulase-negative staphylococci",4,4,Staphylococcus,108
+Enterococcus,AMP,2025,ampicillin iv,4,4,Enterococcus,13
+Enterococcus,AMX,2025,amoxicillin iv,4,4,Enterococcus,15
+Enterococcus,AMX,2025,amoxicillin oral (uncomplicated uti only),4,4,Enterococcus,16
+Enterococcus,AMX,2025,"amoxicillin oral (other indications),e. faecalis",0.001,4,Enterococcus,17
+Enterococcus,CIP,2025,ciprofloxacin (uncomplicated uti only),4,4,Enterococcus,75
+Enterococcus,LVX,2025,levofloxacin (uncomplicated uti only),4,4,Enterococcus,77
+Enterococcus,OFX,2025,ofloxacin,-,-,Enterococcus,81
+Enterococcus,CTX,2025,cefotaxime,-,-,Enterococcus,43
+Enterococcus,CRO,2025,ceftriaxone,-,-,Enterococcus,52
+Enterococcus,CAZ,2025,ceftazidime,-,-,Enterococcus,47
+Enterococcus,GEN,2025,gentamicin (test for acquired aminoglycoside-modifying enzyme),Note,Note,Enterococcus,87
+Enterococcus,GEH,2025,gentamicin (test for acquired aminoglycoside-modifying enzyme),Note,Note,Enterococcus,87
+Enterococcus,TOB,2025,tobramycin,Note,Note,Enterococcus,90
+Enterococcus,NET,2025,netilmicin,Note,Note,Enterococcus,88
+Enterococcus,IPM,2025,"imipenem, e. faecalis",0.001,4,Enterococcus,61
+Enterococcus,MEM,2025,meropenem,-,-,Enterococcus,63
+Enterococcus,TZP,2025,"piperacillin-tazobactam2, e. faecalis",0.001,16,Enterococcus,22
+Enterococcus,FOX,2025,cefoxitin,-,-,Enterococcus,44
+Enterococcus,OXA,2025,oxacillin,-,-,Enterococcus,26
+Enterococcus,PEN,2025,benzylpenicillin,-,-,Enterococcus,12
+Enterococcus,ERY,2025,erythromycin,-,-,Enterococcus,108
+Enterococcus,CLR,2025,clarithromycin,-,-,Enterococcus,107
+Enterococcus,AZM,2025,azithromycin,-,-,Enterococcus,106
+Enterococcus,VAN,2025,"vancomycin, e. faecalis and e. faecium",4,4,Enterococcus,99
+Enterococcus,VAN,2025,"vancomycin, e. casseliflavus and e. gallinarum",-,-,Enterococcus,100
+Enterococcus,VAN,2025,"vancomycin, other enterococci",4,4,Enterococcus,101
+S.pneumoniae,AMP,2025,ampicillin (indications other than endocarditis and meningitis),0.5,1,S.pneumoniae,10
+S.pneumoniae,AMP,2025,ampicillin iv (endocarditis and meningitis),0.5,0.5,S.pneumoniae,11
+S.pneumoniae,AMX,2025,amoxicillin iv (indications other than endocarditis and meningitis),Note,Note,S.pneumoniae,13
+S.pneumoniae,AMX,2025,amoxicillin iv (endocarditis and meningitis),0.5,0.5,S.pneumoniae,14
+S.pneumoniae,AMX,2025,amoxicillin oral,0.5,1,S.pneumoniae,15
+S.pneumoniae,CIP,2025,ciprofloxacin,-,-,S.pneumoniae,76
+S.pneumoniae,LVX,2025,levofloxacin,0.001,2,S.pneumoniae,78
+S.pneumoniae,OFX,2025,ofloxacin,-,-,S.pneumoniae,82
+S.pneumoniae,CTX,2025,cefotaxime (indications other than endocarditis and meningitis),0.5,2,S.pneumoniae,41
+S.pneumoniae,CTX,2025,cefotaxime (endocarditis and meningitis),0.5,0.5,S.pneumoniae,42
+S.pneumoniae,CRO,2025,ceftriaxone (indications other than endocarditis and meningitis),0.5,2,S.pneumoniae,51
+S.pneumoniae,CRO,2025,ceftriaxone (endocarditis and meningitis),0.5,0.5,S.pneumoniae,52
+S.pneumoniae,CAZ,2025,ceftazidime,-,-,S.pneumoniae,46
+S.pneumoniae,GEN,2025,gentamicin,-,-,S.pneumoniae,88
+S.pneumoniae,GEH,2025,gentamicin,-,-,S.pneumoniae,88
+S.pneumoniae,TOB,2025,tobramycin,-,-,S.pneumoniae,90
+S.pneumoniae,NET,2025,netilmicin,-,-,S.pneumoniae,89
+S.pneumoniae,IPM,2025,imipenem,2,2,S.pneumoniae,61
+S.pneumoniae,MEM,2025,meropenem (indications other than meningitis),2,2,S.pneumoniae,63
+S.pneumoniae,MEM,2025,meropenem (meningitis),0.25,0.25,S.pneumoniae,64
+S.pneumoniae,TZP,2025,piperacillin-tazobactam2,Note,Note,S.pneumoniae,19
+S.pneumoniae,FOX,2025,cefoxitin,IE,IE,S.pneumoniae,43
+S.pneumoniae,OXA,2025,oxacillin (screen only)1,NA,NA,S.pneumoniae,23
+S.pneumoniae,OXA,2025,oxacillin,IE,IE,S.pneumoniae,24
+S.pneumoniae,PEN,2025,benzylpenicillin (indications other than endocarditis and meningitis),0.06,1,S.pneumoniae,8
+S.pneumoniae,PEN,2025,benzylpenicillin (endocarditis and meningitis),0.06,0.06,S.pneumoniae,9
+S.pneumoniae,ERY,2025,erythromycin,0.25,0.25,S.pneumoniae,106
+S.pneumoniae,CLR,2025,clarithromycin,0.25,0.25,S.pneumoniae,105
+S.pneumoniae,AZM,2025,azithromycin,0.25,0.25,S.pneumoniae,104
+S.pneumoniae,VAN,2025,vancomycin1,2,2,S.pneumoniae,99
