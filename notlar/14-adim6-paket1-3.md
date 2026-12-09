@@ -160,3 +160,17 @@ Rehber: "Geçemezse Aşama 4'e geçilmez; düzeltme keşifsel raporlanır." 5. a
 | 3.1 | "İyi model" kuralı | Birlikte; karma model yedeği önceden yazılı | Rehber aynen | Grup başına | **A** | [ ] A  [ ] B  [ ] C |
 | 3.2 | Önseller | Zayıf bilgili, veriden bağımsız + kontrol + duyarlılık | Veriden bilgili | Bilgisiz | **A** | [ ] A  [ ] B  [ ] C |
 | 3.3 | Bozulma yılları | 2019 ve 2020 (Holm) + kapsama koşulu | + 2017 | Yalnız sup-Wald | **A** | [ ] A  [ ] B  [ ] C |
+
+---
+
+## 6. Verilen kararlar (09.12.2026)
+
+Kullanıcı bütün maddelerde önerilen seçeneği (A) seçti:
+- **Toplu varsayılanlar (Bölüm 1):** kabul.
+- **1.1** Bölme korunur; log N kovaryat; birincil sonuçlar ülke ağırlıklarıyla (her ülke eşit) dengelenmiş biçimde duyarlılık analizi olarak tekrarlanır; dengesizlik sınırlılık olarak yazılır.
+- **1.2** Birleşik Krallık eğitim döneminde keşif grubunun tam üyesi; birincil testlere girmez; kilitten sonraki keşif işlerinde yalnız 2017–2019 ile yer alır.
+- **2.1** *S. pneumoniae* penisilinde R / N birincil; (R + I) / N ikincil gösterge; I payı H1 için ayrıca izlenir.
+- **2.2** Emons, ResistanceMap ve eski GLASS yalnız revizyon kontrolünde (9. adım; Bland-Altman ve Lin); ayrı duyarlılık analizi yok.
+- **3.1** "İyi model" kuralı keşif serileri birlikte; grup başına sonuçlar raporlanır; Bayesçi model geçemez ama karma model geçerse temel model karma model olur; ikisi de geçemezse sonuçlar keşifsel.
+- **3.2** Önseller zayıf bilgili ve veriden bağımsız; önsel öngörü kontrolü yalnız denetim; ölçekler ×0,5 ve ×2 ile duyarlılık. Kesin dağılımlar ön kayıt metninde.
+- **3.3** Bozulma: 2019 ve 2020'de panel Chow (Holm); "bozuldu" için Holm sonrası anlamlılık ve o yıldan sonra kapsamanın %93'ün altına düşmesi; sup-Wald, kapsama ve Christoffersen ikincil.
