@@ -1,0 +1,32 @@
+iso3,ulke,baskent,boylam,bolge,N_egitim_2005_2016,buyukluk,tabaka,uc_kesifli_tabaka,yari,atama
+FRA,Fransa,Paris,2.35,Batı,835537,büyük,Batı büyük,FALSE,dogrulama,kura
+GBR,Birleşik Krallık,Londra,-0.13,Batı,528521,büyük,Batı büyük,FALSE,kesif,zorunlu: 2020 sonrası ATLAS'ta veri yok (Karar 1)
+ESP,İspanya,Madrid,-3.7,Batı,463815,büyük,Batı büyük,FALSE,kesif,kura
+NLD,Hollanda,Amsterdam,4.9,Batı,434170,büyük,Batı büyük,FALSE,dogrulama,kura
+PRT,Portekiz,Lizbon,-9.14,Batı,297347,büyük,Batı büyük,FALSE,dogrulama,kura
+BEL,Belçika,Brüksel,4.35,Batı,229316,küçük,Batı küçük,FALSE,kesif,kura
+NOR,Norveç,Oslo,10.75,Batı,221474,küçük,Batı küçük,FALSE,dogrulama,kura
+IRL,İrlanda,Dublin,-6.26,Batı,199063,küçük,Batı küçük,FALSE,dogrulama,kura
+LUX,Lüksemburg,Lüksemburg,6.13,Batı,26343,küçük,Batı küçük,FALSE,dogrulama,kura
+ISL,İzlanda,Reykjavík,-21.94,Batı,11313,küçük,Batı küçük,FALSE,kesif,kura
+DEU,Almanya,Berlin,13.4,Orta,437582,büyük,Orta büyük,FALSE,dogrulama,kura
+SWE,İsveç,Stockholm,18.07,Orta,365003,büyük,Orta büyük,FALSE,kesif,kura
+AUT,Avusturya,Viyana,16.37,Orta,328751,büyük,Orta büyük,FALSE,dogrulama,kura
+DNK,Danimarka,Kopenhag,12.57,Orta,301737,büyük,Orta büyük,FALSE,dogrulama,kura
+ITA,İtalya,Roma,12.5,Orta,285039,büyük,Orta büyük,FALSE,kesif,kura
+CZE,Çekya,Prag,14.42,Orta,283981,küçük,Orta küçük,TRUE,dogrulama,kura
+SVN,Slovenya,Ljubljana,14.51,Orta,95823,küçük,Orta küçük,TRUE,dogrulama,kura
+HRV,Hırvatistan,Zagreb,15.98,Orta,90599,küçük,Orta küçük,TRUE,kesif,kura
+SVK,Slovakya,Bratislava,17.11,Orta,53415,küçük,Orta küçük,TRUE,kesif,kura
+MLT,Malta,Valletta,14.51,Orta,19144,küçük,Orta küçük,TRUE,kesif,kura
+FIN,Finlandiya,Helsinki,24.94,Doğu,243742,büyük,Doğu büyük,TRUE,dogrulama,kura
+GRC,Yunanistan,Atina,23.73,Doğu,242578,büyük,Doğu büyük,TRUE,kesif,kura
+HUN,Macaristan,Budapeşte,19.04,Doğu,187464,büyük,Doğu büyük,TRUE,kesif,kura
+POL,Polonya,Varşova,21.01,Doğu,94882,büyük,Doğu büyük,TRUE,dogrulama,kura
+LTU,Litvanya,Vilnius,25.28,Doğu,37180,büyük,Doğu büyük,TRUE,kesif,kura
+EST,Estonya,Tallinn,24.75,Doğu,28303,küçük,Doğu küçük,TRUE,dogrulama,kura
+BGR,Bulgaristan,Sofya,23.32,Doğu,25957,küçük,Doğu küçük,TRUE,dogrulama,kura
+ROU,Romanya,Bükreş,26.1,Doğu,23867,küçük,Doğu küçük,TRUE,kesif,kura
+CYP,Kıbrıs,Lefkoşa,33.38,Doğu,18402,küçük,Doğu küçük,TRUE,kesif,kura
+LVA,Letonya,Riga,24.11,Doğu,17034,küçük,Doğu küçük,TRUE,kesif,kura
+LIE,Lihtenştayn,Vaduz,9.52,,,,,,bolme_disi,bölme dışı: Veri yalnız 2022–2025; eğitim döneminde yok (Karar 1)
