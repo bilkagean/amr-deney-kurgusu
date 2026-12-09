@@ -1,0 +1,361 @@
+kullanim,iso3,enf_turu,patojen,ilac,atlas_grup,ilk_yil,son_yil,yil_sayisi,bos_yil,bos_yillar,seri_kesintili
+tekrar,BGD,BLOOD,Escherichia coli,Ceftazidime,Third-generation cephalosporins,2018,2024,5,2,2020 2021,TRUE
+tekrar,BGD,BLOOD,Escherichia coli,Ceftriaxone,Third-generation cephalosporins,2018,2024,5,2,2020 2021,TRUE
+tekrar,BGD,BLOOD,Escherichia coli,Ciprofloxacin,Fluoroquinolones,2018,2024,5,2,2020 2021,TRUE
+tekrar,BGD,SDG,Escherichia coli,Third-generation cephalosporins,,2018,2024,5,2,2020 2021,TRUE
+tekrar,BHR,BLOOD,Acinetobacter spp.,Amikacin,,2018,2024,6,1,2021,TRUE
+tekrar,BHR,BLOOD,Acinetobacter spp.,Colistin,,2018,2024,6,1,2021,TRUE
+tekrar,BHR,BLOOD,Acinetobacter spp.,Gentamicin,Aminoglycosides,2018,2024,6,1,2021,TRUE
+tekrar,BHR,BLOOD,Klebsiella pneumoniae,Colistin,,2018,2024,6,1,2021,TRUE
+tekrar,BHR,SDG,Staphylococcus aureus,Methicillin resistance,Meticillin (MRSA),2018,2024,6,1,2021,TRUE
+tekrar,BIH,BLOOD,Klebsiella pneumoniae,Colistin,,2018,2024,5,2,2019 2020,TRUE
+tekrar,BIH,BLOOD,Streptococcus pneumoniae,Cefotaxime,,2018,2024,6,1,2021,TRUE
+tekrar,BIH,BLOOD,Streptococcus pneumoniae,Ceftriaxone,,2018,2024,6,1,2021,TRUE
+tekrar,BIH,BLOOD,Streptococcus pneumoniae,Oxacillin,,2018,2024,6,1,2021,TRUE
+tekrar,BIH,BLOOD,Streptococcus pneumoniae,Penicillin G,Penicillins,2018,2024,6,1,2021,TRUE
+tekrar,BRA,BLOOD,Escherichia coli,Levofloxacin,Fluoroquinolones,2019,2024,5,1,2022,TRUE
+tekrar,BRA,BLOOD,Klebsiella pneumoniae,Levofloxacin,Fluoroquinolones,2019,2024,5,1,2022,TRUE
+tekrar,BRN,BLOOD,Salmonella spp.,Ceftazidime,,2019,2024,5,1,2023,TRUE
+tekrar,BRN,BLOOD,Salmonella spp.,Ciprofloxacin,,2019,2024,5,1,2022,TRUE
+tekrar,CAN,BLOOD,Salmonella spp.,Meropenem,,2018,2024,5,2,2021 2022,TRUE
+tekrar,CAN,SDG,Staphylococcus aureus,Methicillin resistance,Meticillin (MRSA),2018,2024,5,2,2019 2020,TRUE
+tekrar,CHE,BLOOD,Acinetobacter spp.,Colistin,,2018,2024,5,2,2019 2021,TRUE
+tekrar,CHE,BLOOD,Escherichia coli,Cefepime,,2018,2024,5,2,2021 2022,TRUE
+tekrar,CHE,BLOOD,Escherichia coli,Co-trimoxazole,,2018,2024,5,2,2021 2022,TRUE
+tekrar,CHE,BLOOD,Klebsiella pneumoniae,Cefepime,,2018,2024,5,2,2021 2022,TRUE
+tekrar,CHE,BLOOD,Klebsiella pneumoniae,Co-trimoxazole,,2018,2024,5,2,2021 2022,TRUE
+tekrar,CHE,BLOOD,Streptococcus pneumoniae,Co-trimoxazole,,2018,2024,5,2,2021 2022,TRUE
+tekrar,EGY,BLOOD,Acinetobacter spp.,Amikacin,,2018,2024,6,1,2021,TRUE
+tekrar,EGY,BLOOD,Acinetobacter spp.,Gentamicin,Aminoglycosides,2018,2024,6,1,2021,TRUE
+tekrar,EGY,BLOOD,Acinetobacter spp.,Imipenem,Carbapenems,2018,2024,6,1,2021,TRUE
+tekrar,EGY,BLOOD,Acinetobacter spp.,Meropenem,Carbapenems,2018,2024,6,1,2021,TRUE
+tekrar,EGY,BLOOD,Escherichia coli,Cefepime,,2018,2024,6,1,2021,TRUE
+tekrar,EGY,BLOOD,Escherichia coli,Cefotaxime,Third-generation cephalosporins,2018,2024,6,1,2021,TRUE
+tekrar,EGY,BLOOD,Escherichia coli,Ceftazidime,Third-generation cephalosporins,2018,2024,6,1,2021,TRUE
+tekrar,EGY,BLOOD,Escherichia coli,Ceftriaxone,Third-generation cephalosporins,2018,2024,6,1,2021,TRUE
+tekrar,EGY,BLOOD,Escherichia coli,Ciprofloxacin,Fluoroquinolones,2018,2024,6,1,2021,TRUE
+tekrar,EGY,BLOOD,Escherichia coli,Ertapenem,,2018,2024,5,2,2021 2022,TRUE
+tekrar,EGY,BLOOD,Escherichia coli,Imipenem,Carbapenems,2018,2024,6,1,2021,TRUE
+tekrar,EGY,BLOOD,Escherichia coli,Levofloxacin,Fluoroquinolones,2018,2024,6,1,2021,TRUE
+tekrar,EGY,BLOOD,Escherichia coli,Meropenem,Carbapenems,2018,2024,6,1,2021,TRUE
+tekrar,EGY,SDG,Escherichia coli,Third-generation cephalosporins,,2018,2024,6,1,2021,TRUE
+tekrar,EGY,BLOOD,Klebsiella pneumoniae,Cefepime,,2018,2024,6,1,2021,TRUE
+tekrar,EGY,BLOOD,Klebsiella pneumoniae,Cefotaxime,Third-generation cephalosporins,2018,2024,6,1,2021,TRUE
+tekrar,EGY,BLOOD,Klebsiella pneumoniae,Ceftazidime,Third-generation cephalosporins,2018,2024,6,1,2021,TRUE
+tekrar,EGY,BLOOD,Klebsiella pneumoniae,Ceftriaxone,Third-generation cephalosporins,2018,2024,5,2,2021 2022,TRUE
+tekrar,EGY,BLOOD,Klebsiella pneumoniae,Ciprofloxacin,Fluoroquinolones,2018,2024,6,1,2021,TRUE
+tekrar,EGY,BLOOD,Klebsiella pneumoniae,Doripenem,,2019,2024,5,1,2021,TRUE
+tekrar,EGY,BLOOD,Klebsiella pneumoniae,Ertapenem,,2018,2024,5,2,2021 2022,TRUE
+tekrar,EGY,BLOOD,Klebsiella pneumoniae,Imipenem,Carbapenems,2018,2024,6,1,2021,TRUE
+tekrar,EGY,BLOOD,Klebsiella pneumoniae,Levofloxacin,Fluoroquinolones,2018,2024,6,1,2021,TRUE
+tekrar,EGY,BLOOD,Klebsiella pneumoniae,Meropenem,Carbapenems,2018,2024,5,2,2021 2022,TRUE
+tekrar,ETH,BLOOD,Escherichia coli,Ceftriaxone,Third-generation cephalosporins,2018,2024,6,1,2019,TRUE
+tekrar,ETH,BLOOD,Escherichia coli,Ciprofloxacin,Fluoroquinolones,2018,2024,6,1,2019,TRUE
+tekrar,ETH,SDG,Escherichia coli,Third-generation cephalosporins,,2018,2024,6,1,2019,TRUE
+tekrar,ETH,BLOOD,Klebsiella pneumoniae,Ciprofloxacin,Fluoroquinolones,2018,2024,6,1,2019,TRUE
+tekrar,ETH,BLOOD,Klebsiella pneumoniae,Imipenem,Carbapenems,2018,2024,6,1,2019,TRUE
+tekrar,HKG,BLOOD,Salmonella spp.,Cefotaxime,,2018,2024,6,1,2023,TRUE
+tekrar,HKG,BLOOD,Salmonella spp.,Ceftazidime,,2018,2024,6,1,2023,TRUE
+tekrar,HKG,BLOOD,Salmonella spp.,Ceftriaxone,,2018,2024,6,1,2023,TRUE
+tekrar,HKG,BLOOD,Salmonella spp.,Ciprofloxacin,,2018,2024,6,1,2023,TRUE
+tekrar,HKG,BLOOD,Salmonella spp.,Ertapenem,,2018,2024,6,1,2023,TRUE
+tekrar,HKG,BLOOD,Salmonella spp.,Levofloxacin,,2018,2024,6,1,2023,TRUE
+tekrar,HKG,BLOOD,Salmonella spp.,Meropenem,,2018,2024,6,1,2023,TRUE
+tekrar,IDN,BLOOD,Acinetobacter spp.,Doripenem,,2018,2023,5,1,2021,TRUE
+tekrar,IDN,BLOOD,Escherichia coli,Doripenem,,2018,2023,5,1,2021,TRUE
+tekrar,IDN,BLOOD,Klebsiella pneumoniae,Doripenem,,2018,2023,5,1,2021,TRUE
+tekrar,IDN,BLOOD,Salmonella spp.,Levofloxacin,,2018,2024,5,2,2019 2020,TRUE
+tekrar,IND,BLOOD,Acinetobacter spp.,Gentamicin,Aminoglycosides,2018,2024,6,1,2019,TRUE
+tekrar,IRN,BLOOD,Acinetobacter spp.,Minocycline,,2018,2024,6,1,2022,TRUE
+tekrar,IRN,BLOOD,Escherichia coli,Ceftazidime,Third-generation cephalosporins,2018,2024,6,1,2022,TRUE
+tekrar,IRN,BLOOD,Klebsiella pneumoniae,Ceftazidime,Third-generation cephalosporins,2018,2024,6,1,2022,TRUE
+tekrar,IRN,BLOOD,Streptococcus pneumoniae,Oxacillin,,2018,2023,5,1,2021,TRUE
+tekrar,IRQ,BLOOD,Acinetobacter spp.,Amikacin,,2018,2024,6,1,2019,TRUE
+tekrar,IRQ,BLOOD,Acinetobacter spp.,Gentamicin,Aminoglycosides,2018,2024,6,1,2019,TRUE
+tekrar,IRQ,BLOOD,Klebsiella pneumoniae,Cefepime,,2018,2024,6,1,2019,TRUE
+tekrar,IRQ,BLOOD,Klebsiella pneumoniae,Cefotaxime,Third-generation cephalosporins,2018,2024,6,1,2019,TRUE
+tekrar,IRQ,BLOOD,Klebsiella pneumoniae,Ceftazidime,Third-generation cephalosporins,2018,2024,6,1,2019,TRUE
+tekrar,IRQ,BLOOD,Klebsiella pneumoniae,Ceftriaxone,Third-generation cephalosporins,2018,2024,6,1,2019,TRUE
+tekrar,IRQ,BLOOD,Klebsiella pneumoniae,Ciprofloxacin,Fluoroquinolones,2018,2024,6,1,2019,TRUE
+tekrar,IRQ,BLOOD,Klebsiella pneumoniae,Co-trimoxazole,,2018,2024,6,1,2019,TRUE
+tekrar,IRQ,BLOOD,Klebsiella pneumoniae,Imipenem,Carbapenems,2018,2024,6,1,2019,TRUE
+tekrar,IRQ,BLOOD,Klebsiella pneumoniae,Meropenem,Carbapenems,2018,2024,6,1,2019,TRUE
+tekrar,JOR,BLOOD,Escherichia coli,Colistin,,2018,2024,6,1,2020,TRUE
+tekrar,JOR,BLOOD,Klebsiella pneumoniae,Colistin,,2018,2024,6,1,2020,TRUE
+tekrar,JPN,BLOOD,Salmonella spp.,Imipenem,,2018,2024,6,1,2022,TRUE
+tekrar,KHM,BLOOD,Acinetobacter spp.,Amikacin,,2018,2024,6,1,2021,TRUE
+tekrar,KHM,BLOOD,Acinetobacter spp.,Gentamicin,Aminoglycosides,2018,2024,6,1,2021,TRUE
+tekrar,KHM,BLOOD,Acinetobacter spp.,Meropenem,Carbapenems,2018,2024,6,1,2021,TRUE
+tekrar,KHM,BLOOD,Escherichia coli,Cefepime,,2018,2024,6,1,2021,TRUE
+tekrar,KHM,BLOOD,Escherichia coli,Ceftazidime,Third-generation cephalosporins,2018,2024,6,1,2021,TRUE
+tekrar,KHM,BLOOD,Escherichia coli,Ceftriaxone,Third-generation cephalosporins,2018,2024,6,1,2021,TRUE
+tekrar,KHM,BLOOD,Escherichia coli,Ciprofloxacin,Fluoroquinolones,2018,2024,6,1,2021,TRUE
+tekrar,KHM,BLOOD,Escherichia coli,Co-trimoxazole,,2018,2024,6,1,2021,TRUE
+tekrar,KHM,BLOOD,Escherichia coli,Ertapenem,,2018,2024,6,1,2021,TRUE
+tekrar,KHM,BLOOD,Escherichia coli,Imipenem,Carbapenems,2018,2024,6,1,2021,TRUE
+tekrar,KHM,BLOOD,Escherichia coli,Meropenem,Carbapenems,2018,2024,6,1,2021,TRUE
+tekrar,KHM,SDG,Escherichia coli,Third-generation cephalosporins,,2018,2024,6,1,2021,TRUE
+tekrar,KHM,BLOOD,Klebsiella pneumoniae,Cefepime,,2018,2024,5,2,2019 2021,TRUE
+tekrar,KHM,BLOOD,Klebsiella pneumoniae,Ceftazidime,Third-generation cephalosporins,2018,2024,5,2,2019 2021,TRUE
+tekrar,KHM,BLOOD,Klebsiella pneumoniae,Ceftriaxone,Third-generation cephalosporins,2018,2024,5,2,2019 2021,TRUE
+tekrar,KHM,BLOOD,Klebsiella pneumoniae,Ciprofloxacin,Fluoroquinolones,2018,2024,5,2,2019 2021,TRUE
+tekrar,KHM,BLOOD,Klebsiella pneumoniae,Co-trimoxazole,,2018,2024,5,2,2019 2021,TRUE
+tekrar,KHM,BLOOD,Klebsiella pneumoniae,Ertapenem,,2018,2024,5,2,2019 2021,TRUE
+tekrar,KHM,BLOOD,Klebsiella pneumoniae,Imipenem,Carbapenems,2018,2024,5,2,2019 2021,TRUE
+tekrar,KHM,BLOOD,Klebsiella pneumoniae,Meropenem,Carbapenems,2018,2024,5,2,2019 2021,TRUE
+tekrar,KHM,BLOOD,Salmonella spp.,Ceftriaxone,,2018,2024,5,2,2019 2021,TRUE
+tekrar,KHM,BLOOD,Salmonella spp.,Ciprofloxacin,,2018,2024,5,2,2019 2021,TRUE
+tekrar,KHM,SDG,Staphylococcus aureus,Methicillin resistance,Meticillin (MRSA),2018,2024,5,2,2019 2021,TRUE
+tekrar,KOR,BLOOD,Acinetobacter spp.,Colistin,,2018,2023,5,1,2019,TRUE
+tekrar,KOR,BLOOD,Escherichia coli,Ampicillin,,2018,2023,5,1,2022,TRUE
+tekrar,LAO,BLOOD,Klebsiella pneumoniae,Ceftazidime,Third-generation cephalosporins,2018,2024,6,1,2019,TRUE
+tekrar,LBN,BLOOD,Acinetobacter spp.,Amikacin,,2018,2024,6,1,2023,TRUE
+tekrar,LBN,BLOOD,Acinetobacter spp.,Colistin,,2018,2024,5,2,2019 2023,TRUE
+tekrar,LBN,BLOOD,Acinetobacter spp.,Gentamicin,Aminoglycosides,2018,2024,6,1,2023,TRUE
+tekrar,LBN,BLOOD,Acinetobacter spp.,Imipenem,Carbapenems,2018,2024,6,1,2023,TRUE
+tekrar,LBN,BLOOD,Escherichia coli,Cefepime,,2018,2024,6,1,2023,TRUE
+tekrar,LBN,BLOOD,Escherichia coli,Cefotaxime,Third-generation cephalosporins,2018,2024,6,1,2023,TRUE
+tekrar,LBN,BLOOD,Escherichia coli,Ceftazidime,Third-generation cephalosporins,2018,2024,6,1,2023,TRUE
+tekrar,LBN,BLOOD,Escherichia coli,Ceftriaxone,Third-generation cephalosporins,2018,2024,6,1,2023,TRUE
+tekrar,LBN,BLOOD,Escherichia coli,Co-trimoxazole,,2018,2024,6,1,2023,TRUE
+tekrar,LBN,BLOOD,Escherichia coli,Levofloxacin,Fluoroquinolones,2018,2024,6,1,2023,TRUE
+tekrar,LBN,BLOOD,Escherichia coli,Meropenem,Carbapenems,2018,2024,6,1,2023,TRUE
+tekrar,LBN,SDG,Escherichia coli,Third-generation cephalosporins,,2018,2024,6,1,2023,TRUE
+tekrar,LBN,BLOOD,Klebsiella pneumoniae,Ceftazidime,Third-generation cephalosporins,2018,2024,6,1,2023,TRUE
+tekrar,LBN,BLOOD,Klebsiella pneumoniae,Ceftriaxone,Third-generation cephalosporins,2018,2024,6,1,2021,TRUE
+tekrar,LBN,BLOOD,Klebsiella pneumoniae,Levofloxacin,Fluoroquinolones,2018,2024,6,1,2019,TRUE
+tekrar,LBN,BLOOD,Klebsiella pneumoniae,Meropenem,Carbapenems,2018,2024,5,2,2021 2023,TRUE
+tekrar,LKA,BLOOD,Salmonella spp.,Cefotaxime,,2019,2024,5,1,2020,TRUE
+tekrar,MDA,BLOOD,Escherichia coli,Cefotaxime,Third-generation cephalosporins,2019,2024,5,1,2020,TRUE
+tekrar,MDA,BLOOD,Escherichia coli,Ceftazidime,Third-generation cephalosporins,2019,2024,5,1,2020,TRUE
+tekrar,MDA,BLOOD,Escherichia coli,Ceftriaxone,Third-generation cephalosporins,2019,2024,5,1,2020,TRUE
+tekrar,MDA,BLOOD,Escherichia coli,Ciprofloxacin,Fluoroquinolones,2019,2024,5,1,2020,TRUE
+tekrar,MDA,BLOOD,Escherichia coli,Ertapenem,,2019,2024,5,1,2020,TRUE
+tekrar,MDA,BLOOD,Escherichia coli,Imipenem,Carbapenems,2019,2024,5,1,2020,TRUE
+tekrar,MDA,BLOOD,Escherichia coli,Levofloxacin,Fluoroquinolones,2019,2024,5,1,2020,TRUE
+tekrar,MDA,BLOOD,Escherichia coli,Meropenem,Carbapenems,2019,2024,5,1,2020,TRUE
+tekrar,MDA,SDG,Escherichia coli,Third-generation cephalosporins,,2019,2024,5,1,2020,TRUE
+tekrar,MDA,SDG,Staphylococcus aureus,Methicillin resistance,Meticillin (MRSA),2019,2024,5,1,2020,TRUE
+tekrar,MKD,BLOOD,Escherichia coli,Cefotaxime,Third-generation cephalosporins,2018,2024,6,1,2021,TRUE
+tekrar,MKD,BLOOD,Escherichia coli,Colistin,,2018,2024,5,2,2022 2023,TRUE
+tekrar,MKD,BLOOD,Escherichia coli,Levofloxacin,Fluoroquinolones,2018,2024,6,1,2021,TRUE
+tekrar,MKD,BLOOD,Klebsiella pneumoniae,Colistin,,2018,2024,6,1,2021,TRUE
+tekrar,MLI,BLOOD,Acinetobacter spp.,Amikacin,,2018,2024,6,1,2020,TRUE
+tekrar,MLI,BLOOD,Acinetobacter spp.,Gentamicin,Aminoglycosides,2018,2024,6,1,2020,TRUE
+tekrar,MLI,BLOOD,Klebsiella pneumoniae,Cefotaxime,Third-generation cephalosporins,2019,2024,5,1,2021,TRUE
+tekrar,MLI,BLOOD,Klebsiella pneumoniae,Ceftriaxone,Third-generation cephalosporins,2018,2024,6,1,2021,TRUE
+tekrar,MLI,BLOOD,Salmonella spp.,Cefotaxime,,2019,2024,5,1,2021,TRUE
+tekrar,MLI,BLOOD,Salmonella spp.,Ceftriaxone,,2018,2024,6,1,2021,TRUE
+tekrar,MMR,BLOOD,Acinetobacter spp.,Amikacin,,2019,2024,5,1,2021,TRUE
+tekrar,MMR,BLOOD,Acinetobacter spp.,Gentamicin,Aminoglycosides,2019,2024,5,1,2021,TRUE
+tekrar,MMR,BLOOD,Acinetobacter spp.,Imipenem,Carbapenems,2019,2024,5,1,2021,TRUE
+tekrar,MMR,BLOOD,Escherichia coli,Cefotaxime,Third-generation cephalosporins,2019,2024,5,1,2021,TRUE
+tekrar,MMR,BLOOD,Escherichia coli,Ceftazidime,Third-generation cephalosporins,2019,2024,5,1,2021,TRUE
+tekrar,MMR,BLOOD,Escherichia coli,Ceftriaxone,Third-generation cephalosporins,2019,2024,5,1,2021,TRUE
+tekrar,MMR,SDG,Escherichia coli,Third-generation cephalosporins,,2019,2024,5,1,2021,TRUE
+tekrar,MMR,SDG,Staphylococcus aureus,Methicillin resistance,Meticillin (MRSA),2019,2024,5,1,2021,TRUE
+tekrar,MWI,BLOOD,Escherichia coli,Ceftriaxone,Third-generation cephalosporins,2019,2024,5,1,2022,TRUE
+tekrar,MWI,BLOOD,Escherichia coli,Ciprofloxacin,Fluoroquinolones,2019,2024,5,1,2022,TRUE
+tekrar,MWI,BLOOD,Escherichia coli,Co-trimoxazole,,2019,2024,5,1,2022,TRUE
+tekrar,MWI,SDG,Escherichia coli,Third-generation cephalosporins,,2019,2024,5,1,2022,TRUE
+tekrar,MWI,SDG,Staphylococcus aureus,Methicillin resistance,Meticillin (MRSA),2019,2024,5,1,2022,TRUE
+tekrar,MYS,BLOOD,Acinetobacter spp.,Amikacin,,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Acinetobacter spp.,Colistin,,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Acinetobacter spp.,Gentamicin,Aminoglycosides,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Acinetobacter spp.,Imipenem,Carbapenems,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Acinetobacter spp.,Meropenem,Carbapenems,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Escherichia coli,Cefepime,,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Escherichia coli,Cefotaxime,Third-generation cephalosporins,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Escherichia coli,Ceftazidime,Third-generation cephalosporins,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Escherichia coli,Ceftriaxone,Third-generation cephalosporins,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Escherichia coli,Ciprofloxacin,Fluoroquinolones,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Escherichia coli,Co-trimoxazole,,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Escherichia coli,Colistin,,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Escherichia coli,Ertapenem,,2018,2024,5,2,2021 2022,TRUE
+tekrar,MYS,BLOOD,Escherichia coli,Imipenem,Carbapenems,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Escherichia coli,Meropenem,Carbapenems,2018,2024,6,1,2022,TRUE
+tekrar,MYS,SDG,Escherichia coli,Third-generation cephalosporins,,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Klebsiella pneumoniae,Cefepime,,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Klebsiella pneumoniae,Cefotaxime,Third-generation cephalosporins,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Klebsiella pneumoniae,Ceftazidime,Third-generation cephalosporins,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Klebsiella pneumoniae,Ceftriaxone,Third-generation cephalosporins,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Klebsiella pneumoniae,Ciprofloxacin,Fluoroquinolones,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Klebsiella pneumoniae,Co-trimoxazole,,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Klebsiella pneumoniae,Colistin,,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Klebsiella pneumoniae,Ertapenem,,2018,2024,5,2,2021 2022,TRUE
+tekrar,MYS,BLOOD,Klebsiella pneumoniae,Imipenem,Carbapenems,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Klebsiella pneumoniae,Meropenem,Carbapenems,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Salmonella spp.,Cefotaxime,,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Salmonella spp.,Ceftazidime,,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Salmonella spp.,Ceftriaxone,,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Salmonella spp.,Ciprofloxacin,,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Salmonella spp.,Ertapenem,,2018,2024,5,2,2021 2022,TRUE
+tekrar,MYS,BLOOD,Salmonella spp.,Imipenem,,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Salmonella spp.,Meropenem,,2018,2024,6,1,2022,TRUE
+tekrar,MYS,SDG,Staphylococcus aureus,Methicillin resistance,Meticillin (MRSA),2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Streptococcus pneumoniae,Cefotaxime,,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Streptococcus pneumoniae,Ceftriaxone,,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Streptococcus pneumoniae,Co-trimoxazole,,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Streptococcus pneumoniae,Oxacillin,,2018,2024,6,1,2022,TRUE
+tekrar,MYS,BLOOD,Streptococcus pneumoniae,Penicillin G,Penicillins,2018,2024,6,1,2022,TRUE
+tekrar,NGA,BLOOD,Klebsiella pneumoniae,Meropenem,Carbapenems,2018,2023,5,1,2019,TRUE
+tekrar,NGA,SDG,Staphylococcus aureus,Methicillin resistance,Meticillin (MRSA),2018,2024,6,1,2019,TRUE
+tekrar,NPL,BLOOD,Escherichia coli,Cefotaxime,Third-generation cephalosporins,2018,2024,5,2,2021 2022,TRUE
+tekrar,NPL,BLOOD,Escherichia coli,Ceftriaxone,Third-generation cephalosporins,2018,2024,6,1,2023,TRUE
+tekrar,NPL,BLOOD,Klebsiella pneumoniae,Ceftriaxone,Third-generation cephalosporins,2018,2024,6,1,2023,TRUE
+tekrar,OMN,BLOOD,Acinetobacter spp.,Colistin,,2018,2024,6,1,2022,TRUE
+tekrar,OMN,BLOOD,Escherichia coli,Cefepime,,2018,2024,6,1,2022,TRUE
+tekrar,OMN,BLOOD,Escherichia coli,Colistin,,2018,2024,5,2,2021 2022,TRUE
+tekrar,OMN,BLOOD,Escherichia coli,Ertapenem,,2018,2024,6,1,2020,TRUE
+tekrar,OMN,BLOOD,Klebsiella pneumoniae,Cefepime,,2018,2024,6,1,2022,TRUE
+tekrar,OMN,BLOOD,Klebsiella pneumoniae,Colistin,,2018,2024,5,2,2021 2022,TRUE
+tekrar,OMN,BLOOD,Salmonella spp.,Ceftriaxone,,2018,2023,5,1,2019,TRUE
+tekrar,OMN,BLOOD,Salmonella spp.,Ciprofloxacin,,2018,2023,5,1,2019,TRUE
+tekrar,OMN,SDG,Staphylococcus aureus,Methicillin resistance,Meticillin (MRSA),2018,2024,6,1,2019,TRUE
+tekrar,OMN,BLOOD,Streptococcus pneumoniae,Ceftriaxone,,2018,2024,6,1,2019,TRUE
+tekrar,OMN,BLOOD,Streptococcus pneumoniae,Co-trimoxazole,,2018,2024,6,1,2019,TRUE
+tekrar,PAK,BLOOD,Klebsiella pneumoniae,Cefotaxime,Third-generation cephalosporins,2018,2024,6,1,2020,TRUE
+tekrar,PAK,BLOOD,Klebsiella pneumoniae,Ceftazidime,Third-generation cephalosporins,2018,2024,6,1,2019,TRUE
+tekrar,PAK,BLOOD,Salmonella spp.,Cefotaxime,,2018,2024,6,1,2020,TRUE
+tekrar,PHL,BLOOD,Salmonella spp.,Imipenem,,2018,2024,6,1,2022,TRUE
+tekrar,PHL,BLOOD,Salmonella spp.,Levofloxacin,,2018,2024,5,2,2021 2022,TRUE
+tekrar,PHL,BLOOD,Salmonella spp.,Meropenem,,2019,2024,5,1,2022,TRUE
+tekrar,PHL,BLOOD,Streptococcus pneumoniae,Oxacillin,,2018,2023,5,1,2021,TRUE
+tekrar,PSE,BLOOD,Escherichia coli,Cefepime,,2019,2024,5,1,2022,TRUE
+tekrar,PSE,BLOOD,Escherichia coli,Cefotaxime,Third-generation cephalosporins,2019,2024,5,1,2022,TRUE
+tekrar,PSE,BLOOD,Escherichia coli,Ceftazidime,Third-generation cephalosporins,2019,2024,5,1,2022,TRUE
+tekrar,PSE,BLOOD,Escherichia coli,Ceftriaxone,Third-generation cephalosporins,2019,2024,5,1,2022,TRUE
+tekrar,PSE,BLOOD,Escherichia coli,Ciprofloxacin,Fluoroquinolones,2019,2024,5,1,2022,TRUE
+tekrar,PSE,BLOOD,Escherichia coli,Co-trimoxazole,,2019,2024,5,1,2022,TRUE
+tekrar,PSE,BLOOD,Escherichia coli,Ertapenem,,2019,2024,5,1,2022,TRUE
+tekrar,PSE,BLOOD,Escherichia coli,Imipenem,Carbapenems,2019,2024,5,1,2022,TRUE
+tekrar,PSE,BLOOD,Escherichia coli,Meropenem,Carbapenems,2019,2024,5,1,2022,TRUE
+tekrar,PSE,SDG,Escherichia coli,Third-generation cephalosporins,,2019,2024,5,1,2022,TRUE
+tekrar,PSE,BLOOD,Klebsiella pneumoniae,Cefepime,,2019,2024,5,1,2022,TRUE
+tekrar,PSE,BLOOD,Klebsiella pneumoniae,Cefotaxime,Third-generation cephalosporins,2019,2024,5,1,2022,TRUE
+tekrar,PSE,BLOOD,Klebsiella pneumoniae,Ceftazidime,Third-generation cephalosporins,2019,2024,5,1,2022,TRUE
+tekrar,PSE,BLOOD,Klebsiella pneumoniae,Ceftriaxone,Third-generation cephalosporins,2019,2024,5,1,2022,TRUE
+tekrar,PSE,BLOOD,Klebsiella pneumoniae,Ciprofloxacin,Fluoroquinolones,2019,2024,5,1,2022,TRUE
+tekrar,PSE,BLOOD,Klebsiella pneumoniae,Co-trimoxazole,,2019,2024,5,1,2022,TRUE
+tekrar,PSE,BLOOD,Klebsiella pneumoniae,Ertapenem,,2019,2024,5,1,2022,TRUE
+tekrar,PSE,BLOOD,Klebsiella pneumoniae,Imipenem,Carbapenems,2019,2024,5,1,2022,TRUE
+tekrar,PSE,BLOOD,Klebsiella pneumoniae,Meropenem,Carbapenems,2019,2024,5,1,2022,TRUE
+tekrar,PSE,SDG,Staphylococcus aureus,Methicillin resistance,Meticillin (MRSA),2019,2024,5,1,2022,TRUE
+tekrar,RUS,BLOOD,Acinetobacter spp.,Colistin,,2018,2024,6,1,2019,TRUE
+tekrar,RUS,BLOOD,Escherichia coli,Colistin,,2018,2024,6,1,2019,TRUE
+tekrar,RUS,BLOOD,Escherichia coli,Meropenem,Carbapenems,2018,2024,6,1,2021,TRUE
+tekrar,RUS,BLOOD,Klebsiella pneumoniae,Cefotaxime,Third-generation cephalosporins,2018,2024,6,1,2021,TRUE
+tekrar,RUS,BLOOD,Klebsiella pneumoniae,Ceftriaxone,Third-generation cephalosporins,2019,2024,5,1,2021,TRUE
+tekrar,RUS,BLOOD,Klebsiella pneumoniae,Colistin,,2018,2024,6,1,2019,TRUE
+tekrar,RUS,BLOOD,Klebsiella pneumoniae,Meropenem,Carbapenems,2018,2024,6,1,2021,TRUE
+tekrar,RUS,BLOOD,Streptococcus pneumoniae,Cefotaxime,,2019,2024,5,1,2020,TRUE
+tekrar,RUS,BLOOD,Streptococcus pneumoniae,Ceftriaxone,,2019,2024,5,1,2020,TRUE
+tekrar,RUS,BLOOD,Streptococcus pneumoniae,Penicillin G,Penicillins,2019,2024,5,1,2020,TRUE
+tekrar,SAU,BLOOD,Acinetobacter spp.,Minocycline,,2018,2024,6,1,2023,TRUE
+tekrar,SAU,BLOOD,Escherichia coli,Cefotaxime,Third-generation cephalosporins,2018,2024,6,1,2023,TRUE
+tekrar,SAU,BLOOD,Escherichia coli,Co-trimoxazole,,2018,2024,6,1,2023,TRUE
+tekrar,SAU,BLOOD,Escherichia coli,Colistin,,2018,2024,6,1,2023,TRUE
+tekrar,SAU,BLOOD,Klebsiella pneumoniae,Co-trimoxazole,,2018,2024,6,1,2023,TRUE
+tekrar,SAU,BLOOD,Salmonella spp.,Cefotaxime,,2018,2024,5,2,2021 2023,TRUE
+tekrar,SAU,BLOOD,Salmonella spp.,Ceftazidime,,2018,2024,6,1,2023,TRUE
+tekrar,SAU,BLOOD,Streptococcus pneumoniae,Co-trimoxazole,,2018,2024,6,1,2023,TRUE
+tekrar,SGP,BLOOD,Acinetobacter spp.,Imipenem,Carbapenems,2019,2024,5,1,2023,TRUE
+tekrar,SGP,BLOOD,Escherichia coli,Co-trimoxazole,,2019,2024,5,1,2020,TRUE
+tekrar,SGP,BLOOD,Klebsiella pneumoniae,Co-trimoxazole,,2019,2024,5,1,2020,TRUE
+tekrar,SGP,SDG,Staphylococcus aureus,Methicillin resistance,Meticillin (MRSA),2019,2024,5,1,2020,TRUE
+tekrar,THA,BLOOD,Salmonella spp.,Ceftazidime,,2018,2024,6,1,2023,TRUE
+tekrar,THA,BLOOD,Salmonella spp.,Doripenem,,2019,2024,5,1,2023,TRUE
+tekrar,TUN,BLOOD,Acinetobacter spp.,Colistin,,2018,2024,5,2,2020 2021,TRUE
+tekrar,TUN,BLOOD,Klebsiella pneumoniae,Cefotaxime,Third-generation cephalosporins,2018,2024,6,1,2021,TRUE
+tekrar,TUN,BLOOD,Klebsiella pneumoniae,Colistin,,2018,2024,6,1,2021,TRUE
+tekrar,TUN,BLOOD,Klebsiella pneumoniae,Meropenem,Carbapenems,2018,2024,6,1,2021,TRUE
+tekrar,TUN,BLOOD,Salmonella spp.,Cefotaxime,,2018,2024,5,2,2020 2021,TRUE
+tekrar,TUN,BLOOD,Salmonella spp.,Ceftazidime,,2018,2024,6,1,2020,TRUE
+tekrar,TUN,BLOOD,Salmonella spp.,Ciprofloxacin,,2018,2023,5,1,2020,TRUE
+tekrar,TUN,BLOOD,Salmonella spp.,Ertapenem,,2018,2024,6,1,2020,TRUE
+tekrar,TUN,BLOOD,Salmonella spp.,Imipenem,,2018,2024,6,1,2020,TRUE
+tekrar,ZAF,BLOOD,Acinetobacter spp.,Tigecycline,,2018,2024,6,1,2023,TRUE
+tekrar,ZAF,BLOOD,Escherichia coli,Cefotaxime,Third-generation cephalosporins,2019,2024,5,1,2022,TRUE
+tekrar,ZAF,BLOOD,Klebsiella pneumoniae,Cefotaxime,Third-generation cephalosporins,2019,2024,5,1,2022,TRUE
+tekrar,ZAF,BLOOD,Salmonella spp.,Cefotaxime,,2019,2024,5,1,2022,TRUE
+tekrar,ZMB,BLOOD,Acinetobacter spp.,Gentamicin,Aminoglycosides,2019,2024,5,1,2022,TRUE
+tekrar,ZMB,BLOOD,Escherichia coli,Ceftazidime,Third-generation cephalosporins,2019,2024,5,1,2020,TRUE
+tekrar,ZMB,SDG,Escherichia coli,Third-generation cephalosporins,,2019,2024,5,1,2020,TRUE
+tekrar,ZMB,BLOOD,Klebsiella pneumoniae,Cefotaxime,Third-generation cephalosporins,2019,2024,5,1,2020,TRUE
+tekrar,ZMB,BLOOD,Klebsiella pneumoniae,Ceftazidime,Third-generation cephalosporins,2019,2024,5,1,2020,TRUE
+uyum,FRA,BLOOD,Acinetobacter spp.,Amikacin,,2019,2024,5,1,2023,TRUE
+uyum,FRA,BLOOD,Acinetobacter spp.,Colistin,,2019,2024,5,1,2023,TRUE
+uyum,FRA,BLOOD,Acinetobacter spp.,Gentamicin,Aminoglycosides,2019,2024,5,1,2023,TRUE
+uyum,FRA,BLOOD,Acinetobacter spp.,Imipenem,Carbapenems,2019,2024,5,1,2023,TRUE
+uyum,FRA,BLOOD,Acinetobacter spp.,Meropenem,Carbapenems,2019,2024,5,1,2023,TRUE
+uyum,FRA,BLOOD,Escherichia coli,Cefepime,,2019,2024,5,1,2023,TRUE
+uyum,FRA,BLOOD,Escherichia coli,Cefotaxime,Third-generation cephalosporins,2019,2024,5,1,2023,TRUE
+uyum,FRA,BLOOD,Escherichia coli,Ceftazidime,Third-generation cephalosporins,2019,2024,5,1,2023,TRUE
+uyum,FRA,BLOOD,Escherichia coli,Ceftriaxone,Third-generation cephalosporins,2019,2024,5,1,2023,TRUE
+uyum,FRA,BLOOD,Escherichia coli,Ciprofloxacin,Fluoroquinolones,2019,2024,5,1,2023,TRUE
+uyum,FRA,BLOOD,Escherichia coli,Colistin,,2019,2024,5,1,2023,TRUE
+uyum,FRA,BLOOD,Escherichia coli,Imipenem,Carbapenems,2019,2024,5,1,2023,TRUE
+uyum,FRA,BLOOD,Escherichia coli,Levofloxacin,Fluoroquinolones,2019,2024,5,1,2023,TRUE
+uyum,FRA,BLOOD,Escherichia coli,Meropenem,Carbapenems,2019,2024,5,1,2023,TRUE
+uyum,FRA,SDG,Escherichia coli,Third-generation cephalosporins,,2018,2024,6,1,2023,TRUE
+uyum,FRA,BLOOD,Klebsiella pneumoniae,Cefepime,,2019,2024,5,1,2023,TRUE
+uyum,FRA,BLOOD,Klebsiella pneumoniae,Cefotaxime,Third-generation cephalosporins,2019,2024,5,1,2023,TRUE
+uyum,FRA,BLOOD,Klebsiella pneumoniae,Ceftazidime,Third-generation cephalosporins,2019,2024,5,1,2023,TRUE
+uyum,FRA,BLOOD,Klebsiella pneumoniae,Ceftriaxone,Third-generation cephalosporins,2019,2024,5,1,2023,TRUE
+uyum,FRA,BLOOD,Klebsiella pneumoniae,Ciprofloxacin,Fluoroquinolones,2019,2024,5,1,2023,TRUE
+uyum,FRA,BLOOD,Klebsiella pneumoniae,Colistin,,2019,2024,5,1,2023,TRUE
+uyum,FRA,BLOOD,Klebsiella pneumoniae,Imipenem,Carbapenems,2019,2024,5,1,2023,TRUE
+uyum,FRA,BLOOD,Klebsiella pneumoniae,Levofloxacin,Fluoroquinolones,2019,2024,5,1,2023,TRUE
+uyum,FRA,BLOOD,Klebsiella pneumoniae,Meropenem,Carbapenems,2019,2024,5,1,2023,TRUE
+uyum,FRA,SDG,Staphylococcus aureus,Methicillin resistance,Meticillin (MRSA),2018,2024,6,1,2023,TRUE
+uyum,LUX,BLOOD,Escherichia coli,Ceftriaxone,Third-generation cephalosporins,2019,2024,5,1,2020,TRUE
+uyum,LUX,BLOOD,Klebsiella pneumoniae,Ceftriaxone,Third-generation cephalosporins,2019,2024,5,1,2020,TRUE
+uyum,LUX,BLOOD,Streptococcus pneumoniae,Ceftriaxone,,2019,2024,5,1,2020,TRUE
+uyum,LVA,BLOOD,Acinetobacter spp.,Meropenem,Carbapenems,2019,2024,5,1,2022,TRUE
+uyum,LVA,BLOOD,Escherichia coli,Ertapenem,,2019,2024,5,1,2020,TRUE
+uyum,LVA,BLOOD,Escherichia coli,Levofloxacin,Fluoroquinolones,2019,2024,5,1,2022,TRUE
+uyum,LVA,BLOOD,Klebsiella pneumoniae,Ertapenem,,2019,2024,5,1,2020,TRUE
+uyum,LVA,BLOOD,Klebsiella pneumoniae,Levofloxacin,Fluoroquinolones,2019,2024,5,1,2022,TRUE
+uyum,LVA,BLOOD,Streptococcus pneumoniae,Cefotaxime,,2019,2024,5,1,2020,TRUE
+uyum,LVA,BLOOD,Streptococcus pneumoniae,Penicillin G,Penicillins,2019,2024,5,1,2020,TRUE
+uyum,MLT,BLOOD,Acinetobacter spp.,Amikacin,,2018,2024,6,1,2020,TRUE
+uyum,MLT,BLOOD,Acinetobacter spp.,Gentamicin,Aminoglycosides,2019,2024,5,1,2020,TRUE
+uyum,MLT,BLOOD,Acinetobacter spp.,Imipenem,Carbapenems,2018,2024,6,1,2020,TRUE
+uyum,MLT,BLOOD,Acinetobacter spp.,Meropenem,Carbapenems,2018,2024,6,1,2020,TRUE
+uyum,MLT,BLOOD,Escherichia coli,Co-trimoxazole,,2018,2024,5,2,2020 2021,TRUE
+uyum,MLT,BLOOD,Escherichia coli,Ertapenem,,2018,2024,5,2,2020 2021,TRUE
+uyum,MLT,BLOOD,Klebsiella pneumoniae,Co-trimoxazole,,2018,2024,5,2,2020 2021,TRUE
+uyum,MLT,BLOOD,Klebsiella pneumoniae,Ertapenem,,2018,2024,5,2,2020 2021,TRUE
+uyum,MLT,BLOOD,Streptococcus pneumoniae,Ceftriaxone,,2018,2024,6,1,2021,TRUE
+uyum,MLT,BLOOD,Streptococcus pneumoniae,Penicillin G,Penicillins,2018,2024,6,1,2021,TRUE
+uyum,NOR,BLOOD,Acinetobacter spp.,Gentamicin,Aminoglycosides,2019,2024,5,1,2022,TRUE
+uyum,NOR,BLOOD,Acinetobacter spp.,Meropenem,Carbapenems,2019,2024,5,1,2022,TRUE
+uyum,NOR,BLOOD,Escherichia coli,Cefepime,,2019,2024,5,1,2022,TRUE
+uyum,NOR,BLOOD,Escherichia coli,Cefotaxime,Third-generation cephalosporins,2019,2024,5,1,2022,TRUE
+uyum,NOR,BLOOD,Escherichia coli,Ceftazidime,Third-generation cephalosporins,2019,2024,5,1,2022,TRUE
+uyum,NOR,BLOOD,Escherichia coli,Ceftriaxone,Third-generation cephalosporins,2019,2024,5,1,2022,TRUE
+uyum,NOR,BLOOD,Escherichia coli,Ciprofloxacin,Fluoroquinolones,2019,2024,5,1,2022,TRUE
+uyum,NOR,BLOOD,Escherichia coli,Ertapenem,,2019,2024,5,1,2022,TRUE
+uyum,NOR,BLOOD,Escherichia coli,Imipenem,Carbapenems,2019,2024,5,1,2022,TRUE
+uyum,NOR,BLOOD,Escherichia coli,Meropenem,Carbapenems,2019,2024,5,1,2022,TRUE
+uyum,NOR,SDG,Escherichia coli,Third-generation cephalosporins,,2018,2024,6,1,2022,TRUE
+uyum,NOR,BLOOD,Klebsiella pneumoniae,Cefepime,,2019,2024,5,1,2022,TRUE
+uyum,NOR,BLOOD,Klebsiella pneumoniae,Cefotaxime,Third-generation cephalosporins,2019,2024,5,1,2022,TRUE
+uyum,NOR,BLOOD,Klebsiella pneumoniae,Ceftazidime,Third-generation cephalosporins,2019,2024,5,1,2022,TRUE
+uyum,NOR,BLOOD,Klebsiella pneumoniae,Ceftriaxone,Third-generation cephalosporins,2019,2024,5,1,2022,TRUE
+uyum,NOR,BLOOD,Klebsiella pneumoniae,Ciprofloxacin,Fluoroquinolones,2019,2024,5,1,2022,TRUE
+uyum,NOR,BLOOD,Klebsiella pneumoniae,Ertapenem,,2019,2024,5,1,2022,TRUE
+uyum,NOR,BLOOD,Klebsiella pneumoniae,Imipenem,Carbapenems,2019,2024,5,1,2022,TRUE
+uyum,NOR,BLOOD,Klebsiella pneumoniae,Meropenem,Carbapenems,2019,2024,5,1,2022,TRUE
+uyum,NOR,SDG,Staphylococcus aureus,Methicillin resistance,Meticillin (MRSA),2018,2024,6,1,2022,TRUE
+uyum,NOR,BLOOD,Streptococcus pneumoniae,Cefotaxime,,2019,2024,5,1,2022,TRUE
+uyum,NOR,BLOOD,Streptococcus pneumoniae,Ceftriaxone,,2019,2024,5,1,2022,TRUE
+uyum,NOR,BLOOD,Streptococcus pneumoniae,Oxacillin,,2019,2024,5,1,2022,TRUE
+uyum,NOR,BLOOD,Streptococcus pneumoniae,Penicillin G,Penicillins,2019,2024,5,1,2022,TRUE
+uyum,POL,BLOOD,Salmonella spp.,Cefotaxime,,2018,2024,6,1,2021,TRUE
+uyum,POL,BLOOD,Salmonella spp.,Ceftazidime,,2018,2024,6,1,2021,TRUE
+uyum,POL,BLOOD,Salmonella spp.,Ciprofloxacin,,2018,2024,6,1,2021,TRUE
+uyum,POL,BLOOD,Salmonella spp.,Ertapenem,,2018,2024,5,2,2020 2021,TRUE
+uyum,POL,BLOOD,Salmonella spp.,Imipenem,,2018,2024,6,1,2021,TRUE
+uyum,POL,BLOOD,Salmonella spp.,Meropenem,,2018,2024,6,1,2021,TRUE
+uyum,SWE,BLOOD,Streptococcus pneumoniae,Oxacillin,,2019,2024,5,1,2021,TRUE

@@ -1,0 +1,17 @@
+kontrol,sayi
+G1 anahtar yinelenen satır,0
+G1 ISO3 ↔ ülke adı bire bir değil,0
+G1 ISO3 → DSÖ bölgesi bire bir değil,0
+G1 yıl 2018–2024 dışında,0
+G1 beklenmeyen enfeksiyon türü × örnek,0
+G2 sayım geçersiz (toplam),0
+  G2a negatif,0
+  G2b tamsayı değil,0
+  G2c R > N,0
+  G2d N > N_toplam,0
+G3 %R != 100 R/N (son basamağın bir birimi),0
+  G3 bakılabilen hücre,18814
+G4 N = 0,0
+G5 N_toplam patojen içinde birden çok değer (grup),0
+G7 kesintili seri (kan),360
+G7 seri sayısı (kan),1929

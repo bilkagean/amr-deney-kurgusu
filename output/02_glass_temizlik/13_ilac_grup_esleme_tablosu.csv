@@ -1,0 +1,50 @@
+patojen,ilac,enf_turu,atlas_grup,esleme_durumu,satir,tekrar,uyum,disarida_uk
+Acinetobacter spp.,Amikacin,BLOOD,,eslenmedi: 5. adimda karar,355,256,94,5
+Acinetobacter spp.,Colistin,BLOOD,,eslenmedi: 5. adimda karar,207,161,46,0
+Acinetobacter spp.,Doripenem,BLOOD,,eslenmedi: 5. adimda karar,18,18,0,0
+Acinetobacter spp.,Gentamicin,BLOOD,Aminoglycosides,eslendi (payda karsilastirmasindaki 21 cift),377,268,104,5
+Acinetobacter spp.,Imipenem,BLOOD,Carbapenems,eslendi (payda karsilastirmasindaki 21 cift),346,252,89,5
+Acinetobacter spp.,Meropenem,BLOOD,Carbapenems,eslendi (payda karsilastirmasindaki 21 cift),376,261,110,5
+Acinetobacter spp.,Minocycline,BLOOD,,eslenmedi: 5. adimda karar,76,76,0,0
+Acinetobacter spp.,Tigecycline,BLOOD,,eslenmedi: 5. adimda karar,52,52,0,0
+Escherichia coli,Ampicillin,BLOOD,,eslenmedi: 5. adimda karar,10,10,0,0
+Escherichia coli,Cefepime,BLOOD,,eslenmedi: 5. adimda karar,284,209,75,0
+Escherichia coli,Cefotaxime,BLOOD,Third-generation cephalosporins,eslendi (payda karsilastirmasindaki 21 cift),346,230,111,5
+Escherichia coli,Ceftazidime,BLOOD,Third-generation cephalosporins,eslendi (payda karsilastirmasindaki 21 cift),405,282,118,5
+Escherichia coli,Ceftriaxone,BLOOD,Third-generation cephalosporins,eslendi (payda karsilastirmasindaki 21 cift),357,266,86,5
+Escherichia coli,Ciprofloxacin,BLOOD,Fluoroquinolones,eslendi (payda karsilastirmasindaki 21 cift),439,316,118,5
+Escherichia coli,Co-trimoxazole,BLOOD,,eslenmedi: 5. adimda karar,252,247,5,0
+Escherichia coli,Colistin,BLOOD,,eslenmedi: 5. adimda karar,164,119,45,0
+Escherichia coli,Doripenem,BLOOD,,eslenmedi: 5. adimda karar,17,17,0,0
+Escherichia coli,Ertapenem,BLOOD,,eslenmedi: 5. adimda karar,302,217,80,5
+Escherichia coli,Imipenem,BLOOD,Carbapenems,eslendi (payda karsilastirmasindaki 21 cift),397,286,106,5
+Escherichia coli,Levofloxacin,BLOOD,Fluoroquinolones,eslendi (payda karsilastirmasindaki 21 cift),243,171,67,5
+Escherichia coli,Meropenem,BLOOD,Carbapenems,eslendi (payda karsilastirmasindaki 21 cift),396,273,118,5
+Escherichia coli,Third-generation cephalosporins,SDG,,SDG E. coli 3GC: tek ilac satirlariyla birlikte sayilmaz,465,324,136,5
+Klebsiella pneumoniae,Cefepime,BLOOD,,eslenmedi: 5. adimda karar,287,211,76,0
+Klebsiella pneumoniae,Cefotaxime,BLOOD,Third-generation cephalosporins,eslendi (payda karsilastirmasindaki 21 cift),330,219,106,5
+Klebsiella pneumoniae,Ceftazidime,BLOOD,Third-generation cephalosporins,eslendi (payda karsilastirmasindaki 21 cift),402,279,118,5
+Klebsiella pneumoniae,Ceftriaxone,BLOOD,Third-generation cephalosporins,eslendi (payda karsilastirmasindaki 21 cift),353,257,91,5
+Klebsiella pneumoniae,Ciprofloxacin,BLOOD,Fluoroquinolones,eslendi (payda karsilastirmasindaki 21 cift),436,313,118,5
+Klebsiella pneumoniae,Co-trimoxazole,BLOOD,,eslenmedi: 5. adimda karar,244,239,5,0
+Klebsiella pneumoniae,Colistin,BLOOD,,eslenmedi: 5. adimda karar,197,151,46,0
+Klebsiella pneumoniae,Doripenem,BLOOD,,eslenmedi: 5. adimda karar,23,23,0,0
+Klebsiella pneumoniae,Ertapenem,BLOOD,,eslenmedi: 5. adimda karar,294,215,74,5
+Klebsiella pneumoniae,Imipenem,BLOOD,Carbapenems,eslendi (payda karsilastirmasindaki 21 cift),396,291,100,5
+Klebsiella pneumoniae,Levofloxacin,BLOOD,Fluoroquinolones,eslendi (payda karsilastirmasindaki 21 cift),222,154,63,5
+Klebsiella pneumoniae,Meropenem,BLOOD,Carbapenems,eslendi (payda karsilastirmasindaki 21 cift),413,290,118,5
+Salmonella spp.,Cefotaxime,BLOOD,,patojen ATLAS'ta yok,141,103,38,0
+Salmonella spp.,Ceftazidime,BLOOD,,patojen ATLAS'ta yok,126,93,33,0
+Salmonella spp.,Ceftriaxone,BLOOD,,patojen ATLAS'ta yok,163,157,6,0
+Salmonella spp.,Ciprofloxacin,BLOOD,,patojen ATLAS'ta yok,216,178,38,0
+Salmonella spp.,Doripenem,BLOOD,,patojen ATLAS'ta yok,5,5,0,0
+Salmonella spp.,Ertapenem,BLOOD,,patojen ATLAS'ta yok,75,64,11,0
+Salmonella spp.,Imipenem,BLOOD,,patojen ATLAS'ta yok,94,82,12,0
+Salmonella spp.,Levofloxacin,BLOOD,,patojen ATLAS'ta yok,64,58,6,0
+Salmonella spp.,Meropenem,BLOOD,,patojen ATLAS'ta yok,152,114,38,0
+Staphylococcus aureus,Methicillin resistance,SDG,Meticillin (MRSA),eslendi (payda karsilastirmasindaki 21 cift),458,317,136,5
+Streptococcus pneumoniae,Cefotaxime,BLOOD,,eslenmedi: 5. adimda karar,166,80,81,5
+Streptococcus pneumoniae,Ceftriaxone,BLOOD,,eslenmedi: 5. adimda karar,183,107,71,5
+Streptococcus pneumoniae,Co-trimoxazole,BLOOD,,eslenmedi: 5. adimda karar,95,95,0,0
+Streptococcus pneumoniae,Oxacillin,BLOOD,,eslenmedi: 5. adimda karar,110,53,57,0
+Streptococcus pneumoniae,Penicillin G,BLOOD,Penicillins,eslendi (payda karsilastirmasindaki 21 cift),220,105,110,5
