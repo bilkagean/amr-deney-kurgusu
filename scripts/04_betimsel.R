@@ -12,6 +12,10 @@
 # Kararlar (09.12.2026): 1A betimsel yıllar 2000–2016, 2000–2004 ve 2005–2016 ayrıca · 2A S. pneumoniae penisilinde
 # R/N ve (R+I)/N · 3A ampirik logit · 4A ağırlıksız ve havuzlanmış · 5A aşırı yayılım oranı (test yok) ·
 # 6A aykırı değer: betimsel liste · 7A rapor raporlar/rapor01/.
+# Ekler (09.12.2026, makale arkadaşının Rapor 01 değerlendirmesi üzerine; kullanıcı onayıyla):
+#   (1) z'ye dayanan özetlerin ve dağılım özetlerinin "N ≥ 30" alt sınırıyla tekrarı (D1d, D5a_N30, D5b_N30, D7_N30);
+#   (2) gruplar arası karşılaştırılabilir toplamsal ölçüler: seri içi fazla varyans (D3) ve yıllık logit değişimin fazla varyansı (D5d);
+#   (3) 27 panelli şekiller iki sayfaya bölündü; (4) her serinin kendi ortalaması çevresinde standartlaştırılmış huni (D_g8, D8).
 # Kullanım (proje kökünden): Rscript scripts/04_betimsel.R
 
 TOHUM <- 20261209
@@ -171,6 +175,9 @@ d1a <- rbind(betimle(copy(dd)[, donem := "2000–2016"], c("gosterge", "donem"))
 yaz(d1a[order(match(gosterge, gosterge_sirasi), olcek, donem)], "D1a_dagilim_gosterge_donem")
 yaz(betimle(dd, c("gosterge", "yil"))[order(match(gosterge, gosterge_sirasi), olcek, yil)], "D1b_dagilim_gosterge_yil")
 yaz(betimle(dd, c("gosterge", "iso3"))[order(match(gosterge, gosterge_sirasi), olcek, iso3)], "D1c_dagilim_gosterge_ulke")
+# D1d · Aynı özet yalnız N ≥ 30 hücrelerde (küçük hücrelerin uç değerlerinin etkisini göstermek için; hiçbir hücre silinmez)
+yaz(betimle(copy(dd)[N >= 30][, donem := "2000–2016"], c("gosterge", "donem"))[order(match(gosterge, gosterge_sirasi), olcek)],
+    "D1d_dagilim_gosterge_N30")
 
 # D2 · p = 0 ve p = 1 hücreleri
 yaz(dd[, .(hucre = .N, p_sifir = sum(pay == 0), p_bir = sum(pay == N), p_sifir_oran = mean(pay == 0), p_bir_oran = mean(pay == N)),
@@ -179,9 +186,11 @@ yaz(dd[, .(hucre = .N, p_sifir = sum(pay == 0), p_bir = sum(pay == N), p_sifir_o
 # D3 · Seri içi ve seriler arası varyans (logit; 2000–2016)
 sv <- dd[, .(yil_sayisi = .N, seri_ort = mean(logit), seri_ici_var = if (.N > 1) var(logit) else NA_real_,
              beklenen_binom_var = mean(1 / (pay + 0.5) + 1 / (N - pay + 0.5))), by = .(gosterge, iso3)]
+sv[, fazla_var := seri_ici_var - beklenen_binom_var]   # toplamsal ölçü: gruplar arasında karşılaştırılabilir (oran N ile büyür)
 yaz(sv[, .(seri = .N, seriler_arasi_varyans = var(seri_ort), seri_ici_varyans_ort = mean(seri_ici_var, na.rm = TRUE),
            seri_ici_beklenen_binom_var_ort = mean(beklenen_binom_var),
-           seri_ici_gozlenen_bolu_beklenen = mean(seri_ici_var, na.rm = TRUE) / mean(beklenen_binom_var)),
+           seri_ici_gozlenen_bolu_beklenen = mean(seri_ici_var, na.rm = TRUE) / mean(beklenen_binom_var),
+           seri_ici_fazla_varyans_ort = mean(fazla_var, na.rm = TRUE), seri_ici_fazla_varyans_medyan = median(fazla_var, na.rm = TRUE)),
        by = gosterge][order(match(gosterge, gosterge_sirasi))], "D3_seri_ici_seriler_arasi_varyans")
 
 # D4 · Yıllar arası değişim (ardışık yıllar)
@@ -204,6 +213,21 @@ yaz(dg[!is.na(z), .(degisim = .N, asiri_yayilim_orani = mean(z^2), z2_medyan = m
 ser5 <- dg[!is.na(z), .(degisim = .N, oran = mean(z^2)), by = .(gosterge, iso3)][degisim >= 5]
 yaz(ser5[, c(list(seri = .N), ozet(oran)), by = gosterge][order(match(gosterge, gosterge_sirasi))], "D5b_asiri_yayilim_seri_dagilimi")
 yaz(dg[is.na(z), .N, by = gosterge], "D5c_z_tanimsiz_degisimler")   # iki yılda da p = 0 ya da 1
+# N ≥ 30 alt sınırı (iki yılda da): z normal yaklaşıma dayanır; çok küçük hücrelerde anlamsızdır
+dg30 <- dg[!is.na(z) & N >= 30 & N0 >= 30]
+yaz(dg30[, .(degisim = .N, asiri_yayilim_orani = mean(z^2), z2_medyan = median(z^2), ort_bolu_medyan = mean(z^2) / median(z^2),
+             abs_z_1_96_ustu_oran = mean(abs(z) > 1.96)), by = .(gosterge, donem)][order(match(gosterge, gosterge_sirasi), donem)],
+    "D5a_N30_asiri_yayilim_gosterge")
+ser30 <- dg30[, .(degisim = .N, oran = mean(z^2)), by = .(gosterge, iso3)][degisim >= 5]
+yaz(ser30[, c(list(seri = .N), ozet(oran)), by = gosterge][order(match(gosterge, gosterge_sirasi))], "D5b_N30_asiri_yayilim_seri_dagilimi")
+# D5d · Yıllık logit değişimin fazla varyansı (toplamsal; gruplar arasında karşılaştırılabilir):
+#       ortalama (logit farkı)² − ortalama beklenen örnekleme varyansı. Eğilimi ayırmaz.
+dg[, v_logit := 1 / (pay + 0.5) + 1 / (N - pay + 0.5) + 1 / (pay0 + 0.5) + 1 / (N0 - pay0 + 0.5)]
+yaz(rbind(dg[, .(alt_sinir = "yok", degisim = .N, ort_kare_fark = mean(fark_logit^2), beklenen = mean(v_logit),
+                 fazla_varyans = mean(fark_logit^2) - mean(v_logit)), by = .(gosterge, donem)],
+          dg[N >= 30 & N0 >= 30, .(alt_sinir = "N>=30", degisim = .N, ort_kare_fark = mean(fark_logit^2), beklenen = mean(v_logit),
+                 fazla_varyans = mean(fark_logit^2) - mean(v_logit)), by = .(gosterge, donem)])[order(match(gosterge, gosterge_sirasi), donem, alt_sinir)],
+    "D5d_logit_degisim_fazla_varyans")
 
 # D6 · I ve S payı (I ve S'nin tanımlı olduğu gruplar; yalnız R/N göstergeleri)
 d6 <- d[!is.na(I) & !is.na(S)]
@@ -214,16 +238,32 @@ yaz(d6[, .(hucre = .N, I_pay_ort = mean(I / N), I_pay_havuz = sum(I) / sum(N), S
 # Aykırı değer listesi (Karar 6A): en büyük |z| değerli 50 yıllar arası değişim; silme ya da test yok
 yaz(dg[!is.na(z)][order(-abs(z))][1:50, .(iso3, gosterge, yil0, yil, N0, N, p0 = round(p0, 4), p = round(p, 4),
                                           fark_p = round(fark_p, 4), z = round(z, 2))], "D7_en_buyuk_standart_degisimler")
+yaz(dg30[order(-abs(z))][1:50, .(iso3, gosterge, yil0, yil, N0, N, p0 = round(p0, 4), p = round(p, 4),
+                                 fark_p = round(fark_p, 4), z = round(z, 2))], "D7_N30_en_buyuk_standart_degisimler")
+
+# D8 · Seri içi standartlaştırılmış sapma: her hücrenin kendi serisinin havuzlanmış oranından sapması / binom SH
+sk <- dd[, .(p_s = sum(pay) / sum(N)), by = .(iso3, gosterge)]
+hs <- merge(dd, sk, by = c("iso3", "gosterge"))[p_s > 0 & p_s < 1]
+hs[, z_seri := (p - p_s) / sqrt(p_s * (1 - p_s) / N)]
+yaz(rbind(hs[, .(alt_sinir = "yok", hucre = .N, ort_z2 = mean(z_seri^2), medyan_z2 = median(z_seri^2), abs_z_3_ustu = mean(abs(z_seri) > 3)), by = gosterge],
+          hs[N >= 30, .(alt_sinir = "N>=30", hucre = .N, ort_z2 = mean(z_seri^2), medyan_z2 = median(z_seri^2), abs_z_3_ustu = mean(abs(z_seri) > 3)), by = gosterge])[
+      order(match(gosterge, gosterge_sirasi), alt_sinir)], "D8_seri_ici_standart_sapma")
 
 # ---- Grafikler (D7) ---------------------------------------------------------------------------
 dd[, gosterge := factor(gosterge, levels = gosterge_sirasi)]
-tema <- theme_minimal(base_size = 8) + theme(strip.text = element_text(size = 7))
-grafik(ggplot(dd, aes(p)) + geom_histogram(bins = 30) + facet_wrap(~gosterge, ncol = 5, scales = "free") + tema +
-         labs(x = "Direnç oranı R/N (keşif grubu, 2000–2016)", y = "Hücre"), "D_g1_histogram_p")
-grafik(ggplot(dd, aes(logit)) + geom_histogram(bins = 30) + facet_wrap(~gosterge, ncol = 5, scales = "free") + tema +
-         labs(x = "Ampirik logit", y = "Hücre"), "D_g2_histogram_logit")
-grafik(ggplot(dd, aes(sample = logit)) + stat_qq(size = 0.4) + stat_qq_line(colour = "grey40") +
-         facet_wrap(~gosterge, ncol = 5, scales = "free") + tema + labs(x = "Normal dağılım nicelikleri", y = "Ampirik logit"), "D_g3_qq_logit")
+tema <- theme_minimal(base_size = 9) + theme(strip.text = element_text(size = 8.5))
+# 27 panel tek sayfada okunmuyor: göstergeler iki sayfaya bölünür (14 + 13), sayfa başına 4 sütun
+iki_sayfa <- function(f, ad, w = 11, h = 8.5) {
+  qpdf(file.path(gdir, paste0(ad, ".pdf")), width = w, height = h)
+  print(f(gosterge_sirasi[1:14])); print(f(gosterge_sirasi[15:length(gosterge_sirasi)]))
+  invisible(dev.off())
+}
+iki_sayfa(function(gs) ggplot(dd[gosterge %in% gs], aes(p)) + geom_histogram(bins = 30) + facet_wrap(~gosterge, ncol = 4, scales = "free") + tema +
+            labs(x = "Direnç oranı R/N (keşif grubu, 2000–2016)", y = "Hücre"), "D_g1_histogram_p")
+iki_sayfa(function(gs) ggplot(dd[gosterge %in% gs], aes(logit)) + geom_histogram(bins = 30) + facet_wrap(~gosterge, ncol = 4, scales = "free") + tema +
+            labs(x = "Ampirik logit", y = "Hücre"), "D_g2_histogram_logit")
+iki_sayfa(function(gs) ggplot(dd[gosterge %in% gs], aes(sample = logit)) + stat_qq(size = 0.5) + stat_qq_line(colour = "grey40") +
+            facet_wrap(~gosterge, ncol = 4, scales = "free") + tema + labs(x = "Normal dağılım nicelikleri", y = "Ampirik logit"), "D_g3_qq_logit")
 grafik(ggplot(dd, aes(x = gosterge, y = p)) + geom_boxplot(outlier.size = 0.4) + coord_flip() + theme_minimal(base_size = 9) +
          labs(x = NULL, y = "Direnç oranı R/N (keşif grubu, 2000–2016)"), "D_g4_kutu_p")
 # Huni grafiği: grubun havuzlanmış oranı etrafında binom sınırları (±2, ±3 SH) ve aşırı yayılımla genişletilmiş sınırlar
@@ -231,17 +271,24 @@ huni_p <- dd[, .(p_h = sum(pay) / sum(N), N_min = min(N), N_max = max(N)), by = 
 phi <- merge(dd, huni_p, by = "gosterge")[p_h > 0 & p_h < 1, .(phi = mean((p - p_h)^2 / (p_h * (1 - p_h) / N))), by = gosterge]
 huni <- merge(huni_p, phi, by = "gosterge")[, .(N = exp(seq(log(N_min), log(N_max), length.out = 80))), by = .(gosterge, p_h, phi)]
 huni[, se := sqrt(p_h * (1 - p_h) / N)]
-grafik(ggplot(dd, aes(N, p)) + geom_point(size = 0.4, alpha = 0.5) +
-         geom_line(data = huni, aes(N, pmin(1, p_h + 3 * se)), inherit.aes = FALSE, colour = "steelblue", linetype = 2) +
-         geom_line(data = huni, aes(N, pmax(0, p_h - 3 * se)), inherit.aes = FALSE, colour = "steelblue", linetype = 2) +
-         geom_line(data = huni, aes(N, pmin(1, p_h + 3 * se * sqrt(pmax(phi, 1)))), inherit.aes = FALSE, colour = "firebrick") +
-         geom_line(data = huni, aes(N, pmax(0, p_h - 3 * se * sqrt(pmax(phi, 1)))), inherit.aes = FALSE, colour = "firebrick") +
-         geom_hline(data = huni_p, aes(yintercept = p_h), colour = "grey40") +
-         scale_x_log10() + facet_wrap(~gosterge, ncol = 5, scales = "free") + tema +
+iki_sayfa(function(gs) ggplot(dd[gosterge %in% gs], aes(N, p)) + geom_point(size = 0.5, alpha = 0.5) +
+         geom_line(data = huni[gosterge %in% gs], aes(N, pmin(1, p_h + 3 * se)), inherit.aes = FALSE, colour = "steelblue", linetype = 2) +
+         geom_line(data = huni[gosterge %in% gs], aes(N, pmax(0, p_h - 3 * se)), inherit.aes = FALSE, colour = "steelblue", linetype = 2) +
+         geom_line(data = huni[gosterge %in% gs], aes(N, pmin(1, p_h + 3 * se * sqrt(pmax(phi, 1)))), inherit.aes = FALSE, colour = "firebrick") +
+         geom_line(data = huni[gosterge %in% gs], aes(N, pmax(0, p_h - 3 * se * sqrt(pmax(phi, 1)))), inherit.aes = FALSE, colour = "firebrick") +
+         geom_hline(data = huni_p[gosterge %in% gs], aes(yintercept = p_h), colour = "grey40") +
+         scale_x_log10() + facet_wrap(~gosterge, ncol = 4, scales = "free") + tema +
          labs(x = "N (log ölçek)", y = "R/N", caption = "Mavi kesikli: yalnız binom örnekleme hatası, ±3 SH.\nKırmızı: aşırı yayılımla genişletilmiş ±3 SH. Siyah yatay: grubun havuzlanmış oranı."),
        "D_g5_huni")
-grafik(ggplot(dd, aes(yil, p, group = iso3)) + geom_line(colour = "grey45", linewidth = 0.3) +
-         facet_wrap(~gosterge, ncol = 5, scales = "free_y") + tema + labs(x = "Yıl", y = "R/N (her çizgi bir keşif ülkesi)"), "D_g6_seriler")
+iki_sayfa(function(gs) ggplot(dd[gosterge %in% gs], aes(yil, p, group = iso3)) + geom_line(colour = "grey45", linewidth = 0.35) +
+            facet_wrap(~gosterge, ncol = 4, scales = "free_y") + tema + labs(x = "Yıl", y = "R/N (her çizgi bir keşif ülkesi)"), "D_g6_seriler")
+# D_g8 · Seri içi huni: her hücrenin kendi serisinin havuzlanmış oranından standartlaştırılmış sapması, N'e karşı
+hs[, gosterge := factor(gosterge, levels = gosterge_sirasi)]
+iki_sayfa(function(gs) ggplot(hs[gosterge %in% gs], aes(N, z_seri)) + geom_point(size = 0.5, alpha = 0.5) +
+            geom_hline(yintercept = c(-3, 3), colour = "steelblue", linetype = 2) + geom_hline(yintercept = 0, colour = "grey40") +
+            scale_x_log10() + facet_wrap(~gosterge, ncol = 4, scales = "free_y") + tema +
+            labs(x = "N (log ölçek)", y = "(p − serinin kendi oranı) / binom SH",
+                 caption = "Mavi kesikli: ±3; yalnız örnekleme hatası olsaydı noktaların %99,7'si bu bant içinde kalırdı."), "D_g8_seri_ici_huni")
 qpdf(file.path(gdir, "D_g7_isi_haritasi.pdf"), width = 9, height = 6)
 for (g in gosterge_sirasi) print(ggplot(dd[gosterge == g], aes(yil, iso3, fill = p)) + geom_tile() +
                                    scale_fill_viridis_c(limits = c(0, NA)) + theme_minimal(base_size = 10) +

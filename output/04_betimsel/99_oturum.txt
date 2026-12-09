@@ -1,5 +1,5 @@
 Tohum: 20261209
-Tarih: 2026-12-09 14:44
+Tarih: 2026-12-09 16:02
 Keşif ülkeleri: BEL CYP ESP GBR GRC HRV HUN ISL ITA LTU LVA MLT ROU SVK SWE
 Direnç hücreleri (keşif, 2000–2016): 4570
 S. pneumoniae penisilinde I olmadığı için (R+I)/N hesaplanamayan hücre: 0

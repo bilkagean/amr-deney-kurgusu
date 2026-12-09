@@ -1,0 +1,51 @@
+iso3,gosterge,yil0,yil,N0,N,p0,p,fark_p,z
+GBR,E. faecalis – Aminopenisilinler,2014,2015,488,373,0.0287,0.3512,0.3225,12.53
+BEL,S. pneumoniae – Penisilinler [(R+I)/N],2008,2009,1647,1885,0.0844,0.0027,-0.0817,-12.25
+GRC,K. pneumoniae – Karbapenemler,2010,2011,1687,1636,0.4908,0.6815,0.1907,11.15
+ESP,S. pneumoniae – Penisilinler,2009,2010,708,862,0.0833,0.2981,0.2148,10.56
+ESP,S. pneumoniae – Penisilinler,2010,2011,862,736,0.2981,0.0978,-0.2003,-9.87
+GBR,E. faecalis – Aminopenisilinler,2015,2016,373,1702,0.3512,0.141,-0.2102,-9.6
+SWE,S. pneumoniae – Penisilinler,2015,2016,420,882,0.0976,0.0034,-0.0942,-8.79
+GBR,S. aureus – MRSA,2010,2011,2684,3408,0.2157,0.1364,-0.0793,-8.15
+ESP,S. pneumoniae – Penisilinler,2011,2012,736,604,0.0978,0.2666,0.1687,8.11
+SVK,S. aureus – MRSA,2012,2013,474,552,0.2405,0.4837,0.2432,8.04
+GBR,E. coli – 3. kuşak sefalosporinler,2013,2014,6586,6221,0.1471,0.1032,-0.0439,-7.49
+SVK,S. aureus – MRSA,2013,2014,552,640,0.4837,0.2797,-0.204,-7.26
+GBR,S. aureus – MRSA,2015,2016,2757,6717,0.1074,0.0673,-0.0401,-6.57
+ITA,K. pneumoniae – Karbapenemler,2009,2010,304,731,0.0132,0.1518,0.1387,6.47
+GRC,E. faecalis – Yüksek düzey gentamisin,2009,2010,547,620,0.6124,0.4258,-0.1866,-6.37
+ITA,E. faecalis – Aminopenisilinler,2014,2015,796,1583,0.0867,0.0284,-0.0583,-6.28
+GBR,S. aureus – MRSA,2006,2007,4000,4811,0.4208,0.3561,-0.0647,-6.21
+ITA,K. pneumoniae – Aminoglikozitler,2005,2006,317,306,0.0789,0.2614,0.1826,6.09
+ESP,E. coli – Karbapenemler,2013,2014,5921,5817,0.0074,5e-04,-0.0069,-5.93
+GRC,P. aeruginosa – Seftazidim,2015,2016,660,696,0.1939,0.3362,0.1423,5.92
+HRV,S. pneumoniae – Penisilinler,2013,2014,116,129,0.2586,0.0078,-0.2509,-5.9
+GBR,K. pneumoniae – Florokinolonlar,2015,2016,1011,4065,0.1325,0.0748,-0.0578,-5.85
+ESP,E. coli – Karbapenemler,2012,2013,5670,5921,5e-04,0.0074,0.0069,5.85
+GBR,E. coli – 3. kuşak sefalosporinler,2011,2012,5182,5663,0.0963,0.1314,0.0351,5.73
+ESP,E. coli – 3. kuşak sefalosporinler,2015,2016,6428,6800,0.1162,0.1497,0.0335,5.66
+ESP,E. coli – 3. kuşak sefalosporinler,2002,2003,2475,2650,0.0158,0.0423,0.0265,5.61
+ITA,K. pneumoniae – Florokinolonlar,2009,2010,299,696,0.204,0.3851,0.181,5.57
+ITA,Acinetobacter – Aminoglikozitler,2014,2015,444,656,0.8829,0.747,-0.1359,-5.55
+GBR,E. coli – Karbapenemler,2015,2016,5497,22762,0.0025,3e-04,-0.0022,-5.47
+GBR,S. aureus – MRSA,2009,2010,2883,2684,0.2782,0.2157,-0.0625,-5.39
+HRV,S. pneumoniae – Penisilinler,2011,2012,125,97,0.008,0.2268,0.2188,5.31
+HRV,S. pneumoniae – Penisilinler,2010,2011,102,125,0.2255,0.008,-0.2175,-5.3
+ITA,K. pneumoniae – Karbapenemler,2010,2011,731,615,0.1518,0.2667,0.1148,5.2
+ITA,Acinetobacter – Karbapenemler,2014,2015,477,664,0.8994,0.7831,-0.1162,-5.18
+ITA,E. coli – 3. kuşak sefalosporinler,2011,2012,1870,2997,0.1984,0.2629,0.0645,5.14
+ROU,E. faecium – Aminopenisilinler,2015,2016,71,72,0.6338,0.9722,0.3384,5.1
+GRC,K. pneumoniae – Aminoglikozitler,2010,2011,1677,1641,0.5999,0.6843,0.0845,5.07
+ITA,Acinetobacter – Florokinolonlar,2014,2015,469,664,0.9211,0.8163,-0.1048,-5
+GBR,K. pneumoniae – 3. kuşak sefalosporinler,2011,2012,935,931,0.0535,0.1182,0.0647,4.99
+GRC,K. pneumoniae – Aminoglikozitler,2011,2012,1641,1429,0.6843,0.599,-0.0853,-4.93
+HRV,S. pneumoniae – Penisilinler,2014,2015,129,126,0.0078,0.1905,0.1827,4.91
+CYP,E. faecalis – Yüksek düzey gentamisin,2009,2010,65,67,0.6615,0.2388,-0.4227,-4.88
+GRC,E. coli – Aminoglikozitler,2007,2008,1232,1451,0.0852,0.1461,0.0609,4.87
+SWE,S. aureus – MRSA,2015,2016,3124,3450,0.008,0.0226,0.0146,4.76
+GRC,P. aeruginosa – Karbapenemler,2010,2011,999,900,0.4314,0.54,0.1086,4.73
+BEL,S. aureus – MRSA,2005,2006,1048,858,0.3139,0.2191,-0.0948,-4.63
+HUN,P. aeruginosa – Aminoglikozitler,2010,2011,634,605,0.2902,0.1785,-0.1117,-4.63
+GBR,S. aureus – MRSA,2007,2008,4811,3350,0.3561,0.3072,-0.0489,-4.6
+HUN,E. faecalis – Yüksek düzey gentamisin,2003,2004,69,217,0.8696,0.5668,-0.3027,-4.56
+GBR,E. coli – 3. kuşak sefalosporinler,2004,2005,1904,1892,0.032,0.0629,0.0309,4.47

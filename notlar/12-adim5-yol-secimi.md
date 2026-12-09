@@ -193,7 +193,7 @@ Hipotez testlerinin hepsi frekansçı kalır: DiD, LRT, Holm. Bu, kurgu belgesin
 **Dayanak.**
 - Ortalama z² 1,2–5,2 (beklenen 1); medyan z² 0,58–1,40 (beklenen 0,455): yaygın aşırı yayılım (`D5a`).
 - Ortalama / medyan z² (beklenen 2,2): 3 göstergede 4,2–4,8, yani bu göstergelerde ek kalın kuyruk; en büyük |z| 12,5 (`D5a`, `D7`).
-- Ayar 2'nin (varyanslar patojen–grup başına) dayanağı rehberin modelidir ("türe göre"). İlk sürümde gerekçe olarak verilen "seri içi / binom" oranları (*E. coli*'de 4,8–6,1) gruplar arasında karşılaştırılamaz: oran izolat sayısıyla büyür. Bu gerekçe düşürüldü. Gruplar arası fark toplamsal bir ölçüyle (seri içi varyans eksi beklenen binom varyansı) yeniden değerlendirilecek.
+- Ayar 2'nin (varyanslar patojen–grup başına) dayanağı rehberin modelidir ("türe göre"). İlk sürümde gerekçe olarak verilen "seri içi / binom" oranları (*E. coli*'de 4,8–6,1) gruplar arasında karşılaştırılamaz: oran izolat sayısıyla büyür. Bu gerekçe düşürüldü. **Toplamsal ölçüyle yeniden değerlendirildi (09.12.2026):** seri içi fazla varyansın medyanı (logit) çoğu göstergede 0,02–0,27, *E. coli* 3. kuşak sefalosporinde 0,53. Yıllık logit değişimin fazla varyansı (N ≥ 30) 0,004–0,40 (`D3`, `D5d`). Gruplar arasında fark var; Ayar 2 artık betimsel olarak da destekleniyor.
 - Doğrusal olmayan eğilimler: Rapor 01, Şekil 4.
 
 ---
@@ -362,3 +362,9 @@ Kullanıcı altı kararın hepsinde A'yı seçti:
   - Karar 4: "seri içi / binom 0,6–0,9".
   - Karar 5: "1,45 / 1,38".
 - **Kalan gerekçeler kararları taşımaya yetiyor.** Karar 4: eğitimde en çok 3 yıl. Karar 5: sıfır hücre payları.
+
+### 12.2 · Betimsel ekler sonrası (09.12.2026)
+Betimsel betik dört ekle yeniden çalıştırıldı (kullanıcı onayıyla): N ≥ 30 alt sınırı, toplamsal ölçüler, iki sayfalık şekiller, seri içi huni. Sonuçlar kararları değiştirmiyor:
+- **Aşırı yayılım ve kalın kuyruk alt sınırla da sürüyor.** N ≥ 30 ile medyan z² 0,60–1,45, yani beklenen 0,455'in 1,3–3,2 katı. Ortalama / medyan oranı yine aynı üç göstergede yüksek (*S. pneumoniae* penisilin 5,5, MRSA 4,8, *E. faecalis* aminopenisilin 4,6). Karar 1'in iki ayarı ve Karar 6'daki uç değişim çatalı korunuyor.
+- **Ayar 2'nin betimsel dayanağı toplamsal ölçüyle geri geldi** (Bölüm 8, Karar 1, Dayanak).
+- *E. coli* aminoglikozitteki 46'lık fazla basıklık N ≥ 30 ile 1,8'e iniyor: İsveç 2009'un tek izolatlık hücrelerinden geliyor (`D1d`).

@@ -74,6 +74,19 @@ t6 <- t6[, .(`Gösterge` = it(gosterge), `Arası var.$^{1}$` = sy(seriler_arasi_
              `Seri $z^2$ medyanı$^{2}$` = fifelse(is.na(seri_medyan), "--", sy(seri_medyan, 1)))]
 yaz(t6, "t6_varyans", "Seri içi ve seriler arası varyans (logit; 2000--2016) ve yıllar arası değişimin aşırı yayılım ölçüleri (2005--2016): keşif grubu", "varyans", "lrrrrrrrrr", TRUE)
 
+# T6b · N ≥ 30 alt sınırıyla aşırı yayılım ve toplamsal ölçüler (keşif)
+n30 <- r("D5a_N30_asiri_yayilim_gosterge.csv")[donem == "2005–2016"]
+d5d <- r("D5d_logit_degisim_fazla_varyans.csv")[donem == "2005–2016" & alt_sinir == "N>=30"]
+t6b <- merge(n30[, .(gosterge, degisim, asiri_yayilim_orani, z2_medyan, ort_bolu_medyan, abs_z_1_96_ustu_oran)],
+             d3[, .(gosterge, fazla_med = seri_ici_fazla_varyans_medyan)], by = "gosterge", sort = FALSE)
+t6b <- merge(t6b, d5d[, .(gosterge, fazla_degisim = fazla_varyans)], by = "gosterge", sort = FALSE)
+t6b <- t6b[order(match(gosterge, d3$gosterge))]
+t6b <- t6b[, .(`Gösterge` = it(gosterge), `Değişim$^{2}$` = degisim, `Ort. $z^2$$^{2}$` = sy(asiri_yayilim_orani, 1),
+               `Medyan $z^2$$^{2}$` = sy(z2_medyan, 2), `Ort./medyan$^{2}$` = sy(ort_bolu_medyan, 1),
+               `$|z|>1{,}96$$^{2}$` = sy(abs_z_1_96_ustu_oran, 2),
+               `Seri içi fazla var.$^{1}$` = sy(fazla_med, 2), `Yıllık değişim fazla var.$^{2}$` = sy(fazla_degisim, 2))]
+yaz(t6b, "t6b_N30", "Aşırı yayılım ölçüleri ``iki yılda da N $\\geq$ 30'' alt sınırıyla ve gruplar arasında karşılaştırılabilir toplamsal ölçüler: keşif grubu", "N30", "lrrrrrrr", TRUE)
+
 # T7 · En büyük standartlaştırılmış yıllar arası değişimler (keşif, 2000--2016)
 t7 <- r("D7_en_buyuk_standart_degisimler.csv")[1:15, .(`Ülke` = iso3, `Gösterge` = it(gosterge), `Yıllar` = paste0(yil0, "--", yil),
                                                      `N (önce / sonra)` = paste0(sy(N0), " / ", sy(N)),

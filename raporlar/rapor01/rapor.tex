@@ -126,12 +126,18 @@ GLASS tekrar kümesinde seri uzunluğunun medyanı 7 yıl, uyum kümesinde 6 yı
   \item \textbf{Yüzde ölçeğinde dağılımlar çarpıktır} (çarpıklık 5'e, fazla basıklık 46'ya kadar). \textbf{Logit ölçeğinde} çarpıklık bütün göstergelerde $-$1,2 ile 0,5 arasına iner; dağılımlar belirgin biçimde daha simetriktir (Şekil~\ref{fig:qq}).
   \item \textbf{Sıfır hücreler bazı gruplarda çoğunluktadır:} \emph{E. coli} karbapenemde hücrelerin \%61'i, \emph{E. faecalis} vankomisinde \%56'sı, \emph{K. pneumoniae} karbapenemde \%40'ı, \emph{E. faecium} vankomisinde \%32'si R = 0'dır (\texttt{D2}). Bu gruplarda logit ölçeği ve yıllar arası değişim ölçüsü sınırdadır.
   \item \emph{S. pneumoniae} penisilinde (R + I)/N, R/N'in yaklaşık iki katıdır (havuzlanmış \%8,5 ve \%4,1).
+  \item \textbf{Bazı uç basıklık değerleri tek küçük hücrelerden geliyor.} Yalnız N $\geq$ 30 hücrelerle fazla basıklık \emph{E. coli} aminoglikozitte 46,4'ten 1,8'e, 3. kuşak sefalosporinde 20,3'ten 0,5'e, florokinolonda 5,0'dan $-$0,7'ye iner (\texttt{D1d}). Bu değerler İsveç 2009'daki 1 izolatlık hücrelerden gelir. Karbapenem ve enterokok göstergelerinde ise basıklık alt sınırla da yüksek kalır (sıfır ağırlıklı dağılım).
 \end{itemize}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{../../output/04_betimsel/grafikler/D_g3_qq_logit.pdf}
-\caption{Ampirik logit ölçeğinde Q-Q grafikleri (keşif grubu, 2000--2016)}\label{fig:qq}
+\includegraphics[width=\textwidth,page=1]{../../output/04_betimsel/grafikler/D_g3_qq_logit.pdf}
+\caption{Ampirik logit ölçeğinde Q-Q grafikleri (keşif grubu, 2000--2016) (1/2)}\label{fig:qq}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,page=2]{../../output/04_betimsel/grafikler/D_g3_qq_logit.pdf}
+\caption{Ampirik logit ölçeğinde Q-Q grafikleri (keşif grubu, 2000--2016) (2/2)}
 \end{figure}
 \gnot{Her panel bir gösterge. Noktalar hücrelerin sıralı logit değerleri, gri çizgi normal dağılımın beklediği düzen. Noktalar çizgiye ne kadar yakınsa dağılım normale o kadar benzer. Bu grafik bir test değildir. Hücreler farklı ülke ve yıllardan geldiği için dağılım, ülkeler arası farkların ve zamanın karışımıdır.}
 
@@ -143,20 +149,51 @@ GLASS tekrar kümesinde seri uzunluğunun medyanı 7 yıl, uyum kümesinde 6 yı
   \item \textbf{``Seri içi / binom'' oranı gruplar arasında karşılaştırılamaz.} Logit ölçeğinde fazla varyans gruplar arasında aynı olsa bile oran izolat sayısı (N) ile büyür. \emph{E. coli} gruplarındaki 4,8--6,1 değerleri bu grupların daha oynak olduğunu değil, hücre başına medyan N'in 1.200--1.400 olduğunu yansıtır; \emph{Acinetobacter}'de (medyan N yaklaşık 94) aynı oynaklık 1'e yakın bir oran verir. 1'in altındaki değerler (0,3--0,9) gerçek değildir: düşük yüzdeli ve küçük hücreli göstergelerde ampirik logitin 0,5 düzeltmesi gözlenen varyansı küçültür. Bu göstergelerde oran ``örnekleme hatası düzeyinde'' diye değil ``bu ölçüyle değerlendirilemiyor'' diye okunmalıdır. Gruplar arası karşılaştırma için toplamsal bir ölçü (seri içi varyans eksi beklenen örnekleme varyansı) gerekir.
   \item \textbf{Aşırı yayılım yaygındır.} Ortalama $z^2$ 2005--2016'da bütün göstergelerde 1'in üstündedir (1,2--5,2). Medyan $z^2$ 0,58--1,40 arasındadır; bu, yalnız örnekleme hatasında beklenen 0,455'in 1,3--3,1 katıdır. Yani \textbf{tipik bir yıllık değişim de örnekleme hatasından büyüktür}; fazlalık yalnız kuyrukta değildir. $|z|>1{,}96$ payı 0,05 yerine 0,05--0,23'tür.
   \item \textbf{Kalın kuyruk yalnız bazı göstergelerde ek olarak vardır.} Ortalama / medyan $z^2$ oranı, değişimler yalnız ölçeklenmiş bir ki-kare dağılsaydı 2,2 olurdu. Bu oran 18 göstergede 1,6--2,5 (ölçeklenmiş ki-kareyle uyumlu), 6 göstergede 2,7--3,3 (biraz kalın kuyruk) ve 3 göstergede 4,2--4,8'dir: \emph{E. faecalis} aminopenisilin 4,2, \emph{S. pneumoniae} penisilin 4,5, MRSA 4,8 (Tablo~\ref{tab:varyans}). Kalın kuyruklu göstergelerin çoğu Tablo~\ref{tab:aykiri}'deki tek yıllık zikzakları barındırır; kuyruk birkaç veri olayından geliyor olabilir.
-  \item Bu oranlar eğilimi ayırmaz, gruplar arasında N'e bağlıdır ve test değildir; yalnız 5. adımda model ailesinin seçimine girdidir. $z$ normal yaklaşıma dayanır; çok küçük hücrelerde (ör. N = 1) anlamı yoktur. $z$'ye dayanan özetlerin ``iki yılda da N $\geq$ 30'' alt sınırıyla tekrarı bir sonraki sürümde verilecektir.
+  \item Bu oranlar eğilimi ayırmaz, gruplar arasında N'e bağlıdır ve test değildir; yalnız 5. adımda model ailesinin seçimine girdidir. $z$ normal yaklaşıma dayanır; çok küçük hücrelerde (ör. N = 1) anlamı yoktur. $z$'ye dayanan özetler ``iki yılda da N $\geq$ 30'' alt sınırıyla da verilmiştir (Tablo~\ref{tab:N30}).
+\end{itemize}
+
+\input{tablolar/t6b_N30.tex}
+\tnot{\textbf{Dönemler:} $^{1}$ 2000--2016; $^{2}$ 2005--2016. İlk beş sütun Tablo~\ref{tab:varyans}'daki ölçülerin yalnız iki yılda da N $\geq$ 30 olan değişimlerle hesaplanmış halidir. Son iki sütun toplamsal ölçülerdir ve izolat sayısından etkilenmedikleri için gruplar arasında karşılaştırılabilir (logit ölçeğinde): ``Seri içi fazla var.'': her serinin seri içi varyansı eksi beklenen örnekleme varyansı, serilerin medyanı (eğilim dahil); ``Yıllık değişim fazla var.'': ardışık iki yılın logit farkının ortalama karesi eksi beklenen örnekleme varyansı. Yalnız örnekleme hatası olsaydı ikisi de 0 olurdu. Düşük yüzdeli ya da sıfır ağırlıklı göstergelerde (karbapenemler, vankomisin) beklenen varyans az sayıda düşük sayımlı hücre tarafından şişirilir ve ölçü negatife düşer; bu değerler ``değerlendirilemiyor'' diye okunmalıdır (\texttt{D3}, \texttt{D5a\_N30}, \texttt{D5d}).}
+\begin{itemize}[nosep]
+  \item \textbf{Alt sınır sonucu değiştirmiyor.} N $\geq$ 30 ile ortalama $z^2$ 1,2--6,6, medyan $z^2$ 0,60--1,45'tir (beklenen 0,455'in 1,3--3,2 katı). Aşırı yayılım küçük hücrelerden gelmiyor.
+  \item \textbf{Kalın kuyruk aynı üç göstergede kalıyor:} ortalama / medyan oranı \emph{S. pneumoniae} penisilinde 5,5, MRSA'da 4,8, \emph{E. faecalis} aminopenisilinde 4,6 (beklenen 2,2).
+  \item \textbf{Toplamsal ölçülerle gruplar arasında fark var, ama ilk sürümde yazıldığı biçimde değil.} Seri içi fazla varyansın medyanı çoğu göstergede 0,02--0,27; \emph{E. coli} 3. kuşak sefalosporinde 0,53 (güçlü artış eğilimi). \emph{E. coli} florokinolon ve aminoglikozitte 0,13 ve 0,12; yani bu iki gruptaki 4,8--4,9'luk ``seri içi / binom'' oranı büyük ölçüde izolat sayısından geliyordu. Yıllık logit değişimin fazla varyansı (N $\geq$ 30) değerlendirilebilen göstergelerde 0,004--0,40; en büyük \emph{S. pneumoniae} penisilinde, en küçükler \emph{E. coli} gruplarında.
 \end{itemize}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{../../output/04_betimsel/grafikler/D_g5_huni.pdf}
-\caption{Huni grafikleri (keşif grubu, 2000--2016)}\label{fig:huni}
+\includegraphics[width=\textwidth,page=1]{../../output/04_betimsel/grafikler/D_g5_huni.pdf}
+\caption{Huni grafikleri (keşif grubu, 2000--2016) (1/2)}\label{fig:huni}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,page=2]{../../output/04_betimsel/grafikler/D_g5_huni.pdf}
+\caption{Huni grafikleri (keşif grubu, 2000--2016) (2/2)}
 \end{figure}
 \gnot{Her nokta bir hücre: yatayda N (logaritmik ölçek), dikeyde R/N. Siyah yatay çizgi grubun havuzlanmış oranı. Mavi kesikli çizgiler, bütün hücrelerde gerçek oran bu havuzlanmış oran olsaydı yalnız örnekleme hatasıyla noktaların \%99,7'sinin kalacağı sınırlar ($\pm 3$ standart hata). Kırmızı çizgiler aynı sınırların, hücrelerin bu ortalamadan gözlenen sapmasına göre genişletilmiş hali. Noktaların mavi sınırların çok dışına taşması, hücreler arası farkın (burada çoğunlukla ülke ve yıl farkı) örnekleme hatasından büyük olduğunu gösterir.}
+Yukarıdaki huni grafiklerinde ülkeler arası fark baskın olduğu için noktaların sınır dışına taşması beklenen bir sonuçtur. Seri içi oynaklığı görmek için aynı grafik her serinin kendi oranı çevresinde, standartlaştırılmış olarak da çizildi (Şekil~\ref{fig:serihuni}).
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{../../output/04_betimsel/grafikler/D_g6_seriler.pdf}
-\caption{Keşif ülkelerinin serileri (2000--2016)}\label{fig:seriler}
+\includegraphics[width=\textwidth,page=1]{../../output/04_betimsel/grafikler/D_g8_seri_ici_huni.pdf}
+\caption{Seri içi huni: her hücrenin kendi serisinin oranından standartlaştırılmış sapması (1/2)}\label{fig:serihuni}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,page=2]{../../output/04_betimsel/grafikler/D_g8_seri_ici_huni.pdf}
+\caption{Seri içi huni (2/2)}
+\end{figure}
+\gnot{Her nokta bir hücre: yatayda N (logaritmik ölçek), dikeyde (hücrenin oranı $-$ kendi ülke serisinin havuzlanmış oranı) / binom standart hatası. Mavi kesikli çizgiler $\pm 3$; yalnız örnekleme hatası olsaydı noktaların \%99,7'si bu bantta kalırdı. Sapma serinin eğilimini de içerir. Bu ölçü de bir orandır: aynı oynaklık büyük N'de daha büyük sapma verir (\texttt{D8}).}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,page=1]{../../output/04_betimsel/grafikler/D_g6_seriler.pdf}
+\caption{Keşif ülkelerinin serileri (2000--2016) (1/2)}\label{fig:seriler}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,page=2]{../../output/04_betimsel/grafikler/D_g6_seriler.pdf}
+\caption{Keşif ülkelerinin serileri (2000--2016) (2/2)}
 \end{figure}
 \gnot{Her panel bir gösterge, her gri çizgi bir keşif ülkesinin R/N serisi. Dikey eksenler paneller arasında farklıdır. Ülkeler adlandırılmamıştır; ülke bazında değerler \texttt{D1c} dosyasında, ülke $\times$ yıl ısı haritaları \texttt{D\_g7\_isi\_haritasi.pdf} dosyasındadır.}
 
@@ -182,7 +219,7 @@ Eğitim döneminde I payı çoğu göstergede \%5'in altındadır; en yüksek or
 \section{Bir sonraki adıma (yol seçimi) girdiler}
 Aşağıdakiler yalnız keşif grubunun eğitim döneminden ve bütün verinin yapısından çıkan gözlemlerdir; hipotezler hakkında bir sonuç değildir.
 \begin{enumerate}[nosep]
-  \item \textbf{Model ailesi.} İki ayrı olgu var: (i) hemen her göstergede yıllar arası değişimin tamamı örnekleme hatasından geniştir (yaygın aşırı yayılım); (ii) bazı göstergelerde buna ek olarak kalın kuyruk vardır. Aşırı yayılım bütün göstergeler için, uç değişimlere dayanıklılık ise belirli göstergeler için gereklidir. Saf binom model yetmeyecek görünmektedir.
+  \item \textbf{Model ailesi.} İki ayrı olgu var: (i) hemen her göstergede yıllar arası değişimin tamamı örnekleme hatasından geniştir (yaygın aşırı yayılım); (ii) bazı göstergelerde buna ek olarak kalın kuyruk vardır. Aşırı yayılım bütün göstergeler için, uç değişimlere dayanıklılık ise belirli göstergeler için gereklidir. İkisi de N $\geq$ 30 alt sınırıyla korunur. Toplamsal ölçüler gruplar arasında farklı fazla varyans gösterir; bu, varyansların grup başına kestirilmesini destekler. Saf binom model yetmeyecek görünmektedir.
   \item \textbf{Ölçek.} Logit ölçeğinde dağılımlar yüzde ölçeğine göre belirgin biçimde daha simetriktir. Sıfır hücrelerin çoğunlukta olduğu dört göstergede (\emph{E. coli} ve \emph{K. pneumoniae} karbapenem, iki enterokok vankomisin) logit ölçeği ve $z$ ölçüsü sınırdadır; bu göstergelerin ele alınışı ayrıca kararlaştırılmalıdır.
   \item \textbf{Ülke etkisi.} Ülkeler arası fark çoğu grupta yıllar arası farktan büyüktür; ülke düzeyinde bir etki (ör. rastgele etki) modelin parçası olmalıdır.
   \item \textbf{\emph{Acinetobacter}.} Eğitim döneminde serilerin medyan 4 yılı vardır (en erken başlangıç 2012); bu grubun temel modelde ve ayrışma (H3) analizinde nasıl kullanılacağı kararlaştırılmalıdır.
