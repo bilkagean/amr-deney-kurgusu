@@ -5,14 +5,19 @@
 \usepackage[turkish]{babel}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{amsmath}
 \usepackage{float}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-} % dosya yolları satır sonunda bölünebilsin
 \setmainfont{Times New Roman}
 \setlength{\parskip}{0.5em}
 \setlength{\parindent}{0pt}
 \floatplacement{table}{H}
+\setlist[description]{style=nextline,leftmargin=1.2em,itemsep=0.2em}
+\SetEnumitemKey{bolme}{label=\arabic*.,font=\bfseries,leftmargin=1.6em,itemsep=0.4em} % Türkçe babel'de = etkin olduğu için anahtar önceden tanımlandı
+\newcommand{\tnot}[1]{\par\vspace{-0.4em}{\footnotesize\textit{Tablonun okunuşu:} #1}\par\medskip}
 
 \title{Antimikrobiyal direncin küresel ölçekte öngörülmesi için veri kaynaklarının değerlendirilmesi:\\[0.3em]
 \large ATLAS (ECDC, EARS-Net) ve WHO GLASS}
@@ -26,17 +31,41 @@
 Bu çalışmaya, antimikrobiyal direncin ülkeler ve yıllar boyunca nasıl değiştiğini küresel ölçekte modelleyip öngörebilmek (projeksiyon) amacıyla başladık. Bulabildiğimiz iki geniş kaynağı, Avrupa Hastalık Önleme ve Kontrol Merkezi'nin (ECDC) Surveillance Atlas'ını (ATLAS; EARS-Net ağı) ve Dünya Sağlık Örgütü'nün GLASS sistemini, birleştirmeye uygunluk açısından inceledik. İki kaynağın tanımlarının birbirini tutmadığını ve bu nedenle doğrudan birleştirilemeyeceğini gördük. Öte yandan belgeler ve test edilen izolat sayıları, GLASS'ın Avrupa kısmının ATLAS ile aynı izolat havuzundan beslendiğini gösterdi. Bu bulgular üzerine ATLAS'ı ana veri olarak seçtik; GLASS'ın Avrupa dışındaki kısmını, belirli koşullar altında, ayrı bir tekrar (kontrol) kümesi olarak kullanmaya karar verdik. Çalışma, standartlaştırma ve temizlik, ardından betimsel parametrelerle sürecek.
 \end{abstract}
 
+\section*{Terimler}
+Bu rapor alan bilgisi ve veriyi görmemiş bir okurun da izleyebilmesi için yazılmıştır. Aşağıdaki terimler raporun tamamında bu anlamlarla kullanılır.
+\begin{description}
+  \item[İzolat] Bir hastanın kan ya da beyin-omurilik sıvısı (BOS) örneğinden laboratuvarda üretilen tek bir bakteri. Verideki temel sayım birimidir; ``100 izolat'' 100 ayrı bakteri örneği demektir.
+  \item[Patojen] Hastalık yapan bakteri türü (ör. \emph{Escherichia coli}, kısaca \emph{E. coli}).
+  \item[Antibiyotik, ilaç grubu] Bakteriye karşı kullanılan ilaç. Benzer etkili ilaçlar bir grup oluşturur (ör. siprofloksasin ve levofloksasin ``florokinolonlar'' grubundadır).
+  \item[Duyarlılık testi (AST)] Bir izolatın bir ilaca karşı laboratuvarda sınanması. Sonuç üç kategoriden biridir: \textbf{S} (duyarlı: ilaç standart dozda işe yarar), \textbf{I} (artırılmış maruziyette duyarlı: yüksek dozda işe yarar; 2019 öncesi adı ``orta'' idi), \textbf{R} (dirençli: ilaç işe yaramaz).
+  \item[Payda (N)] Bir hücrede duyarlılık testi yapılmış ve sonucu yorumlanabilmiş izolat sayısı. ATLAS'ta ``Total tested isolates'', GLASS'ta ``InterpretableAST'' sütunudur. Direnç yüzdesi bu sayıya bölünerek hesaplandığı için ``payda'' denir: direnç yüzdesi = R / N. Bu raporda \textbf{yalnız paydalar} kullanılmıştır.
+  \item[Direnç yüzdesi (\%R)] Test edilen izolatların dirençli çıkanlarının oranı, R / N $\times$ 100. Araştırmanın sonuç değişkenidir; bu raporda hiç kullanılmamıştır.
+  \item[Hücre] Ülke $\times$ yıl $\times$ patojen $\times$ ilaç grubu birleşimi; analizdeki en küçük birim. (Ham ATLAS dosyasında bir hücrenin R, I, S ve N değerleri ayrı satırlardadır.) Örnek: ``İsveç, 2020, \emph{E. coli}, karbapenemler''.
+  \item[Seri] Aynı ülke, patojen ve ilaç grubunun yıllar boyunca dizisi (bir hücrenin zaman serisi).
+  \item[En dirençli sonuç kuralı] ATLAS bir izolatı, gruptaki ilaçlardan \emph{herhangi birine} dirençliyse grupta dirençli sayar. Bu yüzden grubun paydası, gruptaki ilaçlardan en az birine test edilen bütün izolatları kapsar.
+  \item[Tekilleştirme] Aynı hastadan aynı dönemde gelen birden çok izolatın yalnız ilkinin sayılması; aynı hasta iki kez sayılmasın diye yapılır.
+  \item[EUCAST, CLSI] Laboratuvarların S/I/R kararını verirken kullandığı iki yorum kılavuzu (Avrupa ve ABD kökenli). Aynı ölçüm iki kılavuzda farklı kategoriye düşebilir.
+  \item[AB/AEA] Avrupa Birliği ve Avrupa Ekonomik Alanı ülkeleri (AB'nin 27 ülkesi ile İzlanda, Lihtenştayn, Norveç). UK: Birleşik Krallık.
+  \item[SDG satırı] GLASS'ta BM Sürdürülebilir Kalkınma Hedefleri göstergesi için ayrıca etiketlenmiş kan verisi satırı. Ayrı bir örnek türü değildir.
+  \item[Eğitim ve test dönemi] Model 2017 öncesi verilerle kurulur (eğitim); 2017--2025 hipotezlerin sınandığı dönemdir (test).
+  \item[Kilit (analiz planının kilitlenmesi)] Hipotezlerin, testlerin ve karar kurallarının sonuçlar görülmeden yazılıp bir daha değiştirilmemek üzere tarihli olarak mühürlenmesi.
+  \item[Keşif grubu, doğrulama grubu] ATLAS ülkelerinin kurayla ayrıldığı iki grup. Keşif grubunda model kurulur ve yöntem seçilir; doğrulama grubunun direnç değerlerine model kurulup benzetim bitene kadar bakılmaz ve birincil sonuç buradan raporlanır (Bölüm~\ref{sec:bolme}).
+  \item[Tabaka] Kuradan önce benzer ülkelerin toplandığı alt grup (burada bölge $\times$ büyüklük sınıfı). Kura her tabakada ayrı çekilir; böylece iki grup bölge ve büyüklük bakımından dengelenir.
+  \item[Tohum] Rastgele sayı üretecinin başlangıç değeri. Aynı tohum aynı kurayı verir; kuranın sonradan değiştirilmediğini gösterir.
+  \item[Tekrar (kontrol) kümesi] Ana analizde hiç kullanılmamış başka ülkeler. Ana analizde bulunan sonuç, aynı yöntemle burada yeniden aranır.
+\end{description}
+
 \section{Amaç}
 Araştırmanın uzun vadeli amacı, antimikrobiyal direncin (bir bakteri türünün belirli bir antibiyotiğe dirençli olma oranının) ülkeler ve yıllar boyunca seyrini modellemek ve bu modelle ileriye dönük öngörü üretebilmektir. Bunun için hem uzun bir zaman serisine hem de geniş bir ülke kapsamına ihtiyaç vardır. Bu iki gereksinimi karşılayabilecek iki kaynak bulduk:
 \begin{itemize}[nosep]
-  \item \textbf{ATLAS} (ECDC Surveillance Atlas, EARS-Net): AB/AEA ülkeleri ve Birleşik Krallık, 2000--2025.
-  \item \textbf{GLASS} (WHO Global Antimicrobial Resistance and Use Surveillance System): 85 ülke, 2018--2024.
+  \item \textbf{ATLAS} (ECDC Surveillance Atlas of Infectious Diseases; verisi Avrupa Antimikrobiyal Direnç Sürveyans Ağı EARS-Net'ten gelir): AB/AEA ülkeleri ve Birleşik Krallık, 2000--2025. Değerler ülke $\times$ yıl $\times$ patojen $\times$ ilaç grubu düzeyinde toplu sayımlardır (S, I, R ve N); hasta düzeyinde veri yoktur.
+  \item \textbf{GLASS} (WHO Küresel Antimikrobiyal Direnç ve Kullanım Sürveyans Sistemi): 85 ülke, 2018--2024. Değerler ülke $\times$ yıl $\times$ patojen $\times$ \emph{tek ilaç} $\times$ örnek türü düzeyinde toplu sayımlardır (R ve N).
 \end{itemize}
 \subsection*{Araştırma soruları}
 Öngörü modelinin geçmiş yıllarda iyi çalışıp belirli bir yıldan sonra bozulup bozulmadığı ve bozulmanın nedenleri sınanacaktır:
 \begin{itemize}[nosep]
   \item \textbf{H\textsubscript{A} (bozulma):} 2017 öncesi verilerle kurulan model, sonraki yıllarda belirgin biçimde daha kötü tahmin ediyor mu?
-  \item \textbf{H1 (standart değişikliği):} Laboratuvar yorum standardının (EUCAST, 2019) değişmesi, etkilenen ilaç--bakteri çiftlerinde tahmini bozdu mu?
+  \item \textbf{H1 (standart değişikliği):} Laboratuvar yorum kılavuzunun (EUCAST, 2019; I kategorisinin tanımı ve bazı sınır değerleri değişti) değişmesi, etkilenen ilaç--bakteri çiftlerinde tahmini bozdu mu?
   \item \textbf{H2 (COVID):} COVID-19 dönemi (2020--2021) direnç oranlarında geçici bir sapma yarattı mı; sapma COVID yükü yüksek ülkelerde daha mı büyük?
   \item \textbf{H3 (ayrışma):} Bazı ülkeler bazı bakterilerde Avrupa'nın ortak seyrinden kalıcı olarak ayrıştı mı?
 \end{itemize}
@@ -66,6 +95,7 @@ Yıllar & 2000--2025 & 2018--2024 \\
 \bottomrule
 \end{tabular}
 \end{table}
+\tnot{Her satır bir tanım özelliğini iki kaynakta karşılaştırır. ``Örnek'' izolatın alındığı vücut sıvısıdır. ``Düzey'': ATLAS bir ilaç grubu için tek değer verir (en dirençli sonuç kuralı), GLASS her ilacı ayrı verir. ``Direnç oranı'' satırı iki kaynağın aynı formülü kullandığını gösterir; fark formülde değil, hangi izolatların sayıldığındadır.}
 
 \section{Neden doğrudan birleştirilemez?}
 \begin{enumerate}[nosep]
@@ -84,24 +114,35 @@ Yıllar & 2000--2025 & 2018--2024 \\
   \item Aynı rapora göre EARS-Net kan ve merkezi sinir sistemi enfeksiyonlarını raporlar; GLASS bunlardan yalnız kan dolaşımı verisini kullanır.
   \item Birleşik Krallık 2020 sonrası GLASS'a doğrudan raporlamaktadır (ulusal irtibat kişileri ayrıca listelenmiştir).
 \end{itemize}
-Bu bilgilerden şu beklenti çıkar: aynı ülke, yıl ve patojen için GLASS'taki bir ilacın paydası ATLAS'taki grubun paydasına eşit ya da biraz küçük olmalıdır (GLASS'ta BOS yoktur; tek ilacın paydası grubun paydasını aşamaz).
+Bu bilgilerden şu beklenti çıkar: aynı ülke, yıl ve patojen için GLASS'taki bir ilacın paydası ATLAS'taki grubun paydasına eşit ya da biraz küçük olmalıdır. İki nedeni vardır: (1) ATLAS kan ve BOS izolatlarını birlikte sayar, GLASS yalnız kanı; (2) ATLAS'ın grup paydası gruptaki ilaçlardan herhangi birine test edilen izolatları sayar, bu yüzden tek bir ilacın paydası grubun paydasını aşamaz.
+
+\textbf{Neden yalnız paydalara bakıldı?} Payda, kaç izolatın test edildiğini söyler; izolatların dirençli olup olmadığı hakkında bilgi taşımaz. İki kaynak aynı izolatları sayıyorsa paydaları da (neredeyse) aynı olmalıdır. Böylece ``aynı izolat havuzu mu?'' sorusu, sonuç değişkeni olan direnç yüzdesine hiç bakılmadan cevaplanabilir.
 
 \subsection{Payda karşılaştırması}
 AB/AEA ülkeleri ve Birleşik Krallık için 2018--2024 yıllarında, ATLAS'ın ``test edilen izolat'' sayısı ile GLASS'ın kan örneklerindeki ``yorumlanabilir AST'' sayısı karşılaştırıldı. Her ülke--yıl--grup hücresinde oran = (GLASS'ta gruptaki ilaçların en büyük paydası) / (ATLAS grup paydası) hesaplandı. Eşleme Tablo~\ref{tab:esleme}'de, kapsam Tablo~\ref{tab:kapsam}'da verilmiştir.
 
+\textbf{Örnek (sayılar uydurmadır, yalnız hesabı göstermek içindir):} Bir ülkede bir yılda ATLAS \emph{E. coli} karbapenem grubunun paydası 1000 olsun. GLASS'ta aynı ülke ve yılda imipenem 940, meropenem 990 izolatla test edilmiş olsun. Gruptaki en büyük GLASS paydası 990'dır; oran = 990 / 1000 = 0,99. Oran 1 ise iki kaynak aynı sayıda izolat bildirmiştir; 1'in altı GLASS'ın daha az, üstü daha çok izolat bildirdiği anlamına gelir. En büyük paydanın seçilme nedeni, grup paydasına en yakın tek ilaç değerinin o olmasıdır.
+
 \input{tablolar/t_esleme.tex}
+\tnot{Sol sütun ATLAS'taki patojen ve ilaç grubu, sağ sütun GLASS'ta o gruba giren ve iki kaynağın protokolünde ortak olan tek ilaçlardır. MRSA: metisiline dirençli \emph{Staphylococcus aureus}; GLASS bunu tek bir gösterge (``Methicillin resistance'') olarak verir. \emph{Acinetobacter} florokinolon grubu için eşleşen hücre çıkmadı.}
 \input{tablolar/t_kapsam.tex}
+\tnot{Hücre = ülke $\times$ yıl $\times$ ATLAS grubu. ``Eşleşen'': iki kaynakta da paydası olan hücre; oranlar yalnız bunlarda hesaplandı. ``Yalnız ATLAS'ta'' olanlar çoğunlukla GLASS'ta hiç bulunmayan 10 AB/AEA ülkesinden (BGR, EST, HUN, PRT, ROU, SVK, SVN, ESP, ISL, LIE), Belçika ve Danimarka'nın 2018--2019 yıllarından ve \emph{Acinetobacter} florokinolon grubundan gelir. ``Yalnız GLASS'ta'' olanların tamamı UK'nin 2020--2024 hücreleridir; UK ATLAS'ta 2019'da biter.}
 \input{tablolar/t_sinif.tex}
+\tnot{Eşleşen 1169 hücre, payda oranının (GLASS / ATLAS) büyüklüğüne göre beş sınıfa ayrıldı. ``Tam eşit'': iki payda aynı sayı. ``Pay'': o sınıftaki hücrelerin 1169 içindeki yüzdesi. Oranın 1'in altında olması beklenen yöndedir (BOS ve grup kuralı); 1,05'in üstü beklenmez.}
 \input{tablolar/t_grup.tex}
+\tnot{Her satır bir ATLAS grubudur. ``Hücre'': o grupta eşleşen ülke--yıl sayısı. ``Tam eşit'': paydaların aynı olduğu hücre sayısı. ``Medyan'': oranların ortanca değeri. ``\%10'' ve ``\%90'': oranların 10. ve 90. yüzdelikleri; hücrelerin \%80'i bu iki değer arasındadır. Medyanın 1'e yakın olması iki kaynağın o grupta genellikle aynı sayıda izolat bildirdiğini gösterir.}
 \input{tablolar/t_yil.tex}
+\tnot{Her satır bir yıldır; sütunlar Tablo~\ref{tab:grup}'tekilerle aynı anlamdadır. 2018'de eşleşen hücre sayısı (27) diğer yıllardan çok düşüktür; yani o yıl GLASS'ta bu gruplar için AB/AEA verisi azdır. Nedeni bu çalışmada incelenmemiştir.}
 \input{tablolar/t_ulke.tex}
+\tnot{Ülkeler ISO 3166 üç harfli kodlarıyla verilmiştir: AUT Avusturya, BEL Belçika, CYP Kıbrıs, CZE Çekya, DEU Almanya, DNK Danimarka, FIN Finlandiya, FRA Fransa, GBR Birleşik Krallık, GRC Yunanistan, HRV Hırvatistan, IRL İrlanda, ITA İtalya, LTU Litvanya, LUX Lüksemburg, LVA Letonya, MLT Malta, NLD Hollanda, NOR Norveç, POL Polonya, SWE İsveç. ``En küçük'' ve ``En büyük'': o ülkenin hücrelerindeki en küçük ve en büyük oran. Uç değerler (ör. GRC 9,647) tek tek hücrelerden gelir; medyan bu uçlardan etkilenmez. Uç hücrelerin nedeni bu çalışmada incelenmemiştir.}
 \input{tablolar/t_buyuk.tex}
+\tnot{Oranın 1,05'ten büyük olduğu, yani GLASS'ın ATLAS'tan en az \%5 daha fazla izolat bildirdiği 122 hücrenin ülkelere dağılımı. Saf ``GLASS, ATLAS'ın kan kesitidir'' açıklaması bu hücreleri açıklamaz; olası nedenler (ülkenin GLASS'a ayrıca ya da farklı sürümle veri göndermesi, sonradan yapılan düzeltmeler) belgelerden doğrulanamamıştır.}
 
 \subsection{Yorum}
 \begin{itemize}[nosep]
   \item Eşleşen 1169 hücrenin \%24'ünde paydalar birebir eşit, \%38'inde GLASS en çok \%5 küçüktür. Grup medyanları 0,98--1,00 arasındadır. Birbirinden bağımsız iki örneklemde bu kadar çok birebir eşit payda beklenmez.
   \item 1'in altındaki sapma beklenen yöndedir (BOS ve grup--ilaç farkı). MRSA'daki daha büyük sapma, ATLAS'ın MRSA tanımının daha geniş olmasıyla açıklanabilir (doğrulanmadı).
-  \item Hücrelerin \%10'unda GLASS paydası ATLAS'tan büyüktür; bu hücreler yedi ülkede yoğunlaşır ve nedeni belgelerden doğrulanamamıştır.
+  \item Hücrelerin \%10'unda (122 hücre) GLASS paydası ATLAS'tan büyüktür; bu hücreler yedi ülkede yoğunlaşır ve nedeni belgelerden doğrulanamamıştır.
 \end{itemize}
 \textbf{Sonuç:} GLASS'ın AB/AEA kan verisi ATLAS'tan bağımsız bir örneklem değildir; aynı izolat havuzunun kan kesitidir, ancak birebir kopyası değildir.
 
@@ -114,14 +155,15 @@ AB/AEA ülkeleri ve Birleşik Krallık için 2018--2024 yıllarında, ATLAS'ın 
 Veri & Kullanılan kısım & Rol \\
 \midrule
 ATLAS & AB/AEA + UK; kan ve BOS; eğitim 2017 öncesi, test 2017--2025 & \textbf{Ana veri}; bütün hipotezler burada sınanır \\
-GLASS, AB/AEA dışı & 56 ülke; yalnız kan; 2018--2024 & \textbf{Ayrı tekrar (kontrol) kümesi} \\
-GLASS, AB/AEA & 21 ülke; yalnız kan; 2018--2024 & Yalnız uyum kontrolü \\
+GLASS, AB/AEA dışı & Avrupa dışı ülkeler; yalnız kan; 2018--2024 & \textbf{Ayrı tekrar (kontrol) kümesi} \\
+GLASS, AB/AEA & 20 AB/AEA ülkesi + UK (2018--2019); yalnız kan; 2018--2024 & Yalnız uyum kontrolü \\
 GLASS, UK 2020--2024; kan dışı örnekler & -- & Kullanılmaz \\
 Emons, ResistanceMap & -- & Duyarlılık analizi \\
 Eski GLASS derlemesi & -- & Yalnız revizyon kontrolü \\
 \bottomrule
 \end{tabular}
 \end{table}
+\tnot{``Ana veri'': hipotezlerin sınandığı veri. ``Tekrar kümesi'': ana analizin değiştirilmeden yeniden uygulandığı ayrı ülkeler. ``Uyum kontrolü'': aynı ülke--yıllarda iki kaynağın direnç değerlerinin ne kadar örtüştüğünün ölçülmesi; analize veri katmaz. ``Duyarlılık analizi'': sonucun başka bir veri ya da tanımla değişip değişmediğinin kontrolü. ``Revizyon kontrolü'': aynı verinin eski ve yeni yayımlanmış sürümleri arasındaki farkların incelenmesi. Emons ve ResistanceMap, direnç oranını farklı tanımla (I ve R birlikte) veren iki ikincil derlemedir.}
 
 \subsection{ATLAS neden ana veri?}
 Hedef kitleyle (Avrupa'da kan ve BOS kaynaklı invazif enfeksiyonlar) örtüşen tek kaynaktır; 26 yılı kapsar; modelin kurulacağı 2017 öncesi dönemi içeren tek kaynaktır; S, I ve R sayımlarını ayrı verir; Avrupa'da GLASS'tan daha fazla ülkeyi ve hücre başına daha fazla izolatı kapsar.
@@ -140,6 +182,7 @@ Hedef kitleyle (Avrupa'da kan ve BOS kaynaklı invazif enfeksiyonlar) örtüşen
 İki kaynağın aynı kitleden geldiğini, direnç oranının ortalaması ($\mu$) ve varyansı ($\sigma^2$) üzerine kurulan hipotezlerle (ör. $H_0: \mu_{\text{GLASS}} = \mu_{\text{ATLAS}}$) ve iki örneklem z testiyle göstermek akla gelen ilk yoldur. Bu yol bilinçli olarak kullanılmadı.
 
 \begin{enumerate}[nosep]
+  \item \textbf{Bu bölümün terimleri.} \emph{z testi}: iki ortalama arasındaki farkın örnekleme hatasıyla açıklanıp açıklanamayacağını sınayan test. \emph{Logit}: bir oranın $p$, $\log\big(p/(1-p)\big)$ dönüşümü; oranları 0--1 sınırından kurtarıp farkları karşılaştırılabilir kılar. $\Delta$ \emph{(eşdeğerlik sınırı)}: pratikte önemsiz sayılacak en büyük fark; logit ölçeğinde 0,1, \%50 civarındaki bir oranda yaklaşık 2,5 yüzde puanına karşılık gelir. \emph{Kümelenmiş standart hata}: aynı ülkeden gelen hücrelerin birbirine benzemesini hesaba katan standart hata. \emph{Bootstrap}: güven aralığını veriden yeniden örnekleme yaparak hesaplama yöntemi. \emph{Levene / Brown--Forsythe}: iki grubun varyanslarının eşit olup olmadığını sınayan testler. \emph{Bland--Altman}: aynı şeyi ölçen iki yöntemin farklarını ortalamalarına karşı çizerek ortalama sapmayı ve uyum sınırlarını gösteren yöntem. \emph{Lin uyum katsayısı}: iki ölçümün 45 derecelik doğruya ne kadar yakın olduğunu 0--1 arasında özetleyen katsayı. $\theta_A$, $\theta_B$: iki kaynaktaki karşılaştırılan büyüklük (ör. bir hücrenin logit direnç oranı).
   \item \textbf{``Reddedilemedi'' aynılık demek değildir.} $H_0$ reddedilmezse yalnız ``fark bulunamadı'' denebilir; bu, kaynakların aynı olduğunu kanıtlamaz. Aynılığı göstermek için hipotez tersine çevrilir: $H_0: |\theta_A - \theta_B| \ge \Delta$, $H_1: |\theta_A - \theta_B| < \Delta$ (eşdeğerlik testi, TOST).
   \item \textbf{Örneklem çok büyüktür.} Hücre başına binlerce, toplamda milyonlarca izolat vardır; z testi pratikte önemsiz farkları bile anlamlı bulur. Sonuç kaynakların aynılığını değil, örneklemin büyüklüğünü yansıtır.
   \item \textbf{Avrupa'da iki örneklem bağımsız değildir.} Bölüm~\ref{sec:payda}'e göre AB/AEA'da iki kaynak büyük ölçüde aynı izolatları sayar; iki örneklem testinin bağımsızlık varsayımı bozulur.
@@ -169,10 +212,45 @@ Uyum & Bland--Altman (logit ölçeğinde), Lin uyum katsayısı & Analiz planı 
 \subsection*{Uzman yorumu}
 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
 
+\section{Ülke bölmesi: keşif ve doğrulama grupları}\label{sec:bolme}
+\textbf{Neden?} Araştırmanın hipotezleri, bütün veriyi görmüş bir makaleden geliyor. Bir hipotezi bir veride bulup aynı veride sınamak geçersizdir. Bu yüzden ATLAS ülkeleri kurayla iki gruba ayrıldı. \textbf{Keşif grubunda} model kurulur ve yöntemler seçilir; \textbf{doğrulama grubunun} direnç değerlerine model kurulup benzetim bitene kadar hiç bakılmaz ve birincil sonuç bu gruptan raporlanır. Bölme yalnız yapısal bilgiyle yapıldı (ülke listesi, yıl, test edilen izolat sayısı N, seri uzunluğu); direnç değerleri okunmadı. Kura 9 Aralık 2026'da bir kez çekildi; sonuç dosyası SHA-256 parmak iziyle mühürlendi ve git deposunda \texttt{k1-bolme} etiketiyle işaretlendi.
+
+\begin{enumerate}[bolme]
+  \item \textbf{Evren (hangi ülkeler kuraya girdi?)} ATLAS'ta 31 ülke var. \textbf{Lihtenştayn} bölmenin dışında bırakıldı: verisi yalnız 2022--2025 yıllarını kapsıyor, model kurulacak eğitim döneminde (2017 öncesi) hiç verisi yok; yalnız betimsel olarak kullanılacak. \textbf{Birleşik Krallık} kuraya girmeden keşif grubuna kondu: ATLAS'ta 2020'den sonra verisi yok, yani test döneminin 2020--2025 kısmına katkı veremez. Geriye kalan \textbf{30 ülke} iki eşit gruba (15 keşif, 15 doğrulama) ayrıldı.
+  \item \textbf{Bölgeler.} Komşu ülkelerin direnç düzeyleri benzeşebileceği için iki grubun bölge bakımından dengeli olması istendi. Bölgeler veriye bakmadan kuruldu: 30 ülke \textbf{başkentlerinin boylamına} göre batıdan doğuya sıralandı ve 10'arlı üç gruba kesildi.
+  \begin{itemize}[nosep]
+    \item \textbf{Batı:} İzlanda, Portekiz, İrlanda, İspanya, Birleşik Krallık, Fransa, Belçika, Hollanda, Lüksemburg, Norveç.
+    \item \textbf{Orta:} İtalya, Danimarka, Almanya, Çekya, Slovenya, Malta, Hırvatistan, Avusturya, Slovakya, İsveç.
+    \item \textbf{Doğu:} Macaristan, Polonya, Bulgaristan, Yunanistan, Letonya, Estonya, Finlandiya, Litvanya, Romanya, Kıbrıs.
+  \end{itemize}
+  Kesim noktalarında boylam farkı geniştir (Oslo 10,8° ile Roma 12,5°; Stockholm 18,1° ile Budapeşte 19,0°); başkent koordinatlarındaki küçük farklar sonucu değiştirmez. Bu kural kuzey--güney ayrımını gözetmez (ör. Finlandiya ile Yunanistan aynı bölgededir).
+  \item \textbf{Tabakalar.} Büyük ve küçük ülkelerin de iki gruba dengeli dağılması için her ülkenin büyüklüğü, \textbf{2005--2016 yıllarında test edilen toplam izolat sayısı} (bütün patojen--ilaç gruplarının N toplamı) ile ölçüldü. N, ülkenin analize ne kadar bilgi kattığını gösterir ve direnç hakkında bilgi taşımaz. 2005--2016 aralığı, eğitim döneminin başlangıç yılı (2000 mi, 2005 mi) henüz kararlaştırılmadığı için iki seçeneğin ortak yıllarından seçildi. Her bölgede N'i en büyük 5 ülke ``büyük'', kalan 5 ülke ``küçük'' sayıldı. Böylece her biri 5 ülkelik \textbf{6 tabaka} oluştu (Tablo~\ref{tab:tabaka_betimsel}).
+  \item \textbf{Kura.} Tohum (rastgele sayı üretecinin başlangıç değeri) veriye bakılmadan seçilen \texttt{20261208} oldu; üreteç R'nin varsayılanıdır (Mersenne-Twister). 5 ülkelik bir tabaka tam ikiye bölünemediği için önce 6 tabakadan hangi 3'ünde keşif grubunun 3, doğrulama grubunun 2 ülke alacağı kurayla seçildi; öbür 3 tabakada oran tersine döndü. Böylece toplam her durumda 15'e 15 oldu. Sonra her tabakada keşif yerleri kurayla dolduruldu; Birleşik Krallık kendi tabakasında (Batı büyük) bir keşif yerini önceden kapladı. Verisi daha önce görülmüş ülkeler için ayrı bir kural konmadı. Aynı tohumla ikinci kez çekilen kura aynı sonucu verdi (bu yeni bir kura değil, yalnız denetimdir). Kura bir kez çekildi.
+\end{enumerate}
+
+\input{tablolar/t_tabaka_betimsel.tex}
+\tnot{Her satır bir tabakadır (bölge $\times$ büyüklük sınıfı). ``Ülke'': tabaka büyüklüğü; ``Keşif'' ve ``Doğrulama'': tabakadan her gruba düşen ülke sayısı. ``N'' sütunları ülkelerin 2005--2016 toplam test edilen izolat sayısının tabakadaki toplamı, medyanı, en küçük ve en büyük değeridir (ör. Batı büyük tabakasında en büyük değer Fransa'nın, en küçük Portekiz'indir). ``Seri'': tabakadaki ülkelerin toplam seri (ülke $\times$ patojen--ilaç grubu) sayısı; her ülkede 26 seri vardır. ``Seri uzunluğu'': ülkelerin seri uzunluğu medyanlarının medyanı (yıl). Bu tabloda direnç değeri yoktur.}
+
+\input{tablolar/t_tabaka_ulke.tex}
+\tnot{Her tabakadaki ülkeler N'i büyükten küçüğe sıralanmıştır; parantez içindeki sayı ülkenin 2005--2016 toplam test edilen izolat sayısıdır. Birleşik Krallık kuraya girmeden keşif grubuna konmuştur; diğer bütün atamalar kurayla yapılmıştır.}
+
+\input{tablolar/t_grup_denge.tex}
+\tnot{İki grubun yalnız yapısal özellikleri. ``N toplamı'' ve ``N medyanı'' 2005--2016 toplam test edilen izolat sayısının gruptaki toplamı ve medyanıdır. ``Seri'' ve ``Seri uzunluğu'' Tablo~\ref{tab:tabaka_betimsel}'deki anlamdadır.}
+
+\subsection*{Değerlendirme}
+\begin{itemize}[nosep]
+  \item İki grup ülke sayısında (15 / 15), seri sayısında (390 / 390) ve seri uzunluğunda (medyan 21 yıl) eşittir.
+  \item \textbf{Bölgelerde denge yaklaşıktır.} Keşif / doğrulama dağılımı Batı'da 4 / 6, Orta'da 5 / 5, Doğu'da 6 / 4'tür. Nedeni: 5 ülkelik tabakalar tam bölünemediği için fazla ülkenin hangi gruba gideceği tabaka tabaka kurayla belirlendi ve Batı'nın iki tabakasında da fazla ülke doğrulamaya, Doğu'nun iki tabakasında da keşfe gitti.
+  \item \textbf{Büyüklükte denge tam değildir.} Doğrulama grubunun 2005--2016 toplam N'i keşif grubunun yaklaşık 1,5 katıdır (3,85 milyon / 2,57 milyon; medyan 243.742 / 90.599). Nedeni: doğrulamaya 3 ülke veren tabakalar kurada Batı büyük, Batı küçük ve Orta büyük çıktı ve en büyük ülkeler (Fransa, Almanya, Hollanda) doğrulamaya düştü. Tabakalama büyüklük \emph{sınıfını} dengeler, sınıf içindeki farkları dengelemez. Sonuç olarak doğrulama grubunda hücre başına izolat sayısı daha yüksektir (testlerin gücü açısından olumlu); model ise görece küçük ülkelerle kurulacaktır. Bu fark, modelin doğrulamaya uygulanabilirliği denetlenirken (temel model adımı) göz önünde tutulacaktır.
+  \item \textbf{Hollanda ve Almanya doğrulama grubuna düştü.} Proje belgelerinden Ek 1'de bu iki ülkenin iki ilaç--bakteri çiftinde (\emph{P. aeruginosa} piperasilin-tazobaktam, \emph{E. coli} aminoglikozitler; 2016--2023) H1'in öngördüğü desen gösterilmişti. Deney kurgusu rehberi bu deseni keşif sayar ve doğrulamanın başka çiftlerde yapılmasını ister; bu iki çift H1'in doğrulamasında kullanılmayacaktır. Bölme değiştirilmemiştir.
+  \item Bundan sonra: doğrulama grubunun direnç değerlerine temel model ve benzetim bitmeden dokunulmaz; betimsel direnç özetleri yalnız keşif grubundan ve eğitim döneminden çıkarılır; yapısal özetler bütün ülkelerden çıkarılmaya devam eder.
+\end{itemize}
+
 \section{Sonraki adımlar}
+\textbf{Yapılanlar (9 Aralık 2026):} ATLAS ve GLASS'ın standartlaştırılması ve temizliği: her veri kümesi ayrı ayrı ortak bir sütun yapısına getirildi, tutarlılık kontrolleri yapıldı, hiçbir satır silinmedi (\url{output/02_atlas_temizlik/}, \url{output/02_glass_temizlik/}); ülke bölmesi (Bölüm~\ref{sec:bolme}).
+
 \begin{enumerate}[nosep]
-  \item \textbf{Standartlaştırma ve temizlik:} her veri kümesi ortak şemaya (ülke, yıl, patojen, ilaç grubu, N, R, I, S) getirilir; tutarlılık kontrolleri yapılır; sorunlu satırlar silinmez, bayraklanır.
-  \item \textbf{Betimsel parametreler:} test edilen izolat sayılarının dağılımı; direnç oranının ortalaması, medyanı, varyansı, çarpıklığı ve basıklığı; eksik ve aykırı değerler.
+  \item \textbf{Betimsel parametreler:} test edilen izolat sayılarının dağılımı, kapsam, eksik ve küçük hücreler, seri uzunlukları bütün ülkelerde; direnç oranının ortalaması, medyanı, varyansı, çarpıklığı, basıklığı, eksik ve aykırı değerleri \textbf{yalnız keşif grubunda ve eğitim döneminde} (2017 öncesi).
 \end{enumerate}
 
 \section*{Kaynaklar}
@@ -182,6 +260,6 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
   \item WHO. \emph{GLASS manual for antimicrobial resistance surveillance in common bacteria causing human infection}. 2023.
   \item WHO. \emph{Global antibiotic resistance surveillance report 2025}.
 \end{itemize}
-\textit{Tekrarlanabilirlik:} sayılar \texttt{scripts/00\_glass\_atlas\_payda.R}, tablolar \texttt{scripts/r00\_rapor\_tablolar.R} ile üretilmiştir (tohum 20261208).
+\textit{Tekrarlanabilirlik:} payda sayıları \url{scripts/00_glass_atlas_payda.R}, payda tabloları \url{scripts/r00_rapor_tablolar.R} ile; ülke bölmesi \url{scripts/03_ulke_bolmesi.R} (sonuç \url{output/03_bolme/k1_bolme.csv}, SHA-256 \texttt{70776325\ldots a1cb}), bölme tabloları \url{scripts/r00_bolme_tablolar.R} ile üretilmiştir (tohum 20261208).
 
 \end{document}
