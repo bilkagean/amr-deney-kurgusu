@@ -338,3 +338,15 @@ Her satırda bir harfi işaretlemen (ya da "öneri" yazman) yeterli. Seçenekler
 | 6 | Çoklu evren çatalları | Rehber + uç değişim + İsveç 2009 | Yalnız rehber | Kendi listen | **A** | [ ] A  [ ] B  [ ] C |
 
 Kararların sonra kurgu belgesinin 6., 7. ve 11. bölümlerine işlenir; ardından 6. adıma (ön kayıt ve kilit) geçilir.
+
+---
+
+## 12. Verilen kararlar (09.12.2026)
+
+Kullanıcı altı kararın hepsinde A'yı seçti:
+1. **Ana paket: Paket 1.** Temel model Bayesçi hiyerarşik binom yerel düzey modeli: kalıcı ve geçici değişim ayrı, geçici hata kalın kuyruklu, varyanslar patojen–grup başına. Beta-binom karma model yardımcı; makalenin varyans modeli köprü (yalnız betimsel karşılaştırma). Bozulma: önceden yazılı yıllarda panel Chow + varyans testi; olay çalışması ve sup-Wald. H1: kademeli farkların farkı + olay çalışması + plasebo. H2: yoğunluk farkların farkı + kesintili zaman serisi. H3: rastgele eğim varyansı LRT + huni; adaylar sentetik kontrolle. Hipotez testlerinin hepsi frekansçı (CR2 / wild bootstrap; Holm, BH, BY). Bayesçi model yalnız tahminleri ve z'leri üretir.
+2. **Tamamlayıcı aileler:** permütasyon H1, H2 ve H3'ün yanında; çok değişkenli analiz bozulma ve H3 için ikincil ve keşifsel. Zaman serisi ve makine öğrenmesi yok.
+3. **Eğitim dönemi:** 2005–2014 eğitim, 2015–2016 iç doğrulama dilimi, 2017–2025 test, genişleyen pencere. "İyi model" kuralı olaylı ülke–yıllar dahil ve hariç raporlanır. Güç yetmezse eğitim 2000'e çekilir (3. adım kararı).
+4. ***Acinetobacter*:** temel modelde kalır (varyansları diğer Gram-negatiflerle ortak); H2'de kalır; bozulma testi ve H3'ün birincil analizinde yok, duyarlılıkta var.
+5. **R = 0 ağırlıklı dört gösterge** (*E. coli* ve *K. pneumoniae* karbapenem, *E. faecalis* ve *E. faecium* vankomisin): binom tabanlı analizlerde (temel model, z², H3) kalır; logit düzeyli farkların farkı analizinin birincilinden çıkar, duyarlılıkta var.
+6. **Çoklu evren çatalları:** Bölüm 8, Karar 6'daki tablo (hipotez başına 4 çatal; uç değişim çatalı dahil). Kompozisyon olay listesine İsveç 2009 eklenir. Bayesçi ve karma model karşılaştırması ayrı duyarlılık analizidir.

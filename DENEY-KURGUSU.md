@@ -18,7 +18,7 @@ Son güncelleme: 09.12.2026 · Durum: **TASLAK — kilitli değil.**
 | 2 | **Standartlaştırma ve temizlik** | Her veri kümesi ayrı: ortak şema (ülke ISO3, yıl, patojen, ilaç / grup, örnek, N, R, I, S); R + I + S = N, R ≤ N, %R = R/N tutarlılık kontrolleri; bayraklar (bastırma, S/I yok, PNWT, türetilmiş, SDG, kullanım alt kümesi); veri sözlüğü. Hiçbir satır silinmez. Kontrollerin sonucu yalnız **kaç hücrenin** kuralı bozduğu olarak raporlanır; direnç düzeyi özetlenmez. **GLASS da bu adımda temizlenir:** `Specimen = BLOOD` filtresi, SDG kuralı, ISO3, AB/AEA ve AB/AEA dışı işareti, ilaç → ATLAS grubu eşleme tablosu (Bölüm 4) | `data/derived/` temiz tablolar, temizlik raporu. ATLAS: `scripts/02_atlas_temizlik.R`, `output/02_atlas_temizlik/00_temizlik_raporu.md`. GLASS: `scripts/02_glass_temizlik.R`, `output/02_glass_temizlik/00_temizlik_raporu.md` | Aşama 1; B1, B27 | ✓ ATLAS ve GLASS (09.12.2026) |
 | 3 | **Ülke bölmesi (K1-b)** | Ülkeler tabakalı, tek tohumla keşif ve doğrulama yarılarına ayrılır. Tabakalama değişkeni yapısaldır (N, bölge). Bölme dosyası SHA-256 ile mühürlenir; bir kez yapılır | `output/03_bolme/k1_bolme.csv` (SHA-256 `70776325…a1cb`, git etiketi `k1-bolme`), `output/03_bolme/k1_bolme.md`; betik `scripts/03_ulke_bolmesi.R`; kararlar `notlar/10-adim3-ulke-bolmesi.md` | K1; R kılavuzu kural 4 | ✓ (09.12.2026) |
 | 4 | **Betimsel parametreler** | Yapısal özetler (N dağılımı, kapsam, eksik yıllar, küçük hücreler, seri uzunluğu) **bütün ülkeler**, bütün yıllar. R = 0 ya da R = N hücrelerinin sayısı direnç bilgisi olduğu için direnç özetlerine aittir (düzeltme, 09.12.2026). Kararlar: `notlar/11-adim4-betimsel-parametreler.md`. Direnç özetleri (%R ortalaması, medyanı, varyansı, SS, çarpıklık, basıklık, aykırı değerler; ülke, patojen–ilaç, yıl kırılımı; histogram, kutu, Q-Q) **yalnız keşif yarısı, eğitim dönemi**. **GLASS:** yapısal özetler (ülke ve yıl kapsamı, seri uzunluğu, N dağılımı, eksik ve küçük hücreler; AB/AEA ve AB/AEA dışı ayrı) bu adımda çıkarılır. **GLASS'ın direnç değerleri (R, %R) kilitten önce hiçbir düzeyde özetlenmez:** bütün yılları test dönemindedir (2018–2024), AB/AEA dışı kısmı tekrar kümesidir (K1-c), AB/AEA kısmı uyum kontrolüne (9. adım) aittir | Betimsel rapor ve grafikler: `scripts/04_betimsel.R`, `output/04_betimsel/`, `raporlar/rapor01/rapor.pdf` | B1; Aşama 1 | ✓ (09.12.2026) |
-| 5 | **Yol seçimi (Ek C)** | C1–C11 × A–H; C12 uyum kurallarıyla geçersiz birleşimler elenir; C13 seçim ölçütleri; C14 çoklu evren çatalları. 4. adımın bulguları yolların uygulanabilirliğine girdi olur | Yol tablosu (birincil yol + çatallar) | Ek C | ○ |
+| 5 | **Yol seçimi (Ek C)** | C1–C11 × A–H; C12 uyum kurallarıyla geçersiz birleşimler elenir; C13 seçim ölçütleri; C14 çoklu evren çatalları. 4. adımın bulguları yolların uygulanabilirliğine girdi olur | Yol tablosu (birincil yol + çatallar): `notlar/12-adim5-yol-secimi.md` (Bölüm 12) | Ek C | ✓ (09.12.2026) |
 | 6 | **Ön kayıt ve kilit** | Bu belgenin bütün ○ satırları kapanır; dış listeler toplanır; bölme dosyası, `renv.lock` ile birlikte kilitlenir | `00-onkayit/` + SHA-256 + git etiketi | Aşama 0 | ○ |
 | 7 | **Temel model** | Keşif yarısında, eğitim döneminde kurulur ve dondurulur; "iyi model" 4 testi | Model ve doğrulama raporu | Aşama 3 | ○ |
 | 8 | **Benzetim** | Tip I hata, güç, yanlılık, yanlış alarm; parametreler yalnız eğitim döneminden | Benzetim raporu | Benzetim | ○ |
@@ -144,12 +144,12 @@ Dayanak: Rehber 02 Aşama 2a ve K1-c; Rehber 01 B9 (1)–(2), B10. Ayrıntı: `r
 
 | Öğe | Rehber 02 | Seçim |
 |---|---|---|
-| Zaman ayrımı (K6) | 2005–2014 eğitim / 2015–2016 doğrulama dilimi / 2017–2025 test; genişleyen pencere | ◐ 1 Ocak 2017 öncesi eğitim, 2017–2025 test ✓. Eğitimin başlangıcı (2000 mi 2005 mi) ve 2015–2016 doğrulama dilimi açık |
+| Zaman ayrımı (K6) | 2005–2014 eğitim / 2015–2016 doğrulama dilimi / 2017–2025 test; genişleyen pencere | ✓ Rehberin varsayılanı (5. adım, 09.12.2026): 2005–2014 eğitim, 2015–2016 iç doğrulama dilimi, 2017–2025 test, genişleyen pencere. "İyi model" kuralı olaylı ülke–yıllar dahil ve hariç raporlanır. Güç yetmezse eğitim 2000'e çekilir |
 | Ülke ayrımı (K1-b) | Tabakalı ülke yarıları; büyüklük ve bölgeye göre; sabit tohum | ✓ Yapıldı (09.12.2026): 30 ülke, 15 keşif / 15 doğrulama; LI bölme dışı, UK zorla keşif; bölge = başkent boylamıyla Batı / Orta / Doğu (10'ar); büyüklük = 2005–2016 toplam N; 6 tabaka × 5; tohum 20261208; görülmüş ülkeler için ek kural yok. Ayrıntı `notlar/10`, sonuç `output/03_bolme/` |
 | GLASS tekrarı (K1-c) | GLASS AB/AEA dışı | ✓ Bölüm 4 |
 | Yedek kural | Benzetim 15 ülkeyle gücün yetmediğini gösterirse K1-a, sonuç "keşifsel" | ◐ Güç eşiği 0,80. Yetmezse sırayla: (i) eğitim 2000'den başlar; (ii) keşiften doğrulamaya ülke aktarılır (rehberden sapma; olursa `output/sapmalar.md`). Etki büyüklüğü ve aktarma kuralı ön kayıtta |
 
-K1-b ayrıntıları (`notlar/02` S2–S6; hepsi açık):
+K1-b ayrıntıları (`notlar/02` S2–S6). **Kapandı (09.12.2026);** verilen kararlar yukarıdaki satırda ve `notlar/10`'da. Aşağıdaki tablo ilk önerileri tarihî kayıt olarak gösterir:
 | Soru | Seçenekler | Öneri |
 |---|---|---|
 | S2 · Evren | UK: normal bölme / zorla keşif / dışarıda. LI: normal / yalnız betimsel | UK zorla keşif (2020 sonrası yok); LI bölme dışı (2022–2025) |
@@ -164,11 +164,11 @@ K1-b ayrıntıları (`notlar/02` S2–S6; hepsi açık):
 
 | Öğe | Rehber 02 | Seçim |
 |---|---|---|
-| Aşamalar | C1 doğrulama, C2 analiz birimi, C3 kaynak, C4 temel model, C5 bozulma, C6 H1, C7 H2, C8 H3, C9 rakip açıklama, C10 benzetim, C11 çıkarım | ○ (5. adım) |
-| Ana yol | Karma: Aşama 3'te Yol B (Bayesçi hiyerarşik), H1 ve H2'de Yol C (ekonometrik nedensel), H3'te Yol A ile C, bozulmada Yol A ve C | ○ |
-| Tamamlayıcı aileler (E–H) | Birincil olmaz; sağlamlık ve çoklu evren için | ○ |
+| Aşamalar | C1 doğrulama, C2 analiz birimi, C3 kaynak, C4 temel model, C5 bozulma, C6 H1, C7 H2, C8 H3, C9 rakip açıklama, C10 benzetim, C11 çıkarım | ✓ 5. adım (09.12.2026): `notlar/12`, Bölüm 7 ve 12 |
+| Ana yol | Karma: Aşama 3'te Yol B (Bayesçi hiyerarşik), H1 ve H2'de Yol C (ekonometrik nedensel), H3'te Yol A ile C, bozulmada Yol A ve C | ✓ Rehberin karması (Paket 1) + iki ayar: geçici hata kalın kuyruklu, varyanslar patojen–grup başına. Beta-binom karma model yardımcı (ayrı duyarlılık); makale modeli köprü (betimsel). Hipotez testleri frekansçı; Bayesçi model yalnız tahmin ve z üretir. Birim: hücre (R, N); farkların farkında ampirik logit. *Acinetobacter*: temel modelde (varyansları Gram-negatiflerle ortak) ve H2'de; bozulma ve H3 birincilinde yok. R = 0 ağırlıklı dört gösterge: logit düzeyli farkların farkı birincilinde yok |
+| Tamamlayıcı aileler (E–H) | Birincil olmaz; sağlamlık ve çoklu evren için | ✓ Permütasyon (H) H1, H2, H3 yanında; çok değişkenli (G) bozulma ve H3 için ikincil, keşifsel; E ve F yok |
 | C3 kaynak | — | ✓ Bölüm 4 (ATLAS ana; GLASS AB/AEA dışı tekrar) |
-| C12–C14 | Uyum kuralları, seçim ölçütleri, çoklu evren | ○ |
+| C12–C14 | Uyum kuralları, seçim ölçütleri, çoklu evren | ✓ Uyum kurallarına uygun; çatallar Bölüm 11 |
 
 ---
 
@@ -180,7 +180,7 @@ K1-b ayrıntıları (`notlar/02` S2–S6; hepsi açık):
 | K2 | Küçük / bastırılmış hücreler | Sayımlarıyla modelde; "iki yılda da N ≥ 30" duyarlılık | ○ |
 | K3 | Makalenin %5–70 filtresi | Birincilde hayır; duyarlılıkta evet | ○ |
 | K4 | Eşdeğerlik sınırı Δ | Logit ölçeğinde ±0,1 | ○ |
-| K5 | Model ailesi | B: hiyerarşik binom yerel düzey (ana); A: binom GLMM (yardımcı); C: Var(d) (köprü); D (seri başına ARIMA) kullanılmaz; E (GEE) duyarlılık | ○ |
+| K5 | Model ailesi | B: hiyerarşik binom yerel düzey (ana); A: binom GLMM (yardımcı); C: Var(d) (köprü); D (seri başına ARIMA) kullanılmaz; E (GEE) duyarlılık | ✓ Rehberin varsayılanı (5. adım): Bayesçi yerel düzey ana (kalın kuyruklu geçici hata, grup başına varyans); beta-binom GLMM yardımcı; Var(d) köprü; ARIMA yok. GEE duyarlılığı 6. adımda |
 | K6 | Zaman ayrımı | 2005–2014 eğitim / 2015–2016 doğrulama / 2017–2025 test; genişleyen pencere | ◐ Bölüm 5 |
 | K7 | Kırılma yılı | Önceden yazılı yıllarda (2019, 2020) panel Chow öngörü birincil; sup-Wald ikincil | ○ |
 | K8 | Standart geçiş yılı | Ülkenin geçiş yılı (EARS-Net protokolü ve ülke özetleri) | ○ |
@@ -237,7 +237,7 @@ Geçemezse Aşama 4'e geçilmez; düzeltme "keşifsel" raporlanır. — Seçim: 
 
 ### 8.5 · H_D: Kompozisyon (zorunlu rakip)
 - Testler: (1) dengeli panelle tekrar; (2) log N kovaryatı; (3) metaveri kovaryatları; (4) olay kuklası ve olaylı ülke–yıllar dışarıda; (5) bir ülke dışarıda (jackknife).
-- Bilinen olaylar (Ek 1): UK 2016 ve 2020, İtalya 2018, Yunanistan ve Kıbrıs 2019, Fransa 2020 ve 2023, Almanya 2024.
+- Bilinen olaylar (Ek 1): UK 2016 ve 2020, İtalya 2018, Yunanistan ve Kıbrıs 2019, Fransa 2020 ve 2023, Almanya 2024. **Eklenen (5. adım, 4. adımın yapısal bulgusu):** İsveç 2009 (toplam N 29.191 → 8).
 - Karar kuralı: H1, H2 ya da H3'ün etkisinin GA'sı dengeli panelde ve kompozisyon kovaryatlarıyla da sıfırı dışlamalı; aksi hâlde "kompozisyon değişimiyle karışık".
 - GLASS tekrarında da uygulanır (ülke sayısı 65 → 85).
 - Seçim: ○
@@ -271,7 +271,13 @@ Geçemezse Aşama 4'e geçilmez; düzeltme "keşifsel" raporlanır. — Seçim: 
 
 ## 11 · Çoklu evren (C14)
 - Birincil yol bu ön kayıtta kilitlenir. Hipotez başına 3–4 çatal ve "sağlam" denme kuralı önceden yazılır.
-- Aday çatallar: dönem bölmesi, kaynak, küçük N eşiği, kompozisyon kontrolü, H1 yöntemi, yanıt ölçeği, COVID göstergesi, ayrışma tanımı, yöntem ailesi, GLASS ilaç → grup eşleme kuralı.
+- Seçilen çatallar (5. adım, 09.12.2026; ayrıntı `notlar/12`, Karar 6):
+  - Bozulma: test başlangıcı (2017 / 2019 / 2020–2021 hariç) · küçük N (yok / N ≥ 20 / iki yılda da N ≥ 30) · kompozisyon (yok / log N / olaylı ülke–yıllar dışarıda) · uç değişim (kalın kuyruklu hata / uç ülke–yıllar hariç).
+  - H1: yöntem (kademeli farkların farkı / karma model etkileşimi / makalenin ayrı parametreleri) · yanıt (z² / logit düzey) · kompozisyon · test başlangıcı.
+  - H2: COVID göstergesi (Eurostat / ECDC) · COVID dönemi (2020–2021 / 2020–2022) · kompozisyon · yanıt.
+  - H3: ayrışma tanımı (eğim / kırılma / ortak hareketten kopma) · küçük N · kompozisyon · uç değişim.
+  - GLASS tekrarı: ilaç → grup eşleme (temsilci / en dirençli).
+  - Bayesçi ve karma model karşılaştırması çatal değil, ayrı duyarlılık analizi. "Sağlam" kuralı 6. adımda yazılır.
 - Seçim: ○
 
 ---
