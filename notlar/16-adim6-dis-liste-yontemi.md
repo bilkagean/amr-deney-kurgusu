@@ -1,0 +1,153 @@
+# 6. adım · Dış listelerin çıkarılma yöntemi
+
+*Karar belgesi · 09.12.2026 · Bu belgede hiçbir liste çıkarılmadı, hiçbir hesap yapılmadı.*
+
+Yöntemi yazabilmek için dış dosyaların yalnız **yapısına** baktım:
+- EUCAST tablolarının sayfa adları ve "Changes" sayfasının ilk satırları;
+- Eurostat dosyasının başlık satırı;
+- DSÖ zip dosyasının içerik listesi;
+- ECDC ülke özetlerinde yalnız metaveri satırlarının etiketleri.
+
+Ülke özetlerinin direnç tablolarına bakmadım (Bölüm 1, kural 3).
+
+İndirilen 21 dosyadan beş liste çıkacak. Bu belge her listenin hangi dosyanın hangi kısmından, hangi kuralla çıkarılacağını anlatıyor ve 6 kararı soruyor.
+
+---
+
+## 1. Bütün listeler için ortak kurallar
+
+1. **Betikle çıkarılır.** `scripts/06a_dis_listeler.R`. Sonuçlar `data/external/turetilmis/*.csv`'ye yazılır ve git'e girer (kamuya açık belgelerden türetilmiş listeler). Her satırda kaynağı yazar: dosya, sayfa ya da Excel sayfası ve satır.
+2. **Çift denetim.** Program çıkarır, sonra her satır kaynağıyla elle karşılaştırılır. Karşılaştırmanın sonucu bir denetim sütununa yazılır.
+3. **Körlük.** ECDC ülke özetleri metaverinin yanında ülkelerin direnç yüzdelerini de içerir; bunlar doğrulama grubunu ve test dönemini de kapsar. Bu yüzden program bu PDF'lerden **yalnız adı belli metaveri satırlarını** okur: nüfus kapsamı, temsiliyet, kan kültürü, laboratuvar sayısı, EUCAST kullanımı, dış kalite değerlendirmesi. Başka hiçbir satır okunmaz, ekrana ya da dosyaya yazılmaz.
+4. **Sıra.** Listeler AMR verisiyle hiç eşleştirilmeden önce çıkarılır ve ön kayıtla birlikte kilitlenir. Rehber 02, Ek A: "Sorun, AMR sonuçlarını görerek gösterge seçmektir."
+5. **Onay.** Betik yazıldıktan sonra çalıştırmadan önce sana gösterilir.
+
+---
+
+## 2. Liste 1 · Standart değişikliğinden etkilenen ilaç–bakteri grupları (H1)
+
+**Kaynaklar**
+- **EUCAST tablolarının "Changes" sayfası** (A1–A11). Her sürümde bir öncekinden değişiklikleri bakteri grubu başına listeler. Başlıklar: "New breakpoints", "Revised breakpoints", "Deleted breakpoints", "Revised comments", "General". Örnek: v9.0'da *Pseudomonas* için "Revised breakpoints · Imipenem (MIC and zone diameter)"; *Acinetobacter* için "Revised breakpoints · Imipenem, Ciprofloxacin".
+- **EUCAST'in genel değişiklikleri.** v9.0'da S, I ve R tanımları değişti ve "teknik belirsizlik alanı" (ATU) eklendi; bunlar bütün gruplara dokunur.
+- **EARS-Net raporlama protokolleri 2020 ve 2021** (A13–A14). Hangi ilacın hangi ATLAS grubunu oluşturduğunu ve grup tanımlarının değişip değişmediğini (ör. aminoglikozit grubundaki ilaçlar) verir.
+
+**Yöntem**
+1. ATLAS'ın 26 grubunun her biri için grubu oluşturan ilaçlar EARS-Net protokolünden listelenir. Örneğin *E. coli* florokinolon: siprofloksasin, levofloksasin, ofloksasin.
+2. Her sürümün "Changes" sayfasında ilgili bakteri bölümünden bu ilaçların geçtiği her madde çıkarılır: hangi sürüm, hangi başlık altında, MIC mi disk mi.
+3. Her grup ve yıl için değişiklik **Karar L1**'deki kurala göre sınıflanır: etkilenen, kısmen etkilenen, etkilenmeyen.
+4. **Bağımsız kontrol:** R'ın `AMR` paketindeki makinece okunur EUCAST kırılma noktalarıyla (yıllara göre) karşılaştırılır. Bunun için paket 6c'de kurulmalı; kurulum onayın sonra gelir. Uyuşmazlık olursa EUCAST'in kendi tablosu esas alınır ve not düşülür.
+
+### Karar L1 · "Etkilenen" ne demek?
+
+| | Kural | Rehbere göre | Seçersen sonucu |
+|---|---|---|---|
+| **A** | **Etkilenen:** grubu oluşturan ilaçlardan en az birinde MIC kırılma noktası (S ya da R sınırı) değişti, ya da I aralığı açıldı / kapandı, ya da EARS-Net grup tanımını değiştirdi. **Kısmen etkilenen:** yalnız disk zonu, doz notu ("yüksek doz") ya da yorum değişti. **Etkilenmeyen:** hiçbiri | ✓ Rehber 02 üç sınıf ister; H1'in öngörüsü "yalnız kırılma noktası ya da kategori tanımı değişen çiftlerde" | Sınıflar H1'in öngörüsüne birebir bağlı. Kısmen etkilenenler ayrı bir grup olarak analize girer (kurgu belgesi 8.2) |
+| **B** | Yalnız MIC kırılma noktası değişikliği "etkilenen"; geri kalanı "etkilenmeyen" | ~ "Kısmen" sınıfı kaybolur | Doz notu ya da zon değişikliği olan gruplar kontrol grubuna karışır ve H1'in etkisini sulandırabilir |
+| **C** | Changes sayfasında herhangi bir değişiklik "etkilenen" | ~ | Neredeyse her grup etkilenen olur; kontrol grubu kalmaz |
+
+**Önerim: A.**
+
+### Karar L2 · Hangi değişiklikler H1'in "standart değişikliği" sayılır?
+
+| | Ne yapılır | Rehbere göre | Seçersen sonucu |
+|---|---|---|---|
+| **A** | **Birincil:** EUCAST v9.0 (2019; S/I/R tanımları ve o sürümdeki kırılma noktası değişiklikleri) ve EARS-Net'in 2020 grup tanımı değişiklikleri. Sonraki sürümlerin (v10.0–v15.0) değişiklikleri ayrı olaylar olarak listelenir ve ikincil analizde kullanılır. 2015–2018 sürümlerinin değişiklikleri plasebo yılları (2014, 2015) ve eğitim dönemi için "olay yok" doğrulamasında kullanılır | ✓ Rehber H1'i "EUCAST 2019 v9.0 ve sonraki sürümlerde kırılma noktası ya da I tanımı değişen çiftler" diye yazar | Birincil sınama tek ve iyi tanımlı bir olaya dayanır; sonraki değişiklikler sonucu karıştırmaz, ayrıca görülür |
+| **B** | 2019–2025'teki bütün değişiklikler birincil; her grubun etkilenme yılı ilk değişiklik yılı | ✓ "ve sonraki sürümlerde" | Kademeli farkların farkı için daha çok olay; ama 2020'den sonraki değişiklikler COVID ile aynı yıllara düşer ve H1 ile H2 karışabilir |
+
+**Önerim: A.**
+
+---
+
+## 3. Liste 2 · Ülkelerin EUCAST'e geçiş yılları (H1, karar noktası K8)
+
+**Kaynak:** ECDC ülke özetleri (B1–B4). Dört dosya birlikte 2015–2025'i kapsıyor: B1 2015–2019, B2 2016–2020, B3 2020–2024, B4 2021–2025. Her ülke için "Percentage of laboratories using EUCAST or EUCAST-harmonised guidelines" satırı var.
+
+**Önemli kısıt.** Bu satır laboratuvarların **EUCAST mı CLSI mı** kullandığını söyler, **hangi EUCAST sürümünü** kullandığını söylemez. Yani bir ülkenin v9.0'a (2019 tanım değişikliğine) hangi yıl geçtiği bu kaynaklardan ölçülemez. Ayrıca EARS-Net 2019 verisinden itibaren yalnız EUCAST kullanan laboratuvarları kabul ediyor. EUCAST ise yeni tanımların 2020 sonuna kadar uygulanmasını bekledi.
+
+### Karar L3 · Geçiş yılı nasıl tanımlanır?
+
+| | Ne yapılır | Rehbere göre | Seçersen sonucu |
+|---|---|---|---|
+| **A** | **v9.0 için ortak geçiş: 2019** (yürürlük yılı) bütün ülkelerde birincil. Kademeli alternatif: 2020 (uygulama son tarihi) duyarlılıkta. Ayrıca ülke özetlerinden **CLSI'den EUCAST'e geçen ülke–yıllar** (EUCAST kullanan laboratuvar payının sıçradığı yıllar) ayrı bir "tanım olayı" olarak listelenir ve kompozisyon kontrolünde olaylı ülke–yıl sayılır | ~ Rehberin varsayılanı "ülkenin geçiş yılı (metaveri)"; metaveri sürüm bilgisi vermediği için ortak yıl zorunlu. Kademeli zamanlama benzetimde zaten bir faktör | Ülke başına ayrı geçiş yılı yok; kademeli farkların farkı tek dönemli farkların farkına yaklaşır. CLSI'den EUCAST'e geçiş gibi ayrı bir standart olayı da yakalanır |
+| **B** | Ülkeye özgü geçiş yılı: EUCAST kullanan laboratuvar payının ilk kez %100'e ulaştığı yıl; 2019'dan önceyse 2019 | ~ | CLSI'den EUCAST'e geçiş ile v9.0 değişikliği aynı değişkende karışır; iki farklı olay tek olaymış gibi görünür |
+| **C** | Ülkelere sürüm geçiş yılları sorulur ya da ulusal raporlardan toplanır | ✓ En doğru | Bu çalışmanın kapsamını aşar; 30 ülkeden bilgi gerekir |
+
+**Önerim: A.** Bu kısıt ön kayıtta sınırlılık olarak yazılır.
+
+---
+
+## 4. Liste 3 · Patojenlerin hastane bağlantısı sınıfı (H2)
+
+**Kaynak önerisi değişti.** Kaynak tablosunda iki makale vardı:
+- **Cassini ve ark. 2019:** 2015 verisi; patojen–ilaç birleşimlerine göre sağlık hizmetiyle ilişkili enfeksiyon payı.
+- **Kinross ve ark. 2022:** COVID döneminde *Acinetobacter* artışı.
+
+Kinross'u sınıflama için kullanmamayı öneriyorum. O makale H2'nin sonucunun kendisini, yani test dönemindeki COVID artışını bildiriyor. Sınıfı ondan almak, "COVID etkisi görülen patojen hastane kaynaklı sayılsın" döngüsüne yol açar. Cassini 2015 verisine dayandığı için böyle bir risk taşımıyor. (Kinross'un bulgusu zaten körlük beyanında "görüldü" diye kayıtlı.)
+
+### Karar L4 · Sınıfın kaynağı ve eşiği
+
+| | Ne yapılır | Rehbere göre | Seçersen sonucu |
+|---|---|---|---|
+| **A** | **Yalnız Cassini 2019.** Sağlık hizmetiyle ilişkili enfeksiyon payı ≥ %50 olan patojen–ilaç birleşimi "hastane kaynaklı". Cassini'de olmayan ATLAS grupları için aynı patojenin Cassini'deki birleşimlerinin ortalaması kullanılır; patojen hiç yoksa "sınıflanmamış" kalır ve H2'nin bu öngörüsüne girmez | ✓ "Kaynağıyla listelenir"; kaynak test dönemine bakmaz | Sınıf önceden ve dış kaynaktan. Bazı gruplar sınıflanmamış kalabilir |
+| **B** | Rehberin listesi aynen (*Acinetobacter*, *E. faecium*, *K. pneumoniae* karbapenem), Cassini yalnız dayanak | ~ Rehberin listesi kısa | Az sayıda grup "hastane kaynaklı"; öngörünün gücü düşer |
+| **C** | Cassini + Kinross | ✗ Döngü riski | Önermiyorum |
+
+**Önerim: A.** Cassini'nin tablosu web sayfasından okunacak. Ek dosya gerekirse ayrıca sorarım.
+
+---
+
+## 5. Liste 4 · Ülke–yıl COVID yükü (H2, karar noktası K10)
+
+**Kaynaklar**
+- **Eurostat `demo_mexrt` (C1).** Ülke başına aylık aşırı ölüm yüzdesi (2016–2019 tabanına göre), 2020-01'den 2025-04'e. AB ve EFTA ülkeleri; Birleşik Krallık yok, ama Birleşik Krallık'ın 2020 sonrası verisi zaten yok. Birincil gösterge.
+- **ECDC yatış verisi (C2).** Hastaneye ve yoğun bakıma haftalık yatış oranları; bazı ülkeler hiç raporlamamış. Duyarlılık göstergesi.
+- **DSÖ tahminleri (C4).** Ülke başına 2020 ve 2021 aşırı ölüm tahminleri. Yalnız GLASS tekrarı için, AB/AEA dışı ülkelerde.
+
+### Karar L5 · Yıllık değere çevirme ve eksik ülke–yıl kuralı (Rehber 02, Ek A'nın istediği dört kural)
+
+| | Kural | Rehbere göre | Seçersen sonucu |
+|---|---|---|---|
+| **A** | **Birincil gösterge:** Eurostat aylık aşırı ölüm yüzdelerinin takvim yılı ortalaması (Ocak–Aralık), 2020 ve 2021 için ayrı ayrı; 2022 ayrı bir katsayı için aynı yolla. **Duyarlılık göstergesi:** ECDC yoğun bakım yatışlarının 100 bin kişi başına yıllık toplamı. **Eksik ülke–yıl:** gösterge eksikse o ülke–yıl birincil doz-yanıt analizinden çıkarılır ve "bilinmiyor" diye raporlanır; sayısı ön kayda yazılır. **GLASS:** DSÖ'nün 2020 ve 2021 aşırı ölüm tahmini, 100 bin kişi başına | ✓ Ek A'nın dört maddesine (gösterge, çevirme, yıllar, eksik) birebir yanıt | Basit, ülkeler arasında karşılaştırılabilir; Ocak–Şubat 2020'nin pandemi öncesi ayları yılın ortalamasını hafifçe düşürür (bütün ülkelerde aynı yönde) |
+| **B** | A ile aynı; yalnız 2020 Mart–Aralık ortalaması (pandeminin başladığı aydan) | ✓ | Yılın ilk iki ayı dışarıda; 2020 ve 2021 farklı uzunlukta dönemlerden hesaplanır |
+| **C** | 2020 Mart – 2021 Aralık için tek birikimli değer (ülke başına bir sayı) | ~ | Yıl ayrımı kaybolur; H2'nin 2020 ve 2021'i ayrı izleyen olay çalışmasıyla uyumsuz |
+
+**Önerim: A.**
+
+---
+
+## 6. Liste 5 · Metaveri (kompozisyon kontrolü, karar noktası K12)
+
+**Kaynak:** ECDC ülke özetleri (B1–B4). Ülke ve yıl başına:
+- tahmini nüfus kapsamı (%);
+- coğrafi, hastane ve izolat temsiliyeti;
+- 1.000 hasta-günü başına kan kültürü seti;
+- EARS-Net'e veri gönderen laboratuvar sayısı;
+- EUCAST kullanan ve dış kalite değerlendirmesine katılan laboratuvar yüzdesi.
+
+Ek 1 E1.4'teki metaveri bunlarla karşılaştırılır (K12: "yalnız kaynaktan doğrulanmış değerler girer"). Not: "Unknown" ve "ND" değerleri sık; bunlar "bilinmiyor" diye kodlanır.
+
+### Karar L6 · Dosyalar aynı yılı farklı verirse ve Ek 1 ile çelişirse
+
+Dosyaların kapsadığı yıllar örtüşüyor: 2016–2019 iki dosyada, 2020 iki dosyada, 2021–2024 iki dosyada.
+
+| | Kural | Seçersen sonucu |
+|---|---|---|
+| **A** | **En yeni rapor esas alınır** (ECDC değerleri sonradan düzeltebilir). Örtüşen yıllardaki her fark ayrı bir tabloda listelenir. Ek 1 E1.4 ile çelişkide ECDC değeri esas alınır; çelişki listelenir | Tek ve izlenebilir bir değer; düzeltmeler kaybolmaz |
+| **B** | Her yıl o yılın verisini ilk yayımlayan rapordan alınır | Sonraki düzeltmeler görmezden gelinir |
+
+**Önerim: A.**
+
+---
+
+## 7. Karar formu
+
+| # | Karar | A | B | C | Önerim | Seçimin |
+|---|---|---|---|---|---|---|
+| L1 | "Etkilenen" tanımı | MIC kırılma noktası, I aralığı ya da grup tanımı → etkilenen; zon, doz, yorum → kısmen | Yalnız MIC → etkilenen | Her değişiklik → etkilenen | **A** | [ ] A  [ ] B  [ ] C |
+| L2 | Hangi değişiklikler birincil | v9.0 (2019) + EARS-Net 2020; sonrası ikincil | 2019–2025 hepsi | — | **A** | [ ] A  [ ] B |
+| L3 | Geçiş yılı | 2019 ortak (2020 duyarlılık) + CLSI→EUCAST geçişleri olay | Ülkeye özgü (EUCAST payı %100) | Ülkelerden sorulur | **A** | [ ] A  [ ] B  [ ] C |
+| L4 | Hastane bağlantısı sınıfı | Yalnız Cassini, eşik %50 | Rehberin listesi | Cassini + Kinross | **A** | [ ] A  [ ] B  [ ] C |
+| L5 | COVID yıllık değeri | Takvim yılı ortalaması; eksik → çıkarılır; GLASS için DSÖ | 2020 Mart–Aralık | Tek birikimli değer | **A** | [ ] A  [ ] B  [ ] C |
+| L6 | Metaveri çakışması | En yeni rapor; farklar listelenir | İlk yayımlayan rapor | — | **A** | [ ] A  [ ] B |
+
+Kararlardan sonra betiği yazıp çalıştırmadan önce sana gösteririm. Liste 1'in bağımsız kontrolü için `AMR` paketinin kurulması gerekiyor. Bu kurulumu 6c'deki toplu paket kurulumuyla birlikte onayına sunacağım; istersen öne de alabiliriz.
