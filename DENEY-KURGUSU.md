@@ -176,7 +176,7 @@ K1-b ayrıntıları (`notlar/02` S2–S6). **Kapandı (09.12.2026);** verilen ka
 
 | K | Soru | Rehber varsayılanı | Seçim |
 |---|---|---|---|
-| K1 | Keşif–doğrulama | b + c: tabakalı ülke yarıları + GLASS AB/AEA dışı tekrar; güç yetmezse a, "keşifsel" | ◐ b + c seçildi. c: Bölüm 4. b: Bölüm 5'teki S2–S6 açık |
+| K1 | Keşif–doğrulama | b + c: tabakalı ülke yarıları + GLASS AB/AEA dışı tekrar; güç yetmezse a, "keşifsel" | ✓ b + c. c: Bölüm 4. b: 3. adımda yapıldı (Bölüm 5; `output/03_bolme/`) |
 | K2 | Küçük / bastırılmış hücreler | Sayımlarıyla modelde; "iki yılda da N ≥ 30" duyarlılık | ○ |
 | K3 | Makalenin %5–70 filtresi | Birincilde hayır; duyarlılıkta evet | ○ |
 | K4 | Eşdeğerlik sınırı Δ | Logit ölçeğinde ±0,1 | ○ |
