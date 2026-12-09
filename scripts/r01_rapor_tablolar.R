@@ -66,11 +66,13 @@ d5b <- r("D5b_asiri_yayilim_seri_dagilimi.csv")
 t6 <- merge(d3[, .(gosterge, seriler_arasi_varyans, seri_ici_varyans_ort, seri_ici_gozlenen_bolu_beklenen)],
             d5[, .(gosterge, degisim, asiri_yayilim_orani, z2_medyan, abs_z_1_96_ustu_oran)], by = "gosterge", all.x = TRUE, sort = FALSE)
 t6 <- merge(t6, d5b[, .(gosterge, seri_medyan = medyan)], by = "gosterge", all.x = TRUE, sort = FALSE)
-t6 <- t6[, .(`Gösterge` = it(gosterge), `Seriler arası var.` = sy(seriler_arasi_varyans, 2), `Seri içi var.` = sy(seri_ici_varyans_ort, 2),
-             `Seri içi / binom` = sy(seri_ici_gozlenen_bolu_beklenen, 1), `Değişim` = degisim, `Ort. $z^2$` = sy(asiri_yayilim_orani, 1),
-             `Medyan $z^2$` = sy(z2_medyan, 2), `$|z|>1{,}96$ payı` = sy(abs_z_1_96_ustu_oran, 2),
-             `Seri ort. $z^2$ medyanı` = fifelse(is.na(seri_medyan), "--", sy(seri_medyan, 1)))]
-yaz(t6, "t6_varyans", "Seri içi ve seriler arası varyans (logit; 2000--2016) ve yıllar arası değişimin aşırı yayılım oranı (2005--2016): keşif grubu", "varyans", "lrrrrrrrr", TRUE)
+t6 <- t6[, .(`Gösterge` = it(gosterge), `Arası var.$^{1}$` = sy(seriler_arasi_varyans, 2), `İçi var.$^{1}$` = sy(seri_ici_varyans_ort, 2),
+             `İçi / binom$^{1,*}$` = sy(seri_ici_gozlenen_bolu_beklenen, 1), `Değişim$^{2}$` = degisim,
+             `Ort. $z^2$$^{2}$` = sy(asiri_yayilim_orani, 1), `Medyan $z^2$$^{2}$` = sy(z2_medyan, 2),
+             `Ort./medyan$^{2}$` = sy(asiri_yayilim_orani / z2_medyan, 1),
+             `$|z|>1{,}96$$^{2}$` = sy(abs_z_1_96_ustu_oran, 2),
+             `Seri $z^2$ medyanı$^{2}$` = fifelse(is.na(seri_medyan), "--", sy(seri_medyan, 1)))]
+yaz(t6, "t6_varyans", "Seri içi ve seriler arası varyans (logit; 2000--2016) ve yıllar arası değişimin aşırı yayılım ölçüleri (2005--2016): keşif grubu", "varyans", "lrrrrrrrrr", TRUE)
 
 # T7 · En büyük standartlaştırılmış yıllar arası değişimler (keşif, 2000--2016)
 t7 <- r("D7_en_buyuk_standart_degisimler.csv")[1:15, .(`Ülke` = iso3, `Gösterge` = it(gosterge), `Yıllar` = paste0(yil0, "--", yil),

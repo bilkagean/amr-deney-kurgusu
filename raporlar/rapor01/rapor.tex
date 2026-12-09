@@ -37,6 +37,8 @@ Bu rapor çalışmanın 4. adımını, betimsel parametreleri sunar. İki kısı
 \end{abstract}
 
 \section*{Terimler}
+\textbf{Ad notu.} Bu raporda ``ATLAS'', Avrupa Hastalık Önleme ve Kontrol Merkezi'nin (ECDC) \emph{Surveillance Atlas of Infectious Diseases} veri portalını (verisi EARS-Net ağından gelir) kısaltır; aynı adı taşıyan, bir ilaç firması kaynaklı antimikrobiyal direnç veri tabanıyla ilgisi yoktur.
+
 \begin{description}
   \item[İzolat, N] Bir hastadan üretilen tek bakteri örneği. N, bir hücrede duyarlılık testi yapılan izolat sayısıdır (payda).
   \item[R, I, S] Dirençli; artırılmış maruziyette duyarlı (yüksek dozda işe yarar; 2019 öncesi adı ``orta''); duyarlı. R + I + S = N.
@@ -49,16 +51,16 @@ Bu rapor çalışmanın 4. adımını, betimsel parametreleri sunar. İki kısı
   \item[Çarpıklık, fazla basıklık] Çarpıklık 0 ise dağılım simetriktir; mutlak değeri 1'den büyükse belirgin biçimde çarpıktır. Fazla basıklık = basıklık $-$ 3; normal dağılımda 0'dır, büyük pozitif değer kalın kuyruk (uç değerlerin sık olması) demektir.
   \item[Binom örnekleme varyansı] Gerçek oran $p$ olan N izolatlık bir hücrede, yalnız örnekleme yüzünden gözlenen oranın varyansı $p(1-p)/N$'dir.
   \item[Standartlaştırılmış değişim $z$] Bir serinin ardışık iki yılı arasındaki oran farkının, yalnız örnekleme hatası olsaydı beklenecek standart sapmaya bölünmüş hali: $z = (p_t - p_{t-1}) / \sqrt{\bar p (1-\bar p)(1/N_t + 1/N_{t-1})}$; $\bar p$ iki yılın havuzlanmış oranıdır.
-  \item[Aşırı yayılım oranı] $z^2$'nin ortalaması. Oran gerçekten sabit olsaydı ve değişim yalnız örnekleme hatasından gelseydi yaklaşık 1 olurdu. 1'in üstü, yıllar arası değişimin örnekleme hatasından büyük olduğunu gösterir. \textbf{Bu oran gerçek eğilimi (trend) ayırmaz}: düzenli artan bir seri de oranı büyütür. Bu raporda yalnız betimseldir; test değildir.
+  \item[Aşırı yayılım oranı] $z^2$'nin ortalaması. Oran gerçekten sabit olsaydı ve değişim yalnız örnekleme hatasından gelseydi $z^2$ bir serbestlik dereceli ki-kare dağılırdı: \textbf{ortalaması 1, medyanı 0,455}; ortalama / medyan oranı 2,2. Bu yüzden ortalama $z^2$ 1 ile, medyan $z^2$ 0,455 ile karşılaştırılır. \textbf{Bu oran gerçek eğilimi (trend) ayırmaz}: düzenli artan bir seri de oranı büyütür. \textbf{Gruplar arasında doğrudan karşılaştırılamaz}: örnekleme varyansı N ile küçüldüğü için aynı büyüklükte gerçek oynaklık, izolat sayısı büyük olan grupta daha büyük bir oran verir. Bu raporda yalnız betimseldir; test değildir.
   \item[Keşif ve doğrulama grubu] 3. adımda kurayla ayrılan 15'er ülke. Direnç betimselleri yalnız keşif grubundan çıkarılır.
-  \item[Eğitim ve test dönemi] Eğitim: 2017 öncesi (model burada kurulur). Test: 2017--2025 (hipotezler burada sınanır). Eğitimin başlangıç yılı (2000 mi 2005 mi) henüz açıktır; bu yüzden 2000--2004 ayrıca gösterilmiştir.
+  \item[Eğitim ve test dönemi] Eğitim: 2017 öncesi (model burada kurulur; 2017 bilinçli olarak test dönemine bırakılmıştır). Test: 2017--2025 (hipotezler burada sınanır). Eğitimin başlangıç yılı (2000 mi 2005 mi) henüz açıktır; bu yüzden 2000--2004 ayrıca gösterilmiştir.
 \end{description}
 
 \section{Kapsam ve körlük}
 \begin{table}[H]
 \centering\small
 \caption{Bu raporda hangi verinin hangi bilgisine bakıldı}
-\begin{tabular}{p{5.2cm}p{4.6cm}p{4.6cm}}
+\begin{tabular}{p{6.4cm}p{4.2cm}p{4.2cm}}
 \toprule
 Veri & Yapısal bilgi (N, kapsam, seri) & Direnç bilgisi (R, I, S, $p$) \\
 \midrule
@@ -70,7 +72,7 @@ GLASS (2018--2024) & Evet & Hayır \\
 \bottomrule
 \end{tabular}
 \end{table}
-Yapısal kısımda betik direnç sütunlarını hiç okumamıştır. Direnç kısmında direnç sütunları okunur okunmaz keşif grubu ve 2017 öncesiyle sınırlanmış, sınır betiğin sonunda yeniden denetlenmiştir. Direnç kısmının kapsamı: 4.570 hücre (\emph{S. pneumoniae} penisilinin (R + I)/N göstergesiyle 4.730 gösterge--hücre), 4.258 ardışık yıl değişimi. Bunların 559'u 2000--2004'e aittir.
+Yapısal kısımda betik direnç sütunlarını hiç okumamıştır. Direnç kısmında direnç sütunları okunur okunmaz keşif grubu ve 2017 öncesiyle sınırlanmış, sınır betiğin sonunda yeniden denetlenmiştir. Direnç kısmının kapsamı: 4.570 hücre (\emph{S. pneumoniae} penisilinin (R + I)/N göstergesiyle 4.730 gösterge--hücre), 4.258 ardışık yıl değişimi. Gösterge--hücrelerin 559'u 2000--2004'e aittir. 4.258 değişimin 3.529'u 2005--2016'ya ait ve $z$'si tanımlıdır (Tablo~\ref{tab:varyans}'daki $z^2$ sütunları bunlara dayanır); 351'i 2000--2004'e ait ve $z$'si tanımlıdır; 378'inde iki yılın oranı da 0 (ya da 1) olduğu için $z$ tanımsızdır (\texttt{D5c}).
 
 \section{Yapısal betimseller (bütün ülkeler, bütün yıllar)}
 \subsection{Hücre başına test edilen izolat sayısı}
@@ -135,12 +137,13 @@ GLASS tekrar kümesinde seri uzunluğunun medyanı 7 yıl, uyum kümesinde 6 yı
 
 \subsection{Ülkeler arası ve yıllar arası değişkenlik}
 \input{tablolar/t6_varyans.tex}
-\tnot{Logit ölçeğinde, 2000--2016. ``Seriler arası var.'': serilerin (ülkelerin) ortalamalarının varyansı. ``Seri içi var.'': her serinin kendi ortalaması etrafındaki varyansının ortalaması (eğilim dahil). ``Seri içi / binom'': seri içi varyansın, yalnız örnekleme hatasının öngördüğü varyansa oranı. Sonraki sütunlar 2005--2016'daki ardışık yıl değişimlerinden: ``Değişim'' sayısı; ``Ort. $z^2$'' aşırı yayılım oranı; ``Medyan $z^2$''; ``$|z|>1{,}96$ payı'' (yalnız örnekleme hatası olsaydı yaklaşık 0,05 beklenirdi); ``Seri ort. $z^2$ medyanı'': en az 5 değişimi olan serilerin kendi aşırı yayılım oranlarının medyanı (\emph{Acinetobacter}'de yeterli seri yok).}
+\tnot{\textbf{Dönemler:} $^{1}$ 2000--2016; $^{2}$ 2005--2016. İlk üç sütun logit ölçeğinde: ``Arası var.'': serilerin (ülkelerin) ortalamalarının varyansı; ``İçi var.'': her serinin kendi ortalaması etrafındaki varyansının ortalaması (eğilim dahil); ``İçi / binom'': seri içi varyansın yalnız örnekleme hatasının öngördüğü varyansa oranı. *Bu oran izolat sayısıyla büyüdüğü için gruplar arasında karşılaştırılamaz; 1'in altındaki değerler ampirik logit düzeltmesinin yapaylığıdır (metne bakınız). Sonraki sütunlar 2005--2016'daki $z$'si tanımlı ardışık yıl değişimlerinden: ``Değişim'' sayısı; ``Ort. $z^2$'' aşırı yayılım oranı (yalnız örnekleme hatasında 1); ``Medyan $z^2$'' (yalnız örnekleme hatasında 0,455); ``Ort./medyan'': ortalama / medyan $z^2$ (ölçeklenmiş ki-karede 2,2; belirgin biçimde büyükse kalın kuyruk); ``$|z|>1{,}96$'': bu değişimlerin payı (yalnız örnekleme hatasında yaklaşık 0,05); ``Seri $z^2$ medyanı'': en az 5 değişimi olan serilerin kendi aşırı yayılım oranlarının medyanı (\emph{Acinetobacter}'de yeterli seri yok).}
 \begin{itemize}[nosep]
   \item \textbf{Ülkeler arası fark, bir ülkenin yıllar içindeki değişiminden çoğu göstergede büyüktür} (27 göstergenin 22'sinde). Seriler arası varyans seri içi varyansın \emph{Acinetobacter}'de 10--17, MRSA'da 9, \emph{K. pneumoniae}'de 2--6 katıdır.
-  \item \textbf{Seri içi varyans} \emph{P. aeruginosa}'da ve enterokok vankomisinde örnekleme hatası düzeyindedir (oran 0,3--1,1). \emph{E. coli} 3. kuşak sefalosporin, aminoglikozit ve florokinolonda 4,8--6,1 kattır; bu gruplarda düzenli eğilimler de varyansa girer (Şekil~\ref{fig:seriler}).
-  \item \textbf{Aşırı yayılım oranı} 2005--2016'da bütün göstergelerde 1'in üstündedir (1,2--5,2). \textbf{Ancak medyan $z^2$ 0,58--1,40 arasındadır}: tipik bir yıllık değişim örnekleme hatası büyüklüğündedir; ortalamayı az sayıda çok büyük değişim yükseltir. Yani yıllar arası değişimin dağılımı kalın kuyrukludur. $|z|>1{,}96$ payı 0,05--0,23 arasındadır.
-  \item Bu oranlar eğilimi ayırmaz ve test değildir; yalnız 5. adımda model ailesinin (binom, aşırı yayılımlı binom, kalın kuyruklu dağılımlar) seçimine girdidir.
+  \item \textbf{``Seri içi / binom'' oranı gruplar arasında karşılaştırılamaz.} Logit ölçeğinde fazla varyans gruplar arasında aynı olsa bile oran izolat sayısı (N) ile büyür. \emph{E. coli} gruplarındaki 4,8--6,1 değerleri bu grupların daha oynak olduğunu değil, hücre başına medyan N'in 1.200--1.400 olduğunu yansıtır; \emph{Acinetobacter}'de (medyan N yaklaşık 94) aynı oynaklık 1'e yakın bir oran verir. 1'in altındaki değerler (0,3--0,9) gerçek değildir: düşük yüzdeli ve küçük hücreli göstergelerde ampirik logitin 0,5 düzeltmesi gözlenen varyansı küçültür. Bu göstergelerde oran ``örnekleme hatası düzeyinde'' diye değil ``bu ölçüyle değerlendirilemiyor'' diye okunmalıdır. Gruplar arası karşılaştırma için toplamsal bir ölçü (seri içi varyans eksi beklenen örnekleme varyansı) gerekir.
+  \item \textbf{Aşırı yayılım yaygındır.} Ortalama $z^2$ 2005--2016'da bütün göstergelerde 1'in üstündedir (1,2--5,2). Medyan $z^2$ 0,58--1,40 arasındadır; bu, yalnız örnekleme hatasında beklenen 0,455'in 1,3--3,1 katıdır. Yani \textbf{tipik bir yıllık değişim de örnekleme hatasından büyüktür}; fazlalık yalnız kuyrukta değildir. $|z|>1{,}96$ payı 0,05 yerine 0,05--0,23'tür.
+  \item \textbf{Kalın kuyruk yalnız bazı göstergelerde ek olarak vardır.} Ortalama / medyan $z^2$ oranı, değişimler yalnız ölçeklenmiş bir ki-kare dağılsaydı 2,2 olurdu. Bu oran 18 göstergede 1,6--2,5 (ölçeklenmiş ki-kareyle uyumlu), 6 göstergede 2,7--3,3 (biraz kalın kuyruk) ve 3 göstergede 4,2--4,8'dir: \emph{E. faecalis} aminopenisilin 4,2, \emph{S. pneumoniae} penisilin 4,5, MRSA 4,8 (Tablo~\ref{tab:varyans}). Kalın kuyruklu göstergelerin çoğu Tablo~\ref{tab:aykiri}'deki tek yıllık zikzakları barındırır; kuyruk birkaç veri olayından geliyor olabilir.
+  \item Bu oranlar eğilimi ayırmaz, gruplar arasında N'e bağlıdır ve test değildir; yalnız 5. adımda model ailesinin seçimine girdidir. $z$ normal yaklaşıma dayanır; çok küçük hücrelerde (ör. N = 1) anlamı yoktur. $z$'ye dayanan özetlerin ``iki yılda da N $\geq$ 30'' alt sınırıyla tekrarı bir sonraki sürümde verilecektir.
 \end{itemize}
 
 \begin{figure}[H]
@@ -163,7 +166,7 @@ GLASS tekrar kümesinde seri uzunluğunun medyanı 7 yıl, uyum kümesinde 6 yı
 \begin{itemize}[nosep]
   \item En büyük 50 değişimin 11'i Birleşik Krallık, 9'u İtalya, 7'şer tanesi Yunanistan ve İspanya, 6'sı İsveç'e aittir.
   \item Bazı değişimler tek yıllık zikzaklardır (ör. Birleşik Krallık \emph{E. faecalis} aminopenisilin 2014--2016: \%2,9 $\rightarrow$ \%35,1 $\rightarrow$ \%14,1; İspanya \emph{S. pneumoniae} penisilin 2009--2012). Bu desen kalıcı bir değişimden çok o yıla özgü bir ölçüm ya da raporlama olayına benzer; nedeni bu adımda incelenmemiştir.
-  \item İsveç 2009'daki 1 izolatlık hücreler (\%100 direnç) N'i çok küçük olduğu için modelde neredeyse ağırlık almaz; ama ham yüzdelerle yapılan özetleri (ör. \emph{E. coli} aminoglikozitteki 46'lık fazla basıklık) belirgin biçimde etkiler.
+  \item İsveç 2009'daki 1 izolatlık hücreler (\%100 direnç; $z = 6{,}5$) N'i çok küçük olduğu için modelde neredeyse ağırlık almaz ve $z$'leri anlamsızdır; ama ham yüzdelerle yapılan özetleri (ör. \emph{E. coli} aminoglikozitteki 46'lık fazla basıklık) belirgin biçimde etkiler.
 \end{itemize}
 
 \subsection*{Uzman yorumu}
@@ -179,7 +182,7 @@ Eğitim döneminde I payı çoğu göstergede \%5'in altındadır; en yüksek or
 \section{Bir sonraki adıma (yol seçimi) girdiler}
 Aşağıdakiler yalnız keşif grubunun eğitim döneminden ve bütün verinin yapısından çıkan gözlemlerdir; hipotezler hakkında bir sonuç değildir.
 \begin{enumerate}[nosep]
-  \item \textbf{Model ailesi.} Yıllar arası değişim bütün göstergelerde ortalamada örnekleme hatasından büyük, ama dağılımı kalın kuyruklu (tipik değişim örnekleme hatası kadar, az sayıda çok büyük değişim). Saf binom model yetmeyecek görünmektedir; aşırı yayılımlı ve uç değişimlere dayanıklı seçenekler yol seçiminde karşılaştırılmalıdır.
+  \item \textbf{Model ailesi.} İki ayrı olgu var: (i) hemen her göstergede yıllar arası değişimin tamamı örnekleme hatasından geniştir (yaygın aşırı yayılım); (ii) bazı göstergelerde buna ek olarak kalın kuyruk vardır. Aşırı yayılım bütün göstergeler için, uç değişimlere dayanıklılık ise belirli göstergeler için gereklidir. Saf binom model yetmeyecek görünmektedir.
   \item \textbf{Ölçek.} Logit ölçeğinde dağılımlar yüzde ölçeğine göre belirgin biçimde daha simetriktir. Sıfır hücrelerin çoğunlukta olduğu dört göstergede (\emph{E. coli} ve \emph{K. pneumoniae} karbapenem, iki enterokok vankomisin) logit ölçeği ve $z$ ölçüsü sınırdadır; bu göstergelerin ele alınışı ayrıca kararlaştırılmalıdır.
   \item \textbf{Ülke etkisi.} Ülkeler arası fark çoğu grupta yıllar arası farktan büyüktür; ülke düzeyinde bir etki (ör. rastgele etki) modelin parçası olmalıdır.
   \item \textbf{\emph{Acinetobacter}.} Eğitim döneminde serilerin medyan 4 yılı vardır (en erken başlangıç 2012); bu grubun temel modelde ve ayrışma (H3) analizinde nasıl kullanılacağı kararlaştırılmalıdır.

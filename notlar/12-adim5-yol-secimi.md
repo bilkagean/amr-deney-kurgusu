@@ -115,7 +115,7 @@ Bunlar yalnız keşif grubu ve 2017 öncesinden çıkan betimsel gözlemlerdir (
 | Bulgu | Yollara etkisi |
 |---|---|
 | Yıllar arası değişim ortalamada örnekleme hatasından büyük (aşırı yayılım oranı 1,2–5,2) | Saf binom model yetmez. Karma modelde beta-binom; Bayesçi modelde ayrı geçici ve kalıcı varyanslar |
-| Ama tipik değişim örnekleme hatası kadar (medyan z² 0,6–1,4); ortalamayı az sayıda çok büyük sıçrama yükseltiyor (kalın kuyruk) | Uç değişimlere dayanıklılık gerekir: kalın kuyruklu hata, permütasyonlu sağlamlık testleri, uç ülke–yıllar dışarıda duyarlılık |
+| Tipik değişim de örnekleme hatasından büyük: medyan z² 0,58–1,40, yalnız örnekleme hatasında beklenen 0,455'in 1,3–3,1 katı (yaygın aşırı yayılım). Buna ek olarak bazı göstergelerde kalın kuyruk var: ortalama / medyan z² ölçeklenmiş ki-karede 2,2 olmalı; 18 göstergede 1,6–2,5, 6 göstergede 2,7–3,3, 3 göstergede 4,2–4,8 (*E. faecalis* aminopenisilin, *S. pneumoniae* penisilin, MRSA) | Aşırı yayılım bütün göstergeler için; uç değişimlere dayanıklılık (kalın kuyruklu hata, permütasyonlu sağlamlık testleri, uç ülke–yıllar dışarıda duyarlılık) belirli göstergeler için gerekli |
 | Ülkeler arası fark çoğu göstergede yıllar arası farktan büyük | Ülke düzeyinde rastgele etki ya da sabit etki şart; ülke kümelenmesine uygun standart hata (CR2 ya da wild bootstrap) |
 | Seriler doğrusal olmayan eğilimler ve tek yıllık zikzaklar gösteriyor | Doğrusal eğilim varsayan modelin tahmini zayıf kalabilir. Yerel düzey modeli eğilimi varsaymadan izler |
 | Logit ölçeğinde dağılımlar simetrik; ama dört göstergede hücrelerin üçte biri ile yarısından fazlası R = 0 | Binom tabanlı modeller sıfırları doğal taşır. Ampirik logitle çalışan DiD bu dört göstergede sınırda |
@@ -152,7 +152,7 @@ Aşamaları tek tek seçmek yerine uyum kurallarına uyan üç paket hazırladı
 | Nedensel güç (H1, H2) | DiD ile güçlü | DiD ile güçlü | Zayıf (betimsel) |
 
 ### Önerim: Paket 1, iki yardımcıyla
-1. **Temel model Bayesçi yerel düzey.** Araştırmanın kendisi yıllar arası değişkenliğin yapısı hakkında. 4. adım tipik değişimin örnekleme hatası kadar olduğunu ama kalın kuyruklu sıçramalar ve doğrusal olmayan eğilimler bulunduğunu gösterdi. Bu yapıyı en doğrudan taşıyan model bu.
+1. **Temel model Bayesçi yerel düzey.** Araştırmanın kendisi yıllar arası değişkenliğin yapısı hakkında. 4. adım yaygın aşırı yayılım (tipik değişim de örnekleme hatasından büyük), bazı göstergelerde buna ek kalın kuyruk ve doğrusal olmayan eğilimler gösterdi. Bu yapıyı en doğrudan taşıyan model bu.
 2. **Karma model (Paket 2'nin temel modeli) yardımcı.** Bozulma testi onun z'leriyle de tekrarlanır (ayrı duyarlılık analizi). Çoklu evrende Bayesçi model ağır olduğu için evrenin hızlı tahmincisi bu model olur; rehber ağır modelleri çatal düzeyi olarak değil ayrı duyarlılık olarak almayı önerir.
 3. **Makalenin modeli köprü.** Makalenin sayılarıyla betimsel karşılaştırma için; hipotez testi için değil.
 
@@ -184,15 +184,16 @@ Hipotez testlerinin hepsi frekansçı kalır: DiD, LRT, Holm. Bu, kurgu belgesin
 
 | | Ne yapılır | Rehbere göre | Betimsel veriye göre | Seçersen sonucu |
 |---|---|---|---|---|
-| **A** | **Paket 1.** Bayesçi hiyerarşik binom yerel düzey modeli. Kalıcı ve geçici değişim ayrı. Geçici hata kalın kuyruklu, varyanslar patojen–grup başına. Karma model yardımcı, makale modeli köprü | ✓ Rehberin varsayılanı | ✓ Kalın kuyruk, gruplar arası varyans farkı ve doğrusal olmayan eğilimlerin üçünü de doğrudan taşır | Araştırma sorusu (değişkenliğin yapısı) kalıcı ve geçici varyans olarak doğrudan kestirilir. Stan / CmdStan kurulur; bir model çalışması saatler sürebilir. Önseller ön kayıtta yazılıp savunulur. Raporda iki çıkarım dili olur: temel model Bayesçi, hipotez testleri frekansçı. Benzetimde Bayesçi kalibrasyon birkaç yüz tekrarla sınırlı. Çoklu evrende hızlı model olarak karma model kullanılır |
-| **B** | **Paket 2.** Beta-binom karma model (ülke ve seriye rastgele düzey ve eğim). Dispersiyon patojen–grup başına. Bayesçi model duyarlılık | ✓ Ek C'de geçerli. Seçim ölçütüne göre "ders kapsamı öndeyse" yol | ~ Grup farkı dispersiyonla taşınır. Kalın kuyruk tek dispersiyonla zayıf taşınır. Tahmin için doğrusal eğilim varsayar; seriler doğrusal değil | Her şey tek dilde (p-değeri, GA, Holm), hızlı, benzetimde ≥ 1000 tekrar kolay. Kalıcı ve geçici değişim ayrılmaz. **Risk:** doğrusal eğilimle tahmin iç doğrulama diliminde "iyi model" kuralını geçemezse rehber gereği sonuçlar keşifsel raporlanır |
+| **A** | **Paket 1.** Bayesçi hiyerarşik binom yerel düzey modeli. Kalıcı ve geçici değişim ayrı. Geçici hata kalın kuyruklu, varyanslar patojen–grup başına. Karma model yardımcı, makale modeli köprü | ✓ Rehberin varsayılanı | ✓ Yaygın aşırı yayılımı (ayrı geçici ve kalıcı varyans), bazı göstergelerdeki kalın kuyruğu (kalın kuyruklu geçici hata) ve doğrusal olmayan eğilimleri doğrudan taşır | Araştırma sorusu (değişkenliğin yapısı) kalıcı ve geçici varyans olarak doğrudan kestirilir. Stan / CmdStan kurulur; bir model çalışması saatler sürebilir. Önseller ön kayıtta yazılıp savunulur. Raporda iki çıkarım dili olur: temel model Bayesçi, hipotez testleri frekansçı. Benzetimde Bayesçi kalibrasyon birkaç yüz tekrarla sınırlı. Çoklu evrende hızlı model olarak karma model kullanılır |
+| **B** | **Paket 2.** Beta-binom karma model (ülke ve seriye rastgele düzey ve eğim). Dispersiyon patojen–grup başına. Bayesçi model duyarlılık | ✓ Ek C'de geçerli. Seçim ölçütüne göre "ders kapsamı öndeyse" yol | ~ Yaygın aşırı yayılım dispersiyonla taşınır. Bazı göstergelerdeki kalın kuyruk tek dispersiyonla zayıf taşınır. Tahmin için doğrusal eğilim varsayar; seriler doğrusal değil | Her şey tek dilde (p-değeri, GA, Holm), hızlı, benzetimde ≥ 1000 tekrar kolay. Kalıcı ve geçici değişim ayrılmaz. **Risk:** doğrusal eğilimle tahmin iç doğrulama diliminde "iyi model" kuralını geçemezse rehber gereği sonuçlar keşifsel raporlanır |
 | **C** | **Paket 3.** Makalenin varyans modeli; birim yıllar arası değişim çifti | ~ Geçerli, ama farkların farkı ve sentetik kontrolle birleşemez | ✗ Değişim çiftleri örtüşür. R = 0 ağırlıklı göstergelerde değişimlerin %24–49'u tanımsız | Sonuçlar makaleyle birebir karşılaştırılır. H1 ve H2 nedensel değil betimsel sınanır. Doğrulayıcı tasarımın en güçlü kısmı (farkların farkı) kaybolur |
 
 **Önerim: A.** Rehber ve betimsel veri aynı yönde; araştırma sorusunu en doğrudan taşıyan model.
 
 **Dayanak.**
-- Aşırı yayılım oranı 1,2–5,2, ama medyan z² 0,58–1,40; en büyük |z| 12,5 (`D5a`, `D7`).
-- Seri içi varyansın binom beklentisine oranı *P. aeruginosa*'da 0,9–1,1, *E. coli* gruplarında 4,8–6,1 (`D3`).
+- Ortalama z² 1,2–5,2 (beklenen 1); medyan z² 0,58–1,40 (beklenen 0,455): yaygın aşırı yayılım (`D5a`).
+- Ortalama / medyan z² (beklenen 2,2): 3 göstergede 4,2–4,8, yani bu göstergelerde ek kalın kuyruk; en büyük |z| 12,5 (`D5a`, `D7`).
+- Ayar 2'nin (varyanslar patojen–grup başına) dayanağı rehberin modelidir ("türe göre"). İlk sürümde gerekçe olarak verilen "seri içi / binom" oranları (*E. coli*'de 4,8–6,1) gruplar arasında karşılaştırılamaz: oran izolat sayısıyla büyür. Bu gerekçe düşürüldü. Gruplar arası fark toplamsal bir ölçüyle (seri içi varyans eksi beklenen binom varyansı) yeniden değerlendirilecek.
 - Doğrusal olmayan eğilimler: Rapor 01, Şekil 4.
 
 ---
@@ -250,7 +251,7 @@ Hipotez testlerinin hepsi frekansçı kalır: DiD, LRT, Holm. Bu, kurgu belgesin
 
 **Dayanak.**
 - Seri başlangıçları: 2012'de 54, 2013'te 27, 2014'te 6, 2015'te 3 seri (`atlas_seri`). 2005–2014 eğitimiyle seri başına en çok 3 yıl kalıyor.
-- Seriler arası varyans logit ölçeğinde 3,1–4,3; seri içi varyans binom düzeyinde (oran 0,6–0,9; `D3`).
+- Seriler arası varyans logit ölçeğinde 3,1–4,3 (`D3`): bilgi büyük ölçüde ülkenin düzeyinde. (İlk sürümdeki "seri içi varyans binom düzeyinde, oran 0,6–0,9" gerekçesi düşürüldü: 1'in altındaki oranlar ampirik logit düzeltmesinin yapaylığıdır.)
 
 ---
 
@@ -275,7 +276,7 @@ Hipotez testlerinin hepsi frekansçı kalır: DiD, LRT, Holm. Bu, kurgu belgesin
 | *K. pneumoniae* karbapenem | %40 | %30 |
 | *E. faecium* vankomisin | %32 | %24 |
 
-(`D2`, `D5c`) *E. coli* karbapenemde seri içi varyans binom beklentisine eşit (1,45 / 1,38; `D3`).
+(`D2`, `D5c`) (İlk sürümdeki "*E. coli* karbapenemde seri içi varyans binom beklentisine eşit, 1,45 / 1,38" gerekçesi düşürüldü: bu oran düşük yüzdeli göstergelerde ampirik logit düzeltmesinden etkilenir ve değerlendirilemez. Sıfır hücre payı gerekçesi kalıyor.)
 
 ---
 
@@ -285,7 +286,7 @@ Hipotez testlerinin hepsi frekansçı kalır: DiD, LRT, Holm. Bu, kurgu belgesin
 
 | | Ne yapılır | Rehbere göre | Betimsel veriye göre | Seçersen sonucu |
 |---|---|---|---|---|
-| **A** | Rehberin aday listesinden hipotez başına 4 çatal (aşağıdaki tablo). **Uç değişim** çatalı eklenir. Kompozisyon olay listesine **İsveç 2009** eklenir | ✓ Hipotez başına 3–4 çatal; ağır model çatal değil | ✓ Kalın kuyruk ve beş ülkeye toplanmış uçlar; İsveç 2009'da N 29.191'den 8'e | Birleşim sayıları (uyumsuzlar elenmeden önce): bozulma 54, H1 54, H2 24, H3 54. Sonucun uç değişimlere bağlı olup olmadığı evrende görülür |
+| **A** | Rehberin aday listesinden hipotez başına 4 çatal (aşağıdaki tablo). **Uç değişim** çatalı eklenir. Kompozisyon olay listesine **İsveç 2009** eklenir | ✓ Hipotez başına 3–4 çatal; ağır model çatal değil | ✓ Üç göstergede ortalama / medyan z² 4,2–4,8 (beklenen 2,2) ve uçlar beş ülkede toplanmış: uç değişim çatalının gerekçesi güçlü; İsveç 2009'da N 29.191'den 8'e | Birleşim sayıları (uyumsuzlar elenmeden önce): bozulma 54, H1 54, H2 24, H3 54. Sonucun uç değişimlere bağlı olup olmadığı evrende görülür |
 | **B** | Rehberin listesi; betimsel eklemeler yok | ✓ | ~ Uç değişimlerin etkisi evrende görünmez; İsveç 2009 olay sayılmaz | Bozulma ve H3'te 27'şer birleşim. Uç değişimlere duyarlılık ayrı ve dağınık raporlanır |
 | **C** | Kendi listen | — | — | Formda yaz |
 
@@ -350,3 +351,14 @@ Kullanıcı altı kararın hepsinde A'yı seçti:
 4. ***Acinetobacter*:** temel modelde kalır (varyansları diğer Gram-negatiflerle ortak); H2'de kalır; bozulma testi ve H3'ün birincil analizinde yok, duyarlılıkta var.
 5. **R = 0 ağırlıklı dört gösterge** (*E. coli* ve *K. pneumoniae* karbapenem, *E. faecalis* ve *E. faecium* vankomisin): binom tabanlı analizlerde (temel model, z², H3) kalır; logit düzeyli farkların farkı analizinin birincilinden çıkar, duyarlılıkta var.
 6. **Çoklu evren çatalları:** Bölüm 8, Karar 6'daki tablo (hipotez başına 4 çatal; uç değişim çatalı dahil). Kompozisyon olay listesine İsveç 2009 eklenir. Bayesçi ve karma model karşılaştırması ayrı duyarlılık analizidir.
+
+### 12.1 · Gerekçe düzeltmesi (09.12.2026, makale arkadaşının Rapor 01 değerlendirmesinden sonra)
+
+**Kararlar değişmedi; bazı gerekçeler düzeltildi.**
+
+- **z² medyanı.** Yalnız örnekleme hatasında z² bir serbestlik dereceli ki-kare dağılır; medyanı 1 değil 0,455'tir. Gözlenen medyanlar (0,58–1,40) bunun 1,3–3,1 katı. "Tipik değişim örnekleme hatası kadar, fazlalık yalnız kuyrukta" ifadesi yanlıştı. Doğrusu: aşırı yayılım yaygın, kalın kuyruk yalnız bazı göstergelerde ek olarak var. Karar 1'in gerekçesi buna göre yazıldı; Karar 6'daki uç değişim çatalının gerekçesi güçlendi.
+- **Binoma oranlar gruplar arasında karşılaştırılamaz.** Oran izolat sayısıyla büyür; 1'in altındaki değerler ampirik logit düzeltmesinin yapaylığıdır. Bu oranlara dayanan üç gerekçe düşürüldü:
+  - Karar 1: "*E. coli* 4,8–6,1".
+  - Karar 4: "seri içi / binom 0,6–0,9".
+  - Karar 5: "1,45 / 1,38".
+- **Kalan gerekçeler kararları taşımaya yetiyor.** Karar 4: eğitimde en çok 3 yıl. Karar 5: sıfır hücre payları.

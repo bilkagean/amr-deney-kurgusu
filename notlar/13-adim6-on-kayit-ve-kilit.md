@@ -125,7 +125,16 @@ Her madde için rehberin varsayılanı ve ön önerim. Ayrıntılı seçenek–s
 | "Tekrar tuttu" ölçütü | Aynı yön ve %95 GA'ların örtüşmesi (önceki öneri) | **Ayrı sorulacak** |
 | GLASS AB/AEA uyum kontrolünün karar kuralı | TOST Δ = ±0,1 | **Ayrı sorulacak** |
 
-**Özet.** Yaklaşık 40 maddenin yaklaşık 25'inde rehber varsayılanı ya da önceki kararlar yeterli. Yaklaşık 15 madde ayrıca sorulacak ve bunların 5'i dış listelere bağlı.
+### Değerlendirmeden eklenen maddeler (09.12.2026)
+Makale arkadaşının Rapor 01 değerlendirmesinden gelen üç madde:
+
+| Madde | Paket | Ön önerim |
+|---|---|---|
+| **Kuranın dengesizliği.** Hücre başına medyan N keşifte 268, doğrulamada 407; keşif grubu 15 ülkeye 2011'de ulaşıyor | Paket 1 ve 5 | Bölme korunur (direnç değerleri görüldükten sonra kurayı yenilemek körlüğü bozar). Dengesizlik sınırlılık olarak yazılır. İzolat sayısı (log N) ve seri uzunluğu için düzeltme önceden tanımlanır. **Ayrı sorulacak** |
+| **Birleşik Krallık'ın test dönemindeki rolü.** Keşif grubunda; ATLAS'ta 2020'den sonra verisi yok | Paket 1 | Birincil testler doğrulama grubunda yapıldığı için Birleşik Krallık birincil testlere hiç girmez. Keşif grubunun eğitim dönemi analizlerinde tam, keşif grubunda kilitten sonra yapılacak işlerde (ör. H3 işaretleme kuralının ayarı) yalnız 2017–2019 ile yer alır; 2020 sonrası keşif grubu 14 ülkedir. Ön kayda bu şekilde yazılır. **Ayrı sorulacak** |
+| **Körlük beyanına cümle:** "analist doğrulama verisini görmedi; hipotezlere yol açan sonuçlar ekipçe biliniyor" | Körlük beyanı | Kurgu belgesi 13.3'e eklendi (karar değil, olgu) |
+
+**Özet.** Yaklaşık 42 maddenin yaklaşık 25'inde rehber varsayılanı ya da önceki kararlar yeterli. Yaklaşık 17 madde ayrıca sorulacak ve bunların 5'i dış listelere bağlı.
 
 ---
 

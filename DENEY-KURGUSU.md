@@ -325,6 +325,7 @@ Yalnız N / metaveri gösterenler (sonuç değil, H_D kovaryatı): K17 (IT: N, l
 - Paket raporu 90: dünya GLASS'ta örneklemeyi aşan değişkenlik ve tür içi birlikte hareket "doğrulandı"; 2017 sonrası dik varyans biçimi dünyada görülmedi.
 - Paket raporu 84: "gürültü rejimi değişikliği" yorumunun iki öngörüsü desteklenmedi.
 - Rehber 02 (makaleden): 2000–2017'nin 11 304 kaydının 971'i üçüncü taraf kopyalarla farklı; ECDC kaynağına göre Acinetobacter kan dolaşımı enfeksiyonları 2020–2021'de yarıdan fazla arttı.
+- **Kapsam (09.12.2026, değerlendirme üzerine):** Analist doğrulama verisini görmedi; hipotezlere yol açan sonuçlar ekipçe biliniyor (bütün ülkeleri kapsayan makale ve paketin bulguları).
 - Not: Bu bulgular kurgunun bazı yıllarını (2017, 2019, 2020) öne çıkarır. Kırılma yılları ve COVID dönemi bu yüzden veriden değil, dış kaynaktan yazılır (K7, K8, K10).
 
 ### 13.4 · Bu çalışmada görülenler — yalnız yapısal
