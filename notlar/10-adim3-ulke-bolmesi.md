@@ -200,3 +200,48 @@ Her satıra "öneri" ya da kendi seçimini yazman yeterli.
 | 8 | Belgenin yeri | A: `output/03_bolme/`, taşıma 6. adımda | |
 
 Kararlar netleşince betiği yazacağım ve çalıştırmadan önce sana göstereceğim.
+
+---
+
+## 9. Verilen kararlar ve açık kalanlar (09.12.2026)
+
+| # | Karar | Durum |
+|---|---|---|
+| 1 | B: Birleşik Krallık doğrudan keşfe, Lihtenştayn bölme dışı; 30 ülke, 15 / 15 | ✓ |
+| 2 | A: büyüklük = 2005–2016 toplam N | ✓ |
+| 3 | Kullanıcı üç bölgeyi sordu; seçenekler aşağıda (9.1) | ○ |
+| 4 | A: tek sayılı tabakalarda artan ülkeler keşif ve doğrulamaya eşit dağıtılır, hangisinin nereye gideceği kurayla; toplam 15 / 15 | ✓ |
+| 5 | Kullanıcı: görülmüş ülkeler için ayrı kural konmasın, hepsi normal kuraya girsin. Rehber 02 ile çelişki var (9.2) | ○ |
+| 6 | Tohum `20261208`, tek kura | ✓ |
+| 7 | Kullanıcı: güç yetmezse doğrulama grubu büyütülsün (daha önceki yıllar alınabilir) ve bu raporlansın. Rehber 02'nin yedek kuralından farklı (9.3) | ○ |
+| 8 | Yanıt verilmedi; öneri A (`output/03_bolme/`) | ○ |
+
+### 9.1 · Üç bölge nasıl olur?
+BM M49'a göre bölmeye giren 30 ülke dört bölgeye düşer:
+- Kuzey (10): DNK, EST, FIN, ISL, IRL, LVA, LTU, NOR, SWE, GBR
+- Batı (6): AUT, BEL, FRA, DEU, LUX, NLD
+- Güney (8): HRV, CYP, GRC, ITA, MLT, PRT, SVN, ESP
+- Doğu (6): BGR, CZE, HUN, POL, ROU, SVK
+
+Üç bölge için iki bölgeyi birleştirmek gerekir. Her bölge büyüklüğe göre (medyandan) ikiye ayrılınca tabakalar:
+
+| Seçenek | Bölgeler (ülke sayısı) | Tabakalar | Değerlendirme |
+|---|---|---|---|
+| **3A** | Kuzey (10) · Güney (8) · Batı + Doğu = Orta Avrupa (12) | 5, 5, 4, 4, 6, 6 | Bölge büyüklükleri dengeli; yalnız iki tabaka tek sayılı. Batı ve Doğu komşu (Almanya–Polonya, Avusturya–Çekya, Macaristan, Slovakya) ama Fransa ile Romanya aynı bölgede kalır |
+| 3B | Kuzey + Batı (16) · Güney (8) · Doğu (6) | 8, 8, 4, 4, 3, 3 | Doğu tabakaları 3'er ülke; kura çok dar |
+| 3C | Kuzey (10) · Batı (6) · Güney + Doğu (14) | 5, 5, 3, 3, 7, 7 | Dört tabaka tek sayılı; Batı tabakaları 3'er ülke |
+| (iki bölge) | Kuzey + Batı (16) · Güney + Doğu (14) | 8, 8, 7, 7 | En büyük tabakalar; bölge kaba |
+
+Üç bölge istenirse **3A** en dengeli olanı. İki bölgeye göre farkı: Güney Avrupa ile Doğu Avrupa ayrı dengelenir; bedeli, tabakaların 4–6 ülkeye inmesi.
+
+### 9.2 · Görülmüş ülkeler normal kuraya girerse
+Rehber 02, Aşama 0, "Dürüst körlük beyanı": "Birincil sonuç, görmediğimiz bir kesimde doğrulanır." Hollanda ve Almanya'nın iki serisinde (*P. aeruginosa* piperasilin-tazobaktam, *E. coli* aminoglikozitler; 2016–2023) H1'in izi Ek 1'de görüldü. Bu ikisi normal kuraya girerse en az birinin doğrulama grubuna düşme olasılığı yaklaşık %78 (29 ülkeden 14'ü keşfe gidiyor: 1 − 14/29 × 13/28). O zaman H1'in doğrulaması bu seriler için kör olmaz. CLAUDE.md gereği rehberle çelişen bir uygulama ancak kullanıcı onayıyla ve sapma olarak yazılarak yapılabilir.
+
+Ek katman gerektirmeyen iki yol:
+- **(a) Saf kura, sapma olarak kaydedilir.** NL ve DE nereye düşerse düşsün; görüldükleri körlük beyanında zaten yazılı.
+- **(b) Saf kura; NL ve DE doğrulamaya düşerse yalnız görülen iki serileri (ülke × iki grup) H1 doğrulama testinden çıkarılır.** Bölme kuralı değişmez; yalnız 2 ülke × 2 seri analizden düşer.
+
+### 9.3 · Güç yetmezse doğrulama grubunu büyütmek
+Rehber 02'nin yedek kuralı: güç yetmezse ülke bölmesi bırakılır, bütün ülkeler kullanılır, sonuç "keşifsel" etiketlenir. Kullanıcının önerisi doğrulama grubunu büyütmek. İki anlamı olabilir:
+- **(a) Daha önceki yıllar:** eğitim dönemini 2000'den başlatmak (2005 yerine). Seriler uzar, eğitim dönemi kestirimleri kesinleşir, güç artar. Bölmeyi bozmaz; zaten açık olan "eğitim başlangıcı" kararının bir seçeneği. Rehberle çelişmez.
+- **(b) Keşif grubundan doğrulamaya ülke aktarmak:** aktarılan ülkelerin eğitim dönemi direnç değerleri keşifte görülmüş ve model onlarla kurulmuş olur; bu ülkeler için doğrulama kör olmaz. Rehberle çelişir; sapma olarak yazılır.
