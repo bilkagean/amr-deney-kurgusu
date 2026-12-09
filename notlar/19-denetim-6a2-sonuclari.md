@@ -132,6 +132,20 @@ Onaylı L1A kuralı: "Kısmen etkilenen: yalnız disk zonu, **doz notu ('yüksek
 
 | Karar | Seçim |
 |---|---|
-| 1 · Doz tablosu değişiklikleri | [ ] A  [ ] B |
-| 2 · Yalnız yeni endikasyon satırı | [ ] A  [ ] B |
-| 3 · DSÖ P-skoru payı | [ ] A  [ ] B |
+| 1 · Doz tablosu değişiklikleri | [x] A  [ ] B |
+| 2 · Yalnız yeni endikasyon satırı | [x] A  [ ] B |
+| 3 · DSÖ P-skoru payı | [x] A  [ ] B |
+
+Kullanıcının cevabı (09.12.2026): "Hepsi önerinle".
+
+---
+
+## 9. Kararların uygulanması (09.12.2026)
+
+`scripts/06a_dis_listeler.R` değiştirildi ve yeniden çalıştırıldı. Önceki çıktılarla tam karşılaştırma yapıldı:
+
+- **Karar 1A.** Changes sayfasının "Dosages" satırı (ve etiketsiz devam satırları) artık okunuyor. Grup ilaçlarından biri anılıyorsa `doz_tablosu_degisti = TRUE` ve `doz_tablosu_ozeti` yazılıyor; sınıf değişmiyor. Grup özetine `doz_tablosu_2019` eklendi. İşaretli grup-yıl sayısı: 2019'da 18, 2020'de 15, 2021'de 4, 2022'de 3, 2023'te 7, 2025'te 1. 2019 ana sınıflarında: 13 etkilenmeyen grubun 10'u, 4 kısmen grubun 3'ü, 9 etkilenen grubun 5'i işaretli. Bu işaret ileride bir duyarlılık analizinde kullanılabilir; kullanılıp kullanılmayacağı Paket 4–5'te sorulacak.
+- **Karar 2A.** Endikasyon deseni `(meningitis)`, `oral (other indications)` ve `iv and oral` ifadelerini kapsıyor. Sınıf kuralı: "etkilenen" için genel (endikasyon dışı) bir MIC değişikliği ya da EARS-Net tanım değişikliği gerekiyor. Yalnız endikasyon satırındaki MIC değişikliği "kısmen etkilenen" sayılıyor. Yeni sütunlar: `mic_genel`, `mic_yalniz_endikasyon`. Tam olarak denetimde belirlenen 10 grup-yıl "etkilenen"den "kısmen etkilenen"e geçti. Hepsi 2021, 2023 ve 2025'te; yıllık sınıflar artık 23 etkilenen, 95 kısmen, 168 etkilenmeyen.
+- **Karar 3A.** Değişiklik yok; DSÖ'nün `excess.mean*` tahmini pay olarak kalıyor.
+- **Değişmeyen:** 2019–2020 ana (L2A birincil) sınıflar aynı: 9 etkilenen, 4 kısmen, 13 etkilenmeyen. Diğer bütün listeler birebir aynı.
+- **Denetim betiği yeniden çalıştırılmadı.** `06a2`'nin karşılaştırdığı listeler (metaveri, Eurostat, yoğun bakım, DSÖ, EUCAST MIC sütunu) bu kararlarla değişmedi. Yeniden çalıştırmak yalnız tohumlu örneklemi değiştirirdi. `90*`, `91` ve `92` dosyaları karar öncesi sürümün denetim kaydıdır. Karar sonrası değişiklikler yukarıdaki tam karşılaştırmayla doğrulandı.

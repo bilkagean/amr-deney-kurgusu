@@ -368,7 +368,9 @@ for (fi in seq_len(nrow(eucast_dosyalar))) {
           dis_tur <- TRUE
         }
         # Yalnız menenjit veya oral indikasyon notu (ikincil yılların yorumlanması için bayrak)
-        yalniz_men_oral <- grepl("(?i)\\(meningitis\\)|\\boral\\s*\\(other indications\\)", madde, perl = TRUE)
+        # Karar 2A (09.12.2026, notlar/19): yalnız yeni bir endikasyon için eklenen kırılma noktası satırı
+        # (menenjit, oral, "iv and oral" ayrımı) genel kırılma noktası değişmediği sürece "kısmen etkilenen" sayılır.
+        yalniz_men_oral <- grepl("(?i)\\(meningitis\\)|\\boral\\s*\\(other indications\\)|\\biv and oral\\b", madde, perl = TRUE)
         # Değişiklik niteliği (L1A)
         kirilma_baslik <- grepl("(?i)(new|revised|removed|deleted)\\s+breakpoint", yerel_baslik, perl = TRUE)
         mic_var <- kirilma_baslik && (
@@ -495,6 +497,8 @@ izgara_l1[, id := NULL]
 # Changes özetini (dış tür bayrağı FALSE olanlar) grup × yıl düzeyinde topla
 chg_ozet <- changes_ham[dis_tur_bayrak == FALSE, .(
   mic_degisikligi = any(mic_degisikligi),
+  mic_genel = any(mic_degisikligi & !yalniz_menenjit_veya_oral),
+  mic_yalniz_endikasyon = any(mic_degisikligi & yalniz_menenjit_veya_oral),
   yalniz_zon = any(yalniz_zon_degisikligi),
   atu_yorum_genel = any(atu_yorum_veya_genel),
   degisiklik_ozeti = paste(unique(paste0("[", surum, " | ", degisiklik_basligi, "] ", degisiklik_metni)), collapse = " ; "),
@@ -505,18 +509,52 @@ chg_ozet <- changes_ham[dis_tur_bayrak == FALSE, .(
 
 l1_yil <- merge(izgara_l1, chg_ozet, by = c("patojen", "grup", "yil"), all.x = TRUE)
 l1_yil[is.na(mic_degisikligi), mic_degisikligi := FALSE]
+l1_yil[is.na(mic_genel), mic_genel := FALSE]
+l1_yil[is.na(mic_yalniz_endikasyon), mic_yalniz_endikasyon := FALSE]
 l1_yil[is.na(yalniz_zon), yalniz_zon := FALSE]
 l1_yil[is.na(atu_yorum_genel), atu_yorum_genel := FALSE]
 l1_yil[, ears_tanim_olayi := (yil == 2020L) & ears_grup_tanimi_degisti_2020]
 
 # L1A sınıflama kuralı:
-#   etkilenen        : MIC kırılma noktası / I aralığı değişikliği veya EARS-Net grup tanımı değişikliği
-#   kismen_etkilenen : yalnız disk zonu, ATU, doz notu veya yorum değişikliği
+#   etkilenen        : genel MIC kırılma noktası / I aralığı değişikliği veya EARS-Net grup tanımı değişikliği
+#   kismen_etkilenen : yalnız disk zonu, ATU, doz notu, yorum ya da yalnız yeni endikasyon satırında MIC (Karar 2A)
 #   etkilenmeyen     : hiçbiri
+# Karar 1A: EUCAST Changes "Dosages" (doz tablosu) değişiklikleri sınıfı DEĞİŞTİRMEZ; aşağıda ayrı işaret sütunu.
 l1_yil[, sinif_L1A := fifelse(
-  mic_degisikligi | ears_tanim_olayi, "etkilenen",
-  fifelse(yalniz_zon | atu_yorum_genel, "kismen_etkilenen", "etkilenmeyen")
+  mic_genel | ears_tanim_olayi, "etkilenen",
+  fifelse(mic_yalniz_endikasyon | yalniz_zon | atu_yorum_genel, "kismen_etkilenen", "etkilenmeyen")
 )]
+
+# Karar 1A (09.12.2026, notlar/19): doz tablosu değişikliği işareti (sınıfa girmez; duyarlılık analizi için)
+doz_kayit <- list()
+for (fi in seq_len(nrow(eucast_dosyalar))) {
+  d <- suppressMessages(read_excel(file.path(dis, "eucast", eucast_dosyalar$dosya[fi]), sheet = "Changes",
+                                   col_names = FALSE, col_types = "text"))
+  et <- ifelse(is.na(d[[1L]]), "", trimws(gsub("[\r\n]+", " ", d[[1L]])))
+  for (s0 in which(grepl("^Dosage", et))) {
+    blok <- s0; j <- s0 + 1L
+    while (j <= nrow(d) && et[j] == "") { blok <- c(blok, j); j <- j + 1L }   # etiketsiz devam satırları
+    for (b in blok) {
+      baslik <- "Dosages"
+      for (l in trimws(unlist(strsplit(paste(na.omit(unlist(d[b, -1L])), collapse = "\n"), "\r?\n")))) {
+        if (!nzchar(l)) next
+        if (!grepl("^[•\\-]", l)) { baslik <- l; next }
+        madde <- sub("^[•\\-]\\s*", "", l)
+        doz_kayit[[length(doz_kayit) + 1L]] <- data.table(yil = eucast_dosyalar$yil[fi], baslik = baslik, madde = madde,
+                                                          kaynak = paste0("eucast/", eucast_dosyalar$dosya[fi], " Changes r", b))
+      }
+    }
+  }
+}
+doz_tab <- rbindlist(doz_kayit)
+l1_yil[, c("doz_tablosu_degisti", "doz_tablosu_ozeti") := {
+  kod <- trimws(strsplit(atlas_grup_esleme[patojen == .BY$patojen & grup == .BY$grup,
+                                            if (.BY$yil <= 2019L) ilaclar_2019 else ilaclar_2020], ",", fixed = TRUE)[[1L]])
+  kod <- setdiff(kod, "GEH")   # GEH (yüksek düzey gentamisin tarama) doz tablosunda yer almaz
+  x <- doz_tab[yil == .BY$yil]
+  hit <- x[vapply(madde, function(m) any(vapply(kod, function(k) grepl(ilac_regex[[k]], m, perl = TRUE), logical(1L))), logical(1L))]
+  list(nrow(hit) > 0L, paste(unique(paste0("[", hit$baslik, "] ", hit$madde)), collapse = " ; "))
+}, by = .(patojen, grup, yil)]
 l1_yil[is.na(kaynak_dosya) & ears_tanim_olayi, `:=`(
   kaynak_dosya = "ecdc/ears-net-reporting-protocol-2021.pdf",
   kaynak_sekme = "PDF s. 9 ve 32 (Tablo 9)",
@@ -537,6 +575,7 @@ l1_ozet <- l1_yil[, .(
     fifelse(sinif_L1A[yil == 2019L] == "kismen_etkilenen", "kismen_etkilenen", "etkilenmeyen")
   ),
   v10_2020_mic_degisti = mic_degisikligi[yil == 2020L],
+  doz_tablosu_2019 = doz_tablosu_degisti[yil == 2019L],
   etkilenen_yillar_2015_2018 = paste(yil[yil <= 2018L & sinif_L1A == "etkilenen"], collapse = ","),
   etkilenen_yillar_2019_2025 = paste(yil[yil >= 2019L & sinif_L1A == "etkilenen"], collapse = ","),
   kismen_yillar_2019_2025    = paste(yil[yil >= 2019L & sinif_L1A == "kismen_etkilenen"], collapse = ","),

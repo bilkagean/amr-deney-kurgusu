@@ -173,8 +173,8 @@ yil,surum,patojen,grup,eslesen_ilac,sinif_bazli_yorum,degisiklik_basligi,degisik
 2023,v13.0,Escherichia coli,Aminopenicillins,AMX;AMP,FALSE,General,"Indications added to ampicillin, ampicillin-sulbactam, amoxicillin and amoxicillin-clavulanic acid",FALSE,FALSE,TRUE,FALSE,FALSE,eucast/v_13.1_Breakpoint_Tables.xlsx,Changes,13
 2023,v13.0,Escherichia coli,Fluoroquinolones,CIP,FALSE,General,New indications related to meningitis for ciprofloxacin,FALSE,FALSE,TRUE,FALSE,FALSE,eucast/v_13.1_Breakpoint_Tables.xlsx,Changes,13
 2023,v13.0,Klebsiella pneumoniae,Fluoroquinolones,CIP,FALSE,General,New indications related to meningitis for ciprofloxacin,FALSE,FALSE,TRUE,FALSE,FALSE,eucast/v_13.1_Breakpoint_Tables.xlsx,Changes,13
-2023,v13.0,Escherichia coli,Aminopenicillins,AMP,FALSE,New breakpoints,Ampicillin iv and oral (MIC and zone diameter),TRUE,FALSE,FALSE,FALSE,FALSE,eucast/v_13.1_Breakpoint_Tables.xlsx,Changes,13
-2023,v13.0,Escherichia coli,Aminopenicillins,AMX,FALSE,New breakpoints,Amoxicillin iv and oral (MIC),TRUE,FALSE,FALSE,FALSE,FALSE,eucast/v_13.1_Breakpoint_Tables.xlsx,Changes,13
+2023,v13.0,Escherichia coli,Aminopenicillins,AMP,FALSE,New breakpoints,Ampicillin iv and oral (MIC and zone diameter),TRUE,FALSE,FALSE,FALSE,TRUE,eucast/v_13.1_Breakpoint_Tables.xlsx,Changes,13
+2023,v13.0,Escherichia coli,Aminopenicillins,AMX,FALSE,New breakpoints,Amoxicillin iv and oral (MIC),TRUE,FALSE,FALSE,FALSE,TRUE,eucast/v_13.1_Breakpoint_Tables.xlsx,Changes,13
 2023,v13.0,Escherichia coli,Fluoroquinolones,CIP,FALSE,New breakpoints,Ciprofloxacin (meningitis) [MIC],TRUE,FALSE,FALSE,FALSE,TRUE,eucast/v_13.1_Breakpoint_Tables.xlsx,Changes,13
 2023,v13.0,Klebsiella pneumoniae,Fluoroquinolones,CIP,FALSE,New breakpoints,Ciprofloxacin (meningitis) [MIC],TRUE,FALSE,FALSE,FALSE,TRUE,eucast/v_13.1_Breakpoint_Tables.xlsx,Changes,13
 2023,v13.0,Escherichia coli,Aminopenicillins,SINIF:Aminopenicillins,TRUE,New comments,Penicillins comment 3/D,FALSE,FALSE,TRUE,FALSE,FALSE,eucast/v_13.1_Breakpoint_Tables.xlsx,Changes,13
