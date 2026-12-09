@@ -189,7 +189,7 @@ K1-b ayrıntıları (`notlar/02` S2–S6). **Kapandı (09.12.2026);** verilen ka
 | K7 | Kırılma yılı | Önceden yazılı yıllarda (2019, 2020) panel Chow öngörü birincil; sup-Wald ikincil | ✓ 2019 ve 2020 Chow (Holm) + kapsama < %93 koşulu; sup-Wald, kapsama, Christoffersen ikincil (6. adım, 3.3) |
 | K8 | Standart geçiş yılı | Ülkenin geçiş yılı (EARS-Net protokolü ve ülke özetleri) | ✓ Ortak 2019 (ülke özetleri sürüm bilgisi vermiyor); 2020 duyarlılık; CLSI→EUCAST geçişleri olay (`notlar/16`, L3) |
 | K9 | COVID dönemi | 2020–2021 birincil; 2022 olay çalışmasında ayrı katsayı | ○ |
-| K10 | Dış COVID verisi | Eurostat aşırı ölüm (demo_mexrt) birincil; ECDC yoğun bakım duyarlılık | ✓ Varsayılan; yıllık çevirme ve eksik kuralı `notlar/16`, L5 |
+| K10 | Dış COVID verisi | Eurostat aşırı ölüm (demo_mexrt) birincil; ECDC yoğun bakım duyarlılık | ✓ Varsayılan; yıllık çevirme, eksik kuralı ve GLASS için DSÖ yıllık P-skoru (`notlar/16`, L5 ve 8.1) |
 | K11 | Ayrışma tanımı | b (eğim) + c (kırılma) birincil; a (düzey) betimsel; d (varyans) ikincil | ○ |
 | K12 | Metaveri doğrulanamazsa | "Bilinmiyor" kodu; yedek: ATLAS'ın N'i (log N, N sıçraması kuklası) | ✓ Varsayılan |
 
@@ -292,9 +292,9 @@ Geçemezse Aşama 4'e geçilmez; düzeltme "keşifsel" raporlanır. — Seçim: 
 |---|---|---|
 | EUCAST sürüm notlarından etkilenen / kısmen / etkilenmeyen çift listesi | H1 | ◐ Kaynaklar indirildi (`data/external/`); yöntem kararlaştırıldı (`notlar/16`, L1–L2); çıkarma betiği sırada |
 | Ülkelerin EUCAST geçiş yılları | H1 (K8) | ◐ Ortak 2019 (2020 duyarlılık); CLSI→EUCAST geçişleri olay (`notlar/16`, L3) |
-| Patojenlerin hastane bağlantısı sınıflaması, kaynağıyla | H2 | ◐ Cassini ve ark. 2019, eşik %50 (`notlar/16`, L4) |
+| Patojenlerin hastane bağlantısı sınıflaması, kaynağıyla | H2 | ◐ Cassini ve ark. 2019 (`mmc1.pdf`, s. 216–217), eşik %50 (`notlar/16`, L4 ve 8.1) |
 | Ülke–yıl COVID yükü: Eurostat, ECDC; yıllığa çevirme kuralı, eksik ülke–yıl kuralı | H2 (K10, Ek A) | ◐ Kurallar kararlaştırıldı (`notlar/16`, L5); dosyalar indirildi |
-| AB/AEA dışı ülkeler için ülke–yıl COVID yükü (Eurostat kapsamaz, ayrı kaynak) | H2 GLASS tekrarı | ◐ DSÖ 2020–2021 tahminleri (`notlar/16`, L5) |
+| AB/AEA dışı ülkeler için ülke–yıl COVID yükü (Eurostat kapsamaz, ayrı kaynak) | H2 GLASS tekrarı | ◐ DSÖ 2020–2021 yıllık P-skoru (`100 × excess / expected`, ek indirme yok; `notlar/16`, L5 ve 8.1) |
 | Ek 1 E1.4 metaverisinin ECDC tablolarından doğrulanması | H_D (K12) | ◐ ECDC ülke özetleri 2015–2025 indirildi; çakışma kuralı (`notlar/16`, L6) |
 | Ham dosyaların SHA-256 özetleri ve indirme tarihleri | Aşama 1 | ◐ ATLAS ve GLASS tarihleri dosya adında; `dis-veriler/` bilinmiyor; dış dosyalar `data/external/KAYNAKLAR.md` |
 

@@ -26,9 +26,10 @@ raporlar/*/*.fls
 raporlar/*/*.fdb_latexmk
 raporlar/*/*.xdv
 
-# Dış veri (6. adım): ham dosyalar git dışı; KAYNAKLAR.md ve SHA256SUMS_external.txt git'te
+# Dış veri (6. adım): ham dosyalar git dışı; KAYNAKLAR.md, SHA256SUMS_external.txt ve türetilmiş CSV listeler git'te
 data/external/**/*.pdf
 data/external/**/*.csv
+!data/external/turetilmis/*.csv
 data/external/**/*.tsv
 data/external/**/*.zip
 data/external/**/*.xls
