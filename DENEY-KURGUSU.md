@@ -99,6 +99,45 @@ Dayanak: Rehber 02 Aşama 2a ve K1-c; Rehber 01 B9 (1)–(2), B10. Ayrıntı: `r
 | AB/AEA uyum kontrolünün karar kuralı | ○ Kilitten önce yazılır |
 | BOS farkı | ✓ ATLAS kan + BOS, GLASS yalnız kan; fark küçük (payda oranı grup medyanları 0,91–1,00), sınırlılık olarak yazılır |
 
+### 4.1 · Not: ATLAS ile GLASS'ın ölçüm düzeyi farkı (09.12.2026)
+
+**İki kaynak neyi sayar.** Bir izolat birkaç ilaçla test edilir ve her ilaç için ayrı bir S, I ya da R sonucu çıkar.
+- **ATLAS (EARS-Net) grup düzeyinde sayar.** Gruptaki ilaçlardan en az biriyle test edilen izolat paydaya girer. En az birine dirençli olan izolat "gruba dirençli" sayılır ("en dirençli sonuç" kuralı).
+- **GLASS ilaç düzeyinde sayar.** Her ilaç için ayrı N, R ve %R verir.
+
+**Uydurma örnek** (*E. coli*, 3. kuşak sefalosporin; "—" test edilmedi demektir):
+
+| İzolat | Sefotaksim | Seftriakson | Seftazidim |
+|---|---|---|---|
+| 1 | R | R | R |
+| 2 | S | S | R |
+| 3 | S | S | S |
+| 4 | R | — | S |
+| 5 | — | S | — |
+
+- ATLAS: N = 5, R = 3 (izolat 1, 2, 4), grup %R = 60.
+- GLASS: sefotaksim 2/4 (%50), seftriakson 1/4 (%25), seftazidim 2/4 (%50).
+
+**Grup değeri ilaç satırlarından kurulamaz.** Grup R'si "en az bir ilaca dirençli kaç farklı izolat var" sorusunun yanıtıdır; ilaç satırları aynı izolatın kaç satırda sayıldığını göstermez.
+- R'leri toplamak çakışmayı iki kez sayar: 2 + 1 + 2 = 5, oysa gerçek değer 3.
+- En büyük R'yi almak eksik kalır: 2, oysa gerçek değer 3. İzolat 2 ile 4'ü tek bir ilaç birlikte yakalamaz.
+- Payda da tutmaz: her satırda N = 4, grupta N = 5. Her izolat aynı ilaçlarla test edilmemiştir.
+- Genel olarak grup değeri yalnız iki sınır arasına sıkıştırılabilir: alt sınır en dirençli tek ilaç, üst sınır R'lerin toplamıdır (payda da belirsiz). İstatistik diliyle grup değeri P(A ∪ B ∪ C)'dir; bunu hesaplamak ortak dağılımı, yani izolat düzeyindeki veriyi gerektirir. GLASS yalnız marjinalleri yayımlar.
+
+**Farkın büyüklüğü.**
+- Ortak mekanizmalı ilaçlarda (örneğin ESBL'nin 3. kuşak sefalosporinlerin hepsini etkilemesi, florokinolonlar) çakışma yüksektir; en dirençli ilaç grup değerine yakın düşer.
+- Mekanizmanın ilaca göre değiştiği gruplarda (ertapenem ile imipenem, gentamisin ile amikasin) fark büyüyebilir.
+- Ülkeler ve yıllar arasında test edilen ilaçlar değişirse, direnç sabit kalsa bile tek ilaç %R'si kayabilir. Bu, çalışmanın ölçtüğü yıllar arası değişkenliğe yapay bir bileşen ekleyebilir.
+
+**Kurguya etkisi.**
+- GLASS'taki her "grup değeri" bir yaklaşımdır.
+  - **Temsilci ilaç** kuralı sistematik olarak düşük kalır, ama bu sapma zaman içinde görece sabittir.
+  - **En dirençli ilaç** kuralı grup değerine daha yakındır; ancak seçilen ilacın yıldan yıla değişmesi yapay oynaklık ekler ve kural R değerlerine bakmayı gerektirdiği için ancak kilitten sonra uygulanabilir.
+  - Birincil kural açık (yukarıdaki tablo).
+- İki kaynağın havuzlanmamasının gerekçelerinden biri budur. GLASS AB/AEA yalnız uyum kontrolüne girer (9. adım); bu kontrol ölçüm farkının büyüklüğünü doğrudan ölçer. GLASS AB/AEA dışı ayrı bir tekrar kümesidir.
+- Tekrar tutmazsa olası açıklamalardan biri bu ölçüm farkıdır; "tekrar tuttu" ölçütü yazılırken sınırlılık olarak belirtilir.
+- **İstisna MRSA.** GLASS'taki *S. aureus* "Methicillin resistance" satırı ATLAS'taki gibi bir tanım satırıdır (oksasilin ya da sefoksitin sonucundan türetilir); ölçüm düzeyi farkı burada neredeyse yoktur.
+
 ---
 
 ## 5 · Zaman ve ülke ayrımı (K1, K6)
