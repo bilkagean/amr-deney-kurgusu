@@ -1,11 +1,12 @@
 # Ön kayıt: Avrupa'da antimikrobiyal direnç serilerinde yıllar arası değişkenliğin yapısı — standart değişikliği, COVID ve ülke ayrışması
 
-**Durum: TASLAK — kilitli değil.** Sürüm 0.6 · 10.12.2026
+**Durum: TASLAK — kilitli değil.** Sürüm 0.7 · 10.12.2026
 - 0.2: temel modele rehberin eğilim terimi eklendi; "iyi model" kuralında Kupiec ve Christoffersen koşul oldu (`notlar/23`, 2. sürüm).
 - 0.3: Ö-1–Ö-7 karara bağlandı (hepsi A; `notlar/23` Bölüm 5); keşifsel 2026–2027 tahmini eklendi (Bölüm 16).
 - 0.4: olay listesine temsiliyet değişimi ve kan kültürü sıçraması eklendi; H3'ün "tanım adayı" sınıfına standart olayları eklendi (`notlar/24` Bölüm 7: E1–E3).
 - 0.5: olay etkisi analizi ikincil analiz olarak eklendi (Bölüm 10; `notlar/24` Bölüm 6–7).
 - 0.6: bütün hesaplar Google Cloud'da; buluta giden veri aşamaya bağlı (Bölüm 11; `notlar/21` Bölüm 11.2).
+- 0.7: çoklu evrenin geçerli birleşimleri karara bağlandı (Ç-1 A, Ç-2 B, Ç-3 A; `notlar/25` Bölüm 6): Bölüm 12 ve Ek D dolduruldu; 179 birleşim.
 
 Bu metin kilit anında (6e) `00-onkayit/on_kayit.md` olarak kopyalanır. Kopyalama kullanıcının o ana ait açık izniyle ve bir kez yapılır (CLAUDE.md'ye tek seferlik istisna, `output/sapmalar.md`'de kayıtlı). Ardından SHA-256 özeti ve tarih alınır, git etiketi konur. Kilitten sonra yalnız bu metindeki hipotezler, testler, α değerleri ve karar kuralları uygulanır. Her sapma gerekçesiyle `output/sapmalar.md`'ye yazılır ve raporda ayrı bir tabloda verilir.
 
@@ -15,7 +16,7 @@ Bu metin kilit anında (6e) `00-onkayit/on_kayit.md` olarak kopyalanır. Kopyala
 - Rehber 02, deney kurgusu rehberi (Aşama 0–4, H1–H3, H_D, benzetim, çoklu test, Ek A–C);
 - Rehber 01, istatistiksel çıkarım rehberi;
 - R kılavuzu;
-- karar belgeleri: `notlar/10`, `11`, `12`, `13`, `14`, `16`, `19`, `20`, `21`, `22`, `23`;
+- karar belgeleri: `notlar/10`, `11`, `12`, `13`, `14`, `16`, `19`, `20`, `21`, `22`, `23`, `24`, `25`;
 - kurgu belgesi `DENEY-KURGUSU.md`.
 
 ---
@@ -429,15 +430,18 @@ Patojen blokları içinde permütasyon p-değeri raporlanır, karara girmez. Bü
 
 | Hipotez | Çatallar |
 |---|---|
-| Bozulma | test başlangıcı (2017 / 2019 / 2020–2021 hariç) · küçük N (yok / N ≥ 20 / iki yılda da N ≥ 30) · kompozisyon (yok / log N / olaylı ülke–yıllar dışarıda) · uç değişim (kalın kuyruk / uç ülke–yıllar hariç) |
-| H1 | yöntem (kademeli farkların farkı / karma model etkileşimi / makalenin ayrı parametreleri) · yanıt (z² / logit düzey) · kompozisyon · test başlangıcı |
+| Bozulma | test başlangıcı (2017 / 2019 / 2020–2021 hariç) · küçük N (yok / N ≥ 20 / iki yılda da N ≥ 30) · kompozisyon (yok / log N / olaylı ülke–yıllar dışarıda) · uç değişim (kalın kuyruklu hata / uç ülke–yıllar hariç) |
+| H1 | yöntem (kademeli farkların farkı / karma model etkileşimi / makalenin ayrı parametreleri) · yanıt (z² / logit düzey) · kompozisyon · pencere (2015–2025 / 2017–2025 / 2020–2021 hariç) |
 | H2 | COVID göstergesi (Eurostat / ECDC) · dönem (2020–2021 / 2020–2022) · kompozisyon · yanıt |
-| H3 | ayrışma tanımı (eğim / kırılma / ortak hareketten kopma) · küçük N · kompozisyon · uç değişim |
+| H3 | ayrışma tanımı (eğim / kırılma / ortak hareketten kopma) · küçük N · kompozisyon · uç değişim (uçlar dahil / uç ülke–yıllar hariç) |
 | GLASS | ilaç → grup eşleme (temsilci / en dirençli) |
 
-  - C12 uyum kurallarına göre geçersiz birleşimler elenir; liste Ek D'de.
+  - C12 uyum kurallarına göre geçersiz birleşimler elenir: 188 birleşimden 179'u geçerli (liste Ek D'de; `notlar/25`).
+  - **"Uç ülke–yıl"** (Ç-3 A): her patojen–grup içinde, o hipotezin örneklemindeki z'lerle değiştirilmiş z hesaplanır, M = 0,6745 · (z − medyan) / MAD (Rehber 01, s. 5). Bir ülke–yılda \|M\| > 3,5 olan en az 2 hücre varsa ülke–yıl "uç" sayılır ve bütün serileriyle dışarıda kalır. Kaç ülke–yılın çıktığı raporlanır.
+  - **Makalenin yönteminde kompozisyon** (Ç-2 B): "log N" düzeyinin karşılığı olarak N sabiti ve β, N sıçrayan ve sıçramayan değişim çiftlerinde ayrı kestirilir (Rehber 02, C9 Yol D ve K12). N sıçraması O7 tanımıyla belirlenir: ülke × patojen toplam N'i önceki yıla göre iki katı ya da yarısı. Çiftin (t₀, t₁] aralığında sıçrama varsa çift "sıçrayan" sayılır.
+  - **"Kestirilemedi":** makalenin yönteminde bir alt kümede 30'dan az değişim çifti varsa o birleşim "kestirilemedi" diye raporlanır ve sağlamlık oranlarının paydasından çıkar.
   - Evrende hızlı kestirici (karma model); Bayesçi model ayrı duyarlılık.
-  - **"Sağlam":** birincil birleşim karar kuralını sağlıyor, geçerli birleşimlerin ≥ %90'ında aynı yön ve ≥ %50'sinde anlamlı (tek yönlü, nominal %5).
+  - **"Sağlam":** birincil birleşim karar kuralını sağlıyor, geçerli birleşimlerin ("kestirilemedi" olanlar hariç) ≥ %90'ında aynı yön ve ≥ %50'sinde anlamlı (tek yönlü, nominal %5).
   - **"Yönce sağlam":** yön koşulu sağlanıyor, anlamlılık sağlanmıyor. **"Sağlam değil":** yön koşulu sağlanmıyor.
   - Birincil karar kuralı sağlanmazsa evren betimsel raporlanır.
   - Spesifikasyon eğrisi ve çatal başına varyans payı raporlanır.
@@ -588,7 +592,30 @@ Betik: `scripts/06d_olay_listesi.R` (tohum 20261212), 10.12.2026. Yalnız metave
 
 **Olaylı ülke–yıl sayısı** (herhangi bir türde): doğrulama grubunda 38, keşif grubunda 55.
 
-ATLAS N kuralı (2005–2014 ve metaverisi bilinmeyen hücreler) kilitten sonra eklenecek.
+ATLAS N kuralı (O7: ülke × patojen toplam N'i önceki yıla göre iki katı ya da yarısı) kilitten sonra hesaplanıp eklenecek. H_D'de yalnız 2005–2014 ve metaverisi bilinmeyen hücreler için yedektir; çoklu evrende makalenin yönteminin kompozisyon düzeyi için (Bölüm 12, Ç-2 B) bütün yıllarda kullanılır.
 
 ## Ek D. Çoklu evrenin geçerli birleşimleri
-C12 uyum kurallarıyla elenenler ve kalan birleşim sayıları; kilitten önce eklenecek.
+
+Kaynak: `notlar/25` (10.12.2026; kararlar Ç-1 A, Ç-2 B, Ç-3 A). Hesap yapılmadı; çatallar sayıldı ve uyum kuralları uygulandı.
+
+**Elenenler ve düzey değişiklikleri**
+
+| Hipotez | Ne değişti | Kural | Sayı |
+|---|---|---|---|
+| H1 | Makalenin yönteminde yanıt çatalı tek düzeye iner (yöntem kendi birimiyle, değişim çifti ve Var(d) ile çalışır) | C12 kural 1 | 54 → 45 |
+| H1 | "Test başlangıcı" çatalı "pencere" olur: 2015–2025 / 2017–2025 / 2020–2021 hariç; "2019 başlangıç" uyumsuz (öncül yılı yok) | C14; Ç-1 A | düzey sayısı aynı (3) |
+| H1 | Makalenin yönteminde "log N" düzeyi N sıçraması ayrımıyla kurulur | C9 Yol D, K12; Ç-2 B | düzey sayısı aynı (3) |
+| H3 | Uç değişim düzeyleri "uçlar dahil / uç ülke–yıllar hariç" (GLMM'de kalın kuyruklu hata yok) | Ç-3 A | düzey sayısı aynı (2) |
+
+**Geçerli birleşimler**
+
+| Hipotez | Geçerli birleşim | Hesap |
+|---|---|---|
+| Bozulma | 54 | test başlangıcı 3 × küçük N 3 × kompozisyon 3 × uç değişim 2 |
+| H1 | 45 | farkların farkı 2 × 3 × 3 = 18 · karma model etkileşimi 2 × 3 × 3 = 18 · makalenin yöntemi 1 × 3 × 3 = 9 (yanıt × kompozisyon × pencere) |
+| H2 | 24 | gösterge 2 × dönem 2 × kompozisyon 3 × yanıt 2 |
+| H3 | 54 | ayrışma tanımı 3 × küçük N 3 × kompozisyon 3 × uç değişim 2 |
+| GLASS | 2 | eşleme 2 |
+| **Toplam** | **179** | elemeden önce 188 |
+
+**"Sağlam" eşikleri** ("kestirilemedi" birleşim yoksa): bozulma ve H3'te 54 birleşimin en az 49'unda aynı yön ve en az 27'sinde anlamlılık; H1'de 45'in en az 41'inde ve 23'ünde; H2'de 24'ün en az 22'sinde ve 12'sinde.

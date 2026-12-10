@@ -172,20 +172,38 @@ Ayrıca B için önerdiğim 1,5 eşiği gereksiz bir yeni seçimdi; B artık O7'
 
 ### Ç-1 · H1'in "test başlangıcı" çatalı
 Önerim: **A** (pencere: 2015–2025 / 2017–2025 / 2020–2021 hariç)
-- [ ] A
+- [x] A
 - [ ] B
 
 ### Ç-2 · Makalenin yöntemi × log N
 Önerim: **B** (O7 tanımıyla N sıçrayan ve sıçramayan çiftlerde ayrı kestirim; alt kümede < 30 çift → "kestirilemedi"). Önceki öneri A idi; gerekçe Ç-2'deki ikinci düzeltmede
 - [ ] A · uyumsuz sayılır
-- [ ] B · N sıçrayan ve sıçramayan çiftlerde ayrı kestirim
+- [x] B · N sıçrayan ve sıçramayan çiftlerde ayrı kestirim
 - [ ] C · log N, d²'ye regresyon terimi
 
 ### Ç-3 · "Uç ülke–yıllar"ın tanımı
 Önerim: **A** (değiştirilmiş z, \|M\| > 3,5, ülke–yılda en az 2 hücre)
-- [ ] A · değiştirilmiş z (medyan / MAD)
+- [x] A · değiştirilmiş z (medyan / MAD)
 - [ ] B · model tabanlı yoğunlaşma testi (\|z\| > 3, Poisson-binom, BY)
 - [ ] C · etki ölçüsü (DFBETAS)
 - [ ] D · en az 2 hücrede \|z\| ≥ 4
 
 Kararlardan sonra ön kayıt taslağının Ek D'si ve Bölüm 12'nin çatal tablosu bu belgeye göre doldurulur.
+
+---
+
+## 6. Verilen kararlar (10.12.2026)
+
+Kullanıcı açıkça seçti: **Ç-1 A, Ç-2 B, Ç-3 A** ("Evet, kaydet").
+
+- **Ç-1 A.** H1'de çatalın adı "pencere"; düzeyleri 2015–2025 (birincil) / 2017–2025 / 2020–2021 hariç. "2019 başlangıç" H1'de uyumsuz.
+- **Ç-2 B.** Makalenin yönteminde log N düzeyinin karşılığı:
+  - N sabiti ve β, O7 tanımıyla (ülke × patojen toplam N'i önceki yıla göre iki katı ya da yarısı) sıçrayan ve sıçramayan değişim çiftlerinde ayrı kestirilir. Çiftin (t₀, t₁] aralığında sıçrama varsa çift "sıçrayan" sayılır.
+  - Bir alt kümede 30'dan az değişim çifti varsa o birleşim "kestirilemedi" diye raporlanır ve sağlamlık oranlarının paydasından çıkar.
+  - O7 bu amaçla kilitten sonra bütün yıllar için hesaplanır.
+- **Ç-3 A.** "Uç ülke–yıl":
+  - Her patojen–grup içinde, o hipotezin örneklemindeki z'lerle M = 0,6745 · (z − medyan) / MAD hesaplanır.
+  - Bir ülke–yılda \|M\| > 3,5 olan en az 2 hücre varsa ülke–yıl "uç" sayılır ve bütün serileriyle dışarıda kalır.
+  - H3'te düzeyler "uçlar dahil / uç ülke–yıllar hariç" diye adlandırılır.
+
+**Sonuç:** geçerli birleşim sayısı 179 (bozulma 54, H1 45, H2 24, H3 54, GLASS 2). Ön kayıt taslağı 0.7'de Bölüm 12 ve Ek D'ye işlendi.
