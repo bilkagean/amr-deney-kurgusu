@@ -284,3 +284,14 @@ Kullanıcının seçimi: "5.1a 5.2b 5.3c 5.4a 5.5 a 5.6a 5.7a 5.8a 5.9a".
 
 1. **Toplu kabul (T1–T9)** seçimde anılmadı; ayrıca soruldu.
 2. **5.2B'nin hesap yükü.** Tam faktöriyel 96 hücre × 1000 tekrar = 96.000 Bayesçi uyum. Buna güç yetmezse eğitim 2000 tekrarı ve H3 ayarının yanlış alarm benzetimi (Karar 4.11) de eklenir. Rehber hücre sayısı çoksa önce 2^k tarama, sonra çözünürlük V kesirli faktöriyel öneriyor (s. 20). Hangi yolun izleneceği soruldu.
+
+### 11.1 · Yanıtlar (10.12.2026)
+
+1. **Toplu kabul (T1–T9): kabul.**
+2. **Benzetimin uygulanması:** tam faktöriyel, **96 hücre × 1000 tekrar, hepsi Bayesçi temel modelle**, Google Cloud'da (`teori1453` projesi). Bu karar kullanıcının yan oturumunda ("btw: Google Collab MCP görünürlüğü") konuşuldu; oradaki kısıtlar ön kayda yazılır:
+   - buluta yalnız yapay (benzetim) veri ve keşif grubunun eğitim döneminden türetilmiş parametreler gider; ham veri ve doğrulama grubu gitmez;
+   - Paket 5 kilitlenmeden gerçek benzetim çalışmaz;
+   - her makine açma adımı ayrıca onaylanır; betik iş bitince makineyi kendiliğinden kapatır;
+   - hesap ortamı (makine tipi, R ve CmdStan sürümleri) rapora ve `renv` kaydına yazılır.
+
+   Maliyet tahmini (tek uyumun süresi henüz ölçülmedi; yan oturumun varsayımı): yaklaşık 3,7 makine-saati, Spot ~950 TL, isteğe bağlı ~2.600 TL; ₺2.990'lık krediye sığıyor. Güç yetmezse eğitim 2000 tekrarı ve H3 ayarının yanlış alarm benzetimi (Karar 4.11) ek maliyettir.
