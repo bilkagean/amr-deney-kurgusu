@@ -127,3 +127,36 @@ Hepsi elimizdeki metaveri ya da belge bilgisinden; hiçbiri direnç verisine bak
 | Bölüm 4 | Olay etkisi analizi (ikincil) | Ekle | [ ] Ekle  [ ] Ekleme |
 
 Seçimlerinden sonra `scripts/06d_olay_listesi.R` güncellenir ve çalıştırmadan önce sana yeniden gösterilir. Ön kayıt taslağına (Bölüm 9, 10, 12 ve Ek C) işlenir.
+
+---
+
+## 6. Verilen kararlar (10.12.2026)
+
+- **Bölüm 4 · Olay etkisi analizi: eklenir.** Kullanıcı (sesli görüşme): "notlar kısmına ... istatistik değişim olup olmayacağını kontrol edeceğimizi de ekle. Yeri geldiğinde bunu da deneyelim." Analiz ön kayıt taslağına ikincil analiz olarak yazıldı (Bölüm 10, "Olay etkisi analizi"). Kilitten sonra, H_D analiziyle birlikte (`15_kompozisyon.R`) yapılır. Olay listesine sonradan eklenecek bütün olay türlerine uygulanır.
+- **E1–E7:** karar bekliyor.
+
+### 6.1 Olay etkisi analizinin nasıl yapılacağı (ön kayda yazılan biçim)
+
+**Soru.** Olay listesindeki bir olayın yılında, ölçülen dirençte istatistiksel olarak bir değişim var mı? Olay türü olay türü sorulur.
+
+**Adımlar:**
+1. **Hangi seriler "olaylı":** her olay türü için olayın kapsamına göre (ülke–yıl, ülke × patojen × yıl ya da grup × yıl; Bölüm 1).
+2. **Pencere:** olaydan bir yıl önce (t − 1, referans), olay yılı (t) ve bir yıl sonrası (t + 1).
+3. **Yanıtlar:**
+   - z²: temel modelin beklemediği değişim; "olay yılında tahmin hatası büyüdü mü?"
+   - logit düzey: direnç düzeyindeki kayma; "olay yılında ölçülen direnç oranı sıçradı mı?"
+4. **Karşılaştırma grubu:**
+   - patojene özgü olaylarda, aynı ülke–yılda olay yaşamayan patojenlerin serileri ("o yıl ülkede genel bir şey oldu" açıklamasını ayırır);
+   - ülke düzeyindeki olaylarda, aynı yıl olay yaşamayan ülkelerin aynı serileri;
+   - standart olaylarında, aynı yıl değişmeyen gruplar.
+5. **Model:** her olay türü için farkların farkı biçiminde bir olay çalışması. Seri ve yıl sabit etkileri; olay yılı (k = 0) ve sonrası (k = 1) için katsayı; referans k = −1. Ülke kümeli CR2 + Satterthwaite.
+6. **Çoklu test:** olay türleri arasında Benjamini–Hochberg (ikincil aile).
+7. **Çıktılar:**
+   - olay türü başına "olay yılında z² şu kadar arttı / logit düzey şu kadar kaydı, %95 aralık" tablosu;
+   - tek tek olaylar için o yılın z değerleri ve gözlenen değişim (betimsel; tek olayın gücü düşük olduğu için test yok).
+8. **Yorum:**
+   - Anlamlı bir katsayı "bu olay türünün yıllarında, karşılaştırma grubuna göre ölçümde değişim var; verilerle uyumlu" diye yazılır.
+   - Eş zamanlılık nedensellik değildir; bu cümle her tabloda yer alır.
+   - Anlamsız bir katsayı "değişim yok" değil, "gösterilemedi" diye yazılır.
+
+**Hangi veriyle, ne zaman:** doğrulama grubu, 2015–2025 (z'nin gerçek ileri tahmin hatası olduğu yıllar). Kilitten sonra, hipotez testleriyle aynı aşamada. Keşif grubunda aynı analiz yalnız betimsel raporlanır.
