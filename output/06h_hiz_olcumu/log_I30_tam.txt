@@ -1,0 +1,158 @@
+Uyarı mesajları:
+package ‘cmdstanr’ was built under R version 4.5.3 
+Yapay veri: 30 ülke, 747 seri, 6882 gizli durum, 6675 gözlem (eğitim)
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: binomial_logit_lpmf: Probability parameter[2] is -inf, but must be finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpchL2lh/model-2c242ecb2800.stan', line 113, column 2 to column 40)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: binomial_logit_lpmf: Probability parameter[2] is -inf, but must be finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpchL2lh/model-2c242ecb2800.stan', line 113, column 2 to column 40)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: binomial_logit_lpmf: Probability parameter[2] is -inf, but must be finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpchL2lh/model-2c242ecb2800.stan', line 113, column 2 to column 40)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: binomial_logit_lpmf: Probability parameter[2] is -inf, but must be finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpchL2lh/model-2c242ecb2800.stan', line 113, column 2 to column 40)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: binomial_logit_lpmf: Probability parameter[2] is -inf, but must be finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpchL2lh/model-2c242ecb2800.stan', line 113, column 2 to column 40)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: gamma_lpdf: Random variable[1] is inf, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpchL2lh/model-2c242ecb2800.stan', line 97, column 2 to column 26)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: binomial_logit_lpmf: Probability parameter[1] is -inf, but must be finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpchL2lh/model-2c242ecb2800.stan', line 113, column 2 to column 40)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: binomial_logit_lpmf: Probability parameter[48] is inf, but must be finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpchL2lh/model-2c242ecb2800.stan', line 113, column 2 to column 40)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: binomial_logit_lpmf: Probability parameter[48] is inf, but must be finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpchL2lh/model-2c242ecb2800.stan', line 113, column 2 to column 40)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: binomial_logit_lpmf: Probability parameter[57] is inf, but must be finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpchL2lh/model-2c242ecb2800.stan', line 113, column 2 to column 40)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: binomial_logit_lpmf: Probability parameter[106] is -inf, but must be finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpchL2lh/model-2c242ecb2800.stan', line 113, column 2 to column 40)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: gamma_lpdf: Random variable[1] is inf, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpchL2lh/model-2c242ecb2800.stan', line 97, column 2 to column 26)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: binomial_logit_lpmf: Probability parameter[4] is inf, but must be finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpchL2lh/model-2c242ecb2800.stan', line 113, column 2 to column 40)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 3 Exception: binomial_logit_lpmf: Probability parameter[2] is inf, but must be finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpchL2lh/model-2c242ecb2800.stan', line 113, column 2 to column 40)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 3 Exception: binomial_logit_lpmf: Probability parameter[2] is inf, but must be finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpchL2lh/model-2c242ecb2800.stan', line 113, column 2 to column 40)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 3 Exception: binomial_logit_lpmf: Probability parameter[2] is inf, but must be finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpchL2lh/model-2c242ecb2800.stan', line 113, column 2 to column 40)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 3 Exception: binomial_logit_lpmf: Probability parameter[2] is inf, but must be finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpchL2lh/model-2c242ecb2800.stan', line 113, column 2 to column 40)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 3 Exception: binomial_logit_lpmf: Probability parameter[2] is -inf, but must be finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpchL2lh/model-2c242ecb2800.stan', line 113, column 2 to column 40)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: binomial_logit_lpmf: Probability parameter[30] is -inf, but must be finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpchL2lh/model-2c242ecb2800.stan', line 113, column 2 to column 40)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: binomial_logit_lpmf: Probability parameter[30] is -inf, but must be finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpchL2lh/model-2c242ecb2800.stan', line 113, column 2 to column 40)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: binomial_logit_lpmf: Probability parameter[30] is -inf, but must be finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpchL2lh/model-2c242ecb2800.stan', line 113, column 2 to column 40)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: gamma_lpdf: Random variable[1] is inf, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpchL2lh/model-2c242ecb2800.stan', line 97, column 2 to column 26)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: binomial_logit_lpmf: Probability parameter[4] is -inf, but must be finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpchL2lh/model-2c242ecb2800.stan', line 113, column 2 to column 40)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 3 Exception: gamma_lpdf: Random variable[1] is inf, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpchL2lh/model-2c242ecb2800.stan', line 97, column 2 to column 26)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 3 Exception: binomial_logit_lpmf: Probability parameter[1] is -inf, but must be finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpchL2lh/model-2c242ecb2800.stan', line 113, column 2 to column 40)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 3 Exception: binomial_logit_lpmf: Probability parameter[2] is -inf, but must be finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpchL2lh/model-2c242ecb2800.stan', line 113, column 2 to column 40)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Warning: 267 of 4000 (7.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+                               [,1]                
+etiket                         "I30_w1000_s1000_c4"
+ulke                           "30"                
+seri                           "747"               
+gizli                          "6882"              
+gozlem                         "6675"              
+isinma                         "1000"              
+ornek                          "1000"              
+zincir                         "4"                 
+uyum_duvar_sn                  "731"               
+zincir_sn_ort                  "648.5"             
+zincir_sn_en_buyuk             "723.7"             
+uyum_cekirdek_sn               "2594.2"            
+csv_mb                         "693.6"             
+iraksama                       "267"               
+en_buyuk_rhat                  "1.0384"            
+en_kucuk_ess_bulk              "56"                
+suzgec_tek_cekilis_sn          "4.11"              
+suzgec_200_cekilis_cekirdek_sn "821.8"             
+suzgec_paralel_cekilis         "20"                
+suzgec_paralel_cekirdek        "4"                 
+suzgec_paralel_sn              "21.4"              
