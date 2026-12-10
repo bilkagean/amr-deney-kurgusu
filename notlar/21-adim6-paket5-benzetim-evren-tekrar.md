@@ -294,4 +294,6 @@ Kullanıcının seçimi: "5.1a 5.2b 5.3c 5.4a 5.5 a 5.6a 5.7a 5.8a 5.9a".
    - her makine açma adımı ayrıca onaylanır; betik iş bitince makineyi kendiliğinden kapatır;
    - hesap ortamı (makine tipi, R ve CmdStan sürümleri) rapora ve `renv` kaydına yazılır.
 
-   Maliyet tahmini (tek uyumun süresi henüz ölçülmedi; yan oturumun varsayımı): yaklaşık 3,7 makine-saati, Spot ~950 TL, isteğe bağlı ~2.600 TL; ₺2.990'lık krediye sığıyor. Güç yetmezse eğitim 2000 tekrarı ve H3 ayarının yanlış alarm benzetimi (Karar 4.11) ek maliyettir.
+   **Süre ölçümü (yan oturumun bildirimi, bu oturumda doğrulanmadı):** sahte veride (15 ülke × 12 yıl), 4 zincir × 1000 + 1000 yinelemeli bir Stan yerel düzey modeliyle M3'te 100 uyum 4,2 dakika sürdü; tek çekirdekte uyum başına yaklaşık 18 saniye. Ölçümde kullanılan Stan dosyası bu depoda değil. Bu çalışmanın temel modeli henüz yazılmadı (7. adım), bu yüzden gerçek süre farklı olabilir; ilk gerçek uyumda yeniden ölçülür. Tahmin: 96 hücre × 1000 ≈ 670 çekirdek-saat.
+
+   Maliyet tahmini (yan oturumun hesabı): yaklaşık 3,7 makine-saati, Spot ~950 TL, isteğe bağlı ~2.600 TL; ₺2.990'lık krediye sığıyor. Güç yetmezse eğitim 2000 tekrarı ve H3 ayarının yanlış alarm benzetimi (Karar 4.11) ek maliyettir.
