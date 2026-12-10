@@ -159,3 +159,18 @@ R ~ Binom(N, π);  logit π = μ + ε,  ε ~ N(0, σ²_ε,g)
 3. **Ek D:** çoklu evrenin geçerli birleşimleri (hesap değil, kural uygulaması).
 4. **`AMR` paketiyle Liste 1 kontrolü** (kilitten önce; betik önce sana gösterilir).
 5. **Senin taslağı baştan sona okuman** ve son düzeltmeler. Ardından 6e (kilit).
+
+---
+
+## 5. Verilen kararlar (10.12.2026)
+
+Kullanıcı: "Onaylıyorum ... senin varsayımlarını onayladım ve bu keşifsel tahmini de eklemeni istiyorum." Yedi noktanın hepsinde önerilen seçenek (A):
+- **Ö-1 A.** Rehberin Aşama 3 modeli, eğilim terimiyle (δ_s = δ_g + u_i + v_s), ve 5. adımın iki ayarı: ε Student-t; varyanslar patojen–grup başına.
+- **Ö-2 A.** Önseller: m_g ~ N(0; 2,5); τ_g ~ yarım normal(0; 2,5); δ_g ~ N(0; 0,5); s_u, s_v ~ yarım normal(0; 0,25); σ̄_η, σ̄_ε ~ yarım normal(0; 1); ω ~ yarım normal(0; 0,5); ν_g ~ Gamma(2; 0,1), ν > 2. *Acinetobacter*'in σ_η, σ_ε ve ν değerleri diğer Gram-negatif grupların log ölçekteki ortalamasına eşit.
+- **Ö-3 A.** Bütün parametreler yalnız keşif grubunun 2005–2014 verisiyle kestirilir ve dondurulur; serilerin düzeyleri kendi gözlemleriyle süzülür.
+- **Ö-4 A.** z, parçacık süzgeciyle (200 sonsal çekiliş × 1 000 parçacık, karışım) rehberin tanımıyla, ampirik logit ölçeğinde. PIT z'si R = 0 ağırlıklı dört gösterge için duyarlılık.
+- **Ö-5 A.** "İyi model": dört madde + havuzlanmış Kupiec ve Christoffersen testleri reddetmez; Diebold-Mariano ve Mincer-Zarnowitz ülke kümeli standart hatayla.
+- **Ö-6 A.** Panel Chow: taban 2015 ile T − 1 arası; ülke kümeli CR2 + Satterthwaite; tek yönlü.
+- **Ö-7 A.** Yakınsama: R̂ < 1,01, ESS > 400, ıraksama 0; sağlanmazsa adapt_delta 0,95, sonra 2000 + 2000; yine sağlanmazsa karma model yedeği.
+
+**Ek istek (aynı mesajda): keşifsel tahmin çıktısı.** Analizler bittikten sonra 2026 ve 2027 için seri başına tahminler üretilir. Model bozulmamışsa dondurulmuş temel modelle, bozulmuşsa son yıllarla yeniden kestirilmiş modelle. Hipotez testlerine girmez. Ayrıntısı ön kayıt taslağında, Bölüm 16.

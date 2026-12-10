@@ -1,10 +1,12 @@
 # Ön kayıt: Avrupa'da antimikrobiyal direnç serilerinde yıllar arası değişkenliğin yapısı — standart değişikliği, COVID ve ülke ayrışması
 
-**Durum: TASLAK — kilitli değil.** Sürüm 0.2 · 10.12.2026 (0.2: temel modele rehberin eğilim terimi eklendi; "iyi model" kuralında Kupiec ve Christoffersen koşul oldu — `notlar/23`, 2. sürüm)
+**Durum: TASLAK — kilitli değil.** Sürüm 0.3 · 10.12.2026
+- 0.2: temel modele rehberin eğilim terimi eklendi; "iyi model" kuralında Kupiec ve Christoffersen koşul oldu (`notlar/23`, 2. sürüm).
+- 0.3: Ö-1–Ö-7 karara bağlandı (hepsi A; `notlar/23` Bölüm 5); keşifsel 2026–2027 tahmini eklendi (Bölüm 16).
 
 Bu metin kilit anında (6e) `00-onkayit/on_kayit.md` olarak kopyalanır. Kopyalama kullanıcının o ana ait açık izniyle ve bir kez yapılır (CLAUDE.md'ye tek seferlik istisna, `output/sapmalar.md`'de kayıtlı). Ardından SHA-256 özeti ve tarih alınır, git etiketi konur. Kilitten sonra yalnız bu metindeki hipotezler, testler, α değerleri ve karar kuralları uygulanır. Her sapma gerekçesiyle `output/sapmalar.md`'ye yazılır ve raporda ayrı bir tabloda verilir.
 
-**[Ö-n] işaretleri.** Bunlar, ilkesi önceki kararlarda verilmiş ama işlemsel ayrıntısı ilk kez bu metinde yazılan noktalardır. Her biri `notlar/23`'te seçenekleriyle soruldu. Kilitten önce işaretler kaldırılır.
+**Metinde ilk kez kesinleşen noktalar** (temel modelin denklemleri ve önselleri, dondurma, z'nin hesabı, "iyi model" ve panel Chow testlerinin işlemsel tanımı, yakınsama kuralı) `notlar/23`'te seçenekleriyle soruldu ve 10.12.2026'da karara bağlandı (Ö-1–Ö-7, hepsi A).
 
 **Dayanak belgeler** (Ek A'da SHA-256'larıyla):
 - Rehber 02, deney kurgusu rehberi (Aşama 0–4, H1–H3, H_D, benzetim, çoklu test, Ek A–C);
@@ -105,7 +107,7 @@ Bu seriler H2, H3 ve H_D'de kalır.
 
 ### 3.4 Özel gruplar
 - ***Acinetobacter*** (3 grup; seriler en erken 2012'de başlar):
-  - temel modelde var; varyansları diğer Gram-negatiflerle ortak [Ö-2];
+  - temel modelde var; varyansları diğer Gram-negatiflerle ortak (Ö-2A);
   - H2'de var;
   - **bozulma testi, H1 ve H3'ün birincilinde yok**, duyarlılıkta var (5. adım Karar 4A; Paket 4, 4.1A).
 - **R = 0 ağırlıklı dört gösterge** (*E. coli* ve *K. pneumoniae* karbapenem, *E. faecalis* ve *E. faecium* vankomisin): binom tabanlı analizlerde (temel model, z², H3) var; logit düzey farkların farkının birincilinden çıkar, duyarlılıkta var (5. adım Karar 5A).
@@ -135,7 +137,7 @@ Bu seriler H2, H3 ve H_D'de kalır.
 | İç doğrulama dilimi | 2015–2016 |
 | Test | 2017–2025 |
 
-Tahminler **genişleyen pencereyle** yapılır: her yıl için tahmin, o seride o yıla kadarki bütün gözlemlere koşullanır. Modelin parametreleri eğitimde kestirilip dondurulur [Ö-3].
+Tahminler **genişleyen pencereyle** yapılır: her yıl için tahmin, o seride o yıla kadarki bütün gözlemlere koşullanır. Modelin parametreleri eğitimde kestirilip dondurulur (Ö-3A).
 
 ### 4.2 Ülke bölmesi (K1-b)
 **Dosya:** `output/03_bolme/k1_bolme.csv` (SHA-256 `70776325…89a1cb`).
@@ -169,7 +171,7 @@ Benzetim, doğrulama grubunda gücün yetmediğini gösterirse (Bölüm 11) sır
 
 ## 5. Temel model (Aşama 3)
 
-### 5.1 Model [Ö-1, Ö-2]
+### 5.1 Model (Ö-1A, Ö-2A)
 Seri s (ülke i, grup g), yıl t:
 
 ```
@@ -195,16 +197,16 @@ R_st ~ Binom(N_st, logit⁻¹(θ_st))
 - **Önsel öngörü kontrolü:** önsellerden üretilen yapay seriler keşif grubunun betimsel büyüklükleriyle (`output/04_betimsel/`) kabaca uyumlu mu? Yalnız kontrol; önseller buna göre ayarlanmaz.
 - **Önsel duyarlılığı:** bütün ölçekler ×0,5 ve ×2.
 - **Kestirim:** Stan (CmdStan 2.40.0, cmdstanr 0.9.0); yalnız keşif grubu, 2005–2014. 4 zincir × 1000 ısınma + 1000 örnek.
-- **Yakınsama kuralı [Ö-7]:** bütün parametrelerde R̂ < 1,01, ESS > 400, ıraksama 0. Sağlanmazsa önce adapt_delta 0,95, sonra 2000 + 2000 yineleme. Yine sağlanmazsa 5.4'teki yedek kural uygulanır.
+- **Yakınsama kuralı (Ö-7A):** bütün parametrelerde R̂ < 1,01, ESS > 400, ıraksama 0. Sağlanmazsa önce adapt_delta 0,95, sonra 2000 + 2000 yineleme. Yine sağlanmazsa 5.4'teki yedek kural uygulanır.
 
-### 5.2 Tahmin ve z [Ö-3, Ö-4]
+### 5.2 Tahmin ve z (Ö-3A, Ö-4A)
 - **Dondurma.** σ_η,g, σ_ε,g, ν_g, eğilim parametreleri (δ_g, s_u, s_v, ülke ve seri sapmaları) ve üst parametreler keşif grubunun 2005–2014 sonsalından alınır ve sonra değişmez. Doğrulama grubu dahil her serinin düzeyi (μ) kendi gözlemleriyle süzülür.
 - **Tahmin dağılımı.** Seri s ve yıl t için, o seride t − 1'e kadarki gözlemlere koşullu bir adım ileri tahmin dağılımı. Hesap: sonsaldan 200 parametre çekilişinin her biri için 1 000 parçacıklı süzgeç; çekilişlerin karışımı. Tohum raporlanır.
   - Bu dağılım şunları içerir: düzey belirsizliği, η, ε, parametre belirsizliği, o yılın N'iyle binom örnekleme.
 - **z = (y − E[ỹ]) / SD[ỹ]**, ampirik logit ölçeğinde. Burada ỹ, tahmin dağılımından üretilen R̃ ile hesaplanan ampirik logittir. Model doğruyken E[z²] = 1.
 - **%95 tahmin aralığı:** ỹ'nin %2,5 ve %97,5 nicelikleri. Kapsama = gözlemin bu aralıkta olması.
 
-### 5.3 "İyi model" kuralı (iç doğrulama dilimi 2015–2016; keşif grubunun serileri birlikte) [Ö-5]
+### 5.3 "İyi model" kuralı (iç doğrulama dilimi 2015–2016; keşif grubunun serileri birlikte; Ö-5A)
 Model, aşağıdaki dördünün **hepsini** sağlarsa "iyi" sayılır (Rehber 02, Aşama 3). Yalnız 1. maddedeki MASE bir sayı ölçütüdür; diğerleri α = 0,05 ile sınanır.
 1. **MASE < 1.** Ölçek: naif tahminin (bir önceki yılın ampirik logiti) eğitim dönemindeki ortalama mutlak hatası.
 2. **Diebold-Mariano (HLN düzeltmeli), kare hata kaybı.** Kayıp farkının ortalaması ülke kümeli CR2 ile, tek yönlü sınanır. Model hem naif tahminden hem seri başına doğrusal eğilimden anlamlı iyi olmalı.
@@ -225,7 +227,7 @@ Kural olaylı ülke–yıllar dahil ve hariç raporlanır; karar "dahil" sürüm
 
 - **Kestirilecek büyüklük:** z²'nin ortalaması ve %95 aralık kapsaması.
 - **H0:** test döneminin z'leri iç doğrulama dilimindekiyle aynı dağılır. **H1:** belli bir yıldan sonra z² artar ve kapsama düşer.
-- **Birincil test (K7) [Ö-6]:** doğrulama grubunda, önceden yazılı T ∈ {2019, 2020} için panel Chow öngörü testi.
+- **Birincil test (K7; Ö-6A):** doğrulama grubunda, önceden yazılı T ∈ {2019, 2020} için panel Chow öngörü testi.
   - Model: z²_st = α_s + β_T · 1[t ≥ T] + hata.
   - Örneklem: 2015 ile T − 1 arası taban yılları ve T ile 2025 arası.
   - Ülke kümeli CR2 + Satterthwaite; β_T > 0 tek yönlü. İki T arasında Holm.
@@ -384,7 +386,7 @@ Patojen blokları içinde permütasyon p-değeri raporlanır, karara girmez. Bü
 - **Kurallar:**
   - Parametreler yalnız keşif grubunun eğitim döneminden.
   - Hücre başına 1 000 tekrar; tohum raporlanır; ortak rastgele sayılar.
-  - Temel model her tekrarda Bayesçi modelle kestirilir (5.2B). Uygulama: her yapay veri setinde keşif benzeri eğitim verisinde Stan uyumu, sonra 5.2'deki süzgeçle z [Ö-4].
+  - Temel model her tekrarda Bayesçi modelle kestirilir (5.2B). Uygulama: her yapay veri setinde keşif benzeri eğitim verisinde Stan uyumu, sonra 5.2'deki süzgeçle z (Ö-4A).
 - **Hesap ortamı:** Google Cloud (`teori1453`).
   - Buluta yalnız yapay veri ve keşif eğitim parametreleri gider.
   - Her makine açılışı ayrıca onaylanır; betik iş bitince makineyi kapatır.
@@ -480,6 +482,7 @@ Patojen blokları içinde permütasyon p-değeri raporlanır, karara girmez. Bü
 7. **H1, H2, H3, H_D:** `12_h1.R`, `13_h2.R`, `14_h3.R`, `15_kompozisyon.R`. ATLAS N kısmıyla olay listesinin tamamlanması `15`'te.
 8. **GLASS tekrarı:** `16_glass_tekrar.R`.
 9. **Çoklu evren ve rapor:** `17_evren.R`, `r_son_rapor`.
+10. **Keşifsel tahmin (Bölüm 16):** `18_kesifsel_tahmin.R`. Bütün doğrulayıcı sonuçlar raporlandıktan sonra.
 
 **Her betik için kurallar:**
 - `set.seed` ile başlar; tohum ve paket sürümleri çıktıya yazılır.
@@ -496,6 +499,41 @@ Patojen blokları içinde permütasyon p-değeri raporlanır, karara girmez. Bü
   - S-01 (6a denetiminde ECDC ülke özetlerinin Tablo 3'ünden Lüksemburg ve Slovakya'nın birer satırının maskelenmeden görülmesi: izolat sayısı ve yoğun bakım yüzdesi, direnç verisi değil; `output/sapmalar.md`);
   - ön kaydın 6. adımda olması (Bölüm 2);
   - `00-onkayit/`'e tek seferlik kopya.
+
+---
+
+## 16. Keşifsel çıktı: 2026 ve 2027 tahmini
+
+**Rolü.** Keşifseldir. Hiçbir hipotez testine, çoklu test ailesine ya da karar kuralına girmez. Bütün doğrulayıcı analizler (Bölüm 6–13) raporlandıktan **sonra** yapılır. Yöntemi sonuçlar görülmeden burada yazıldığı için, sonuçlara bakarak tahmin yöntemi seçilemez. (Kullanıcının isteği, 10.12.2026; `notlar/23` Bölüm 5.)
+
+**Hangi model.** Seçim H_A'nın sonucuna göre önceden yazılı:
+
+| H_A sonucu | Tahmin modeli |
+|---|---|
+| Bozulma yok (H_A reddedilmedi) | Dondurulmuş temel model (Bölüm 5; yedek kural işlediyse o model). Parametreler değişmez; düzeyler 2025'e kadar süzülür |
+| Bozulma var (H_A reddedildi) | Aynı model yapısı ve önseller; parametreler **bütün ülkelerin 2015–2025 verisiyle** yeniden kestirilir (son 11 yıl, bozulmadan sonraki yıllar dahil). Doğrulayıcı analiz bittiği için doğrulama grubunun verisi burada kullanılabilir |
+
+**Ne tahmin edilir.** Her seri (ülke × grup; Birleşik Krallık ve Lihtenştayn hariç) için 2026 (bir yıl ileri) ve 2027 (iki yıl ileri) tahmin dağılımı. 2025 son gözlem yılıdır.
+- **Gerçek direnç oranı** (logit⁻¹ θ): N gerektirmez.
+- **Raporlanacak oran** (R / N): N'in 2025'teki değerinde kalacağı varsayılır.
+- Tahmin dağılımı şunları içerir: düzey belirsizliği, eğilim, η, ε, parametre belirsizliği ve (R / N için) binom örnekleme. Hesap Bölüm 5.2'deki parçacık süzgeciyle yapılır.
+
+**Raporlanan çıktılar:**
+1. **Seri başına** (ör. İtalya, *K. pneumoniae* karbapenem):
+   - 2026 ve 2027 nokta tahmini (sonsal medyan) ve %95 tahmin aralığı;
+   - **2025'e göre değişim:** yüzde puanı farkı ve odds oranı, %95 aralıklarıyla;
+   - **artış olasılığı:** P(2027 oranı > 2025 oranı).
+2. **Grup başına Avrupa özeti** (ör. *K. pneumoniae* karbapenem, bütün ülkeler):
+   - ülke tahminlerinin iki ortalaması: izolat ağırlıklı (2025 N'iyle) ve ülkeler eşit ağırlıklı; her biri %95 aralıkla;
+   - 2025'e göre değişim ve artış olasılığı;
+   - artan, azalan ve belirsiz ülke sayısı.
+3. **Bir tablo ve bir grafik:** gruplar 2027 değişimine göre sıralı; her ülke serisi 2017–2025 gözlemleri ve 2026–2027 tahmin aralığıyla.
+
+**Yorum kuralları:**
+- Tahminin yönü büyük ölçüde serinin eğiliminden (δ_s) gelir. "Artacak" ancak artış olasılığı ≥ 0,90 ise, "azalacak" ancak ≤ 0,10 ise yazılır; arası "belirsiz" sayılır.
+- Model yalnız geçmişteki değişkenliği taşır. 2026–2027'de gelebilecek yeni bir standart değişikliğini ya da laboratuvar ağı değişikliğini bilemez; bu sınırlılık her tabloda yazılır.
+
+**Sonradan değerlendirme (ayrı çalışma).** Tahminler üretildikleri gün SHA-256 ve tarihle saklanır. ATLAS'ın 2026 ve 2027 verileri yayımlandığında %95 kapsama ve MASE ile (Bölüm 5.3'ün ölçütleri) değerlendirilebilir. Bu, modelin gerçekten ileriye dönük bir sınavı olur.
 
 ---
 
