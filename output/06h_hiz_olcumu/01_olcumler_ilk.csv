@@ -1,0 +1,4 @@
+etiket,ulke,seri,gizli,gozlem,isinma,ornek,zincir,uyum_duvar_sn,zincir_sn_ort,zincir_sn_en_buyuk,uyum_cekirdek_sn,csv_mb,iraksama,en_buyuk_rhat,en_kucuk_ess_bulk,suzgec_tek_cekilis_sn,suzgec_200_cekilis_cekirdek_sn,suzgec_paralel_cekilis,suzgec_paralel_cekirdek,suzgec_paralel_sn
+I15_w100_s100_c1,15,374,3446,3341,100,100,1,66.2,65.8,65.8,65.8,8.9,0,2.0518,1,2.23,446.1,2,4,2.2
+I15_w1000_s1000_c4,15,374,3446,3341,1000,1000,4,264.9,254.3,260.9,1017.4,352.4,2,1.0575,85,2.13,426.5,20,4,10.7
+I30_w1000_s1000_c4,30,747,6882,6675,1000,1000,4,731,648.5,723.7,2594.2,693.6,267,1.0384,56,4.11,821.8,20,4,21.4

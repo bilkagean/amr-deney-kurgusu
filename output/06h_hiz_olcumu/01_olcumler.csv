@@ -1,4 +1,4 @@
-etiket,ulke,seri,gizli,gozlem,isinma,ornek,zincir,uyum_duvar_sn,zincir_sn_ort,zincir_sn_en_buyuk,uyum_cekirdek_sn,csv_mb,iraksama,en_buyuk_rhat,en_kucuk_ess_bulk,suzgec_tek_cekilis_sn,suzgec_200_cekilis_cekirdek_sn,suzgec_paralel_cekilis,suzgec_paralel_cekirdek,suzgec_paralel_sn
-I15_w100_s100_c1,15,374,3446,3341,100,100,1,66.2,65.8,65.8,65.8,8.9,0,2.0518,1,2.23,446.1,2,4,2.2
-I15_w1000_s1000_c4,15,374,3446,3341,1000,1000,4,264.9,254.3,260.9,1017.4,352.4,2,1.0575,85,2.13,426.5,20,4,10.7
-I30_w1000_s1000_c4,30,747,6882,6675,1000,1000,4,731,648.5,723.7,2594.2,693.6,267,1.0384,56,4.11,821.8,20,4,21.4
+etiket,ulke,seri,gizli,gozlem,isinma,ornek,zincir,uyum_duvar_sn,zincir_sn_ort,zincir_sn_en_buyuk,uyum_cekirdek_sn,csv_mb,model,suzgec,ort_agac_derinligi,ort_sicrama,ort_adim_boyu,iraksama,en_buyuk_rhat,en_kucuk_ess_bulk,suzgec_tek_cekilis_sn,suzgec_200_cekilis_cekirdek_sn,suzgec_paralel_cekilis,suzgec_paralel_cekirdek,suzgec_paralel_sn
+temel_model_I15_w1000_s1000_c4_R,15,374,3446,3341,1000,1000,4,301.8,290.4,297.8,1161.7,352.4,temel_model,R,8,255,0.0147,2,1.0575,85,2.01,402.2,20,4,11.7
+temel_model_v1_I15_w1000_s1000_c4_cpp,15,374,3446,3341,1000,1000,4,202.1,170.9,198.2,683.8,352.4,temel_model_v1,cpp,7.21,158,0.0262,2,1.0468,64,1.41,282.6,20,4,7.6
+temel_model_v1_I30_w1000_s1000_c4_cpp,30,747,6882,6675,1000,1000,4,437.4,379.4,430,1517.7,692,temel_model_v1,cpp,7.5,191,0.0269,2,1.0534,69,2.74,548.3,20,4,14.4

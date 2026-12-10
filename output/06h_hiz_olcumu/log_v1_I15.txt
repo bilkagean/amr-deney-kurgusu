@@ -1,0 +1,185 @@
+Uyarı mesajları:
+package ‘cmdstanr’ was built under R version 4.5.3 
+Yapay veri: 15 ülke, 374 seri, 3446 gizli durum, 3341 gözlem (eğitim)
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: student_t_lpdf: Scale parameter is inf, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpVUb270/model-41e519910d89.stan', line 113, column 4 to column 52)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: student_t_lpdf: Scale parameter is inf, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpVUb270/model-41e519910d89.stan', line 113, column 4 to column 52)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: student_t_lpdf: Scale parameter is inf, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpVUb270/model-41e519910d89.stan', line 113, column 4 to column 52)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: student_t_lpdf: Scale parameter is inf, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpVUb270/model-41e519910d89.stan', line 113, column 4 to column 52)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: student_t_lpdf: Scale parameter is inf, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpVUb270/model-41e519910d89.stan', line 113, column 4 to column 52)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: student_t_lpdf: Scale parameter is inf, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpVUb270/model-41e519910d89.stan', line 113, column 4 to column 52)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: student_t_lpdf: Scale parameter is inf, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpVUb270/model-41e519910d89.stan', line 113, column 4 to column 52)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: gamma_lpdf: Random variable[4] is inf, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpVUb270/model-41e519910d89.stan', line 100, column 2 to column 26)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: student_t_lpdf: Scale parameter is 0, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpVUb270/model-41e519910d89.stan', line 113, column 4 to column 52)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 3 Exception: student_t_lpdf: Scale parameter is inf, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpVUb270/model-41e519910d89.stan', line 113, column 4 to column 52)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 3 Exception: student_t_lpdf: Scale parameter is inf, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpVUb270/model-41e519910d89.stan', line 113, column 4 to column 52)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 3 Exception: student_t_lpdf: Scale parameter is inf, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpVUb270/model-41e519910d89.stan', line 113, column 4 to column 52)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 3 Exception: gamma_lpdf: Random variable[20] is inf, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpVUb270/model-41e519910d89.stan', line 100, column 2 to column 26)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 3 Exception: student_t_lpdf: Location parameter[2] is nan, but must be finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpVUb270/model-41e519910d89.stan', line 113, column 4 to column 52)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 3 Exception: student_t_lpdf: Location parameter[2] is inf, but must be finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpVUb270/model-41e519910d89.stan', line 113, column 4 to column 52)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: student_t_lpdf: Scale parameter is inf, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpVUb270/model-41e519910d89.stan', line 113, column 4 to column 52)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: student_t_lpdf: Scale parameter is inf, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpVUb270/model-41e519910d89.stan', line 113, column 4 to column 52)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: student_t_lpdf: Scale parameter is inf, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpVUb270/model-41e519910d89.stan', line 113, column 4 to column 52)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: gamma_lpdf: Random variable[13] is inf, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpVUb270/model-41e519910d89.stan', line 100, column 2 to column 26)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: student_t_lpdf: Scale parameter is inf, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/RtmpVUb270/model-41e519910d89.stan', line 113, column 4 to column 52)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+Warning: 2 of 4000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+Warning: 1 of 4 chains had an E-BFMI less than 0.3.
+See https://mc-stan.org/misc/warnings for details.
+
+             aile     n en_buyuk_rhat en_kucuk_ess_bulk en_kucuk_ess_tail
+           <char> <int>         <num>             <num>             <num>
+ 1:           m_g    26        1.0186               333               427
+ 2:         tau_g    26        1.0120               621              1175
+ 3:       delta_g    26        1.0049               832              1059
+ 4:           s_u     1        1.0037              1074              1672
+ 5:           s_v     1        1.0241               100               190
+ 6:         u_raw    15        1.0061               778              1280
+ 7:         v_raw   374        1.0053               524              1062
+ 8: sigma_eta_bar     1        1.0418                76               142
+ 9: sigma_eps_bar     1        1.0119               593              1380
+10:     omega_eta     1        1.0367               107               147
+11:     omega_eps     1        1.0076               623              1532
+12:       lse_raw    23        1.0109               510              1013
+13:       lsp_raw    23        1.0182               420               632
+14:       nu_free    23        1.0054              1079               911
+15:       mu0_raw   374        1.0172               393               385
+16:       eta_raw  3446        1.0059              1110              1935
+17:         theta  3446        1.0128               335               344
+18:     sigma_eta    26        1.0468                64               139
+19:     sigma_eps    26        1.0244               183               400
+20:            nu    26        1.0054              1079               911
+             aile     n en_buyuk_rhat en_kucuk_ess_bulk en_kucuk_ess_tail
+                                   etiket
+                                   <char>
+ 1: temel_model_v1_I15_w1000_s1000_c4_cpp
+ 2: temel_model_v1_I15_w1000_s1000_c4_cpp
+ 3: temel_model_v1_I15_w1000_s1000_c4_cpp
+ 4: temel_model_v1_I15_w1000_s1000_c4_cpp
+ 5: temel_model_v1_I15_w1000_s1000_c4_cpp
+ 6: temel_model_v1_I15_w1000_s1000_c4_cpp
+ 7: temel_model_v1_I15_w1000_s1000_c4_cpp
+ 8: temel_model_v1_I15_w1000_s1000_c4_cpp
+ 9: temel_model_v1_I15_w1000_s1000_c4_cpp
+10: temel_model_v1_I15_w1000_s1000_c4_cpp
+11: temel_model_v1_I15_w1000_s1000_c4_cpp
+12: temel_model_v1_I15_w1000_s1000_c4_cpp
+13: temel_model_v1_I15_w1000_s1000_c4_cpp
+14: temel_model_v1_I15_w1000_s1000_c4_cpp
+15: temel_model_v1_I15_w1000_s1000_c4_cpp
+16: temel_model_v1_I15_w1000_s1000_c4_cpp
+17: temel_model_v1_I15_w1000_s1000_c4_cpp
+18: temel_model_v1_I15_w1000_s1000_c4_cpp
+19: temel_model_v1_I15_w1000_s1000_c4_cpp
+20: temel_model_v1_I15_w1000_s1000_c4_cpp
+                                   etiket
+   korelasyon_E korelasyon_SD ort_fark_E_SD_cinsinden ort_SD_orani hucre
+          <num>         <num>                   <num>        <num> <int>
+1:    0.9984753     0.9891749            -0.001994306     1.001104  4114
+                               [,1]                                   
+etiket                         "temel_model_v1_I15_w1000_s1000_c4_cpp"
+ulke                           "15"                                   
+seri                           "374"                                  
+gizli                          "3446"                                 
+gozlem                         "3341"                                 
+isinma                         "1000"                                 
+ornek                          "1000"                                 
+zincir                         "4"                                    
+uyum_duvar_sn                  "202.1"                                
+zincir_sn_ort                  "170.9"                                
+zincir_sn_en_buyuk             "198.2"                                
+uyum_cekirdek_sn               "683.8"                                
+csv_mb                         "352.4"                                
+model                          "temel_model_v1"                       
+suzgec                         "cpp"                                  
+ort_agac_derinligi             "7.21"                                 
+ort_sicrama                    "158"                                  
+ort_adim_boyu                  "0.0262"                               
+iraksama                       "2"                                    
+en_buyuk_rhat                  "1.0468"                               
+en_kucuk_ess_bulk              "64"                                   
+suzgec_tek_cekilis_sn          "1.41"                                 
+suzgec_200_cekilis_cekirdek_sn "282.6"                                
+suzgec_paralel_cekilis         "20"                                   
+suzgec_paralel_cekirdek        "4"                                    
+suzgec_paralel_sn              "7.6"                                  

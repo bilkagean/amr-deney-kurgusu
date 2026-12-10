@@ -21,6 +21,8 @@ ISINMA  <- if (length(arg) >= 2) as.integer(arg[2]) else 1000L
 ORNEK   <- if (length(arg) >= 3) as.integer(arg[3]) else 1000L
 ZINCIR  <- if (length(arg) >= 4) as.integer(arg[4]) else 4L
 SZ_CEK  <- if (length(arg) >= 5) as.integer(arg[5]) else 20L
+MODEL   <- if (length(arg) >= 6) arg[6] else "temel_model"      # stan/<MODEL>.stan
+SUZGEC  <- if (length(arg) >= 7) arg[7] else "R"                # R ya da cpp
 PARCACIK <- 1000L
 
 kok <- normalizePath(".")
@@ -31,7 +33,7 @@ for (s in readLines(file.path(kok, "data", "raw", "SHA256SUMS.txt"))) {
 }
 cik <- file.path(kok, "output", "06h_hiz_olcumu")
 dir.create(cik, showWarnings = FALSE, recursive = TRUE)
-etiket <- sprintf("I%d_w%d_s%d_c%d", I_ULKE, ISINMA, ORNEK, ZINCIR)
+etiket <- sprintf("%s_I%d_w%d_s%d_c%d_%s", MODEL, I_ULKE, ISINMA, ORNEK, ZINCIR, SUZGEC)
 
 # ---- 1. Yapay veri (yapı ön kayıttaki gibi; değerler uydurma) ------------------------------
 gruplar <- data.table(
@@ -85,7 +87,7 @@ stan_veri <- list(
 cat(sprintf("Yapay veri: %d ülke, %d seri, %d gizli durum, %d gözlem (eğitim)\n", I_ULKE, S, nrow(egit), nrow(ob)))
 
 # ---- 3. Uyum ve süre ------------------------------------------------------------------------
-mod <- cmdstan_model(file.path(kok, "stan", "temel_model.stan"), quiet = TRUE)
+mod <- cmdstan_model(file.path(kok, "stan", paste0(MODEL, ".stan")), quiet = TRUE)
 cikti_klasoru <- file.path(tempdir(), etiket); dir.create(cikti_klasoru, showWarnings = FALSE)
 t0 <- Sys.time()
 fit <- mod$sample(data = stan_veri, chains = ZINCIR, parallel_chains = ZINCIR,
@@ -99,6 +101,17 @@ ust <- c("sigma_eta_bar", "sigma_eps_bar", "omega_eta", "omega_eps", "s_u", "s_v
          "delta_g", "m_g", "tau_g", "sigma_eta", "sigma_eps", "nu")
 ozet_ust <- fit$summary(variables = ust, "rhat", "ess_bulk", "ess_tail")
 diag <- fit$diagnostic_summary(quiet = TRUE)
+# Parametre ailelerine göre teşhis (yakınsama sorununun yeri)
+oz <- as.data.table(fit$summary(NULL, "rhat", "ess_bulk", "ess_tail"))
+oz[, aile := sub("\\[.*$", "", variable)]
+aile_ozet <- oz[aile != "lp__", .(n = .N, en_buyuk_rhat = round(max(rhat, na.rm = TRUE), 4),
+                                  en_kucuk_ess_bulk = round(min(ess_bulk, na.rm = TRUE)),
+                                  en_kucuk_ess_tail = round(min(ess_tail, na.rm = TRUE))), by = aile]
+aile_ozet[, etiket := etiket]
+fwrite(aile_ozet, file.path(cik, "02_aile_teshisi.csv"), append = file.exists(file.path(cik, "02_aile_teshisi.csv")))
+print(aile_ozet)
+ss <- fit$sampler_diagnostics(format = "draws_df")
+ort_derinlik <- mean(ss$treedepth__); ort_adim <- mean(ss$n_leapfrog__); ort_adim_boyu <- mean(ss$stepsize__)
 
 # ---- 4. Parçacık süzgeci (Bölüm 5.2) --------------------------------------------------------
 dr <- fit$draws(variables = c("m_g", "tau_g", "delta_g", "s_u", "s_v", "u_raw", "v_raw",
@@ -152,6 +165,32 @@ suzgec_tek <- function(k) {
   list(top = top, top2 = top2)
 }
 
+suzgec_tek_R <- suzgec_tek
+dogrulama <- NULL
+if (SUZGEC == "cpp") {
+  Rcpp::sourceCpp(file.path(kok, "R", "suzgec.cpp"))
+  suzgec_tek <- function(k) {
+    d <- setNames(as.numeric(dr[k, ]), colnames(dr))
+    col <- function(nm, idx) unname(d[paste0(nm, "[", idx, "]")])
+    ds <- col("delta_g", gs) + unname(d["s_u"]) * col("u_raw", is_) + unname(d["s_v"]) * col("v_raw", seq_len(S))
+    suzgec_cpp(ilk - min(YILLAR), match(2015L, YILLAR) - 1L, Nm, Rm, Om * 1L,
+               col("m_g", gs), col("tau_g", gs), ds, col("sigma_eta", gs), col("sigma_eps", gs), col("nu", gs),
+               PARCACIK)
+  }
+}
+if (SUZGEC == "cpp") {                             # C++ ile R sürümünün aynı dağılımı verdiğinin denetimi
+  a <- suzgec_tek_R(cek_id[1]); b <- suzgec_tek(cek_id[1])
+  tj <- which(YILLAR >= 2015)
+  E_a <- a$top[, tj]; E_b <- b$top[, tj]
+  SD_a <- sqrt(pmax(a$top2[, tj] - E_a^2, 0)); SD_b <- sqrt(pmax(b$top2[, tj] - E_b^2, 0))
+  ok <- is.finite(E_a) & is.finite(E_b) & SD_a > 0
+  dogrulama <- data.table(korelasyon_E = cor(E_a[ok], E_b[ok]), korelasyon_SD = cor(SD_a[ok], SD_b[ok]),
+                          ort_fark_E_SD_cinsinden = mean((E_b[ok] - E_a[ok]) / SD_a[ok]),
+                          ort_SD_orani = mean(SD_b[ok] / SD_a[ok]), hucre = sum(ok))
+  print(dogrulama)
+  fwrite(cbind(etiket = etiket, dogrulama), file.path(cik, "03_suzgec_cpp_dogrulama.csv"),
+         append = file.exists(file.path(cik, "03_suzgec_cpp_dogrulama.csv")))
+}
 cekirdek <- min(4L, detectCores(logical = FALSE))
 t1 <- Sys.time(); invisible(suzgec_tek(cek_id[1])); tek_cekilis_sn <- as.numeric(difftime(Sys.time(), t1, units = "secs"))
 t2 <- Sys.time(); invisible(mclapply(cek_id, suzgec_tek, mc.cores = cekirdek))
@@ -164,7 +203,8 @@ sonuc <- data.table(
   uyum_duvar_sn = round(duvar_sn, 1),
   zincir_sn_ort = round(mean(zt$total), 1), zincir_sn_en_buyuk = round(max(zt$total), 1),
   uyum_cekirdek_sn = round(sum(zt$total), 1),
-  csv_mb = round(csv_mb, 1),
+  csv_mb = round(csv_mb, 1), model = MODEL, suzgec = SUZGEC,
+  ort_agac_derinligi = round(ort_derinlik, 2), ort_sicrama = round(ort_adim), ort_adim_boyu = round(ort_adim_boyu, 4),
   iraksama = sum(diag$num_divergent), en_buyuk_rhat = round(max(ozet_ust$rhat, na.rm = TRUE), 4),
   en_kucuk_ess_bulk = round(min(ozet_ust$ess_bulk, na.rm = TRUE)),
   suzgec_tek_cekilis_sn = round(tek_cekilis_sn, 2),
