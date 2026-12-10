@@ -34,3 +34,8 @@ data/external/**/*.tsv
 data/external/**/*.zip
 data/external/**/*.xls
 data/external/**/*.xlsx
+
+# Derlenmiş Stan programları ve ham Stan çıktıları (büyük; özetler ve dondurulmuş sonsal git'te)
+stan/*
+!stan/*.stan
+output/**/stan_csv/
