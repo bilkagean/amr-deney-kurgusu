@@ -121,3 +121,12 @@ Paket indirmek dosya indirmektir ve onayını gerektiriyor.
 | 6c.1 | `renv` kurulumu | Mevcut sürümler korunur, yeniler CRAN güncel, geliştirme sürümleri CRAN'a | Hepsi CRAN güncel | renv yok | **A** | [ ] A  [ ] B  [ ] C |
 | 6c.2 | Wild cluster bootstrap | Elle yazılır, benzetimde doğrulanır | fwildclusterboot (CRAN dışı) | Yapılmaz | **A** | [ ] A  [ ] B  [ ] C |
 | 6c.3 | Kurulum izni | Listeye tek onay; betik önce gösterilir | Her pakete ayrı onay | — | **A** | [ ] A  [ ] B |
+
+---
+
+## 7. Verilen kararlar (10.12.2026)
+
+Kullanıcı ("Hepsi önerinle") üçünde de A'yı seçti:
+- **6c.1** `renv` proje kütüphanesi; şimdiye kadar kullanılan paketler mevcut sürümleriyle (genel kütüphaneden kopyalanır), yeni paketler CRAN güncel, bayesplot ve loo CRAN sürümüne (1.17.0, 2.10.1). cmdstanr Stan deposundan. CmdStan sürümü ayrı dosyaya. Genel kütüphaneye dokunulmaz.
+- **6c.2** Wild cluster bootstrap elle yazılır (WCR, Webb ağırlıkları, 9 999 tekrar); doğruluğu benzetimde sınanır.
+- **6c.3** Listeye tek onay: `renv` + 12 yeni paket ve bağımlılıkları, yalnız CRAN'dan (cmdstanr Stan deposundan, kurulu sürüm). Kurulum betiği `scripts/06c_renv_kurulum.R` çalıştırılmadan önce kullanıcıya gösterilir.
