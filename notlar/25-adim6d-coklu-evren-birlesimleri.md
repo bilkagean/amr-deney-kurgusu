@@ -58,31 +58,88 @@ Her hipotezde birincil birleşim tek bir hücredir. Örneğin bozulmada: 2019 ve
 
 **Önerim: A.**
 
-#### Ç-2 · Makalenin modeli ve "log N" kompozisyon düzeyi
+#### Ç-2 · Makalenin yöntemi ve "log N" kompozisyon düzeyi
 
-**Sorun.** Makalenin varyans modelinde (Var(d) = s + c · h · (p₀q₀)^β) izolat sayısı zaten s teriminde, binom örnekleme hatası olarak duruyor. Bu modele ayrıca "log N kovaryatı" eklemenin karşılığı yok.
+*(10.12.2026'da yeniden yazıldı. Önceki sürümün gerekçesi eksikti; aşağıda "Düzeltme" notu var.)*
 
-| | Ne yapılır | Rehbere göre | Seçersen sonucu |
-|---|---|---|---|
-| **A** | "Makalenin modeli × log N" uyumsuz sayılır; makalenin modelinde kompozisyon çatalı "yok / olaylı ülke–yıllar dışarıda" | ✓ C12 ve C14: tanımsız birleşim evrene girmez | Makalenin modeli 2 × 3 = 6 birleşim |
-| **B** | log N, makalenin değişim karelerine ek bir regresyon terimi olarak eklenir | ~ Makalenin modelinin değiştirilmiş bir sürümü; artık "makalenin modeli" değil | 9 birleşim; köprü karşılaştırması bulanıklaşır |
+**Önce iki parça ne demek**
 
-**Önerim: A.**
+**1. Makalenin yöntemi.** H1'in yöntem çatalının üçüncü düzeyi bu (rehberde Yol D).
+- **Birimi farklı.** Diğer iki yöntem her ülke–yıl hücresinin direnç düzeyiyle çalışır. Makalenin yöntemi ise **değişim çiftiyle** çalışır: aynı serinin h yıl arayla iki ölçümü arasındaki fark, d = p₁ − p₀ (h = 1–6 yıl; Rehber 02, s. 28).
+- **Neyi modellediği farklı.** Direncin düzeyini ya da eğilimini değil, **değişimlerin ne kadar büyük olduğunu** modeller. Formülü (Rehber 02, s. 29 ve 36):
 
-#### Ç-3 · "Uç ülke–yıllar"ın tanımı
+  **Var(d) = s + c · h · (p₀q₀)^β**
+
+  | Parça | Anlamı |
+  |---|---|
+  | **s** | Az izolat saymaktan gelen oynama (binom örnekleme hatası). İzolat sayısı N'den hesaplanır, kestirilmez |
+  | **c · h · (p₀q₀)^β** | Gerçek değişimden gelen pay. Aradaki yıl sayısı h ile büyür; başlangıç düzeyine p₀ bağlıdır (q₀ = 1 − p₀). c patojene özgü ölçek sabiti, β eğrinin biçimi |
+
+- **H1'i nasıl sınar.** Bu parametreler etkilenen ve etkilenmeyen çiftlerde, geçişten önce ve sonra ayrı ayrı kestirilir. Farkların farkı bootstrap ile alınır (Rehber 02, s. 39).
+- **En önemli özelliği.** Bu bir **moment modeli**: yanında başka değişken taşıyan bir regresyon denklemi yok.
+
+**2. "log N" düzeyi.** Kompozisyon çatalının ikinci düzeyi.
+- Bir ülkede ağa yeni laboratuvarlar katılınca izolat sayısı N sıçrar. Yeni laboratuvarların hastaları farklı olabilir; bu durumda direnç oranı, direnç gerçekten değiştiği için değil, **kimin ölçüldüğü değiştiği için** oynar. Buna kompozisyon değişimi denir.
+- Diğer yöntemlerde bunun kontrolü kolaydır: regresyona log N bir kovaryat olarak eklenir. Etki küçülürse sebep kapsam artışıdır (Rehber 02, s. 19, "Testler" 2; C9, s. 42).
 
 **Sorun.**
-- Çatalın düzeyi "uç ülke–yıllar hariç", ama "uç" hiçbir yerde tanımlanmadı.
-- 4. adımda en büyük standartlaştırılmış değişimler beş ülkede toplanıyordu (`D7`; 5. adım Karar 6). Çatalın gerekçesi buydu.
-- Ayrıca H3'ün küresel testi bir GLMM. Bu modelde "kalın kuyruklu hata" yok; H3'te bu düzey yalnız "birincil (uçlar dahil)" anlamına gelir.
+- Makalenin yönteminde regresyon denklemi olmadığı için **log N'in eklenecek bir yeri yok**.
+- Eklemek için modeli değiştirmek gerekir. O zaman ortaya çıkan, artık makalenin yöntemi olmaz.
+- Rehber bu yol için kompozisyonu başka bir yoldan kontrol ediyor. C9'un Yol D satırına göre kapsama ve N sabiti, metaveri olayı olan ve olmayan hücrelerde ayrı hesaplanır ve aradaki fark kompozisyonun payı olarak raporlanır (Rehber 02, s. 43).
+- Bu, çatalın "olaylı ülke–yıllar dışarıda" düzeyine karşılık geliyor. Yani makalenin yönteminde kompozisyon zaten rehberin öngördüğü biçimde kontrol ediliyor; log N düzeyi gerekmiyor.
+
+**Düzeltme.** Önceki sürümde gerekçe olarak "izolat sayısı zaten s teriminde" yazmıştım. Bu gerekçe eksikti. s yalnız sayım azlığından gelen oynamayı taşır; **kimin ölçüldüğünü**, yani kompozisyonu taşımaz. Asıl gerekçe yukarıdaki: modelde kovaryatın gireceği yer yok ve rehber bu yolda kompozisyonu olay ayrımıyla kontrol ediyor.
 
 | | Ne yapılır | Rehbere göre | Betimsel veriye göre | Seçersen sonucu |
 |---|---|---|---|---|
-| **A** | Bir ülke–yılda en az 2 hücrede \|z\| ≥ 4 varsa o ülke–yıl "uç" sayılır ve bütün serileriyle dışarıda kalır. z, temel modelden gelir (Ö-4A). H3'te düzeyler "uçlar dahil / uç ülke–yıllar hariç" diye adlandırılır | ~ Rehber yalnız "uç değişimlere dayanıklılık" ister, ölçü vermez | ✓ Uçlar ülke düzeyinde toplanıyor (`D7`): ülke–yıl birimi bu deseni hedefler. Normal dağılımda \|z\| ≥ 4 yaklaşık 16.000'de 1'dir; iki hücre şartı tek bir rastlantısal ucu dışarıda bırakmaz | Ölçüt önceden ve z'ye dayalı. Kaç ülke–yılın çıkacağı ancak z hesaplanınca belli olur ve raporlanır |
-| **B** | Hücre düzeyinde: \|z\| ≥ 4 olan hücreler tek tek dışarıda | ~ | ~ Ülke düzeyindeki toplanmayı hedeflemez | Daha az veri kaybı; ama çatalın adındaki "ülke–yıl" anlamı kaybolur |
-| **C** | Her serinin z²'sinin en üst %1'i dışarıda | ~ | ~ Her seriden zorunlu olarak uç çıkarır | Uç olmayan serilerden de veri atar |
+| **A** | Makalenin yönteminde log N düzeyi **uyumsuz** sayılır. Kompozisyon çatalı bu yöntemde 2 düzeye iner: "yok" / "olaylı ülke–yıllar dışarıda" | ✓ C9 Yol D: kompozisyon olaylı ve olaysız hücreler ayrılarak kontrol edilir. ✓ C12 ve C14: tanımsız birleşim evrene girmez. Diğer yöntemlerde log N düzeyi yerinde kalır; C9'un "bütün yollarda log N" şartı çalışmanın geneli için sağlanır | Veriye bağlı değil, yöntem sorusu. Olay listesinde (`06_olay_listesi.csv`, 216 olay) laboratuvar sayısı sıçramaları zaten var; "olaylı ülke–yıllar dışarıda" düzeyi bunları kapsar | Makalenin yöntemi 2 × 3 = 6 birleşim; H1 toplam 42 |
+| **B** | log N'in Yol D'deki karşılığı kurulur: N sabiti ve β, **izolat sayısı sıçrayan** çiftlerde (N₁/N₀ ≥ 1,5 ya da ≤ 1/1,5) ve sıçramayan çiftlerde ayrı kestirilir | ✓ C9 Yol D'nin mantığı ve K12'deki "N sıçraması kuklası". ~ Eşik (1,5) yeni bir seçim; rehber vermiyor, olay listesindeki oran eşiğinden alınır | ~ Laboratuvar sayısı sıçramalarıyla büyük ölçüde örtüşür; iki düzey birbirini tekrarlayabilir | 9 birleşim; H1 toplam 45. Alt kümeler küçülür, β'nın aralığı genişler |
+| **C** | log N, değişimlerin karesine (d²) ek bir regresyon terimi olarak konur | ✗ Makalenin modeli değiştirilmiş olur; bu düzey artık "makalenin yöntemi" değil. C14: eşdeğer olmayan seçenek | Veriye bağlı değil | 9 birleşim; H1 toplam 45; makalenin yöntemiyle karşılaştırma bulanıklaşır |
 
 **Önerim: A.**
+- Makalenin yöntemi rehberin öngördüğü kompozisyon kontrolüyle evrende kalır.
+- B'nin getireceği "N sıçraması" bilgisi, olay listesindeki laboratuvar sayısı olaylarıyla büyük ölçüde örtüşür. Üstelik yeni bir eşik seçimi ister.
+
+#### Ç-3 · "Uç ülke–yıllar"ın tanımı
+
+*(10.12.2026'da yeniden yazıldı. Önceki üç seçeneğin eşikleri rehbere dayanmıyordu; seçenekler Rehber 01'in aykırı değer ve etkili gözlem yöntemlerinden kuruldu.)*
+
+**Terimler**
+
+| Terim | Anlamı |
+|---|---|
+| **z** | Temel modelin bir adım ileri tahmin hatası, kendi standart sapmasına bölünmüş (Ö-4A; ön kayıt 5.2). Model doğruyken E[z²] = 1. Regresyondaki "studentize artık"ın bu modeldeki karşılığı |
+| **Hücre** | Bir ülke, bir grup (patojen–ilaç), bir yıl. Bir ülke–yılda en çok 24 hücre var |
+| **Ülke–yıl** | Bir ülkenin bir yıldaki bütün hücreleri. Çatal bu birimi dışarıda bırakır |
+| **MAD** | Medyan mutlak sapma: değerlerin medyandan uzaklıklarının medyanı. Uç değerlerden etkilenmeyen bir yayılım ölçüsü |
+| **Değiştirilmiş z (M)** | M = 0,6745 · (z − medyan) / MAD. Ortalama ve standart sapma yerine medyan ve MAD ile hesaplanan, z'nin dayanıklı hâli |
+| **DFBETAS** | Bir gözlem (burada bir ülke–yıl) çıkarılınca ilgilenilen katsayının kendi standart hatası cinsinden ne kadar değiştiği |
+
+**Sorun**
+- Çatalın düzeyi "uç ülke–yıllar hariç", ama "uç" hiçbir yerde tanımlanmadı.
+- Çatal rehberin çatal listesinde yok (Rehber 02, s. 48–49). 5. adımda (Karar 6A) betimsel bulgudan eklendi: en büyük 50 değişimin 40'ı beş ülkede (`D7`) ve üç göstergede kalın kuyruk vardı (ortalama / medyan z² 4,2–4,8, beklenen 2,2; `D5a`). Bu yüzden ölçütü Rehber 01'den kurmak gerekiyor.
+- **Rehber 01'in kuralı:** aykırı değer, veri giriş hatası değilse silinmez; analiz onunla ve onsuz tekrarlanır ve karar raporda gerekçelendirilir (s. 6; s. 21). Çatal tam olarak bunu yapıyor: "kalın kuyruklu hata" düzeyi uçlarla, "uç ülke–yıllar hariç" düzeyi uçsuz. Açık kalan, "uç"un hangi ölçüt ve eşikle seçileceği.
+- **Rehber 01'in ölçütleri:**
+  - Tek değişken için z-skoru (\|z\| > 3) ve dayanıklı hâli, değiştirilmiş z (\|M\| > 3,5; çarpık veri için) (s. 5).
+  - Regresyonda studentize artık (\|t\| > 3), Cook uzaklığı (D > 4/n) ve DFBETAS (\|DFBETAS\| > 2/√n) (s. 17–18).
+- **İstatistiksel bir tuzak.** H_A'nın ve H1'in yanıtı z²'dir. "Uç"u doğrudan \|z\|'nin büyüklüğüyle seçmek, yanıtın büyük değerlerini kesmek demektir; buna **bağımlı değişkene göre seçim** denir.
+  - Bozulma tam da z²'nin büyümesi olduğu için bu kesme sonucu sıfıra doğru iter. Etki kaybolursa, bunun nedeni uçların sonucu taşıması mı yoksa etkinin kendisinin kesilmesi mi, ayırt edilemez.
+  - Bu yüzden iyi bir ölçüt iki durumu ayırmalı: bozulma **genel** mi (bütün ülkelerde z'ler biraz büyüyor), yoksa **birkaç ülke–yılda yoğunlaşmış** mı.
+- H3'ün küresel testi bir GLMM'dir ve bu modelde "kalın kuyruklu hata" yoktur. H3'te düzeyler, hangi seçenek seçilirse seçilsin, **"uçlar dahil / uç ülke–yıllar hariç"** diye adlandırılır.
+- Seçeneklerin hiçbiri birleşim sayısını değiştirmez. Hepsinde kural önceden yazılır; kaç ülke–yılın çıktığı ancak z hesaplanınca belli olur ve raporlanır.
+
+| | Ne yapılır | Rehbere göre | Betimsel veriye göre | Seçersen sonucu |
+|---|---|---|---|---|
+| **A** | **Dayanıklı ölçekle uç (değiştirilmiş z).** Her patojen–grup içinde, o hipotezin örneklemindeki z'ler medyan ve MAD ile yeniden ölçeklenir: M = 0,6745 · (z − medyan) / MAD. Hücrenin \|M\| > 3,5 olması "aşırı" demektir. Bir ülke–yılda **en az 2** aşırı hücre varsa ülke–yıl "uç" sayılır ve bütün serileriyle dışarıda kalır | ✓ Rehber 01, s. 5: değiştirilmiş z "z-skorunun dayanıklı hâli", çarpık veri için, eşik 3,5. ✓ s. 6: onunla ve onsuz tekrarla | ✓ z² dağılımı bazı göstergelerde kalın kuyruklu ve çarpık (`D5a`): rehberin bu veri türü için önerdiği ölçüt bu. ✓ Uçlar ülkelerde toplanıyor (`D7`): ülke–yıl birimi bu deseni hedefler | **Bağımlı değişken tuzağını büyük ölçüde önler.** Bozulma genelse bütün z'ler büyür, MAD da büyür; az ülke–yıl uç sayılır, genel bozulma kalır. Bozulma birkaç ülke–yıldaysa MAD küçük kalır; o ülke–yıllar çıkar ve sonucun onlara bağlı olup olmadığı görülür. İki hücre şartı tek bir rastlantısal hücreyi ülke–yıl ucu saymaz. Bedeli: "en az 2 hücre" rehberde yok, bir seçim |
+| **B** | **Model tabanlı yoğunlaşma testi.** Hücrenin \|z\| > 3 olması "aşırı" demektir. Her hücre için bunun beklenen olasılığı modelin kendi tahmin dağılımından (aynı parçacık çekilişleri; kalın kuyruk dahil) hesaplanır. Bir ülke–yılda gözlenen aşırı hücre sayısı, beklenen sayıyla Poisson-binom üst kuyruk testiyle karşılaştırılır. Ülke–yıllar arasında BY düzeltmesiyle q < 0,05 ise ülke–yıl "uç" sayılır | ✓ Rehber 01, s. 5 ve 17: \|z\| > 3 ve \|t\| > 3 eşiği. ✓ Rehber 01'deki Grubbs ve Rosner gibi "aykırı değer var mı" diye sınayan bir test. ✓ BY, projenin keşifsel düzey düzeltmesi | ✓ Ülke düzeyindeki yoğunlaşmayı (`D7`) doğrudan sınar. ✓ Beklenen oran modelin kalın kuyruğunu içerir; tek tük büyük z rastlantı sayılır | En sıkı istatistiksel tanım: "bu ülke–yılda modelin beklediğinden anlamlı ölçüde fazla uç var". Bedeli: tuzak sürer. Model test döneminde genel olarak bozulmuşsa çok sayıda ülke–yıl "uç" çıkar ve genel bozulma da kesilir. Hesabı A'dan ağır |
+| **C** | **Etki ölçüsü (DFBETAS).** Her hipotezin ana katsayısı (H_A'da β_T, H1'de Δ, H2'de yoğunluk × dönem, H3'te eğim varyansı) için ülke–yıllar birer birer çıkarılır. \|DFBETAS\| > 2/√G (G: ülke–yıl sayısı) olan ülke–yıllar "uç" sayılır | ✓ Rehber 01, s. 18: DFBETAS "hangi katsayıyı etkilediğini gösterir", eşik 2/√n. ~ Rehber bunu tek gözlem için verir; ülke–yıl kümesine uyarlama bizim | ~ Beş ülkedeki yoğunlaşma (`D7`) ülke düzeyinde zaten jackknife ile sınanıyor (ön kayıt Bölüm 10, madde 5) | "Sonuç birkaç ülke–yıla mı bağlı" sorusunu doğrudan yanıtlar. Bedeli: tanımı gereği etkiyi taşıyan ülke–yılları çıkarır ve her zaman sıfıra doğru iter. Her hipotezde ve her birleşimde farklı bir küme çıkar; evrendeki birleşimler aynı veriyi kullanmaz. H3'ün GLMM'inde G kez yeniden kestirim gerekir |
+| **D** | **Önceki öneri.** Bir ülke–yılda en az 2 hücrede \|z\| ≥ 4 | ~ Rehberin eşiği 3 (z) ve 3,5 (M); 4 rehberde yok | ✓ Ülke–yıl birimi `D7`'yi hedefler | Basit. Bedeli: tuzak sürer ve eşik gerekçesiz |
+
+**Önerim: A.**
+- Rehber 01'in çarpık ve kalın kuyruklu veri için önerdiği ölçüt bu, eşiği de rehberin.
+- Bozulmanın genel mi, yoksa birkaç ülke–yılda mı yoğunlaşmış olduğunu ayırabilen tek seçenek bu. B ve D genel bozulmayı da kesebilir, C ise her zaman etkiyi taşıyanları keser.
+- "Sonuç tek bir ülkeye mi bağlı" sorusu zaten jackknife ile ayrıca sınanıyor (ön kayıt Bölüm 10). C'nin sorusunun ülke düzeyindeki karşılığı orada var.
+- B'yi tamamlayıcı bir betimleme olarak raporlamak mümkün: hangi ülke–yıllarda modelin beklediğinden fazla uç var. Bu çatalın düzeyi olmaz; istersen ayrıca karar verirsin.
 
 ---
 
@@ -91,9 +148,9 @@ Her hipotezde birincil birleşim tek bir hücredir. Örneğin bozulmada: 2019 ve
 | Hipotez | Geçerli birleşim | Hesap |
 |---|---|---|
 | Bozulma | **54** | Uyumsuz birleşim yok. "Test başlangıcı" düzeyleri: 2017 (T = 2017 tek Chow testi, taban 2015–2016) / 2019 ve 2020 (birincil, Holm) / 2020–2021 hariç (T = 2019, COVID yılları dışarıda) |
-| H1 | **42** | Farkların farkı 2 × 3 × 3 = 18 · karma model etkileşimi 2 × 3 × 3 = 18 · makalenin modeli 1 × 2 × 3 = 6 (Ç-1A, Ç-2A, 3.1) |
+| H1 | **42** | Farkların farkı 2 × 3 × 3 = 18 · karma model etkileşimi 2 × 3 × 3 = 18 · makalenin modeli 1 × 2 × 3 = 6 (Ç-1A, Ç-2A, 3.1). Ç-2'de B ya da C seçilirse makalenin modeli 9, H1 45, toplam 179 |
 | H2 | **24** | Uyumsuz birleşim yok |
-| H3 | **54** | Uyumsuz birleşim yok (Ç-3A ile düzey adı değişir, sayı değişmez) |
+| H3 | **54** | Uyumsuz birleşim yok (düzeyler "uçlar dahil / uç ülke–yıllar hariç" diye adlandırılır; Ç-3'ün hiçbir seçeneği sayıyı değiştirmez) |
 | GLASS | **2** | |
 | **Toplam** | **176** | (elemeden önce 188) |
 
@@ -110,15 +167,17 @@ Her hipotezde birincil birleşim tek bir hücredir. Örneğin bozulmada: 2019 ve
 - [ ] A
 - [ ] B
 
-### Ç-2 · Makalenin modeli × log N
-Önerim: **A** (uyumsuz sayılır)
-- [ ] A
-- [ ] B
+### Ç-2 · Makalenin yöntemi × log N
+Önerim: **A** (log N bu yöntemde uyumsuz; kompozisyon "yok / olaylı ülke–yıllar dışarıda")
+- [ ] A · uyumsuz sayılır
+- [ ] B · N sıçrayan ve sıçramayan çiftlerde ayrı kestirim
+- [ ] C · log N, d²'ye regresyon terimi
 
 ### Ç-3 · "Uç ülke–yıllar"ın tanımı
-Önerim: **A** (en az 2 hücrede |z| ≥ 4 olan ülke–yıl)
-- [ ] A
-- [ ] B
-- [ ] C
+Önerim: **A** (değiştirilmiş z, \|M\| > 3,5, ülke–yılda en az 2 hücre)
+- [ ] A · değiştirilmiş z (medyan / MAD)
+- [ ] B · model tabanlı yoğunlaşma testi (\|z\| > 3, Poisson-binom, BY)
+- [ ] C · etki ölçüsü (DFBETAS)
+- [ ] D · en az 2 hücrede \|z\| ≥ 4
 
 Kararlardan sonra ön kayıt taslağının Ek D'si ve Bölüm 12'nin çatal tablosu bu belgeye göre doldurulur.
