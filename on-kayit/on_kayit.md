@@ -1,8 +1,9 @@
 # Ön kayıt: Avrupa'da antimikrobiyal direnç serilerinde yıllar arası değişkenliğin yapısı — standart değişikliği, COVID ve ülke ayrışması
 
-**Durum: TASLAK — kilitli değil.** Sürüm 0.3 · 10.12.2026
+**Durum: TASLAK — kilitli değil.** Sürüm 0.4 · 10.12.2026
 - 0.2: temel modele rehberin eğilim terimi eklendi; "iyi model" kuralında Kupiec ve Christoffersen koşul oldu (`notlar/23`, 2. sürüm).
 - 0.3: Ö-1–Ö-7 karara bağlandı (hepsi A; `notlar/23` Bölüm 5); keşifsel 2026–2027 tahmini eklendi (Bölüm 16).
+- 0.4: olay listesine temsiliyet değişimi ve kan kültürü sıçraması eklendi; H3'ün "tanım adayı" sınıfına standart olayları eklendi (`notlar/24` Bölüm 7: E1–E3).
 
 Bu metin kilit anında (6e) `00-onkayit/on_kayit.md` olarak kopyalanır. Kopyalama kullanıcının o ana ait açık izniyle ve bir kez yapılır (CLAUDE.md'ye tek seferlik istisna, `output/sapmalar.md`'de kayıtlı). Ardından SHA-256 özeti ve tarih alınır, git etiketi konur. Kilitten sonra yalnız bu metindeki hipotezler, testler, α değerleri ve karar kuralları uygulanır. Her sapma gerekçesiyle `output/sapmalar.md`'ye yazılır ve raporda ayrı bir tabloda verilir.
 
@@ -339,7 +340,7 @@ Patojen blokları içinde permütasyon p-değeri raporlanır, karara girmez. Bü
   - **Kalıcılık:** işaretlenen yıldan sonraki en az k yılın her birinde aynı yönde ve Laney 2σ dışında.
   - **Metaveri:** başlangıç yılı t için t − 1, t, t + 1'de olay listesinde (Bölüm 10) bir olay varsa "kompozisyon adayı".
   - **Tür içi:** aynı ülkede aynı türün başka bir grubu aynı yönde nominal %5'te sapıyorsa "tür içinde tutarlı".
-  - **Sınıflar:** epidemiyolojik aday, kompozisyon adayı, tanım adayı (I payında sıçrama eşlik ediyor), geçici. 2024–2025 işaretleri için "kalıcılık değerlendirilemez".
+  - **Sınıflar:** epidemiyolojik aday, kompozisyon adayı, tanım adayı (I payında sıçrama eşlik ediyor **ya da** t − 1, t, t + 1'de o grubun standart olayı var: Liste 1'de "etkilenen" yıl, 2020–2025; `06b_standart_olaylari.csv`), geçici. 2024–2025 işaretleri için "kalıcılık değerlendirilemez".
   - **Ayar:** q ∈ {0,01; 0,05; 0,10}, k ∈ {2; 3}. Keşif grubunun eğitim parametreleriyle kurulan benzetimde (ayrışma yok) yanlış alarm ≤ %5 olan en duyarlı birleşim seçilir. Keşif grubunun test dönemine uygulanır (keşifsel; Birleşik Krallık yalnız 2017–2019). Doğrulamada değiştirilmeden uygulanır.
   - Sentetik kontrol isteğe bağlıdır ve keşifseldir.
 - **GLASS:** sınırlı (Bölüm 13).
@@ -355,12 +356,15 @@ Patojen blokları içinde permütasyon p-değeri raporlanır, karara girmez. Bü
   4. Olay kuklası; ayrıca olaylı ülke–yıllar dışarıda.
   5. Bir ülke dışarıda (jackknife; raporlanır).
 - **Karar kuralı:** H1, H2 ya da H3'ün etkisinin güven aralığı dengeli panelde **ve** kompozisyon kovaryatlarıyla da sıfırı dışlamalıdır. Aksi hâlde "kompozisyon değişimiyle karışık" denir.
-- **Olay listesi** (Paket 4, 4.12A–4.14A):
+- **Olay listesi** (Paket 4, 4.12A–4.14A; `notlar/24` Bölüm 7, E1–E2):
   1. **Sabit liste:** UK 2016 ve 2020, İtalya 2018, Yunanistan 2019, Kıbrıs 2019, Fransa 2020 ve 2023, Almanya 2024, İsveç 2009.
   2. **CLSI→EUCAST tanım olayları:** aday A, 28 ülke–yıl.
   3. **2019 bileşim olayları:** 10 ülke.
   4. **Liste 5 kuralı (2015–2025):** bir patojenin laboratuvar sayısında önceki yıla göre oran ≥ 1,5 ya da ≤ 1/1,5; nüfus kapsamında ≥ 20 puan değişim; ağ değişimi. *Kilitten önce hesaplanıp Ek C'ye eklenecek.*
   5. **ATLAS N kuralı** (2005–2014 ve metaverisi bilinmeyen hücreler): ülke × patojen toplam N'i önceki yıla göre iki katı ya da yarısı. Kilitten sonra aynı kuralla hesaplanır.
+  6. **Temsiliyet değişimi (E1):** coğrafi, hastane ya da izolat temsiliyetinde aynı ağda, ardışık iki yılda en az 1 basamak değişim (Poor 1, Low 2, Medium 3, Medium/High 3,5, High 4).
+  7. **Kan kültürü sıçraması (E2):** 1000 hasta-günü başına kan kültürü setinde ardışık iki yılın oranı ≥ 1,5 ya da ≤ 1/1,5.
+  - Standart olayları (E3) kompozisyon olayı değildir; olay kuklasına ve "olaylı ülke–yıllar dışarıda" çatalına girmez, yalnız H3'ün "tanım adayı" sınıfında kullanılır.
 - **GLASS tekrarında** da uygulanır (dengeli panel, log N, N kuralı).
 
 ---

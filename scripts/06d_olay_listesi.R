@@ -1,9 +1,11 @@
 # 06d_olay_listesi.R
-# 6d: kompozisyon olay listesi (ön kayıt Ek C; Paket 4 kararları 4.12A, 4.13A, 4.14A)
+# 6d: kompozisyon olay listesi (ön kayıt Ek C; Paket 4 kararları 4.12A, 4.13A, 4.14A;
+#     ek olay türleri E1, E2, E3: notlar/24 Bölüm 7, 10.12.2026)
 #
 # Okunan tek veriler (direnç verisi YOK):
 #   data/external/turetilmis/05_metaveri_ecdc.csv   (ECDC metaverisi, 2015–2025)
 #   data/external/turetilmis/02_eucast_gecis_yillari.csv (EUCAST kullanan laboratuvar payı)
+#   data/external/turetilmis/01_standart_etkilenen_gruplar_yillik.csv (EUCAST değişiklik sınıfları)
 # ATLAS ve GLASS dosyaları açılmaz; yalnız SHA-256'ları denetlenir.
 #
 # Olay türleri:
@@ -14,6 +16,12 @@
 #                     ya da 0 ile pozitif arasında geçiş                            -> ülke × patojen × yıl
 #   nufus_kapsami     aynı ağda nüfus kapsamında |fark| >= 20 puan                  -> ülke × ağ × yıl
 #   ag_degisimi       nüfus kapsamının raporlandığı ağ kümesi önceki yıldan farklı  -> ülke–yıl
+#   temsiliyet        (E1) coğrafi, hastane ya da izolat temsiliyetinde aynı ağda >= 1 basamak değişim
+#                     (Poor 1, Low 2, Medium 3, Medium/High 3,5, High 4)          -> ülke × ağ × yıl
+#   kan_kulturu       (E2) 1000 hasta-günü başına kan kültürü setinde oran >= 1,5 ya da <= 1/1,5 -> ülke–yıl
+#   standart_olayi    (E3) Liste 1'de grubun "etkilenen" olduğu yıl, 2020–2025      -> grup × yıl, bütün ülkeler
+#                     Kompozisyon olayı DEĞİL: H_D'ye girmez; yalnız H3'ün "tanım adayı" sınıfında kullanılır.
+#                     Bu yüzden ayrı dosyaya yazılır (06b_standart_olaylari.csv).
 # Karşılaştırma yalnız ardışık iki yılın ikisi de sayısal olduğunda yapılır ("bilinmiyor" atlanır).
 # Lihtenştayn analiz dışı olduğu için listeye alınmaz.
 # ATLAS N kuralı (2005–2014 ve metaverisi bilinmeyen hücreler) doğrulama ülkelerinin N'ine
@@ -101,8 +109,42 @@ l5c <- agk[!is.na(onceki) & onceki_yil == yil - 1L & aglar != onceki,
              aciklama = sprintf("Raporlanan ağlar: %s → %s", onceki, aglar),
              kaynak = "05_metaveri_ecdc.csv")]
 
+# 3d. E1 · Temsiliyet kategorisi değişimi
+sira <- c(poor = 1, low = 2, medium = 3, "medium/high" = 3.5, high = 4)
+tem <- m[grepl("^temsiliyet_", degisken), .(iso3, yil, ag, tur = sub("^temsiliyet_", "", degisken),
+                                             deger, kaynak_dosya, kaynak_sayfa)]
+tem[, puan := unname(sira[tolower(trimws(deger))])]
+setorder(tem, iso3, tur, ag, yil)
+tem[, `:=`(onceki_yil = shift(yil), onceki_deger = shift(deger), onceki_puan = shift(puan)), by = .(iso3, tur, ag)]
+tem_olay <- tem[!is.na(onceki_puan) & !is.na(puan) & onceki_yil == yil - 1L & abs(puan - onceki_puan) >= 1]
+l5d <- tem_olay[, .(iso3, yil, olay_turu = "temsiliyet", kapsam = fifelse(ag == "genel", "tum", paste0("ag:", ag)),
+                    onceki = onceki_deger, sonraki = deger,
+                    aciklama = sprintf("%s temsiliyeti %s → %s", tur, onceki_deger, deger),
+                    kaynak = paste0("05_metaveri_ecdc.csv; ", kaynak_dosya, " s.", kaynak_sayfa))]
+
+# 3e. E2 · Kan kültürü oranı sıçraması
+kk <- m[degisken == "kan_kulturu_1000_hasta_gunu", .(iso3, yil, ag, sayi, kaynak_dosya, kaynak_sayfa)]
+setorder(kk, iso3, ag, yil)
+kk[, `:=`(onceki_yil = shift(yil), onceki = shift(sayi)), by = .(iso3, ag)]
+kk <- kk[!is.na(onceki) & !is.na(sayi) & onceki_yil == yil - 1L & onceki > 0 & sayi > 0]
+kk[, oran := sayi / onceki]
+l5e <- kk[oran >= 1.5 | oran <= 1 / 1.5,
+          .(iso3, yil, olay_turu = "kan_kulturu", kapsam = "tum",
+            onceki = as.character(onceki), sonraki = as.character(sayi),
+            aciklama = sprintf("Kan kültürü seti / 1000 hasta-günü %s → %s (oran %.2f)", onceki, sayi, oran),
+            kaynak = paste0("05_metaveri_ecdc.csv; ", kaynak_dosya, " s.", kaynak_sayfa))]
+
+# 3f. E3 · Standart olayları (ayrı dosya; H_D'ye girmez)
+y1 <- fread(file.path(tur, "01_standart_etkilenen_gruplar_yillik.csv"))
+std <- y1[sinif_L1A == "etkilenen" & yil >= 2020 & yil <= 2025,
+          .(patojen, grup, yil = as.integer(yil), olay_turu = "standart_olayi",
+            aciklama = substr(degisiklik_ozeti, 1, 300),
+            kaynak = paste0("01_standart_etkilenen_gruplar_yillik.csv; ", kaynak_dosya))]
+setorder(std, patojen, grup, yil)
+fwrite(std, file.path(tur, "06b_standart_olaylari.csv"))
+
 # ---- 4. Birleştir ve yaz ------------------------------------------------------------------
-olay <- rbindlist(list(sabit, l2, l5a, l5b, l5c), use.names = TRUE, fill = TRUE)
+olay <- rbindlist(list(sabit, l2, l5a, l5b, l5c, l5d, l5e), use.names = TRUE, fill = TRUE)
 bolme <- fread(file.path(kok, "output", "03_bolme", "k1_bolme.csv"))[, .(iso3, yari)]
 olay <- merge(olay, bolme, by = "iso3", all.x = TRUE)
 setcolorder(olay, c("iso3", "yari", "yil", "olay_turu", "kapsam", "onceki", "sonraki", "aciklama", "kaynak"))
@@ -113,12 +155,14 @@ ozet_tur <- olay[, .N, by = olay_turu]
 ozet_ulke_yil <- unique(olay[, .(iso3, yari, yil)])[, .N, by = yari]
 writeLines(c(
   paste("Tarih:", format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z")), "Tohum: 20261212",
-  "Okunan veri: 05_metaveri_ecdc.csv, 02_eucast_gecis_yillari.csv, k1_bolme.csv (direnç verisi yok)",
+  "Okunan veri: 05_metaveri_ecdc.csv, 02_eucast_gecis_yillari.csv, 01_standart_etkilenen_gruplar_yillik.csv, k1_bolme.csv (direnç verisi yok)",
   "", "Olay türü başına satır:", capture.output(print(ozet_tur)),
+  "", paste("Standart olayları (06b, H_D'ye girmez):", nrow(std), "grup × yıl"),
   "", "Olaylı ülke–yıl sayısı (her tür birlikte), grup başına:", capture.output(print(ozet_ulke_yil)),
   "", capture.output(sessionInfo())
 ), file.path(tur, "99_oturum_06d.txt"))
-writeLines(sprintf("%s  %s", digest(file = file.path(tur, "06_olay_listesi.csv"), algo = "sha256"),
-                   "06_olay_listesi.csv"), file.path(tur, "SHA256SUMS_olay.txt"))
+cikti_dosyalari <- c("06_olay_listesi.csv", "06b_standart_olaylari.csv")
+writeLines(sprintf("%s  %s", vapply(cikti_dosyalari, function(f) digest(file = file.path(tur, f), algo = "sha256"), ""),
+                   cikti_dosyalari), file.path(tur, "SHA256SUMS_olay.txt"))
 print(ozet_tur); print(ozet_ulke_yil)
 cat("Bitti:", nrow(olay), "satır\n")

@@ -137,38 +137,38 @@ Her madde için iki kutudan birini işaretle (`[ ]` yerine `[x]` yaz) ya da bana
 
 ### E1 · Temsiliyet kategorisi değişimi
 Önerim: **EKLE**
-- [ ] Ekle
+- [x] Ekle
 - [ ] Ekleme
 
 ### E2 · Kan kültürü oranı sıçraması
 Önerim: **EKLE**
-- [ ] Ekle
+- [x] Ekle
 - [ ] Ekleme
 
 ### E3 · Sonraki EUCAST sürümlerinin değişiklik yılları
 Önerim: **EKLE**
-- [ ] Ekle
+- [x] Ekle
 - [ ] Ekleme
 
 ### E4 · ECDC'nin sonradan düzelttiği değerler
 Önerim: **EKLEME**
 - [ ] Ekle
-- [ ] Ekleme
+- [x] Ekleme
 
 ### E5 · Dış kalite değerlendirmesine katılım (EQA)
 Önerim: **EKLEME**
 - [ ] Ekle
-- [ ] Ekleme
+- [x] Ekleme
 
 ### E6 · Yaş ve cinsiyet tamlığı
 Önerim: **EKLEME**
 - [ ] Ekle
-- [ ] Ekleme
+- [x] Ekleme
 
 ### E7 · Doz tablosu işareti
 Önerim: **EKLEME**
 - [ ] Ekle
-- [ ] Ekleme
+- [x] Ekleme
 
 ### Bölüm 4 · Olay etkisi analizi (ön kayda ikincil analiz olarak)
 Önerim: **EKLE**
@@ -214,3 +214,17 @@ Seçimlerinden sonra `scripts/06d_olay_listesi.R` güncellenir ve çalıştırma
    - Anlamsız bir katsayı "değişim yok" değil, "gösterilemedi" diye yazılır.
 
 **Hangi veriyle, ne zaman:** doğrulama grubu, 2015–2025 (z'nin gerçek ileri tahmin hatası olduğu yıllar). Kilitten sonra, hipotez testleriyle aynı aşamada. Keşif grubunda aynı analiz yalnız betimsel raporlanır.
+
+---
+
+## 7. Verilen kararlar (10.12.2026)
+
+Kullanıcı: "tamam önerdiğin 3 taneyi de ekleyerek devam edelim".
+- **E1, E2, E3: eklenir.** Temsiliyet kategorisi değişimi, kan kültürü oranı sıçraması, sonraki EUCAST sürümlerinin standart olayları.
+- **E4–E7: eklenmez.** Kullanıcı yalnız önerilen üç olay türünü ekledi.
+- **Bölüm 4 · olay etkisi analizi: karar bekliyor.** Bu mesajda anılmadı; ayrıca soruldu.
+
+**Uygulama kuralları** (betikte ve ön kayıtta böyle yazılır):
+- **E1:** temsiliyet değerleri sıraya çevrilir: Poor = 1, Low = 2, Medium = 3, Medium/High = 3,5, High = 4 (yazım farkı "HIgh" High sayılır). Aynı ağda, ardışık iki yılda en az 1 basamak fark olay sayılır. Kapsamı ülke–yıl (ağa özgü satırlarda ülke × ağ × yıl). "Bilinmiyor" atlanır.
+- **E2:** 1000 hasta-günü başına kan kültürü setinde ardışık iki yılın oranı ≥ 1,5 ya da ≤ 1/1,5. Kapsamı ülke–yıl.
+- **E3:** Liste 1'de bir grubun "etkilenen" olduğu her yıl, 2020–2025 (v10.0–v15.0). Kapsamı grup × yıl, bütün ülkeler. Kompozisyon olayı değil, standart olayıdır: H_D'nin olay kuklasına ve "olaylı ülke–yıllar dışarıda" çatalına **girmez**. Yalnız H3'te kullanılır: ayrışmanın başladığı yıl t için t − 1, t ya da t + 1'de o grubun standart olayı varsa seri "tanım adayı" sayılır.
