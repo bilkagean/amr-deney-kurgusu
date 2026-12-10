@@ -118,13 +118,66 @@ Hepsi elimizdeki metaveri ya da belge bilgisinden; hiçbiri direnç verisine bak
 
 ## 5. Karar formu
 
-| # | Karar | Önerim | Seçimin |
-|---|---|---|---|
-| E1 | Temsiliyet kategorisi değişimi olay listesine | Ekle | [ ] Ekle  [ ] Ekleme |
-| E2 | Kan kültürü oranı sıçraması olay listesine | Ekle | [ ] Ekle  [ ] Ekleme |
-| E3 | v10.0–v15.0 standart olayları (H3 tanım adayı için) | Ekle | [ ] Ekle  [ ] Ekleme |
-| E4–E7 | Önermediklerim | Ekleme | [ ] Ekleme  [ ] Şunu ekle: … |
-| Bölüm 4 | Olay etkisi analizi (ikincil) | Ekle | [ ] Ekle  [ ] Ekleme |
+Her madde için iki kutudan birini işaretle (`[ ]` yerine `[x]` yaz) ya da bana yalnız madde numarası ve seçimi yaz, ör. "E1 ekle, E2 ekleme".
+
+**Özet: önerilerim**
+
+| Madde | Olay türü | Önerim |
+|---|---|---|
+| E1 | Temsiliyet kategorisi değişimi | **EKLE** |
+| E2 | Kan kültürü oranı sıçraması | **EKLE** |
+| E3 | Sonraki EUCAST sürümlerinin değişiklik yılları (H3 "tanım adayı" için) | **EKLE** |
+| E4 | ECDC'nin sonradan düzelttiği değerler | **EKLEME** |
+| E5 | Dış kalite değerlendirmesine katılım (EQA) | **EKLEME** |
+| E6 | Yaş ve cinsiyet tamlığı | **EKLEME** |
+| E7 | Doz tablosu işareti | **EKLEME** |
+| Bölüm 4 | Olay etkisi analizi, ön kayda ikincil analiz olarak | **EKLE** |
+
+---
+
+### E1 · Temsiliyet kategorisi değişimi
+Önerim: **EKLE**
+- [ ] Ekle
+- [ ] Ekleme
+
+### E2 · Kan kültürü oranı sıçraması
+Önerim: **EKLE**
+- [ ] Ekle
+- [ ] Ekleme
+
+### E3 · Sonraki EUCAST sürümlerinin değişiklik yılları
+Önerim: **EKLE**
+- [ ] Ekle
+- [ ] Ekleme
+
+### E4 · ECDC'nin sonradan düzelttiği değerler
+Önerim: **EKLEME**
+- [ ] Ekle
+- [ ] Ekleme
+
+### E5 · Dış kalite değerlendirmesine katılım (EQA)
+Önerim: **EKLEME**
+- [ ] Ekle
+- [ ] Ekleme
+
+### E6 · Yaş ve cinsiyet tamlığı
+Önerim: **EKLEME**
+- [ ] Ekle
+- [ ] Ekleme
+
+### E7 · Doz tablosu işareti
+Önerim: **EKLEME**
+- [ ] Ekle
+- [ ] Ekleme
+
+### Bölüm 4 · Olay etkisi analizi (ön kayda ikincil analiz olarak)
+Önerim: **EKLE**
+- [ ] Ekle
+- [ ] Ekleme
+
+### O1–O7 · Zaten kararlaştırılmış olay türleri (Paket 4, 4.12A–4.14A)
+Değişiklik istemiyorsan boş bırak.
+- [ ] Değiştirmek istediğim var: …
 
 Seçimlerinden sonra `scripts/06d_olay_listesi.R` güncellenir ve çalıştırmadan önce sana yeniden gösterilir. Ön kayıt taslağına (Bölüm 9, 10, 12 ve Ek C) işlenir.
 
