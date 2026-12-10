@@ -1,12 +1,13 @@
 # Ön kayıt: Avrupa'da antimikrobiyal direnç serilerinde yıllar arası değişkenliğin yapısı — standart değişikliği, COVID ve ülke ayrışması
 
-**Durum: TASLAK — kilitli değil.** Sürüm 0.7 · 10.12.2026
+**Durum: TASLAK — kilitli değil.** Sürüm 0.8 · 10.12.2026
 - 0.2: temel modele rehberin eğilim terimi eklendi; "iyi model" kuralında Kupiec ve Christoffersen koşul oldu (`notlar/23`, 2. sürüm).
 - 0.3: Ö-1–Ö-7 karara bağlandı (hepsi A; `notlar/23` Bölüm 5); keşifsel 2026–2027 tahmini eklendi (Bölüm 16).
 - 0.4: olay listesine temsiliyet değişimi ve kan kültürü sıçraması eklendi; H3'ün "tanım adayı" sınıfına standart olayları eklendi (`notlar/24` Bölüm 7: E1–E3).
 - 0.5: olay etkisi analizi ikincil analiz olarak eklendi (Bölüm 10; `notlar/24` Bölüm 6–7).
 - 0.6: bütün hesaplar Google Cloud'da; buluta giden veri aşamaya bağlı (Bölüm 11; `notlar/21` Bölüm 11.2).
 - 0.7: çoklu evrenin geçerli birleşimleri karara bağlandı (Ç-1 A, Ç-2 B, Ç-3 A; `notlar/25` Bölüm 6): Bölüm 12 ve Ek D dolduruldu; 179 birleşim.
+- 0.8: bu çalışmaya özgü kurallar her zaman değiştirilebilir (Bölüm 15); temel model geçemezse keşif verisiyle model düzeltme döngüsü, otomatik keşifsel yok (Bölüm 5.4) (`notlar/27` Bölüm 4).
 
 Bu metin kilit anında (6e) `00-onkayit/on_kayit.md` olarak kopyalanır. Kopyalama kullanıcının o ana ait açık izniyle ve bir kez yapılır (CLAUDE.md'ye tek seferlik istisna, `output/sapmalar.md`'de kayıtlı). Ardından SHA-256 özeti ve tarih alınır, git etiketi konur. Kilitten sonra yalnız bu metindeki hipotezler, testler, α değerleri ve karar kuralları uygulanır. Her sapma gerekçesiyle `output/sapmalar.md`'ye yazılır ve raporda ayrı bir tabloda verilir.
 
@@ -222,7 +223,10 @@ Kural olaylı ülke–yıllar dahil ve hariç raporlanır; karar "dahil" sürüm
 ### 5.4 Yedek (Paket 3, 3.1A)
 - Bayesçi model kuralı geçemez ama yardımcı karma model geçerse, temel model karma model olur.
   - Yardımcı model: beta-binom GLMM; ülke × seri rastgele düzey ve eğim; dispersiyon grup başına; `glmmTMB`.
-- İkisi de geçemezse bozulma ve hipotez sonuçları **keşifsel** etiketlenir.
+- **İkisi de geçemezse model düzeltilir** (Rehber 02, s. 11; `notlar/27`, 1.2 A). Otomatik olarak keşifsele geçilmez.
+  - Durulur ve kullanıcıya sorulur. Yeni model yalnız **keşif ülkelerinin 2005–2016 verisine** bakılarak önerilir. Doğrulama ülkelerinin hiçbir yılı ve 2017–2025 verisi model seçiminde kullanılmaz (K1).
+  - Her deneme ayrı onayla çalışır ve kaydedilir: deneme sırası, ne değişti, neden. Deneme sayısına sınır yoktur.
+  - Kuralı geçen model "düzeltilmiş temel model" olur. Düzeltme ve deneme sayısı rehber gereği keşifsel olarak raporlanır. Hipotez testleri doğrulama ülkelerinde bu metindeki biçimde yapılır.
 - Makalenin varyans modeli yalnız köprüdür: betimsel karşılaştırma için.
 
 ---
@@ -511,6 +515,12 @@ Patojen blokları içinde permütasyon p-değeri raporlanır, karara girmez. Bü
 
 ## 15. Sapma kuralı
 - Kilitten sonra bu metinden her ayrılış durur, kullanıcıya sorulur ve gerekçesiyle `output/sapmalar.md`'ye yazılır. Raporda ayrı bir tabloda gösterilir.
+- **Bu çalışmaya özgü kurallar** (`notlar/26`, Bölüm C'deki 15 kural: eşikler, sınıflar, ölçütler) **kullanıcının kararıyla her zaman değiştirilebilir** (`notlar/27`, Bölüm 4). Usul:
+  - Her değişiklikte durulur ve kullanıcıya sorulur.
+  - `output/sapmalar.md`'ye yazılır: eski ve yeni kural, gerekçe, tarih ve **değişiklik anına kadar hangi verinin görüldüğü**.
+  - Raporun sapma tablosunda gösterilir.
+  - Doğrulama verisi açıldıktan sonra yapılan bir değişiklikte eski kuralın sonucu da raporlanır. Sonucun nasıl etiketleneceği o değişiklik sorulurken kararlaştırılır.
+  - Hipotezler, α ve birincil testler bu kapsamda değildir; onlar için olağan sapma usulü geçerlidir.
 - Yazım hatası düzeltmeleri de sapma tablosuna girer.
 - Kayıtlı sapmalar (kilit öncesi):
   - S-01 (6a denetiminde ECDC ülke özetlerinin Tablo 3'ünden Lüksemburg ve Slovakya'nın birer satırının maskelenmeden görülmesi: izolat sayısı ve yoğun bakım yüzdesi, direnç verisi değil; `output/sapmalar.md`);

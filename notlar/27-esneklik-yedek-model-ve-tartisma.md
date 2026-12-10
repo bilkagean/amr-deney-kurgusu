@@ -226,7 +226,7 @@ Bugünkü ön kayıt birinci görüşü uyguluyor. Bu ihtiyatlı: anlamlılığ�
 
 ### 1.2 · Temel model geçemezse
 Önerim: **A** (model düzeltme döngüsü)
-- [ ] A · keşif verisine bakılarak yeni model; her deneme onayla; düzeltme keşifsel raporlanır
+- [x] A · keşif verisine bakılarak yeni model; her deneme onayla; düzeltme keşifsel raporlanır
 - [ ] B · A + bir ülke dışarıda "iyi model" sınavı
 - [ ] C · bugünkü kural (iki modelden sonra keşifsel)
 
@@ -241,3 +241,17 @@ Numaralar `notlar/26` ile ortaktır. Bu belgede yeni olanlar:
 - Willroth EC, Atherton OE (2024). Best laid plans: a guide to reporting preregistration deviations. *AMPPS*. [Dergi](https://journals.sagepub.com/doi/10.1177/25152459231213802); kayıt doğrulandı.
 - Rubin M (2021). When to adjust alpha during multiple testing: a consideration of disjunction, conjunction, and individual testing. *Synthese* 199:10969–11000. [DOI](https://www.doi.org/10.1007/S11229-021-03276-4); kayıt doğrulandı.
 - [L70] Cohen J (1988). *Statistical Power Analysis for the Behavioral Sciences*, 2. baskı. Lawrence Erlbaum.
+
+---
+
+## 4. Verilen kararlar (10.12.2026)
+
+Kullanıcının sözleri: "Kendi kurallarımızı kendimiz istediğimiz zaman değiştirebiliriz. Model sorunlu çıkarsa 17–25 verisine bakmadan yeni modeli deneyerek bulabilirim. Tartışmaya başlayalım."
+
+- **1.1 · Kurallar her zaman değiştirilebilir.** Kullanıcı A, B ya da C'yi adıyla seçmedi; kararı kendi sözleriyle verdi: bu çalışmaya özgü kurallar istenen zaman değiştirilebilir.
+  - Usul değişmez, çünkü CLAUDE.md ve R kılavuzunun kuralı: her değişiklik sorulur; `output/sapmalar.md`'ye eski ve yeni kural, gerekçe, tarih ve o ana kadar görülen veriyle yazılır; raporda gösterilir.
+  - Doğrulama verisi açıldıktan sonra bir değişiklik olursa eski kuralın sonucu da raporlanır. "Keşifsel" etiketinin gerekip gerekmediği o değişiklik sorulurken kararlaştırılır.
+  - Ön kayıt 0.8, Bölüm 15.
+- **1.2 · A.** Temel model geçemezse model düzeltme döngüsü; otomatik keşifsel yok.
+  - Model seçiminde 2017–2025 verisine bakılmaz. K1 gereği doğrulama ülkelerinin 2005–2016 verisine de bakılmaz; yalnız keşif ülkelerinin 2005–2016 verisi kullanılır.
+  - Ön kayıt 0.8, Bölüm 5.4.
