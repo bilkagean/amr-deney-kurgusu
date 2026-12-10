@@ -263,3 +263,24 @@ Hesap: δ = (1,96 / z_(1−(1−k)/2))² − 1.
 2. **6c · Paket kurulumu ve `renv.lock`.** Gereken R paketlerinin listesi ve sürümleri, ayrıca `AMR` paketiyle Liste 1'in bağımsız kontrolü. Kurulum için ayrıca onayını isteyeceğim.
 3. **6d · Ön kayıt metni** (`on-kayit/on_kayit.md`) ve analiz iskeleti. Paket 4'teki karar 4.14A gereği Liste 5'ten olay listesinin hesaplanması da burada; betik önce sana gösterilir.
 4. **6e · Kilit:** SHA-256, tarih, git etiketi; o anda vereceğin ayrı izinle `00-onkayit/`'e tek seferlik kopya.
+
+---
+
+## 10. Verilen kararlar (10.12.2026)
+
+Kullanıcının seçimi: "5.1a 5.2b 5.3c 5.4a 5.5 a 5.6a 5.7a 5.8a 5.9a".
+
+- **5.1 · A.** Etki büyüklükleri kapsamaya bağlı: küçük δ = 0,17 (kapsama %93), orta δ = 0,42 (kapsama %90). COVID nabzı "var": Eurostat 2020–2021 ortanca aşırı ölümündeki ülkede z² artışı 0,42, doğrusal doz-yanıt. Kompozisyon olayı "var": N yarıya ya da iki katına, logit düzeyinde keşif eğitim dönemi yıllık değişim SS'sinin 2 katı kayma (`D4a`). Aşırı yayılım düşük / yüksek: temel modelin keşif uyumundan grup başına σ_η ve σ_ε'nin alt ve üst çeyreği. Güç ölçütü: H1 ve H2 için orta etkiye karşı güç ≥ 0,80, tek yönlü α = 0,05 / 3.
+- **5.2 · B.** Benzetimin tamamı birincil Bayesçi temel modelle, hücre başına en az 1000 tekrar. *Uygulamaya ilişkin açık nokta:* hesap yükü (Bölüm 11).
+- **5.3 · C.** Ülke aktarma yok. Güç yetmezse önce eğitim 2000'den başlar; yine yetmezse rehberin yedeği uygulanır: ülke bölmesi bırakılır, bütün ülkeler kullanılır, sonuç "keşifsel" etiketlenir. **Bu, 3. adımdaki Karar 7'nin (ii) maddesini geri alır** (`notlar/10`'a not düşüldü). Böylece rehberden bir sapma ortadan kalkar.
+- **5.4 · A.** "Sağlam": birincil birleşim karar kuralını sağlıyor, geçerli birleşimlerin ≥ %90'ında aynı yön ve ≥ %50'sinde anlamlı (tek yönlü, nominal %5). "Yönce sağlam" ve "sağlam değil" sınıfları. Birincil sağlanmazsa evren yalnız betimsel.
+- **5.5 · A.** GLASS eşlemesi: GLASS'ın kendi grup satırı (*E. coli* 3. kuşak sefalosporin, MRSA); yoksa grubun ATLAS tanımındaki ilaçlardan tekrar kümesinde en çok hücresi olan ilaç. En dirençli ilaç çatal.
+- **5.6 · A.** GLASS'ta H2: d² yanıtı, DSÖ P-skoru × 2020–2021, log N, ülke kümeli CR2. ATLAS doğrulama grubunda aynı model, 2018–2024, Eurostat'la (yalnız tekrar karşılaştırması için). GLASS'ta H3: LRT + eğim SD × 6 ≥ 0,1 logit.
+- **5.7 · A.** "Tekrar tuttu" dört sınıf: tuttu (aynı yön, anlamlı; tekrar ailesinde H2–H3 Holm; kaynak × etki etkileşimi anlamsız) / yönü tuttu, büyüklüğü farklı / belirsiz / tutmadı.
+- **5.8 · A.** Uyum ve revizyon kontrolü birleşim başına: TOST Δ = ±0,1, CR2 (küme bootstrap duyarlılık); Bland-Altman ve Lin raporlanır; üç sınıflı karar tablosu.
+- **5.9 · A.** Tekrar analizi uyum kontrolünden bağımsız; uyum sonucu yalnız yorum cümlesine eklenir.
+
+## 11. Kullanıcıya sorulan açık noktalar (10.12.2026)
+
+1. **Toplu kabul (T1–T9)** seçimde anılmadı; ayrıca soruldu.
+2. **5.2B'nin hesap yükü.** Tam faktöriyel 96 hücre × 1000 tekrar = 96.000 Bayesçi uyum. Buna güç yetmezse eğitim 2000 tekrarı ve H3 ayarının yanlış alarm benzetimi (Karar 4.11) de eklenir. Rehber hücre sayısı çoksa önce 2^k tarama, sonra çözünürlük V kesirli faktöriyel öneriyor (s. 20). Hangi yolun izleneceği soruldu.

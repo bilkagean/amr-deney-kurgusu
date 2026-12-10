@@ -96,10 +96,10 @@ Dayanak: Rehber 02 Aşama 2a ve K1-c; Rehber 01 B9 (1)–(2), B10. Ayrıntı: `r
 | Öğe | Seçim |
 |---|---|
 | GLASS SDG satırları | ✓ S. aureus yalnız SDG altında olduğu için tutulur; E. coli 3. kuşak sefalosporin SDG satırı tek ilaç satırlarıyla birlikte sayılmaz |
-| GLASS ilaç → ATLAS grubu eşleme | ◐ İki yol: temsilci ilaç (karbapenemde imipenem ya da meropenem; GLASS el kitabı Tablo 7.2 dipnot c) ya da en dirençli ilaç. **Birincil kural açık**; birincil olmayan C14 çatalı olur |
-| "Tekrar tuttu" ölçütü | ◐ Öneri: aynı yön **ve** %95 GA'ların örtüşmesi. Tutmazsa "Avrupa'ya ya da EARS-Net ölçüm sistemine özgü olabilir" diye raporlanır |
+| GLASS ilaç → ATLAS grubu eşleme | ✓ Temsilci ilaç birincil: GLASS grup satırı varsa o (*E. coli* 3GC, MRSA), yoksa tekrar kümesinde en çok hücresi olan ATLAS-tanımlı ilaç; en dirençli ilaç C14 çatalı (Paket 5, 5.5A) |
+| "Tekrar tuttu" ölçütü | ✓ Dört sınıf: tuttu (aynı yön, anlamlı — tekrar ailesinde H2–H3 Holm — ve kaynak × etki etkileşimi yok; ortak etki ve I² raporlanır) / yönü tuttu, büyüklüğü farklı / belirsiz / tutmadı. Karşılaştırma iki kaynakta aynı d² modeliyle (Paket 5, 5.6A, 5.7A). Tekrar, uyum kontrolünden bağımsız (5.9A) |
 | Tekrarda kompozisyon | ✓ GLASS'ta ülke sayısı 2018'de 65, 2024'te 85; H_D kontrolleri tekrar analizinde de uygulanır |
-| AB/AEA uyum kontrolünün karar kuralı | ○ Kilitten önce yazılır |
+| AB/AEA uyum kontrolünün karar kuralı | ✓ Birleşim başına TOST Δ = ±0,1 (CR2; küme bootstrap duyarlılık), Bland-Altman ve Lin raporlanır; üç sınıf: uyumlu / ilaç–grup tanım farkıyla uyumlu / açıklanamayan fark. Revizyon kontrolüne de aynı kural (Paket 5, 5.8A) |
 | BOS farkı | ✓ ATLAS kan + BOS, GLASS yalnız kan; fark küçük (payda oranı grup medyanları 0,91–1,00), sınırlılık olarak yazılır |
 
 ### 4.1 · Not: ATLAS ile GLASS'ın ölçüm düzeyi farkı (09.12.2026)
@@ -150,7 +150,7 @@ Dayanak: Rehber 02 Aşama 2a ve K1-c; Rehber 01 B9 (1)–(2), B10. Ayrıntı: `r
 | Zaman ayrımı (K6) | 2005–2014 eğitim / 2015–2016 doğrulama dilimi / 2017–2025 test; genişleyen pencere | ✓ Rehberin varsayılanı (5. adım, 09.12.2026): 2005–2014 eğitim, 2015–2016 iç doğrulama dilimi, 2017–2025 test, genişleyen pencere. "İyi model" kuralı olaylı ülke–yıllar dahil ve hariç raporlanır. Güç yetmezse eğitim 2000'e çekilir |
 | Ülke ayrımı (K1-b) | Tabakalı ülke yarıları; büyüklük ve bölgeye göre; sabit tohum | ✓ Yapıldı (09.12.2026): 30 ülke, 15 keşif / 15 doğrulama; LI bölme dışı, UK zorla keşif; bölge = başkent boylamıyla Batı / Orta / Doğu (10'ar); büyüklük = 2005–2016 toplam N; 6 tabaka × 5; tohum 20261208; görülmüş ülkeler için ek kural yok. Ayrıntı `notlar/10`, sonuç `output/03_bolme/` |
 | GLASS tekrarı (K1-c) | GLASS AB/AEA dışı | ✓ Bölüm 4 |
-| Yedek kural | Benzetim 15 ülkeyle gücün yetmediğini gösterirse K1-a, sonuç "keşifsel" | ◐ Güç eşiği 0,80. Yetmezse sırayla: (i) eğitim 2000'den başlar; (ii) keşiften doğrulamaya ülke aktarılır (rehberden sapma; olursa `output/sapmalar.md`). Etki büyüklüğü ve aktarma kuralı ön kayıtta |
+| Yedek kural | Benzetim 15 ülkeyle gücün yetmediğini gösterirse K1-a, sonuç "keşifsel" | ✓ Güç ≥ 0,80, orta etkiye (z² +0,42, kapsama %90) karşı, tek yönlü α = 0,05/3 (Paket 5, 5.1A). Yetmezse: (i) eğitim 2000'den başlar; (ii) yine yetmezse rehberin yedeği (bütün ülkeler, "keşifsel"). Ülke aktarma yok (5.3C; 3. adımdaki (ii) maddesi geri alındı) |
 
 K1-b ayrıntıları (`notlar/02` S2–S6). **Kapandı (09.12.2026);** verilen kararlar yukarıdaki satırda ve `notlar/10`'da. Aşağıdaki tablo ilk önerileri tarihî kayıt olarak gösterir:
 | Soru | Seçenekler | Öneri |
@@ -184,7 +184,7 @@ K1-b ayrıntıları (`notlar/02` S2–S6). **Kapandı (09.12.2026);** verilen ka
 | K2 | Küçük / bastırılmış hücreler | Sayımlarıyla modelde; "iki yılda da N ≥ 30" duyarlılık | ✓ Varsayılan (zaten çatal) |
 | K3 | Makalenin %5–70 filtresi | Birincilde hayır; duyarlılıkta evet | ✓ Varsayılan |
 | K4 | Eşdeğerlik sınırı Δ | Logit ölçeğinde ±0,1 | ✓ ±0,1 logit (logit düzey); z² için ±0,17, rehberin %93–97 kapsama bandından (6. adım, Paket 4: T1, 4.5) |
-| K5 | Model ailesi | B: hiyerarşik binom yerel düzey (ana); A: binom GLMM (yardımcı); C: Var(d) (köprü); D (seri başına ARIMA) kullanılmaz; E (GEE) duyarlılık | ✓ Rehberin varsayılanı (5. adım): Bayesçi yerel düzey ana (kalın kuyruklu geçici hata, grup başına varyans); beta-binom GLMM yardımcı; Var(d) köprü; ARIMA yok. GEE duyarlılığı 6. adımda |
+| K5 | Model ailesi | B: hiyerarşik binom yerel düzey (ana); A: binom GLMM (yardımcı); C: Var(d) (köprü); D (seri başına ARIMA) kullanılmaz; E (GEE) duyarlılık | ✓ Rehberin varsayılanı (5. adım): Bayesçi yerel düzey ana (kalın kuyruklu geçici hata, grup başına varyans); beta-binom GLMM yardımcı; Var(d) köprü; ARIMA yok. GEE duyarlılığı: H1 ve H2'nin logit düzey yanıtlarında, AR(1), ülke kümeli (Paket 5, T8; toplu kabul onayı bekleniyor) |
 | K6 | Zaman ayrımı | 2005–2014 eğitim / 2015–2016 doğrulama / 2017–2025 test; genişleyen pencere | ◐ Bölüm 5 |
 | K7 | Kırılma yılı | Önceden yazılı yıllarda (2019, 2020) panel Chow öngörü birincil; sup-Wald ikincil | ✓ 2019 ve 2020 Chow (Holm) + kapsama < %93 koşulu; sup-Wald, kapsama, Christoffersen ikincil (6. adım, 3.3) |
 | K8 | Standart geçiş yılı | Ülkenin geçiş yılı (EARS-Net protokolü ve ülke özetleri) | ✓ Ortak 2019 (ülke özetleri sürüm bilgisi vermiyor); 2020 duyarlılık; CLSI→EUCAST geçişleri olay (`notlar/16`, L3) |
@@ -253,7 +253,7 @@ Geçemezse Aşama 4'e geçilmez; düzeltme "keşifsel" raporlanır. — Seçim: 
 - Faktörler: standart etkisi (yok / küçük / orta), COVID nabzı (yok / var), kompozisyon olayı (yok / var), aşırı yayılım (düşük / yüksek), geçiş zamanlaması (ortak / kademeli), ülke sayısı (15 / 30).
 - Kurallar: parametreler yalnız eğitim döneminden; çok hücrede 2^k tarama sonra çözünürlük V kesirli faktöriyel; hücre başına ≥ 1000 tekrar, tohum raporlanır; ortak rastgele sayılar.
 - Karar kuralı: Tip I hatası %5'ten Monte Carlo hata payını aşacak kadar uzak olan yöntem kullanılmaz ya da düzeltilir; benzetim sonuçları gerçek analizden önce raporlanır.
-- Seçim: ○
+- Seçim: ◐ Paket 5 (`notlar/21`): etki büyüklükleri küçük 0,17 / orta 0,42 (kapsamaya bağlı), COVID ve kompozisyon olayı büyüklükleri, aşırı yayılım çeyrekleri (5.1A); benzetimin tamamı Bayesçi temel modelle (5.2B; hesap yükü için uygulama yolu soruldu). Faktörler ve kurallar T1–T4 (toplu kabul onayı bekleniyor)
 
 ---
 
@@ -269,7 +269,7 @@ Geçemezse Aşama 4'e geçilmez; düzeltme "keşifsel" raporlanır. — Seçim: 
 
 - Etki ölçüleri: odds oranı, yüzde puanı farkı, varyans oranı, kapsama farkı; %95 GA. p-değeri tek başına yorumlanmaz.
 - Raporlama: B8 kontrol listesi, RECORD; "verilerle uyumlu ve rakip açıklamalar dışlandı"; sapma tablosu; sınırlılıklar (ekolojik, olasılıksız örneklem, veri kısmen görüldü).
-- Seçim: ○
+- Seçim: ◐ Tekrar ailesi: H2 ve H3 arasında Holm (5.7A). Diğer satırlar T5–T6 (toplu kabul onayı bekleniyor)
 
 ---
 
@@ -282,7 +282,7 @@ Geçemezse Aşama 4'e geçilmez; düzeltme "keşifsel" raporlanır. — Seçim: 
   - H3: ayrışma tanımı (eğim / kırılma / ortak hareketten kopma) · küçük N · kompozisyon · uç değişim.
   - GLASS tekrarı: ilaç → grup eşleme (temsilci / en dirençli).
   - Bayesçi ve karma model karşılaştırması çatal değil, ayrı duyarlılık analizi. "Sağlam" kuralı 6. adımda yazılır.
-- Seçim: ○
+- Seçim: ✓ "Sağlam": birincil kuralı sağlıyor, birleşimlerin ≥ %90'ında aynı yön ve ≥ %50'sinde anlamlı (tek yönlü, nominal %5); "yönce sağlam" ve "sağlam değil" sınıfları; birincil sağlanmazsa evren betimsel (Paket 5, 5.4A). Kurgu T7
 
 ---
 

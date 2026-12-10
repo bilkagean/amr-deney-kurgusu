@@ -256,7 +256,7 @@ Rehber 02'nin yedek kuralı: güç yetmezse ülke bölmesi bırakılır, bütün
 | 3 | **Üç eşit bölge: Batı, Orta, Doğu Avrupa, 10'ar ülke** (kullanıcının önerisi). Kural aşağıda (10.1) | ◐ Ülke listesinin onayı bekleniyor |
 | 4 | Her bölge büyüklüğe (2005–2016 toplam N) göre medyandan ikiye: 6 tabaka × 5 ülke. Her tabaka 2–3 ya da 3–2 bölünür; üç tabakada fazla ülke keşfe, üçünde doğrulamaya gider, hangileri olduğu kurayla. Toplam 15 / 15 | ✓ |
 | 5 | **Görülmüş ülkeler için bölmeye ek kural yok; hepsi normal kuraya girer** (10.2) | ✓ |
-| 7 | **Güç yetmezse sırayla:** (i) eğitim dönemi 2000'den başlatılır; (ii) yine yetmezse keşif grubundan doğrulamaya ülke aktarılır. (ii) Rehber 02'nin yedek kuralından sapmadır: o olursa `output/sapmalar.md`'ye gerekçesiyle yazılır ve aktarılan ülkelerin eğitim dönemi verisinin keşifte görüldüğü raporlanır. Hangi ülkelerin aktarılacağının kuralı ön kayıtta (6. adım) yazılır | ✓ |
+| 7 | **Güç yetmezse sırayla:** (i) eğitim dönemi 2000'den başlatılır; (ii) yine yetmezse keşif grubundan doğrulamaya ülke aktarılır. (ii) Rehber 02'nin yedek kuralından sapmadır: o olursa `output/sapmalar.md`'ye gerekçesiyle yazılır ve aktarılan ülkelerin eğitim dönemi verisinin keşifte görüldüğü raporlanır. Hangi ülkelerin aktarılacağının kuralı ön kayıtta (6. adım) yazılır | ✓ **(ii) geri alındı (10.12.2026, `notlar/21` Karar 5.3C):** ülke aktarılmaz; (i)'den sonra da güç yetmezse rehberin yedeği (bütün ülkeler, sonuç "keşifsel") uygulanır |
 | 8 | **`output/03_bolme/`**; `00-onkayit/`'e taşıma 6. adımda kullanıcının kararıyla | ✓ |
 
 ### 10.1 · Bölge kuralı: başkentin boylamı
