@@ -22,7 +22,8 @@ ORNEK   <- if (length(arg) >= 3) as.integer(arg[3]) else 1000L
 ZINCIR  <- if (length(arg) >= 4) as.integer(arg[4]) else 4L
 SZ_CEK  <- if (length(arg) >= 5) as.integer(arg[5]) else 20L
 MODEL   <- if (length(arg) >= 6) arg[6] else "temel_model"      # stan/<MODEL>.stan
-SUZGEC  <- if (length(arg) >= 7) arg[7] else "R"                # R ya da cpp
+SUZGEC  <- if (length(arg) >= 7) arg[7] else "R"                # R, cpp ya da hizli
+INIT    <- if (length(arg) >= 8) as.numeric(arg[8]) else NULL   # başlangıç aralığı (yoksa Stan varsayılanı 2)
 PARCACIK <- 1000L
 
 kok <- normalizePath(".")
@@ -33,7 +34,7 @@ for (s in readLines(file.path(kok, "data", "raw", "SHA256SUMS.txt"))) {
 }
 cik <- file.path(kok, "output", "06h_hiz_olcumu")
 dir.create(cik, showWarnings = FALSE, recursive = TRUE)
-etiket <- sprintf("%s_I%d_w%d_s%d_c%d_%s", MODEL, I_ULKE, ISINMA, ORNEK, ZINCIR, SUZGEC)
+etiket <- sprintf("%s_I%d_w%d_s%d_c%d_%s%s", MODEL, I_ULKE, ISINMA, ORNEK, ZINCIR, SUZGEC, if (is.null(INIT)) "" else paste0("_init", INIT))
 
 # ---- 1. Yapay veri (yapı ön kayıttaki gibi; değerler uydurma) ------------------------------
 gruplar <- data.table(
@@ -84,6 +85,12 @@ stan_veri <- list(
   K = nrow(ob), obs_idx = ob$l, R = ob$R, N = ob$N,
   G_free = sum(!gruplar$bagli), free_idx = gruplar$free_idx,
   G_gn = sum(gruplar$gram_negatif), gn_idx = gruplar[gram_negatif == TRUE, free_idx])
+# v2 (Kalman) için gözlemlerin seri ve zaman sırası (öteki modeller bu alanları yok sayar)
+ob_n <- ob[, .N, by = s][data.table(s = seq_len(S)), on = "s"][is.na(N), N := 0L][order(s), N]
+stan_veri$ob_n <- ob_n
+stan_veri$ob_bas <- as.integer(c(1L, head(cumsum(ob_n), -1) + 1L))
+stan_veri$ob_t <- as.integer(ob$yil - ob$ilk_yil + 1L)
+stan_veri$ob_g <- as.integer(ob$g)                  # v3 için gözlemin grubu
 cat(sprintf("Yapay veri: %d ülke, %d seri, %d gizli durum, %d gözlem (eğitim)\n", I_ULKE, S, nrow(egit), nrow(ob)))
 
 # ---- 3. Uyum ve süre ------------------------------------------------------------------------
@@ -92,7 +99,8 @@ cikti_klasoru <- file.path(tempdir(), etiket); dir.create(cikti_klasoru, showWar
 t0 <- Sys.time()
 fit <- mod$sample(data = stan_veri, chains = ZINCIR, parallel_chains = ZINCIR,
                   iter_warmup = ISINMA, iter_sampling = ORNEK, seed = 20261215,
-                  refresh = 0, show_messages = FALSE, output_dir = cikti_klasoru)
+                  refresh = 0, show_messages = FALSE, output_dir = cikti_klasoru,
+                  init = if (is.null(INIT)) NULL else INIT)
 duvar_sn <- as.numeric(difftime(Sys.time(), t0, units = "secs"))
 zt <- fit$time()$chains
 csv_mb <- sum(file.size(fit$output_files())) / 1e6
@@ -167,18 +175,19 @@ suzgec_tek <- function(k) {
 
 suzgec_tek_R <- suzgec_tek
 dogrulama <- NULL
-if (SUZGEC == "cpp") {
-  Rcpp::sourceCpp(file.path(kok, "R", "suzgec.cpp"))
+if (SUZGEC %in% c("cpp", "hizli")) {
+  if (SUZGEC == "cpp") Rcpp::sourceCpp(file.path(kok, "R", "suzgec.cpp")) else Rcpp::sourceCpp(file.path(kok, "R", "suzgec_hizli.cpp"))
   suzgec_tek <- function(k) {
     d <- setNames(as.numeric(dr[k, ]), colnames(dr))
     col <- function(nm, idx) unname(d[paste0(nm, "[", idx, "]")])
     ds <- col("delta_g", gs) + unname(d["s_u"]) * col("u_raw", is_) + unname(d["s_v"]) * col("v_raw", seq_len(S))
-    suzgec_cpp(ilk - min(YILLAR), match(2015L, YILLAR) - 1L, Nm, Rm, Om * 1L,
-               col("m_g", gs), col("tau_g", gs), ds, col("sigma_eta", gs), col("sigma_eps", gs), col("nu", gs),
-               PARCACIK)
+    argl <- list(ilk - min(YILLAR), match(2015L, YILLAR) - 1L, Nm, Rm, Om * 1L,
+                 col("m_g", gs), col("tau_g", gs), ds, col("sigma_eta", gs), col("sigma_eps", gs), col("nu", gs),
+                 PARCACIK)
+    if (SUZGEC == "hizli") do.call(suzgec_hizli, c(argl, list(20261215 + k))) else do.call(suzgec_cpp, argl)
   }
 }
-if (SUZGEC == "cpp") {                             # C++ ile R sürümünün aynı dağılımı verdiğinin denetimi
+if (SUZGEC %in% c("cpp", "hizli")) {              # C++ ile R sürümünün aynı dağılımı verdiğinin denetimi
   a <- suzgec_tek_R(cek_id[1]); b <- suzgec_tek(cek_id[1])
   tj <- which(YILLAR >= 2015)
   E_a <- a$top[, tj]; E_b <- b$top[, tj]

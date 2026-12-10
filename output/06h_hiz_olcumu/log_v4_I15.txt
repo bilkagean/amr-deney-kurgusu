@@ -1,0 +1,106 @@
+Uyarı mesajları:
+package ‘cmdstanr’ was built under R version 4.5.3 
+Yapay veri: 15 ülke, 374 seri, 3446 gizli durum, 3341 gözlem (eğitim)
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: student_t_lpdf: Scale parameter is 0, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/Rtmpij9Lkm/model-591622ed5e49.stan', line 129, column 4 to column 52)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: student_t_lpdf: Scale parameter is 0, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/Rtmpij9Lkm/model-591622ed5e49.stan', line 129, column 4 to column 52)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: student_t_lpdf: Scale parameter is 0, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/Rtmpij9Lkm/model-591622ed5e49.stan', line 129, column 4 to column 52)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Chain 3 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 3 Exception: student_t_lpdf: Scale parameter is 0, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/Rtmpij9Lkm/model-591622ed5e49.stan', line 129, column 4 to column 52)
+Chain 3 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 3 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 3 
+Chain 4 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 4 Exception: student_t_lpdf: Scale parameter is 0, but must be positive finite! (in '/var/folders/xc/vvlxmjqx47b_nvcvr1zhl3lm0000gn/T/Rtmpij9Lkm/model-591622ed5e49.stan', line 129, column 4 to column 52)
+Chain 4 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 4 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 4 
+             aile     n en_buyuk_rhat en_kucuk_ess_bulk en_kucuk_ess_tail
+           <char> <int>         <num>             <num>             <num>
+ 1:           m_g    26        1.0139               461              1004
+ 2:         tau_g    26        1.0060               752              1085
+ 3:       delta_g    26        1.0079               965              1792
+ 4:           s_u     1        1.0002              1481              1881
+ 5:           s_v     1        1.0200               194               586
+ 6:         u_raw    15        1.0053              1142              1843
+ 7:         d_raw   374        1.0067              1771              2100
+ 8: sigma_eta_bar     1        1.0232               174               431
+ 9: sigma_eps_bar     1        1.0070               493               952
+10:     omega_eta     1        1.0144               237               535
+11:     omega_eps     1        1.0104               522              1696
+12:       lse_raw    23        1.0062               804              1221
+13:       lsp_raw    23        1.0095               578              1118
+14:       nu_free    23        1.0043              1507               933
+15:       mu0_raw   374        1.0103               523               906
+16:       eta_raw  3446        1.0084              2397              1689
+17:         theta  3446        1.0137               504               491
+18:     sigma_eta    26        1.0313               129               358
+19:     sigma_eps    26        1.0206               241               603
+20:            nu    26        1.0043              1507               933
+21:         v_raw   374        1.0067               746              1840
+             aile     n en_buyuk_rhat en_kucuk_ess_bulk en_kucuk_ess_tail
+                                             etiket
+                                             <char>
+ 1: temel_model_v4_I15_w1000_s1000_c4_hizli_init0.2
+ 2: temel_model_v4_I15_w1000_s1000_c4_hizli_init0.2
+ 3: temel_model_v4_I15_w1000_s1000_c4_hizli_init0.2
+ 4: temel_model_v4_I15_w1000_s1000_c4_hizli_init0.2
+ 5: temel_model_v4_I15_w1000_s1000_c4_hizli_init0.2
+ 6: temel_model_v4_I15_w1000_s1000_c4_hizli_init0.2
+ 7: temel_model_v4_I15_w1000_s1000_c4_hizli_init0.2
+ 8: temel_model_v4_I15_w1000_s1000_c4_hizli_init0.2
+ 9: temel_model_v4_I15_w1000_s1000_c4_hizli_init0.2
+10: temel_model_v4_I15_w1000_s1000_c4_hizli_init0.2
+11: temel_model_v4_I15_w1000_s1000_c4_hizli_init0.2
+12: temel_model_v4_I15_w1000_s1000_c4_hizli_init0.2
+13: temel_model_v4_I15_w1000_s1000_c4_hizli_init0.2
+14: temel_model_v4_I15_w1000_s1000_c4_hizli_init0.2
+15: temel_model_v4_I15_w1000_s1000_c4_hizli_init0.2
+16: temel_model_v4_I15_w1000_s1000_c4_hizli_init0.2
+17: temel_model_v4_I15_w1000_s1000_c4_hizli_init0.2
+18: temel_model_v4_I15_w1000_s1000_c4_hizli_init0.2
+19: temel_model_v4_I15_w1000_s1000_c4_hizli_init0.2
+20: temel_model_v4_I15_w1000_s1000_c4_hizli_init0.2
+21: temel_model_v4_I15_w1000_s1000_c4_hizli_init0.2
+                                             etiket
+   korelasyon_E korelasyon_SD ort_fark_E_SD_cinsinden ort_SD_orani hucre
+          <num>         <num>                   <num>        <num> <int>
+1:    0.9989839     0.9884795            0.0004958591     1.000658  4114
+                               [,1]                                             
+etiket                         "temel_model_v4_I15_w1000_s1000_c4_hizli_init0.2"
+ulke                           "15"                                             
+seri                           "374"                                            
+gizli                          "3446"                                           
+gozlem                         "3341"                                           
+isinma                         "1000"                                           
+ornek                          "1000"                                           
+zincir                         "4"                                              
+uyum_duvar_sn                  "233.7"                                          
+zincir_sn_ort                  "201.4"                                          
+zincir_sn_en_buyuk             "229.6"                                          
+uyum_cekirdek_sn               "805.5"                                          
+csv_mb                         "369.1"                                          
+model                          "temel_model_v4"                                 
+suzgec                         "hizli"                                          
+ort_agac_derinligi             "7.5"                                            
+ort_sicrama                    "191"                                            
+ort_adim_boyu                  "0.0254"                                         
+iraksama                       "0"                                              
+en_buyuk_rhat                  "1.0313"                                         
+en_kucuk_ess_bulk              "129"                                            
+suzgec_tek_cekilis_sn          "1.07"                                           
+suzgec_200_cekilis_cekirdek_sn "214.4"                                          
+suzgec_paralel_cekilis         "20"                                             
+suzgec_paralel_cekirdek        "4"                                              
+suzgec_paralel_sn              "5.7"                                            
