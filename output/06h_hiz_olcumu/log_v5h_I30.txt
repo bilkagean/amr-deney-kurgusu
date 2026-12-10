@@ -1,0 +1,78 @@
+Uyarı mesajları:
+package ‘cmdstanr’ was built under R version 4.5.3 
+Yapay veri: 30 ülke, 747 seri, 6882 gizli durum, 6675 gözlem (eğitim)
+             aile     n en_buyuk_rhat en_kucuk_ess_bulk en_kucuk_ess_tail
+           <char> <int>         <num>             <num>             <num>
+ 1:           m_g    26        1.0036              3517              2402
+ 2:         tau_g    26        1.0035              2451              2492
+ 3:       delta_g    26        1.0025              1690              2259
+ 4:           s_u     1        1.0026              1399              2094
+ 5:           s_v     1        1.0032              1474              1886
+ 6:         u_raw    30        1.0031              2065              2306
+ 7: sigma_eta_bar     1        1.0011              1656              2236
+ 8: sigma_eps_bar     1        1.0016              1598              2001
+ 9:     omega_eta     1        1.0000              1983              2777
+10:     omega_eps     1        1.0055              1265              1994
+11:       lse_raw    23        1.0024              2387              2667
+12:       lsp_raw    23        1.0063              1027              1655
+13:       nu_free    23        1.0054               752              1198
+14:       theta_z  6675        1.0106               789               463
+15:         z_lam  6675        1.0077              1506               602
+16:     sigma_eta    26        1.0023              1674              2459
+17:     sigma_eps    26        1.0076               717              1573
+18:            nu    26        1.0054               752              1198
+19:         v_raw   747        1.0023              2841              3076
+                                              etiket
+                                              <char>
+ 1: temel_model_v5h_I30_w1000_s1000_c4_hizli_init0.2
+ 2: temel_model_v5h_I30_w1000_s1000_c4_hizli_init0.2
+ 3: temel_model_v5h_I30_w1000_s1000_c4_hizli_init0.2
+ 4: temel_model_v5h_I30_w1000_s1000_c4_hizli_init0.2
+ 5: temel_model_v5h_I30_w1000_s1000_c4_hizli_init0.2
+ 6: temel_model_v5h_I30_w1000_s1000_c4_hizli_init0.2
+ 7: temel_model_v5h_I30_w1000_s1000_c4_hizli_init0.2
+ 8: temel_model_v5h_I30_w1000_s1000_c4_hizli_init0.2
+ 9: temel_model_v5h_I30_w1000_s1000_c4_hizli_init0.2
+10: temel_model_v5h_I30_w1000_s1000_c4_hizli_init0.2
+11: temel_model_v5h_I30_w1000_s1000_c4_hizli_init0.2
+12: temel_model_v5h_I30_w1000_s1000_c4_hizli_init0.2
+13: temel_model_v5h_I30_w1000_s1000_c4_hizli_init0.2
+14: temel_model_v5h_I30_w1000_s1000_c4_hizli_init0.2
+15: temel_model_v5h_I30_w1000_s1000_c4_hizli_init0.2
+16: temel_model_v5h_I30_w1000_s1000_c4_hizli_init0.2
+17: temel_model_v5h_I30_w1000_s1000_c4_hizli_init0.2
+18: temel_model_v5h_I30_w1000_s1000_c4_hizli_init0.2
+19: temel_model_v5h_I30_w1000_s1000_c4_hizli_init0.2
+   korelasyon_E korelasyon_SD ort_fark_E_SD_cinsinden ort_SD_orani hucre
+          <num>         <num>                   <num>        <num> <int>
+1:    0.9992501     0.9883154             0.002212025    0.9999884  8217
+                               [,1]                                              
+etiket                         "temel_model_v5h_I30_w1000_s1000_c4_hizli_init0.2"
+ulke                           "30"                                              
+seri                           "747"                                             
+gizli                          "6882"                                            
+gozlem                         "6675"                                            
+isinma                         "1000"                                            
+ornek                          "1000"                                            
+zincir                         "4"                                               
+uyum_duvar_sn                  "381.7"                                           
+zincir_sn_ort                  "358.7"                                           
+zincir_sn_en_buyuk             "374.7"                                           
+uyum_cekirdek_sn               "1434.7"                                          
+csv_mb                         "641.6"                                           
+model                          "temel_model_v5h"                                 
+suzgec                         "hizli"                                           
+ort_agac_derinligi             "5.75"                                            
+ort_sicrama                    "55"                                              
+ort_adim_boyu                  "0.0955"                                          
+iraksama                       "0"                                               
+tum_en_buyuk_rhat              "1.0106"                                          
+tum_en_kucuk_ess_bulk          "717"                                             
+tum_en_kucuk_ess_tail          "463"                                             
+en_buyuk_rhat                  "1.0076"                                          
+en_kucuk_ess_bulk              "717"                                             
+suzgec_tek_cekilis_sn          "2.18"                                            
+suzgec_200_cekilis_cekirdek_sn "436.1"                                           
+suzgec_paralel_cekilis         "20"                                              
+suzgec_paralel_cekirdek        "4"                                               
+suzgec_paralel_sn              "11.2"                                            

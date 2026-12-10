@@ -90,11 +90,15 @@ ob_n <- ob[, .N, by = s][data.table(s = seq_len(S)), on = "s"][is.na(N), N := 0L
 stan_veri$ob_n <- ob_n
 stan_veri$ob_bas <- as.integer(c(1L, head(cumsum(ob_n), -1) + 1L))
 stan_veri$ob_t <- as.integer(ob$yil - ob$ilk_yil + 1L)
-stan_veri$ob_g <- as.integer(ob$g)                  # v3 için gözlemin grubu
+stan_veri$ob_g <- as.integer(ob$g)                  # v3, v5 için gözlemin grubu
+# v5h için ön koşullandırma sabitleri (veriden; dağılımı değiştirmez)
+stan_veri$theta_hat <- log((ob$R + 0.5) / (ob$N - ob$R + 0.5))
+stan_veri$theta_se <- pmin(sqrt(1 / (ob$R + 0.5) + 1 / (ob$N - ob$R + 0.5)), 0.5)
 cat(sprintf("Yapay veri: %d ülke, %d seri, %d gizli durum, %d gözlem (eğitim)\n", I_ULKE, S, nrow(egit), nrow(ob)))
 
 # ---- 3. Uyum ve süre ------------------------------------------------------------------------
-mod <- cmdstan_model(file.path(kok, "stan", paste0(MODEL, ".stan")), quiet = TRUE)
+mod <- cmdstan_model(file.path(kok, "stan", paste0(MODEL, ".stan")), quiet = TRUE,
+                     stanc_options = if (MODEL == "temel_model_v5h") list("O1") else list())
 cikti_klasoru <- file.path(tempdir(), etiket); dir.create(cikti_klasoru, showWarnings = FALSE)
 t0 <- Sys.time()
 fit <- mod$sample(data = stan_veri, chains = ZINCIR, parallel_chains = ZINCIR,
@@ -116,8 +120,28 @@ aile_ozet <- oz[aile != "lp__", .(n = .N, en_buyuk_rhat = round(max(rhat, na.rm 
                                   en_kucuk_ess_bulk = round(min(ess_bulk, na.rm = TRUE)),
                                   en_kucuk_ess_tail = round(min(ess_tail, na.rm = TRUE))), by = aile]
 aile_ozet[, etiket := etiket]
+tum_rhat <- max(oz[aile != "lp__", rhat], na.rm = TRUE)
+tum_ess_bulk <- min(oz[aile != "lp__", ess_bulk], na.rm = TRUE)
+tum_ess_tail <- min(oz[aile != "lp__", ess_tail], na.rm = TRUE)
 fwrite(aile_ozet, file.path(cik, "02_aile_teshisi.csv"), append = file.exists(file.path(cik, "02_aile_teshisi.csv")))
 print(aile_ozet)
+# Üst parametrelerin sonsal özeti ve gerçek değerleri (yazılışlar arası denklik kontrolü için)
+ust2 <- c("sigma_eta_bar", "sigma_eps_bar", "omega_eta", "omega_eps", "s_u", "s_v",
+          "sigma_eta", "sigma_eps", "nu", "m_g", "tau_g", "delta_g")
+uo <- as.data.table(fit$summary(variables = ust2, "mean", "sd", "mcse_mean", "rhat", "ess_bulk"))
+uo[, gidx := suppressWarnings(as.integer(sub("^.*\\[([0-9]+)\\]$", "\\1", variable)))]
+uo[, aile := sub("\\[.*$", "", variable)]
+uo[, gercek := NA_real_]
+uo[aile == "s_u", gercek := s_u]; uo[aile == "s_v", gercek := s_v]
+uo[aile == "sigma_eta", gercek := sig_eta[gidx]]
+uo[aile == "sigma_eps", gercek := sig_eps[gidx]]
+uo[aile == "nu", gercek := nu_g[gidx]]
+uo[aile == "m_g", gercek := m_g[gidx]]
+uo[aile == "tau_g", gercek := tau_g]
+uo[aile == "delta_g", gercek := delta_g[gidx]]
+uo[, bagli_grup := !is.na(gidx) & gidx %in% which(gruplar$bagli)]   # Acinetobacter: modelde bağlı, veride serbest üretildi
+uo[, etiket := etiket]
+fwrite(uo, file.path(cik, "04_ust_parametre_ozeti.csv"), append = file.exists(file.path(cik, "04_ust_parametre_ozeti.csv")))
 ss <- fit$sampler_diagnostics(format = "draws_df")
 ort_derinlik <- mean(ss$treedepth__); ort_adim <- mean(ss$n_leapfrog__); ort_adim_boyu <- mean(ss$stepsize__)
 
@@ -214,7 +238,8 @@ sonuc <- data.table(
   uyum_cekirdek_sn = round(sum(zt$total), 1),
   csv_mb = round(csv_mb, 1), model = MODEL, suzgec = SUZGEC,
   ort_agac_derinligi = round(ort_derinlik, 2), ort_sicrama = round(ort_adim), ort_adim_boyu = round(ort_adim_boyu, 4),
-  iraksama = sum(diag$num_divergent), en_buyuk_rhat = round(max(ozet_ust$rhat, na.rm = TRUE), 4),
+  iraksama = sum(diag$num_divergent),
+  tum_en_buyuk_rhat = round(tum_rhat, 4), tum_en_kucuk_ess_bulk = round(tum_ess_bulk), tum_en_kucuk_ess_tail = round(tum_ess_tail), en_buyuk_rhat = round(max(ozet_ust$rhat, na.rm = TRUE), 4),
   en_kucuk_ess_bulk = round(min(ozet_ust$ess_bulk, na.rm = TRUE)),
   suzgec_tek_cekilis_sn = round(tek_cekilis_sn, 2),
   suzgec_200_cekilis_cekirdek_sn = round(200 * tek_cekilis_sn, 1),

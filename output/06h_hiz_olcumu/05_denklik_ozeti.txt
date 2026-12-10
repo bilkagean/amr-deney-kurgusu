@@ -1,0 +1,43 @@
+Referans: temel_model_I4_w1000_s1000_c4_hizli_init0.2
+Yeni:     temel_model_v5h_I4_w1000_s1000_c4_hizli_init0.2
+Parametre: 162
+Standart fark z: ortalama 0.158, SS 1.030, |z| > 3 olan 1 (şansla beklenen ~0.4), |z| > 2 olan 9 (beklenen ~7.4)
+Shapiro-Wilk (z normal mi): p = 0.055
+Sonsal SS oranı (yeni / referans): medyan 1.005, çeyrekler 0.984–1.022, en küçük 0.903, en büyük 1.113
+Gerçek değer ±2 SS içinde (Acinetobacter hariç, 140 parametre): referans 98.6%, yeni 98.6%
+
+Aile bazında:
+             aile     n z_ort  z_ss z_buyuk3 sd_orani_medyan sd_orani_min
+           <char> <int> <num> <num>    <int>           <num>        <num>
+ 1:       delta_g    26  0.29  0.90        0           1.007        0.952
+ 2:           m_g    26 -0.37  1.03        0           1.005        0.903
+ 3:            nu    26  0.41  0.81        0           1.012        0.941
+ 4:     omega_eps     1  1.63    NA        0           0.963        0.963
+ 5:     omega_eta     1 -0.93    NA        0           0.960        0.960
+ 6:           s_u     1 -0.22    NA        0           0.940        0.940
+ 7:           s_v     1 -0.61    NA        0           0.981        0.981
+ 8:     sigma_eps    26 -0.37  1.04        0           1.005        0.970
+ 9: sigma_eps_bar     1 -0.67    NA        0           1.006        1.006
+10:     sigma_eta    26  0.97  0.44        0           0.995        0.944
+11: sigma_eta_bar     1  1.13    NA        0           1.001        1.001
+12:         tau_g    26  0.04  1.20        1           1.021        0.930
+    sd_orani_max
+           <num>
+ 1:        1.044
+ 2:        1.113
+ 3:        1.061
+ 4:        0.963
+ 5:        0.960
+ 6:        0.940
+ 7:        0.981
+ 8:        1.055
+ 9:        1.006
+10:        1.060
+11:        1.001
+12:        1.113
+
+|z| > 3 olanlar:
+Key: <variable>
+   variable    ort_a    ort_b     mcse_a     mcse_b         z
+     <char>    <num>    <num>      <num>      <num>     <num>
+1: tau_g[8] 1.474449 1.402095 0.01526668 0.01572855 -3.300886
