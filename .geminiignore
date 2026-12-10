@@ -1,0 +1,14 @@
+# Devralan ajanın (Gemini) okuma kapsamı dışında tutulanlar.
+# Analiz betikleri bu dosyaları R üzerinden, körlük denetimiyle okur; ajanın kendisi doğrudan açmaz.
+
+# Gönderilmemiş makale ve önceki paket (CLAUDE.md: kullanılmaz, karşılaştırma için de alınmaz)
+kaynak-paket/
+
+# Ham üçüncü taraf verisi (CLAUDE.md: git'e girmez; yalnız SHA-256 özetleri denetlenir)
+data/raw/
+
+# Ham verinin türetilmiş kopyaları: doğrulama ülkelerinin ve 2017–2025'in verisini de içerir (K1 körlüğü)
+data/derived/*.csv
+
+# Büyük ham Stan çıktıları
+output/**/stan_csv/
