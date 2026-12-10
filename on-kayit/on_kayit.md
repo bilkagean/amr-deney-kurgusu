@@ -1,10 +1,11 @@
 # Ön kayıt: Avrupa'da antimikrobiyal direnç serilerinde yıllar arası değişkenliğin yapısı — standart değişikliği, COVID ve ülke ayrışması
 
-**Durum: TASLAK — kilitli değil.** Sürüm 0.5 · 10.12.2026
+**Durum: TASLAK — kilitli değil.** Sürüm 0.6 · 10.12.2026
 - 0.2: temel modele rehberin eğilim terimi eklendi; "iyi model" kuralında Kupiec ve Christoffersen koşul oldu (`notlar/23`, 2. sürüm).
 - 0.3: Ö-1–Ö-7 karara bağlandı (hepsi A; `notlar/23` Bölüm 5); keşifsel 2026–2027 tahmini eklendi (Bölüm 16).
 - 0.4: olay listesine temsiliyet değişimi ve kan kültürü sıçraması eklendi; H3'ün "tanım adayı" sınıfına standart olayları eklendi (`notlar/24` Bölüm 7: E1–E3).
 - 0.5: olay etkisi analizi ikincil analiz olarak eklendi (Bölüm 10; `notlar/24` Bölüm 6–7).
+- 0.6: bütün hesaplar Google Cloud'da; buluta giden veri aşamaya bağlı (Bölüm 11; `notlar/21` Bölüm 11.2).
 
 Bu metin kilit anında (6e) `00-onkayit/on_kayit.md` olarak kopyalanır. Kopyalama kullanıcının o ana ait açık izniyle ve bir kez yapılır (CLAUDE.md'ye tek seferlik istisna, `output/sapmalar.md`'de kayıtlı). Ardından SHA-256 özeti ve tarih alınır, git etiketi konur. Kilitten sonra yalnız bu metindeki hipotezler, testler, α değerleri ve karar kuralları uygulanır. Her sapma gerekçesiyle `output/sapmalar.md`'ye yazılır ve raporda ayrı bir tabloda verilir.
 
@@ -398,8 +399,9 @@ Patojen blokları içinde permütasyon p-değeri raporlanır, karara girmez. Bü
   - Parametreler yalnız keşif grubunun eğitim döneminden.
   - Hücre başına 1 000 tekrar; tohum raporlanır; ortak rastgele sayılar.
   - Temel model her tekrarda Bayesçi modelle kestirilir (5.2B). Uygulama: her yapay veri setinde keşif benzeri eğitim verisinde Stan uyumu, sonra 5.2'deki süzgeçle z (Ö-4A).
-- **Hesap ortamı:** Google Cloud (`teori1453`).
-  - Buluta yalnız yapay veri ve keşif eğitim parametreleri gider.
+- **Hesap ortamı:** bütün hesaplar (temel model, benzetim, sonraki analizler) Google Cloud'da (`teori1453`; kullanıcının kararı, `notlar/21` Bölüm 11.2).
+  - Buluta giden veri aşamaya bağlıdır: 7. adımda ve benzetimde yalnız keşif grubunun 2005–2014 ATLAS hücreleri ve yapay veri; doğrulama grubunun ve 2017–2025'in verisi ancak benzetim bittikten sonra (K1; Bölüm 14, adım 4).
+  - ATLAS verisi üçüncü taraf verisidir; kullanıcının kendi projesinde tutulur, git'e girmez.
   - Her makine açılışı ayrıca onaylanır; betik iş bitince makineyi kapatır.
   - Makine tipi, R ve CmdStan sürümleri raporlanır.
 - **Analiz:** faktöriyel model; önce etkileşimler.
