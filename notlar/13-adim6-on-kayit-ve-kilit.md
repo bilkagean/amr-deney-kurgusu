@@ -113,6 +113,8 @@ Her madde için rehberin varsayılanı ve ön önerim. Ayrıntılı seçenek–s
 | Kompozisyon karar kuralı | Kurgu belgesi 8.5 | Varsayılan taslak + olay listesi (İsveç 2009 eklendi) |
 | Eşdeğerlik sınırı Δ | Logit ölçeğinde ±0,1 | Varsayılan |
 
+> **Paket 4'ün karar belgesi:** `notlar/20-adim6-paket4-hipotezler.md` (10.12.2026). Aşağıdaki maddelerin hepsi orada seçenek–sonuç tablolarıyla soruluyor; ek olarak *Acinetobacter*'in H1'deki yeri, H1 kontrol grubunun sonraki sürümlerle kirlenmesi, 2020 kohortunun COVID'le çakışması, z² için eşdeğerlik sınırı ve metaveri olayı tanımı.
+
 #### 6a denetiminden Paket 4'e eklenen maddeler (09.12.2026, `notlar/18`)
 Dış listeler doğru çıkarıldı ama aşağıdaki beş bulgu hipotezlerin tasarımını etkiliyor. Her biri Paket 4 karar belgesinde ayrı bir soru olarak, seçenekleri ve sonuçlarıyla sorulacak.
 
