@@ -338,3 +338,37 @@ Bu belgeye yanıt verdiğinde sırayla şunlar yapılır:
 5. Temel model çalıştırılır (E5).
 
 Her adımın sonucu sana raporlanır ve git'e kaydedilir. Bundan sonraki onay noktası benzetim (8. adım) olur.
+
+---
+
+## Verilen kararlar (10.12.2026)
+
+Kullanıcı: "Önerilerin okey, kilidi at. Bulut kurulumuna sıra gelince bana haber ver."
+
+- **Kararlar:** A1 A, A2 A, A3 A, A4 A, A5 A, A6 A, B1 A, B2 A, B3 B, B4 A, C1 A, C2 A, C3 A, D1 A, D2 A (hepsi öneriyle).
+- **Onaylar:**
+  - E1 (AMR kontrolü): çalıştır.
+  - E2 (`D4a` özeti): çalıştır.
+  - E3 (kilit): izin verildi.
+  - E4 (bulut kurulumu): **sıra gelince kullanıcıya haber verilir; izin o zaman alınır.**
+  - E5 (temel model): B; durma koşullarıyla. E4'ten sonra geçerli.
+- `notlar/28` eşlemesi: Y-1 = A1 A, Y-2 = A2 A, Y-3 = A3 A, Y-4 = B3 B, Y-5 = A4 A, Y-6 = A5 A, Y-7 = A6 A.
+
+---
+
+## E1 ve E2'nin sonuçları (10.12.2026)
+
+**E1 · Liste 1'in `AMR` kontrolü** (`scripts/06f_amr_liste1_kontrol.R`, tohum 20261213; `output/06f_amr_kontrol/`):
+- 286 grup × yıl hücresinin 282'sinde MIC değişikliği yargısı aynı: 259'unda ikisi de değişiklik görmüyor, 23'ünde ikisi de görüyor. Liste 1'in gördüğü ama AMR'nin görmediği değişiklik yok.
+- 4 hücrede yalnız AMR "değişti" diyor: *E. coli* ve *K. pneumoniae* 3. kuşak sefalosporin 2019; MRSA 2017 ve 2019. Dördü de AMR veri tabanında o yıllara ait satır bulunmamasından doğuyor:
+  - seftriaksonun 2015–2018 satırı yok;
+  - sefoksitin ve oksasilin yalnız 2017–2018'de var.
+
+  "Satır yok → satır var" geçişi değişiklik gibi görünüyor. EUCAST tablolarında (`01c`) bu yıllarda değer değişmemiş: seftriakson her yıl S ≤ 1 / R > 2; MRSA taraması her yıl not ile tanımlı. Ön kaydın kuralına göre ("uyuşmazlıkta EUCAST tablosu esastır") **Liste 1 değişmedi.**
+- **Sayısal karşılaştırma:** 280 satırın 239'u birebir aynı. 37'si yalnız yazım geleneği farkı: EUCAST'ın "S ≤ 0,001" değeri AMR'de 0,0001, 0,06 AMR'de 0,064. 4'ünde AMR'de satır yok. Gerçek değer farkı yok.
+
+**E2 · Logit etki büyüklükleri** (`scripts/06g_logit_etki_buyuklugu.R`, tohum 20261214; `output/06g_logit_etki/`):
+- Yıllık logit değişimi SS'si (keşif, 2005–2016, 27 gösterge): medyan 0,671 (çeyrekler 0,598–0,755).
+- Küçük etki (0,5 × SS): medyan odds oranı 1,40. Orta etki (1 × SS): medyan odds oranı 1,96.
+- **Dikkat:** SS ham ampirik logit değişiminden hesaplanıyor; az izolatlı ya da R'si 0'a yakın hücrelerin şans oynamasını da içeriyor. En büyük SS'ler *E. coli* karbapenem (1,59) ve *K. pneumoniae* karbapenem (1,26). Bu iki gösterge logit düzey birincilinden zaten çıkıyor (Bölüm 3.4). Logit düzey analizine giren müdahale gruplarında küçük etki 0,30–0,34 logit.
+- **Ön trend sınırı (A5):** logit düzey için ±0,31. Bu, logit analizine giren dört müdahale grubunun küçük etkilerinin ortalaması; tek bir sayı gerektiği için ortalama alındı. Bu çalışmaya özgü bir kural; Bölüm 15'e göre değiştirilebilir.

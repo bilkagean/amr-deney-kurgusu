@@ -1,0 +1,7 @@
+Gösterge sayısı: 27 (keşif grubu, 2005–2016)
+Yıllık logit değişimi SS: medyan 0.671 (çeyrekler 0.598–0.755; en küçük 0.216, en büyük 1.591)
+Küçük etki (0,5 × SS), logit: medyan 0.336 (çeyrekler 0.299–0.377; en küçük 0.108, en büyük 0.796)
+Küçük etki, odds oranı: medyan 1.399 (çeyrekler 1.348–1.458; en küçük 1.114, en büyük 2.216)
+Orta etki (1 × SS), logit: medyan 0.671 (çeyrekler 0.598–0.755; en küçük 0.216, en büyük 1.591)
+Orta etki, odds oranı: medyan 1.956 (çeyrekler 1.818–2.127; en küçük 1.241, en büyük 4.909)
+Girdi: D4a_yillar_arasi_degisim_gosterge.csv  SHA-256 e1f6d75be16a0dbe176ece8512c671b4f7b8980d4bc702a4c0f0029f3a796a91

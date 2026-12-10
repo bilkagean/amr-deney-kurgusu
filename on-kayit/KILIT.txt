@@ -1,0 +1,8 @@
+Ön kayıt kilidi (6e)
+Tarih: 10.12.2026 23:24
+Sürüm: 1.0
+Git etiketi: onkayit-v1.0
+on-kayit/on_kayit.md SHA-256: 6767ab6459df48a9471c743571b5eab43a3277302f8440e9a1eb14aa92602f54
+00-onkayit/on_kayit.md SHA-256: 6767ab6459df48a9471c743571b5eab43a3277302f8440e9a1eb14aa92602f54 (tek seferlik kopya; notlar/13 Karar 4A; kullanıcı izni 10.12.2026: "kilidi at")
+on-kayit/SHA256SUMS_kilit.txt SHA-256: 9f3fc2857d4a5b5a751b60a946d09d881abfb2b055c667a43814cfe898fdd206 (64 dosya: rehberler, CLAUDE.md, DENEY-KURGUSU.md, notlar, betikler, renv.lock, bölme dosyası, çıktı ve dış liste özet dosyaları, ham veri özet dosyası)
+renv.lock SHA-256: 6bf842b7c79422c87ba4dbe0b0d706dba8e3d332cbb84ff4b62acba6f6fc6f15

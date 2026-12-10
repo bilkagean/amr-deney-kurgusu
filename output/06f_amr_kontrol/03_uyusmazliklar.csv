@@ -1,0 +1,11 @@
+patojen,grup,yil,amr_mic_degisti,amr_disk_degisti,amr_mic_degisen_ilaclar,amr_kayip_mic,l1_mic_genel,l1_mic_yalniz_endikasyon,l1_yalniz_zon,l1_sinif,l1_ears_tanim_olayi,l1_degisiklik_ozeti,uyum,ilac,mic_site,onceki_S,onceki_R,mic_S,mic_R,mic_degisti
+Escherichia coli,Third-generation cephalosporins,2019,TRUE,TRUE,CRO,"",FALSE,FALSE,FALSE,etkilenmeyen,FALSE,"",yalnız AMR değişti,CAZ,,1,4,1,4,FALSE
+Escherichia coli,Third-generation cephalosporins,2019,TRUE,TRUE,CRO,"",FALSE,FALSE,FALSE,etkilenmeyen,FALSE,"",yalnız AMR değişti,CRO,,,,1,2,TRUE
+Escherichia coli,Third-generation cephalosporins,2019,TRUE,TRUE,CRO,"",FALSE,FALSE,FALSE,etkilenmeyen,FALSE,"",yalnız AMR değişti,CTX,,1,2,1,2,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,2019,TRUE,TRUE,CRO,"",FALSE,FALSE,FALSE,etkilenmeyen,FALSE,"",yalnız AMR değişti,CAZ,,1,4,1,4,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,2019,TRUE,TRUE,CRO,"",FALSE,FALSE,FALSE,etkilenmeyen,FALSE,"",yalnız AMR değişti,CRO,,,,1,2,TRUE
+Klebsiella pneumoniae,Third-generation cephalosporins,2019,TRUE,TRUE,CRO,"",FALSE,FALSE,FALSE,etkilenmeyen,FALSE,"",yalnız AMR değişti,CTX,,1,2,1,2,FALSE
+Staphylococcus aureus,Meticillin (MRSA),2017,TRUE,FALSE,FOX OXA,"",FALSE,FALSE,FALSE,kismen_etkilenen,FALSE,[v7.1 | New comments] Cephalosporins comment E ; [v7.1 | Revised comments] Cephalosporins comment B ; [v7.0 | New comments] Cephalosporins comment B ; [v7.0 | Revised comments] Penicillins comment B ; [v7.0 | Revised comments] Cephalosporins comments 1/A and 2,yalnız AMR değişti,FOX,,,,4,4,TRUE
+Staphylococcus aureus,Meticillin (MRSA),2017,TRUE,FALSE,FOX OXA,"",FALSE,FALSE,FALSE,kismen_etkilenen,FALSE,[v7.1 | New comments] Cephalosporins comment E ; [v7.1 | Revised comments] Cephalosporins comment B ; [v7.0 | New comments] Cephalosporins comment B ; [v7.0 | Revised comments] Penicillins comment B ; [v7.0 | Revised comments] Cephalosporins comments 1/A and 2,yalnız AMR değişti,OXA,,,,2,2,TRUE
+Staphylococcus aureus,Meticillin (MRSA),2019,TRUE,FALSE,FOX OXA,"",FALSE,FALSE,FALSE,etkilenmeyen,FALSE,"",yalnız AMR değişti,FOX,,4,4,,,TRUE
+Staphylococcus aureus,Meticillin (MRSA),2019,TRUE,FALSE,FOX OXA,"",FALSE,FALSE,FALSE,etkilenmeyen,FALSE,"",yalnız AMR değişti,OXA,,2,2,,,TRUE

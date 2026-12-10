@@ -1,0 +1,8 @@
+Grup × yıl hücresi: 286 (26 grup × 2015–2025)
+                 uyum     N
+               <char> <int>
+1: ikisi de değişmedi   259
+2:   ikisi de değişti    23
+3: yalnız AMR değişti     4
+AMR'de kırılma noktası bulunamayan ilaç × yıl: 16
+Sayısal karşılaştırma: 280 satır, birebir aynı 239 (%85.4)

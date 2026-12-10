@@ -1,6 +1,6 @@
 # Ön kayıt: Avrupa'da antimikrobiyal direnç serilerinde yıllar arası değişkenliğin yapısı — standart değişikliği, COVID ve ülke ayrışması
 
-**Durum: TASLAK — kilitli değil.** Sürüm 0.8 · 10.12.2026
+**Durum: KİLİTLİ.** Sürüm 1.0 · kilit 10.12.2026 23:23 (Bölüm 0). Kilitten sonraki her değişiklik Bölüm 15'teki usulle yapılır.
 - 0.2: temel modele rehberin eğilim terimi eklendi; "iyi model" kuralında Kupiec ve Christoffersen koşul oldu (`notlar/23`, 2. sürüm).
 - 0.3: Ö-1–Ö-7 karara bağlandı (hepsi A; `notlar/23` Bölüm 5); keşifsel 2026–2027 tahmini eklendi (Bölüm 16).
 - 0.4: olay listesine temsiliyet değişimi ve kan kültürü sıçraması eklendi; H3'ün "tanım adayı" sınıfına standart olayları eklendi (`notlar/24` Bölüm 7: E1–E3).
@@ -8,7 +8,8 @@
 - 0.6: bütün hesaplar Google Cloud'da; buluta giden veri aşamaya bağlı (Bölüm 11; `notlar/21` Bölüm 11.2).
 - 0.7: çoklu evrenin geçerli birleşimleri karara bağlandı (Ç-1 A, Ç-2 B, Ç-3 A; `notlar/25` Bölüm 6): Bölüm 12 ve Ek D dolduruldu; 179 birleşim.
 - 0.8: bu çalışmaya özgü kurallar her zaman değiştirilebilir (Bölüm 15); temel model geçemezse keşif verisiyle model düzeltme döngüsü, otomatik keşifsel yok (Bölüm 5.4) (`notlar/27` Bölüm 4).
-- **Bekleyen:** H1 ve H2'de z² ve logit düzey birlikte birincil (kullanıcı kararı "c", 10.12.2026; `notlar/28`). Bölüm 7, 8, 11, 12 ve Ek D, Y-1–Y-7 kararlarından sonra 0.9'da güncellenecek; o zamana kadar bu bölümlerin metni eski hâlindedir.
+- 0.9: H1 ve H2'de z² ve logit düzey birlikte birincil (karar "c"; `notlar/28`); `notlar/29`'un 15 kararı işlendi (Bölüm 7, 8, 11, 12, Ek D); `AMR` kontrolünün ve logit etki büyüklüklerinin sonuçları eklendi (Bölüm 3.5, 11); Ek A ve Ek B dolduruldu.
+- 1.0: kilit (6e).
 
 Bu metin kilit anında (6e) `00-onkayit/on_kayit.md` olarak kopyalanır. Kopyalama kullanıcının o ana ait açık izniyle ve bir kez yapılır (CLAUDE.md'ye tek seferlik istisna, `output/sapmalar.md`'de kayıtlı). Ardından SHA-256 özeti ve tarih alınır, git etiketi konur. Kilitten sonra yalnız bu metindeki hipotezler, testler, α değerleri ve karar kuralları uygulanır. Her sapma gerekçesiyle `output/sapmalar.md`'ye yazılır ve raporda ayrı bir tabloda verilir.
 
@@ -18,7 +19,7 @@ Bu metin kilit anında (6e) `00-onkayit/on_kayit.md` olarak kopyalanır. Kopyala
 - Rehber 02, deney kurgusu rehberi (Aşama 0–4, H1–H3, H_D, benzetim, çoklu test, Ek A–C);
 - Rehber 01, istatistiksel çıkarım rehberi;
 - R kılavuzu;
-- karar belgeleri: `notlar/10`, `11`, `12`, `13`, `14`, `16`, `19`, `20`, `21`, `22`, `23`, `24`, `25`;
+- karar belgeleri: `notlar/10`, `11`, `12`, `13`, `14`, `16`, `19`, `20`, `21`, `22`, `23`, `24`, `25`, `27`, `28`, `29`;
 - kurgu belgesi `DENEY-KURGUSU.md`.
 
 ---
@@ -27,10 +28,10 @@ Bu metin kilit anında (6e) `00-onkayit/on_kayit.md` olarak kopyalanır. Kopyala
 
 | Öğe | Değer |
 |---|---|
-| Kilit tarihi | — |
-| `on_kayit.md` SHA-256 | — |
+| Kilit tarihi | 10.12.2026 23:23 |
+| `on_kayit.md` SHA-256 | Dosyanın kendi özeti kendi içine yazılamaz: `on-kayit/KILIT.txt`, git etiketinin mesajı ve `output/sapmalar.md` |
 | `renv.lock` SHA-256 | `6bf842b7c79422c87ba4dbe0b0d706dba8e3d332cbb84ff4b62acba6f6fc6f15` (10.12.2026) |
-| Git etiketi | — |
+| Git etiketi | `onkayit-v1.0` |
 | OSF | Yok (şimdilik; `notlar/13`, Karar 5A) |
 
 ---
@@ -130,7 +131,11 @@ Bu seriler H2, H3 ve H_D'de kalır.
 | 4 · COVID yükü | `04a` (Eurostat), `04b` (ECDC yoğun bakım), `04c` (DSÖ) | Eurostat aylık aşırı ölüm yüzdesinin takvim yılı ortalaması birincil. ECDC yoğun bakım duyarlılık: ≥ 40 hafta, ölçeklemesiz; Avusturya bilinmiyor (4.8A). GLASS için DSÖ yıllık P-skoru. Eksik ülke–yıl birincilden çıkar ve sayısı raporlanır |
 | 5 · Metaveri | `05_metaveri_ecdc.csv` (+ `05b`, `05c`) | En yeni rapor esas; farklar ve Ek 1 çelişkileri ayrı tabloda |
 
-**Denetim.** Listeler bağımsız ikinci çıkarım ve 260 satırlık elle denetimle denetlendi (`notlar/19`). `AMR` paketiyle Liste 1'in ek bağımsız kontrolü kilitten önce yapılır. Uyuşmazlıkta EUCAST tablosu esastır.
+**Denetim.** Listeler bağımsız ikinci çıkarım ve 260 satırlık elle denetimle denetlendi (`notlar/19`). `AMR` paketiyle Liste 1'in ek bağımsız kontrolü kilitten önce yapıldı (`scripts/06f_amr_liste1_kontrol.R`, tohum 20261213; `output/06f_amr_kontrol/`; `notlar/29`, E1). Uyuşmazlıkta EUCAST tablosu esastır.
+- **Sonuç:** 286 grup × yıl hücresinin 282'sinde MIC değişikliği yargısı aynı; Liste 1'in gördüğü ama AMR'nin görmediği değişiklik yok.
+- 4 hücrede yalnız AMR "değişti" diyor (*E. coli* ve *K. pneumoniae* 3. kuşak sefalosporin 2019; MRSA 2017 ve 2019). Dördü de AMR veri tabanında o yıllara ait satır bulunmamasından doğuyor (seftriakson 2015–2018 yok; sefoksitin ve oksasilin yalnız 2017–2018'de var). EUCAST tablolarında (`01c`) bu yıllarda kırılma noktası değişmemiş.
+- Sayısal karşılaştırma: 280 satırın 239'u birebir aynı. 37'si yalnız yazım geleneği farkı (EUCAST'ın "S ≤ 0,001" değeri AMR'de 0,0001; 0,06 AMR'de 0,064); 4'ünde AMR'de satır yok. Gerçek değer farkı yok.
+- **Liste 1 değişmedi.**
 
 ---
 
@@ -259,8 +264,10 @@ Kural olaylı ülke–yıllar dahil ve hariç raporlanır; karar "dahil" sürüm
 
 ## 7. H1 · Standart değişikliği
 
-- **Kestirilecek büyüklük:** geçişten sonra etkilenen gruplarda z² artışının etkilenmeyenlerdeki artıştan farkı (δ).
-- **H0:** δ = 0. **H1:** δ > 0 (tek yönlü).
+- **Kestirilecek büyüklükler (iki birincil yanıt; `notlar/28`, karar "c"):**
+  - **z²:** geçişten sonra etkilenen gruplarda z² artışının etkilenmeyenlerdeki artıştan farkı (δ_z²).
+  - **Logit düzey:** aynı farkın direnç oranının logiti üzerindeki karşılığı (δ_logit); odds oranı olarak raporlanır.
+- **H0:** δ = 0. **H1:** δ > 0 (tek yönlü). Her yanıt için ayrı ayrı.
 - **Ayırt edici öngörüler:** (1) kalıcı basamak; (2) yalnız kırılma noktası ya da kategori tanımı değişen gruplarda; (3) I payı sıçrar, R / N sabit kalabilir; (4) ülkeye göre zamanlama. (4) ortak geçiş yılı yüzünden sınanamaz (sınırlılık).
 
 ### 7.1 Gruplar (Paket 4, 4.1A ve 4.2A)
@@ -286,15 +293,28 @@ z²_igt = α_ig + λ_it + Σ_{k≠−1} δ_k · 1[t − T_g = k] · E_g + κ · 
 - **Kestirici:** Sun–Abraham (`fixest`) birincil; Callaway–Sant'Anna (`did`, ek terimsiz) duyarlılık.
 - **Ayrılış:** ülke × yıl sabit etkileri ve hastane × COVID terimi rehberin formülüne eklendi; gerekçesi ön kayıtta kayıtlı (Paket 4, 4.3A).
 - **Örneklem:** doğrulama grubu, 2015–2025 (z'nin gerçek ileri tahmin hatası olduğu yıllar); plasebo için 2005'ten.
-- **Yanıtlar:** z² birincil. logit(R/N) ve I payı (multinom) ikincil (BH).
+- **Yanıtlar:** z² ve logit düzey **birlikte birincil** (Holm ailesi: Bölüm 12). I payı (multinom) ikincil (BH).
+- **Logit düzey modeli** (`notlar/29`, A4): yukarıdaki modelle aynı yapı (Sun–Abraham, ülke × yıl sabit etkileri, hastane × 2020–2021, log N). Yanıt ampirik logit, logit((R + 0,5) / (N + 1)). Her hücre kesinliğinin tersiyle ağırlıklandırılır: 1 / [1/(R + 0,5) + 1/(N − R + 0,5)] (Rehber 02, Yol C).
+  - R'si çoğu yıl 0 olan dört gösterge logit düzey birincilinden çıkar (Bölüm 3.4). Bu yüzden logit düzeyde 2019 kohortunda yalnız *P. aeruginosa* karbapenem kalır; 2020 kohortu üç aminoglikozit grubuyla aynıdır. Sınırlılık olarak yazılır.
 
 ### 7.3 Karar kuralı (Paket 4, 4.5A ve 4.6A; her koşul aynı düzeyde, kesişim-birleşim)
-H1 **desteklenir**, eğer aşağıdakilerin **hepsi** sağlanırsa:
-1. **Etki:** δ (kohortlar üzerinden ağırlıklı ortalama geçiş sonrası etki), ülke kümeli CR2 + Satterthwaite ile tek yönlü, Holm düzeltmeli p < 0,05.
-2. **Ön trend:** öncül katsayılar k = −4, −3, −2'nin (2019 kohortu için 2015–2017; 2020 kohortu için 2016–2018) her birinin %90 güven aralığı ±0,17 içinde (TOST).
+Her birincil yanıt (z² ve logit düzey) için ayrı ayrı: yanıt **karar kuralını sağlar**, eğer aşağıdakilerin **hepsi** sağlanırsa:
+1. **Etki:** δ (kohortlar üzerinden ağırlıklı ortalama geçiş sonrası etki), ülke kümeli CR2 + Satterthwaite ile tek yönlü, Holm düzeltmeli p < 0,05 (beş birincil test; Bölüm 12).
+2. **Ön trend:** öncül katsayılar k = −4, −3, −2'nin (2019 kohortu için 2015–2017; 2020 kohortu için 2016–2018) her birinin %90 güven aralığı eşdeğerlik sınırı içinde (TOST).
+   - z²: ±0,17.
+   - Logit düzey: ±0,31. Bu, logit düzey analizine giren dört müdahale grubunun küçük etkilerinin (0,5 × SS) ortalamasıdır (`notlar/29`, A5; `output/06g_logit_etki/01_logit_etki_buyuklukleri.csv`): *P. aeruginosa* karbapenem 0,298; *E. coli*, *K. pneumoniae* ve *P. aeruginosa* aminoglikozit 0,308, 0,335 ve 0,309.
 3. **Plasebo:** sahte geçiş yılları 2014 ve 2015'te δ'nın %95 güven aralığı sıfırı içerir **ve** 8 kontrol grubuna sırayla verilen sahte müdahalenin ortalama δ'sının %95 güven aralığı sıfırı içerir.
 4. **Dengeli panel:** koşul 1 dengeli panelde de sağlanır.
 5. **Kompozisyon:** koşul 1 kompozisyon kovaryatları eklenince de sağlanır (Bölüm 10).
+
+**H1 desteklenir**, eğer iki birincil yanıttan **en az biri** karar kuralını sağlarsa (`notlar/29`, A2). Hangi yanıtla desteklendiği rapor cümlesinde söylenir:
+
+| z² | Logit düzey | Rapordaki ifade |
+|---|---|---|
+| ✓ | ✓ | Kural değişikliği hem raporlanan direnç düzeyini kaydırdı hem öngörülebilirliği bozdu; verilerle uyumlu ve rakip açıklamalar dışlandı |
+| ✗ | ✓ | Kural değişikliği raporlanan düzeyi kalıcı bir basamakla kaydırdı; model bu basamağa uyum sağladı, öngörülebilirlik kalıcı olarak bozulmadı |
+| ✓ | ✗ | Kural değişikliği öngörülebilirliği bozdu, ama düzeyi belirli bir yönde kaydırmadı |
+| ✗ | ✗ | Etki gösterilemedi; eşdeğerlik sınırı aşılamıyorsa "sonuç belirsiz" |
 
 Patojen blokları içinde permütasyon p-değeri raporlanır, karara girmez. Bütün permütasyonlar sayılabiliyorsa tam dağılım, sayılamıyorsa 9 999 permütasyon kullanılır.
 
@@ -314,17 +334,19 @@ Patojen blokları içinde permütasyon p-değeri raporlanır, karara girmez. Bü
 
 ## 8. H2 · COVID
 
-- **Kestirilecek büyüklük:** 2020–2021'de z² artışının COVID yüküyle eğimi (doz-yanıt).
+- **Kestirilecek büyüklükler (iki birincil yanıt):** 2020–2021'de z² artışının ve logit düzeydeki artışın COVID yüküyle eğimi (doz-yanıt).
 - **H0:** yoğunluk × dönem katsayısı = 0. **H1:** katsayı > 0.
 - **Öngörüler:** (1) nabız ve geri dönüş; (2) hastane kaynaklı patojenlerde daha büyük; (3) COVID yükü yüksek ülkelerde daha büyük; (4) N değişir (log N ile ayrılır).
 - **Yoğunluk:** ülkenin o yılki Eurostat aşırı ölüm yüzdesi (2020 ve 2021; diğer yıllarda 0). 2022 ayrı katsayı. Katsayı "10 puan aşırı ölüm başına z² artışı" olarak raporlanır.
 - **Birincil model:** z²_igt = α_ig + λ_t + β · yoğunluk_it + β₂₂ · yoğunluk_i,2022 · 1[t = 2022] + γ · log N_igt + ε.
   - Örneklem: doğrulama grubu, 2015–2025, *Acinetobacter* dahil.
   - Ülke kümeli CR2 + Satterthwaite.
-- **Karar kuralı** (hepsi, aynı düzeyde):
+  - **Logit düzey yanıtı:** aynı model; yanıt ampirik logit, kesinlik ağırlıklı (Bölüm 7.2'deki gibi); R'si çoğu yıl 0 olan dört gösterge çıkar. Katsayı "10 puan aşırı ölüm başına odds oranı" olarak raporlanır.
+- **Karar kuralı** (her birincil yanıt için ayrı ayrı; hepsi, aynı düzeyde):
   1. β tek yönlü, Holm düzeltmeli p < 0,05. log N modelde olduğu için "log N eklendikten sonra sürüyor" koşulu bunun içindedir. log N'siz model ayrıca raporlanır.
   2. **Geri dönüş:** olay çalışmasında (ülkenin 2020–2021 ortalama aşırı ölümü × yıl kuklaları, 2017–2025, referans 2019) 2023–2025 katsayılarının ortalaması, 2020–2021 ortalamasından tek yönlü anlamlı küçük (4.7A).
   3. Dengeli panelde ve kompozisyon kovaryatlarıyla da koşul 1 (Bölüm 10).
+- **H2 desteklenir**, eğer iki birincil yanıttan en az biri karar kuralını sağlarsa. Rapor cümlesi 7.3'teki tablonun aynısıdır ("kural değişikliği" yerine "COVID yükü").
 - **İkincil (BH):** ortak nabız (yıl sabit etkisiz kesintili zaman serisi); patojen sınıfı × dönem farkların farkı; olay çalışması katsayıları.
   - Sınıflama duyarlılıkları: yalnız doğrudan eşleşen 21 grup ve ağırlıksız sınıf. Ölçülmüş 3 grup betimsel (4.9A).
 - **Duyarlılık:**
@@ -394,8 +416,8 @@ Patojen blokları içinde permütasyon p-değeri raporlanır, karara girmez. Bü
 
 | Faktör | Düzeyler |
 |---|---|
-| Standart etkisi | yok / küçük δ = 0,17 / orta δ = 0,42 (z² ölçeğinde; kapsama %93 ve %90) |
-| COVID nabzı | yok / var: Eurostat 2020–2021 ortanca aşırı ölümündeki ülkede z² +0,42, doğrusal doz |
+| Standart etkisi | yok / küçük / orta. z²: δ = 0,17 / 0,42 (kapsama %93 ve %90). Logit düzey: grup başına 0,5 × SS / 1 × SS; SS, grubun keşif grubundaki (2005–2016) yıllık logit değişiminin standart sapması (`output/06g_logit_etki/`; medyan odds oranı 1,40 / 1,96) |
+| COVID nabzı | yok / var: Eurostat 2020–2021 ortanca aşırı ölümündeki ülkede z² +0,42 ve logit düzeyde +1 × SS; doğrusal doz |
 | Kompozisyon olayı | yok / var: N yarıya ya da iki katına + o grubun keşif eğitim dönemi yıllık logit değişimi SS'sinin 2 katı kayma |
 | Aşırı yayılım | düşük / yüksek: keşif sonsalından grup başına σ_η, σ_ε'nin alt ve üst çeyreği |
 | Geçiş zamanlaması | ortak / kademeli |
@@ -413,7 +435,9 @@ Patojen blokları içinde permütasyon p-değeri raporlanır, karara girmez. Bü
 - **Analiz:** faktöriyel model; önce etkileşimler.
 - **Karar kuralı:**
   - I. tip hatası %5'ten 2 × √(0,05 · 0,95 / R)'den fazla uzak olan yöntem kullanılmaz ya da düzeltilir; düzeltme sapma olarak sorulur.
-  - **Güç ölçütü:** H1 ve H2 için orta etkiye karşı güç ≥ 0,80, tek yönlü α = 0,05 / 3. Yetmezse Bölüm 4.3.
+  - **Güç ölçütü** (`notlar/29`, B1–B4): H1'in ve H2'nin her birinde iki birincil yanıttan **en az biri** için orta etkiye karşı güç ≥ 0,80, tek yönlü α = 0,05 / 5 (Holm'un en katı basamağı). Yetmezse Bölüm 4.3.
+    - Dört yanıtın gücü ve küçük etkiye karşı güç de raporlanır.
+    - H3 için yalnız yanlış alarm ölçülür; H3'ün gücü ölçülmez ve bu raporda yazılır.
   - Benzetim sonuçları gerçek analizden önce raporlanır.
 
 ---
@@ -423,7 +447,7 @@ Patojen blokları içinde permütasyon p-değeri raporlanır, karara girmez. Bü
 | Düzey | Hipotezler | Düzeltme |
 |---|---|---|
 | Ön koşul | H_A | Sabit sıra; içinde iki yıl için Holm |
-| Birincil | H1, H2, H3 | Holm, aile boyu α = 0,05 |
+| Birincil | H1-z², H1-logit, H2-z², H2-logit, H3 (5 test) | Holm, aile boyu α = 0,05 (`notlar/29`, A1) |
 | İkincil | S/I/R biçimi, patojen sınıfı, olay çalışması katsayıları, kohort etkileri, kısmen etkilenen grup, olay etkisi analizi | Benjamini–Hochberg |
 | Keşifsel | Tek tek ülke–seri ayrışmaları | Benjamini–Yekutieli |
 | Tekrar | GLASS: H2, H3 | Kendi ailesi; Holm |
@@ -445,6 +469,7 @@ Patojen blokları içinde permütasyon p-değeri raporlanır, karara girmez. Bü
   - **"Uç ülke–yıl"** (Ç-3 A): her patojen–grup içinde, o hipotezin örneklemindeki z'lerle değiştirilmiş z hesaplanır, M = 0,6745 · (z − medyan) / MAD (Rehber 01, s. 5). Bir ülke–yılda \|M\| > 3,5 olan en az 2 hücre varsa ülke–yıl "uç" sayılır ve bütün serileriyle dışarıda kalır. Kaç ülke–yılın çıktığı raporlanır.
   - **Makalenin yönteminde kompozisyon** (Ç-2 B): "log N" düzeyinin karşılığı olarak N sabiti ve β, N sıçrayan ve sıçramayan değişim çiftlerinde ayrı kestirilir (Rehber 02, C9 Yol D ve K12). N sıçraması O7 tanımıyla belirlenir: ülke × patojen toplam N'i önceki yıla göre iki katı ya da yarısı. Çiftin (t₀, t₁] aralığında sıçrama varsa çift "sıçrayan" sayılır.
   - **"Kestirilemedi":** makalenin yönteminde bir alt kümede 30'dan az değişim çifti varsa o birleşim "kestirilemedi" diye raporlanır ve sağlamlık oranlarının paydasından çıkar.
+  - **Yanıt başına ayrı evren** (`notlar/29`, A6): H1 ve H2'deki "yanıt" çatalı iki ayrı evrene bölünür. Her birincil yanıtın kendi evreni ve kendi sağlamlık etiketi olur. Makalenin yöntemi (değişimlerin büyüklüğünü modeller) z² evrenine girer.
   - Evrende hızlı kestirici (karma model); Bayesçi model ayrı duyarlılık.
   - **"Sağlam":** birincil birleşim karar kuralını sağlıyor, geçerli birleşimlerin ("kestirilemedi" olanlar hariç) ≥ %90'ında aynı yön ve ≥ %50'sinde anlamlı (tek yönlü, nominal %5).
   - **"Yönce sağlam":** yön koşulu sağlanıyor, anlamlılık sağlanmıyor. **"Sağlam değil":** yön koşulu sağlanmıyor.
@@ -495,8 +520,12 @@ Patojen blokları içinde permütasyon p-değeri raporlanır, karara girmez. Bü
 
 ## 14. Sıra, körlük ve analiz iskeleti
 
+0. **Kilit öncesi denetimler (yapıldı, 10.12.2026):** `06f_amr_liste1_kontrol.R` (Liste 1'in `AMR` kontrolü), `06g_logit_etki_buyuklugu.R` (logit etki büyüklükleri).
 1. **Kilit (6e).**
 2. **Temel model (7. adım, yalnız keşif):** önsel öngörü kontrolü; Stan uyumu ve yakınsama; iç doğrulama diliminde "iyi model" kuralı; önsel duyarlılığı. Betikler: `07_temel_model.R`, `07b_iyi_model.R`.
+   - **Önce bulut kurulum kontrolü:** `teori1453` projesinde makine açılır, R, CmdStan ve `renv.lock` paketleri kurulup sürümleri doğrulanır. Kullanıcının o andaki onayıyla yapılır (`notlar/29`, E4). Veri gönderilmez.
+   - **Çalıştırma biçimi** (`notlar/29`, E5 B): betikler bu metne birebir uygunsa kullanıcıya gösterilerek (commit) çalıştırılır; makine açılışları bu onaya dahildir.
+   - **Durma koşulları:** yakınsama sağlanmazsa, "iyi model" kuralı geçilemezse (o zaman Bölüm 5.4'ün düzeltme döngüsü), betik hata verirse ya da bu metinden herhangi bir ayrılış gerekirse durulur ve sorulur.
 3. **Benzetim (8. adım):** `08_benzetim.R` (Google Cloud). Benzetim raporu gerçek testlerden önce yazılır. Güç kararı (Bölüm 4.3).
 4. **Doğrulama verisinin açılması:** z'lerin bütün seriler için hesaplanması. Betik: `09_suzgec_z.R`. Doğrulama grubunun ve 2017–2025'in direnç değerleri ilk kez bu adımda açılır.
 5. **Ölçüm denetimleri:** uyum ve revizyon kontrolü. Betik: `10_uyum_revizyon.R`.
@@ -575,10 +604,29 @@ Patojen blokları içinde permütasyon p-değeri raporlanır, karara girmez. Bü
 | `data/external/turetilmis/*` | `data/external/turetilmis/SHA256SUMS_turetilmis.txt` (14 dosya) |
 | `renv.lock` | `6bf842b7c79422c87ba4dbe0b0d706dba8e3d332cbb84ff4b62acba6f6fc6f15` |
 | CmdStan | 2.40.0 (`output/06c_ortam/cmdstan_surum.txt`) |
-| Rehberler, kurgu belgesi, karar notları | kilitte hesaplanıp eklenir |
+| Rehberler, kurgu belgesi, karar notları, kilit öncesi betikler ve çıktıları | `on-kayit/SHA256SUMS_kilit.txt` (kilit anında hesaplandı) |
 
 ## Ek B. Karar izleme tablosu
-Her kararın hangi belgede, hangi tarihte, hangi seçenekle verildiği: kilitte `notlar/10–23`'ün "Verilen kararlar" bölümlerinden derlenip eklenir.
+
+Her kararın ayrıntısı ve seçenekleri, ilgili belgenin "Verilen kararlar" bölümündedir. Bütün kararlar kullanıcının açık seçimiyle verildi.
+
+| Belge | Tarih | Konu | Kararlar |
+|---|---|---|---|
+| `notlar/10` | 09.12.2026 | Ülke bölmesi (3. adım) | 1 B (UK keşfe, LIE dışarıda), 2 A (büyüklük = 2005–2016 N), 4 A, 6 (tohum 20261208). 7 (güç yetmezse doğrulamayı büyütme) `notlar/21` 5.3 C ile geri alındı |
+| `notlar/11` | 09.12.2026 | Betimseller (4. adım) | 1–7 A |
+| `notlar/12` | 09.12.2026 | Yol seçimi (5. adım) | 1–6 A (Paket 1 ana yol; permütasyon ve çok değişkenli; dönemler; *Acinetobacter*; R = 0 göstergeleri; çoklu evren çatalları + İsveç 2009) |
+| `notlar/13` | 09.12.2026 | Ön kayıt süreci | 1 B, 2 A, 3 A, 4 A (tek seferlik `00-onkayit/` kopyası), 5 A (OSF yok), 6 A |
+| `notlar/14` | 09.12.2026 | Paket 1–3 | Toplu varsayılanlar; 1.1–3.3 A. 3.1'in "ikisi de geçemezse keşifsel" kısmı `notlar/27` 1.2 A ile değişti |
+| `notlar/16` | 09.12.2026 | Dış liste yöntemi | L1–L6 A; 8.1 netleştirmeleri |
+| `notlar/20` | 10.12.2026 | Paket 4, hipotezler | T1–T13 toplu kabul; 4.1–4.15 A |
+| `notlar/21` | 10.12.2026 | Paket 5, benzetim ve evren | 5.1 A, 5.2 B, 5.3 C, 5.4–5.9 A; 96 hücre × 1000 tekrar; 11.2: bütün hesaplar Google Cloud'da |
+| `notlar/22` | 10.12.2026 | Paketler ve `renv` (6c) | 6c.1–6c.3 A |
+| `notlar/23` | 10.12.2026 | Ön kayıt metni | Ö-1–Ö-7 A; keşifsel 2026–2027 tahmini |
+| `notlar/24` | 10.12.2026 | Olay işaretleri | E1–E3 eklendi; E4–E7 eklenmedi; olay etkisi analizi eklendi |
+| `notlar/25` | 10.12.2026 | Çoklu evren birleşimleri | Ç-1 A, Ç-2 B, Ç-3 A |
+| `notlar/27` | 10.12.2026 | Esneklik ve yedek model | 1.1: bu çalışmaya özgü kurallar her zaman değiştirilebilir (usulle); 1.2 A: model düzeltme döngüsü |
+| `notlar/28` | 10.12.2026 | Yanıt değişkeni | "c": H1 ve H2'de z² ve logit düzey birlikte birincil; Y-1–Y-7 `notlar/29` üzerinden |
+| `notlar/29` | 10.12.2026 | Modelden önceki kararlar | A1–A6 A, B1 A, B2 A, B3 B, B4 A, C1–C3 A, D1–D2 A; onaylar E1, E2, E3 verildi, E4 o anda alınacak, E5 B |
 
 ## Ek C. Olay listesi
 
@@ -623,10 +671,14 @@ Kaynak: `notlar/25` (10.12.2026; kararlar Ç-1 A, Ç-2 B, Ç-3 A). Hesap yapılm
 | Hipotez | Geçerli birleşim | Hesap |
 |---|---|---|
 | Bozulma | 54 | test başlangıcı 3 × küçük N 3 × kompozisyon 3 × uç değişim 2 |
-| H1 | 45 | farkların farkı 2 × 3 × 3 = 18 · karma model etkileşimi 2 × 3 × 3 = 18 · makalenin yöntemi 1 × 3 × 3 = 9 (yanıt × kompozisyon × pencere) |
-| H2 | 24 | gösterge 2 × dönem 2 × kompozisyon 3 × yanıt 2 |
+| H1-z² | 27 | farkların farkı 3 × 3 = 9 · karma model etkileşimi 3 × 3 = 9 · makalenin yöntemi 3 × 3 = 9 (kompozisyon × pencere) |
+| H1-logit | 18 | farkların farkı 9 · karma model etkileşimi 9 |
+| H2-z² | 12 | gösterge 2 × dönem 2 × kompozisyon 3 |
+| H2-logit | 12 | gösterge 2 × dönem 2 × kompozisyon 3 |
 | H3 | 54 | ayrışma tanımı 3 × küçük N 3 × kompozisyon 3 × uç değişim 2 |
 | GLASS | 2 | eşleme 2 |
 | **Toplam** | **179** | elemeden önce 188 |
 
-**"Sağlam" eşikleri** ("kestirilemedi" birleşim yoksa): bozulma ve H3'te 54 birleşimin en az 49'unda aynı yön ve en az 27'sinde anlamlılık; H1'de 45'in en az 41'inde ve 23'ünde; H2'de 24'ün en az 22'sinde ve 12'sinde.
+**Yanıt başına ayrı evren** (`notlar/29`, A6): H1 ve H2'nin yanıt çatalı iki evrene bölündü; toplam değişmedi (179).
+
+**"Sağlam" eşikleri** ("kestirilemedi" birleşim yoksa): bozulma ve H3'te 54 birleşimin en az 49'unda aynı yön ve en az 27'sinde anlamlılık; H1-z²'de 27'nin en az 25'inde ve 14'ünde; H1-logit'te 18'in en az 17'sinde ve 9'unda; H2-z² ve H2-logit'te 12'nin en az 11'inde ve 6'sında.

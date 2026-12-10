@@ -1,0 +1,606 @@
+patojen,grup,ilac,yil,mic_mo_duzeyi,mic_site,mic_S,mic_R,disk_S,disk_R,mic_degisti,disk_degisti
+Acinetobacter spp.,Aminoglycosides,GEN,2015,B_ACNTB,,4,4,17,17,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,GEN,2016,B_ACNTB,,4,4,17,17,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,GEN,2017,B_ACNTB,,4,4,17,17,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,GEN,2018,B_ACNTB,,4,4,17,17,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,GEN,2019,B_ACNTB,,4,4,17,17,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,GEN,2020,B_ACNTB,,,,,,TRUE,TRUE
+Acinetobacter spp.,Aminoglycosides,GEN,2021,B_ACNTB,,,,,,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,GEN,2022,B_ACNTB,,,,,,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,GEN,2023,B_ACNTB,,,,,,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,GEN,2024,B_ACNTB,,,,,,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,GEN,2025,B_ACNTB,,,,,,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,NET,2015,B_ACNTB,,4,4,16,16,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,NET,2016,B_ACNTB,,4,4,16,16,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,NET,2017,B_ACNTB,,4,4,16,16,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,NET,2018,B_ACNTB,,4,4,16,16,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,NET,2019,B_ACNTB,,4,4,16,16,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,NET,2020,B_ACNTB,,,,,,TRUE,TRUE
+Acinetobacter spp.,Aminoglycosides,NET,2021,B_ACNTB,,,,,,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,NET,2022,B_ACNTB,,,,,,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,NET,2023,B_ACNTB,,,,,,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,NET,2024,B_ACNTB,,,,,,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,NET,2025,B_ACNTB,,,,,,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,TOB,2015,B_ACNTB,,4,4,17,17,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,TOB,2016,B_ACNTB,,4,4,17,17,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,TOB,2017,B_ACNTB,,4,4,17,17,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,TOB,2018,B_ACNTB,,4,4,17,17,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,TOB,2019,B_ACNTB,,4,4,17,17,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,TOB,2020,B_ACNTB,,,,,,TRUE,TRUE
+Acinetobacter spp.,Aminoglycosides,TOB,2021,B_ACNTB,,,,,,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,TOB,2022,B_ACNTB,,,,,,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,TOB,2023,B_ACNTB,,,,,,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,TOB,2024,B_ACNTB,,,,,,FALSE,FALSE
+Acinetobacter spp.,Aminoglycosides,TOB,2025,B_ACNTB,,,,,,FALSE,FALSE
+Acinetobacter spp.,Carbapenems,IPM,2015,B_ACNTB,,2,8,23,17,FALSE,FALSE
+Acinetobacter spp.,Carbapenems,IPM,2016,B_ACNTB,,2,8,23,17,FALSE,FALSE
+Acinetobacter spp.,Carbapenems,IPM,2017,B_ACNTB,,2,8,23,17,FALSE,FALSE
+Acinetobacter spp.,Carbapenems,IPM,2018,B_ACNTB,,2,8,23,17,FALSE,FALSE
+Acinetobacter spp.,Carbapenems,IPM,2019,B_ACNTB,,2,4,24,21,TRUE,TRUE
+Acinetobacter spp.,Carbapenems,IPM,2020,B_ACNTB,,2,4,24,21,FALSE,FALSE
+Acinetobacter spp.,Carbapenems,IPM,2021,B_ACNTB,,2,4,24,21,FALSE,FALSE
+Acinetobacter spp.,Carbapenems,IPM,2022,B_ACNTB,,2,4,24,21,FALSE,FALSE
+Acinetobacter spp.,Carbapenems,IPM,2023,B_ACNTB,,2,4,24,21,FALSE,FALSE
+Acinetobacter spp.,Carbapenems,IPM,2024,B_ACNTB,,2,4,24,21,FALSE,FALSE
+Acinetobacter spp.,Carbapenems,IPM,2025,B_ACNTB,,2,4,24,21,FALSE,FALSE
+Acinetobacter spp.,Carbapenems,MEM,2015,B_ACNTB,,2,8,21,15,FALSE,FALSE
+Acinetobacter spp.,Carbapenems,MEM,2016,B_ACNTB,,2,8,21,15,FALSE,FALSE
+Acinetobacter spp.,Carbapenems,MEM,2017,B_ACNTB,,2,8,21,15,FALSE,FALSE
+Acinetobacter spp.,Carbapenems,MEM,2018,B_ACNTB,,2,8,21,15,FALSE,FALSE
+Acinetobacter spp.,Carbapenems,MEM,2019,B_ACNTB,,2,8,21,15,FALSE,FALSE
+Acinetobacter spp.,Carbapenems,MEM,2020,B_ACNTB,,2,8,21,15,FALSE,FALSE
+Acinetobacter spp.,Carbapenems,MEM,2021,B_ACNTB,Non-meningitis,2,8,21,15,FALSE,FALSE
+Acinetobacter spp.,Carbapenems,MEM,2022,B_ACNTB,Non-meningitis,2,8,21,15,FALSE,FALSE
+Acinetobacter spp.,Carbapenems,MEM,2023,B_ACNTB,Non-meningitis,2,8,21,15,FALSE,FALSE
+Acinetobacter spp.,Carbapenems,MEM,2024,B_ACNTB,Non-meningitis,2,8,21,15,FALSE,FALSE
+Acinetobacter spp.,Carbapenems,MEM,2025,B_ACNTB,Non-meningitis,2,8,21,15,FALSE,FALSE
+Acinetobacter spp.,Fluoroquinolones,CIP,2015,B_ACNTB,,1,1,21,21,FALSE,FALSE
+Acinetobacter spp.,Fluoroquinolones,CIP,2016,B_ACNTB,,1,1,21,21,FALSE,FALSE
+Acinetobacter spp.,Fluoroquinolones,CIP,2017,B_ACNTB,,1,1,21,21,FALSE,FALSE
+Acinetobacter spp.,Fluoroquinolones,CIP,2018,B_ACNTB,,1,1,21,21,FALSE,FALSE
+Acinetobacter spp.,Fluoroquinolones,CIP,2019,B_ACNTB,,0.064,1,50,21,TRUE,TRUE
+Acinetobacter spp.,Fluoroquinolones,CIP,2020,B_ACNTB,,1e-04,1,50,21,TRUE,FALSE
+Acinetobacter spp.,Fluoroquinolones,CIP,2021,B_ACNTB,,1e-04,1,50,21,FALSE,FALSE
+Acinetobacter spp.,Fluoroquinolones,CIP,2022,B_ACNTB,,1e-04,1,50,21,FALSE,FALSE
+Acinetobacter spp.,Fluoroquinolones,CIP,2023,B_ACNTB,,1e-04,1,50,21,FALSE,FALSE
+Acinetobacter spp.,Fluoroquinolones,CIP,2024,B_ACNTB,,1e-04,1,50,21,FALSE,FALSE
+Acinetobacter spp.,Fluoroquinolones,CIP,2025,B_ACNTB,,1e-04,1,50,21,FALSE,FALSE
+Acinetobacter spp.,Fluoroquinolones,LVX,2015,B_ACNTB,,1,2,21,18,FALSE,FALSE
+Acinetobacter spp.,Fluoroquinolones,LVX,2016,B_ACNTB,,1,2,21,18,FALSE,FALSE
+Acinetobacter spp.,Fluoroquinolones,LVX,2017,B_ACNTB,,0.5,1,23,20,TRUE,TRUE
+Acinetobacter spp.,Fluoroquinolones,LVX,2018,B_ACNTB,,0.5,1,23,20,FALSE,FALSE
+Acinetobacter spp.,Fluoroquinolones,LVX,2019,B_ACNTB,,0.5,1,23,20,FALSE,FALSE
+Acinetobacter spp.,Fluoroquinolones,LVX,2020,B_ACNTB,,0.5,1,23,20,FALSE,FALSE
+Acinetobacter spp.,Fluoroquinolones,LVX,2021,B_ACNTB,,0.5,1,23,20,FALSE,FALSE
+Acinetobacter spp.,Fluoroquinolones,LVX,2022,B_ACNTB,,0.5,1,23,20,FALSE,FALSE
+Acinetobacter spp.,Fluoroquinolones,LVX,2023,B_ACNTB,,0.5,1,23,20,FALSE,FALSE
+Acinetobacter spp.,Fluoroquinolones,LVX,2024,B_ACNTB,,0.5,1,23,20,FALSE,FALSE
+Acinetobacter spp.,Fluoroquinolones,LVX,2025,B_ACNTB,,0.5,1,23,20,FALSE,FALSE
+Enterococcus faecalis,Aminopenicillins,AMP,2015,B_ENTRC,,4,8,10,8,FALSE,FALSE
+Enterococcus faecalis,Aminopenicillins,AMP,2016,B_ENTRC,,4,8,10,8,FALSE,FALSE
+Enterococcus faecalis,Aminopenicillins,AMP,2017,B_ENTRC,,4,8,10,8,FALSE,FALSE
+Enterococcus faecalis,Aminopenicillins,AMP,2018,B_ENTRC,,4,8,10,8,FALSE,FALSE
+Enterococcus faecalis,Aminopenicillins,AMP,2019,B_ENTRC,,4,8,10,8,FALSE,FALSE
+Enterococcus faecalis,Aminopenicillins,AMP,2020,B_ENTRC,,4,8,10,8,FALSE,FALSE
+Enterococcus faecalis,Aminopenicillins,AMP,2021,B_ENTRC,,4,8,10,8,FALSE,FALSE
+Enterococcus faecalis,Aminopenicillins,AMP,2022,B_ENTRC,,4,8,10,8,FALSE,FALSE
+Enterococcus faecalis,Aminopenicillins,AMP,2023,B_ENTRC,,4,8,10,8,FALSE,FALSE
+Enterococcus faecalis,Aminopenicillins,AMP,2024,B_ENTRC,,4,8,10,8,FALSE,FALSE
+Enterococcus faecalis,Aminopenicillins,AMP,2025,B_ENTRC,Intravenous,4,4,10,10,TRUE,TRUE
+Enterococcus faecalis,Aminopenicillins,AMX,2015,B_ENTRC,,4,8,,,FALSE,FALSE
+Enterococcus faecalis,Aminopenicillins,AMX,2016,B_ENTRC,,4,8,,,FALSE,FALSE
+Enterococcus faecalis,Aminopenicillins,AMX,2017,B_ENTRC,,4,8,,,FALSE,FALSE
+Enterococcus faecalis,Aminopenicillins,AMX,2018,B_ENTRC,,4,8,,,FALSE,FALSE
+Enterococcus faecalis,Aminopenicillins,AMX,2019,B_ENTRC,,4,8,,,FALSE,FALSE
+Enterococcus faecalis,Aminopenicillins,AMX,2020,B_ENTRC,,4,8,,,FALSE,FALSE
+Enterococcus faecalis,Aminopenicillins,AMX,2021,B_ENTRC,,4,8,,,FALSE,FALSE
+Enterococcus faecalis,Aminopenicillins,AMX,2022,B_ENTRC,,4,8,,,FALSE,FALSE
+Enterococcus faecalis,Aminopenicillins,AMX,2023,B_ENTRC,,4,8,,,FALSE,FALSE
+Enterococcus faecalis,Aminopenicillins,AMX,2024,B_ENTRC,,4,8,,,FALSE,FALSE
+Enterococcus faecalis,Aminopenicillins,AMX,2025,B_ENTRC_FCLS,,,,,,TRUE,FALSE
+Enterococcus faecalis,High-level gentamicin,GEH,2015,B_ENTRC,,128,128,8,8,FALSE,FALSE
+Enterococcus faecalis,High-level gentamicin,GEH,2016,B_ENTRC,,128,128,8,8,FALSE,FALSE
+Enterococcus faecalis,High-level gentamicin,GEH,2017,B_ENTRC,,128,128,8,8,FALSE,FALSE
+Enterococcus faecalis,High-level gentamicin,GEH,2018,B_ENTRC,,128,128,8,8,FALSE,FALSE
+Enterococcus faecalis,High-level gentamicin,GEH,2019,B_ENTRC,,128,128,8,8,FALSE,FALSE
+Enterococcus faecalis,High-level gentamicin,GEH,2020,B_ENTRC,,128,128,8,8,FALSE,FALSE
+Enterococcus faecalis,High-level gentamicin,GEH,2021,B_ENTRC,,128,128,8,8,FALSE,FALSE
+Enterococcus faecalis,High-level gentamicin,GEH,2022,B_ENTRC,,128,128,8,8,FALSE,FALSE
+Enterococcus faecalis,High-level gentamicin,GEH,2023,B_ENTRC,,128,128,8,8,FALSE,FALSE
+Enterococcus faecalis,High-level gentamicin,GEH,2024,B_ENTRC,,128,128,8,8,FALSE,FALSE
+Enterococcus faecalis,High-level gentamicin,GEH,2025,B_ENTRC,,128,128,8,8,FALSE,FALSE
+Enterococcus faecalis,Vancomycin,VAN,2015,B_ENTRC,,4,4,12,12,FALSE,FALSE
+Enterococcus faecalis,Vancomycin,VAN,2016,B_ENTRC,,4,4,12,12,FALSE,FALSE
+Enterococcus faecalis,Vancomycin,VAN,2017,B_ENTRC,,4,4,12,12,FALSE,FALSE
+Enterococcus faecalis,Vancomycin,VAN,2018,B_ENTRC,,4,4,12,12,FALSE,FALSE
+Enterococcus faecalis,Vancomycin,VAN,2019,B_ENTRC,,4,4,12,12,FALSE,FALSE
+Enterococcus faecalis,Vancomycin,VAN,2020,B_ENTRC,,4,4,12,12,FALSE,FALSE
+Enterococcus faecalis,Vancomycin,VAN,2021,B_ENTRC,,4,4,12,12,FALSE,FALSE
+Enterococcus faecalis,Vancomycin,VAN,2022,B_ENTRC,,4,4,12,12,FALSE,FALSE
+Enterococcus faecalis,Vancomycin,VAN,2023,B_ENTRC,,4,4,12,12,FALSE,FALSE
+Enterococcus faecalis,Vancomycin,VAN,2024,B_ENTRC,,4,4,12,12,FALSE,FALSE
+Enterococcus faecalis,Vancomycin,VAN,2025,B_ENTRC_FCLS,,4,4,12,12,FALSE,FALSE
+Enterococcus faecium,Aminopenicillins,AMP,2015,B_ENTRC,,4,8,10,8,FALSE,FALSE
+Enterococcus faecium,Aminopenicillins,AMP,2016,B_ENTRC,,4,8,10,8,FALSE,FALSE
+Enterococcus faecium,Aminopenicillins,AMP,2017,B_ENTRC,,4,8,10,8,FALSE,FALSE
+Enterococcus faecium,Aminopenicillins,AMP,2018,B_ENTRC,,4,8,10,8,FALSE,FALSE
+Enterococcus faecium,Aminopenicillins,AMP,2019,B_ENTRC,,4,8,10,8,FALSE,FALSE
+Enterococcus faecium,Aminopenicillins,AMP,2020,B_ENTRC,,4,8,10,8,FALSE,FALSE
+Enterococcus faecium,Aminopenicillins,AMP,2021,B_ENTRC,,4,8,10,8,FALSE,FALSE
+Enterococcus faecium,Aminopenicillins,AMP,2022,B_ENTRC,,4,8,10,8,FALSE,FALSE
+Enterococcus faecium,Aminopenicillins,AMP,2023,B_ENTRC,,4,8,10,8,FALSE,FALSE
+Enterococcus faecium,Aminopenicillins,AMP,2024,B_ENTRC,,4,8,10,8,FALSE,FALSE
+Enterococcus faecium,Aminopenicillins,AMP,2025,B_ENTRC,Intravenous,4,4,10,10,TRUE,TRUE
+Enterococcus faecium,Aminopenicillins,AMX,2015,B_ENTRC,,4,8,,,FALSE,FALSE
+Enterococcus faecium,Aminopenicillins,AMX,2016,B_ENTRC,,4,8,,,FALSE,FALSE
+Enterococcus faecium,Aminopenicillins,AMX,2017,B_ENTRC,,4,8,,,FALSE,FALSE
+Enterococcus faecium,Aminopenicillins,AMX,2018,B_ENTRC,,4,8,,,FALSE,FALSE
+Enterococcus faecium,Aminopenicillins,AMX,2019,B_ENTRC,,4,8,,,FALSE,FALSE
+Enterococcus faecium,Aminopenicillins,AMX,2020,B_ENTRC,,4,8,,,FALSE,FALSE
+Enterococcus faecium,Aminopenicillins,AMX,2021,B_ENTRC,,4,8,,,FALSE,FALSE
+Enterococcus faecium,Aminopenicillins,AMX,2022,B_ENTRC,,4,8,,,FALSE,FALSE
+Enterococcus faecium,Aminopenicillins,AMX,2023,B_ENTRC,,4,8,,,FALSE,FALSE
+Enterococcus faecium,Aminopenicillins,AMX,2024,B_ENTRC,,4,8,,,FALSE,FALSE
+Enterococcus faecium,Aminopenicillins,AMX,2025,B_ENTRC,Intravenous,4,4,,,TRUE,FALSE
+Enterococcus faecium,High-level gentamicin,GEH,2015,B_ENTRC,,128,128,8,8,FALSE,FALSE
+Enterococcus faecium,High-level gentamicin,GEH,2016,B_ENTRC,,128,128,8,8,FALSE,FALSE
+Enterococcus faecium,High-level gentamicin,GEH,2017,B_ENTRC,,128,128,8,8,FALSE,FALSE
+Enterococcus faecium,High-level gentamicin,GEH,2018,B_ENTRC,,128,128,8,8,FALSE,FALSE
+Enterococcus faecium,High-level gentamicin,GEH,2019,B_ENTRC,,128,128,8,8,FALSE,FALSE
+Enterococcus faecium,High-level gentamicin,GEH,2020,B_ENTRC,,128,128,8,8,FALSE,FALSE
+Enterococcus faecium,High-level gentamicin,GEH,2021,B_ENTRC,,128,128,8,8,FALSE,FALSE
+Enterococcus faecium,High-level gentamicin,GEH,2022,B_ENTRC,,128,128,8,8,FALSE,FALSE
+Enterococcus faecium,High-level gentamicin,GEH,2023,B_ENTRC,,128,128,8,8,FALSE,FALSE
+Enterococcus faecium,High-level gentamicin,GEH,2024,B_ENTRC,,128,128,8,8,FALSE,FALSE
+Enterococcus faecium,High-level gentamicin,GEH,2025,B_ENTRC,,128,128,8,8,FALSE,FALSE
+Enterococcus faecium,Vancomycin,VAN,2015,B_ENTRC,,4,4,12,12,FALSE,FALSE
+Enterococcus faecium,Vancomycin,VAN,2016,B_ENTRC,,4,4,12,12,FALSE,FALSE
+Enterococcus faecium,Vancomycin,VAN,2017,B_ENTRC,,4,4,12,12,FALSE,FALSE
+Enterococcus faecium,Vancomycin,VAN,2018,B_ENTRC,,4,4,12,12,FALSE,FALSE
+Enterococcus faecium,Vancomycin,VAN,2019,B_ENTRC,,4,4,12,12,FALSE,FALSE
+Enterococcus faecium,Vancomycin,VAN,2020,B_ENTRC,,4,4,12,12,FALSE,FALSE
+Enterococcus faecium,Vancomycin,VAN,2021,B_ENTRC,,4,4,12,12,FALSE,FALSE
+Enterococcus faecium,Vancomycin,VAN,2022,B_ENTRC,,4,4,12,12,FALSE,FALSE
+Enterococcus faecium,Vancomycin,VAN,2023,B_ENTRC,,4,4,12,12,FALSE,FALSE
+Enterococcus faecium,Vancomycin,VAN,2024,B_ENTRC,,4,4,12,12,FALSE,FALSE
+Enterococcus faecium,Vancomycin,VAN,2025,B_ENTRC_FACM,,4,4,12,12,FALSE,FALSE
+Escherichia coli,Aminoglycosides,GEN,2015,B_[ORD]_ENTRBCTR,,2,4,17,14,FALSE,FALSE
+Escherichia coli,Aminoglycosides,GEN,2016,B_[ORD]_ENTRBCTR,,2,4,17,14,FALSE,FALSE
+Escherichia coli,Aminoglycosides,GEN,2017,B_[ORD]_ENTRBCTR,,2,4,17,14,FALSE,FALSE
+Escherichia coli,Aminoglycosides,GEN,2018,B_[ORD]_ENTRBCTR,,2,4,17,14,FALSE,FALSE
+Escherichia coli,Aminoglycosides,GEN,2019,B_[ORD]_ENTRBCTR,,2,4,17,14,FALSE,FALSE
+Escherichia coli,Aminoglycosides,GEN,2020,B_[ORD]_ENTRBCTR,,,,,,TRUE,TRUE
+Escherichia coli,Aminoglycosides,GEN,2021,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Escherichia coli,Aminoglycosides,GEN,2022,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Escherichia coli,Aminoglycosides,GEN,2023,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Escherichia coli,Aminoglycosides,GEN,2024,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Escherichia coli,Aminoglycosides,GEN,2025,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Escherichia coli,Aminoglycosides,NET,2015,B_[ORD]_ENTRBCTR,,2,4,15,12,FALSE,FALSE
+Escherichia coli,Aminoglycosides,NET,2016,B_[ORD]_ENTRBCTR,,2,4,15,12,FALSE,FALSE
+Escherichia coli,Aminoglycosides,NET,2017,B_[ORD]_ENTRBCTR,,2,4,15,12,FALSE,FALSE
+Escherichia coli,Aminoglycosides,NET,2018,B_[ORD]_ENTRBCTR,,2,4,15,12,FALSE,FALSE
+Escherichia coli,Aminoglycosides,NET,2019,B_[ORD]_ENTRBCTR,,2,4,15,12,FALSE,FALSE
+Escherichia coli,Aminoglycosides,NET,2020,B_[ORD]_ENTRBCTR,,,,,,TRUE,TRUE
+Escherichia coli,Aminoglycosides,NET,2021,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Escherichia coli,Aminoglycosides,NET,2022,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Escherichia coli,Aminoglycosides,NET,2023,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Escherichia coli,Aminoglycosides,NET,2024,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Escherichia coli,Aminoglycosides,NET,2025,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Escherichia coli,Aminoglycosides,TOB,2015,B_[ORD]_ENTRBCTR,,2,4,17,14,FALSE,FALSE
+Escherichia coli,Aminoglycosides,TOB,2016,B_[ORD]_ENTRBCTR,,2,4,17,14,FALSE,FALSE
+Escherichia coli,Aminoglycosides,TOB,2017,B_[ORD]_ENTRBCTR,,2,4,17,14,FALSE,FALSE
+Escherichia coli,Aminoglycosides,TOB,2018,B_[ORD]_ENTRBCTR,,2,4,17,14,FALSE,FALSE
+Escherichia coli,Aminoglycosides,TOB,2019,B_[ORD]_ENTRBCTR,,2,4,17,14,FALSE,FALSE
+Escherichia coli,Aminoglycosides,TOB,2020,B_[ORD]_ENTRBCTR,,,,,,TRUE,TRUE
+Escherichia coli,Aminoglycosides,TOB,2021,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Escherichia coli,Aminoglycosides,TOB,2022,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Escherichia coli,Aminoglycosides,TOB,2023,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Escherichia coli,Aminoglycosides,TOB,2024,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Escherichia coli,Aminoglycosides,TOB,2025,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Escherichia coli,Aminopenicillins,AMP,2015,B_[ORD]_ENTRBCTR,,8,8,14,14,FALSE,FALSE
+Escherichia coli,Aminopenicillins,AMP,2016,B_[ORD]_ENTRBCTR,,8,8,14,14,FALSE,FALSE
+Escherichia coli,Aminopenicillins,AMP,2017,B_[ORD]_ENTRBCTR,,8,8,14,14,FALSE,FALSE
+Escherichia coli,Aminopenicillins,AMP,2018,B_[ORD]_ENTRBCTR,,8,8,14,14,FALSE,FALSE
+Escherichia coli,Aminopenicillins,AMP,2019,B_[ORD]_ENTRBCTR,,8,8,14,14,FALSE,FALSE
+Escherichia coli,Aminopenicillins,AMP,2020,B_[ORD]_ENTRBCTR,,8,8,14,14,FALSE,FALSE
+Escherichia coli,Aminopenicillins,AMP,2021,B_[ORD]_ENTRBCTR,,8,8,14,14,FALSE,FALSE
+Escherichia coli,Aminopenicillins,AMP,2022,B_[ORD]_ENTRBCTR,,8,8,14,14,FALSE,FALSE
+Escherichia coli,Aminopenicillins,AMP,2023,B_[ORD]_ENTRBCTR,Intravenous,8,8,14,14,FALSE,FALSE
+Escherichia coli,Aminopenicillins,AMP,2024,B_[ORD]_ENTRBCTR,Intravenous,8,8,14,14,FALSE,FALSE
+Escherichia coli,Aminopenicillins,AMP,2025,B_[ORD]_ENTRBCTR,Intravenous,8,8,14,14,FALSE,FALSE
+Escherichia coli,Aminopenicillins,AMX,2015,B_[ORD]_ENTRBCTR,,8,8,,,FALSE,FALSE
+Escherichia coli,Aminopenicillins,AMX,2016,B_[ORD]_ENTRBCTR,,8,8,,,FALSE,FALSE
+Escherichia coli,Aminopenicillins,AMX,2017,B_[ORD]_ENTRBCTR,,8,8,,,FALSE,FALSE
+Escherichia coli,Aminopenicillins,AMX,2018,B_[ORD]_ENTRBCTR,,8,8,,,FALSE,FALSE
+Escherichia coli,Aminopenicillins,AMX,2019,B_[ORD]_ENTRBCTR,,8,8,,,FALSE,FALSE
+Escherichia coli,Aminopenicillins,AMX,2020,B_[ORD]_ENTRBCTR,,8,8,,,FALSE,FALSE
+Escherichia coli,Aminopenicillins,AMX,2021,B_[ORD]_ENTRBCTR,,8,8,,,FALSE,FALSE
+Escherichia coli,Aminopenicillins,AMX,2022,B_[ORD]_ENTRBCTR,,8,8,,,FALSE,FALSE
+Escherichia coli,Aminopenicillins,AMX,2023,B_[ORD]_ENTRBCTR,Intravenous,8,8,,,FALSE,FALSE
+Escherichia coli,Aminopenicillins,AMX,2024,B_[ORD]_ENTRBCTR,Intravenous,8,8,,,FALSE,FALSE
+Escherichia coli,Aminopenicillins,AMX,2025,B_[ORD]_ENTRBCTR,Intravenous,8,8,,,FALSE,FALSE
+Escherichia coli,Carbapenems,IPM,2015,B_[ORD]_ENTRBCTR,,2,8,22,16,FALSE,FALSE
+Escherichia coli,Carbapenems,IPM,2016,B_[ORD]_ENTRBCTR,,2,8,22,16,FALSE,FALSE
+Escherichia coli,Carbapenems,IPM,2017,B_[ORD]_ENTRBCTR,,2,8,22,16,FALSE,FALSE
+Escherichia coli,Carbapenems,IPM,2018,B_[ORD]_ENTRBCTR,,2,8,22,16,FALSE,FALSE
+Escherichia coli,Carbapenems,IPM,2019,B_[ORD]_ENTRBCTR,,2,4,22,17,TRUE,TRUE
+Escherichia coli,Carbapenems,IPM,2020,B_[ORD]_ENTRBCTR,,2,4,22,17,FALSE,FALSE
+Escherichia coli,Carbapenems,IPM,2021,B_[ORD]_ENTRBCTR,,2,4,22,19,FALSE,TRUE
+Escherichia coli,Carbapenems,IPM,2022,B_[ORD]_ENTRBCTR,,2,4,22,19,FALSE,FALSE
+Escherichia coli,Carbapenems,IPM,2023,B_[ORD]_ENTRBCTR,,2,4,22,19,FALSE,FALSE
+Escherichia coli,Carbapenems,IPM,2024,B_[ORD]_ENTRBCTR,,2,4,22,19,FALSE,FALSE
+Escherichia coli,Carbapenems,IPM,2025,B_[ORD]_ENTRBCTR,,2,4,22,19,FALSE,FALSE
+Escherichia coli,Carbapenems,MEM,2015,B_[ORD]_ENTRBCTR,,2,8,22,16,FALSE,FALSE
+Escherichia coli,Carbapenems,MEM,2016,B_[ORD]_ENTRBCTR,,2,8,22,16,FALSE,FALSE
+Escherichia coli,Carbapenems,MEM,2017,B_[ORD]_ENTRBCTR,,2,8,22,16,FALSE,FALSE
+Escherichia coli,Carbapenems,MEM,2018,B_[ORD]_ENTRBCTR,,2,8,22,16,FALSE,FALSE
+Escherichia coli,Carbapenems,MEM,2019,B_[ORD]_ENTRBCTR,,2,8,22,16,FALSE,FALSE
+Escherichia coli,Carbapenems,MEM,2020,B_[ORD]_ENTRBCTR,,2,8,22,16,FALSE,FALSE
+Escherichia coli,Carbapenems,MEM,2021,B_[ORD]_ENTRBCTR,Non-meningitis,2,8,22,16,FALSE,FALSE
+Escherichia coli,Carbapenems,MEM,2022,B_[ORD]_ENTRBCTR,Non-meningitis,2,8,22,16,FALSE,FALSE
+Escherichia coli,Carbapenems,MEM,2023,B_[ORD]_ENTRBCTR,Non-meningitis,2,8,22,16,FALSE,FALSE
+Escherichia coli,Carbapenems,MEM,2024,B_[ORD]_ENTRBCTR,Non-meningitis,2,8,22,16,FALSE,FALSE
+Escherichia coli,Carbapenems,MEM,2025,B_[ORD]_ENTRBCTR,Non-meningitis,2,8,22,16,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,CIP,2015,B_[ORD]_ENTRBCTR,,0.5,1,22,19,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,CIP,2016,B_[ORD]_ENTRBCTR,,0.5,1,22,19,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,CIP,2017,B_[ORD]_ENTRBCTR,,0.25,0.5,26,24,TRUE,TRUE
+Escherichia coli,Fluoroquinolones,CIP,2018,B_[ORD]_ENTRBCTR,,0.25,0.5,26,24,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,CIP,2019,B_[ORD]_ENTRBCTR,,0.25,0.5,25,22,FALSE,TRUE
+Escherichia coli,Fluoroquinolones,CIP,2020,B_[ORD]_ENTRBCTR,,0.25,0.5,25,22,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,CIP,2021,B_[ORD]_ENTRBCTR,,0.25,0.5,25,22,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,CIP,2022,B_[ORD]_ENTRBCTR,,0.25,0.5,25,22,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,CIP,2023,B_[ORD]_ENTRBCTR,Non-meningitis,0.25,0.5,25,22,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,CIP,2024,B_[ORD]_ENTRBCTR,Non-meningitis,0.25,0.5,25,22,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,CIP,2025,B_[ORD]_ENTRBCTR,Non-meningitis,0.25,0.5,25,22,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,LVX,2015,B_[ORD]_ENTRBCTR,,1,2,22,19,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,LVX,2016,B_[ORD]_ENTRBCTR,,1,2,22,19,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,LVX,2017,B_[ORD]_ENTRBCTR,,0.5,1,23,19,TRUE,TRUE
+Escherichia coli,Fluoroquinolones,LVX,2018,B_[ORD]_ENTRBCTR,,0.5,1,23,19,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,LVX,2019,B_[ORD]_ENTRBCTR,,0.5,1,23,19,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,LVX,2020,B_[ORD]_ENTRBCTR,,0.5,1,23,19,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,LVX,2021,B_[ORD]_ENTRBCTR,,0.5,1,23,19,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,LVX,2022,B_[ORD]_ENTRBCTR,,0.5,1,23,19,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,LVX,2023,B_[ORD]_ENTRBCTR,,0.5,1,23,19,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,LVX,2024,B_[ORD]_ENTRBCTR,,0.5,1,23,19,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,LVX,2025,B_[ORD]_ENTRBCTR,,0.5,1,23,19,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,OFX,2015,B_[ORD]_ENTRBCTR,,0.5,1,22,19,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,OFX,2016,B_[ORD]_ENTRBCTR,,0.5,1,22,19,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,OFX,2017,B_[ORD]_ENTRBCTR,,0.25,0.5,24,22,TRUE,TRUE
+Escherichia coli,Fluoroquinolones,OFX,2018,B_[ORD]_ENTRBCTR,,0.25,0.5,24,22,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,OFX,2019,B_[ORD]_ENTRBCTR,,0.25,0.5,24,22,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,OFX,2020,B_[ORD]_ENTRBCTR,,0.25,0.5,24,22,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,OFX,2021,B_[ORD]_ENTRBCTR,,0.25,0.5,24,22,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,OFX,2022,B_[ORD]_ENTRBCTR,,0.25,0.5,24,22,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,OFX,2023,B_[ORD]_ENTRBCTR,,0.25,0.5,24,22,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,OFX,2024,B_[ORD]_ENTRBCTR,,0.25,0.5,24,22,FALSE,FALSE
+Escherichia coli,Fluoroquinolones,OFX,2025,B_[ORD]_ENTRBCTR,,0.25,0.5,24,22,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CAZ,2015,B_[ORD]_ENTRBCTR,,1,4,22,19,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CAZ,2016,B_[ORD]_ENTRBCTR,,1,4,22,19,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CAZ,2017,B_[ORD]_ENTRBCTR,,1,4,22,19,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CAZ,2018,B_[ORD]_ENTRBCTR,,1,4,22,19,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CAZ,2019,B_[ORD]_ENTRBCTR,,1,4,22,19,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CAZ,2020,B_[ORD]_ENTRBCTR,,1,4,22,19,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CAZ,2021,B_[ORD]_ENTRBCTR,,1,4,22,19,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CAZ,2022,B_[ORD]_ENTRBCTR,,1,4,22,19,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CAZ,2023,B_[ORD]_ENTRBCTR,,1,4,22,19,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CAZ,2024,B_[ORD]_ENTRBCTR,,1,4,22,19,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CAZ,2025,B_[ORD]_ENTRBCTR,,1,4,22,19,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CRO,2015,,,,,,,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CRO,2016,,,,,,,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CRO,2017,,,,,,,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CRO,2018,,,,,,,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CRO,2019,B_[ORD]_ENTRBCTR,,1,2,25,22,TRUE,TRUE
+Escherichia coli,Third-generation cephalosporins,CRO,2020,B_[ORD]_ENTRBCTR,,1,2,25,22,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CRO,2021,B_[ORD]_ENTRBCTR,Non-meningitis,1,2,25,22,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CRO,2022,B_[ORD]_ENTRBCTR,Non-meningitis,1,2,25,22,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CRO,2023,B_[ORD]_ENTRBCTR,Non-meningitis,1,2,25,22,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CRO,2024,B_[ORD]_ENTRBCTR,Non-meningitis,1,2,25,22,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CRO,2025,B_[ORD]_ENTRBCTR,Non-meningitis,1,2,27,24,FALSE,TRUE
+Escherichia coli,Third-generation cephalosporins,CTX,2015,B_[ORD]_ENTRBCTR,,1,2,20,17,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CTX,2016,B_[ORD]_ENTRBCTR,,1,2,20,17,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CTX,2017,B_[ORD]_ENTRBCTR,,1,2,20,17,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CTX,2018,B_[ORD]_ENTRBCTR,,1,2,20,17,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CTX,2019,B_[ORD]_ENTRBCTR,,1,2,20,17,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CTX,2020,B_[ORD]_ENTRBCTR,,1,2,20,17,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CTX,2021,B_[ORD]_ENTRBCTR,Non-meningitis,1,2,20,17,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CTX,2022,B_[ORD]_ENTRBCTR,Non-meningitis,1,2,20,17,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CTX,2023,B_[ORD]_ENTRBCTR,Non-meningitis,1,2,20,17,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CTX,2024,B_[ORD]_ENTRBCTR,Non-meningitis,1,2,20,17,FALSE,FALSE
+Escherichia coli,Third-generation cephalosporins,CTX,2025,B_[ORD]_ENTRBCTR,Non-meningitis,1,2,20,17,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,GEN,2015,B_[ORD]_ENTRBCTR,,2,4,17,14,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,GEN,2016,B_[ORD]_ENTRBCTR,,2,4,17,14,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,GEN,2017,B_[ORD]_ENTRBCTR,,2,4,17,14,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,GEN,2018,B_[ORD]_ENTRBCTR,,2,4,17,14,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,GEN,2019,B_[ORD]_ENTRBCTR,,2,4,17,14,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,GEN,2020,B_[ORD]_ENTRBCTR,,,,,,TRUE,TRUE
+Klebsiella pneumoniae,Aminoglycosides,GEN,2021,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,GEN,2022,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,GEN,2023,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,GEN,2024,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,GEN,2025,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,NET,2015,B_[ORD]_ENTRBCTR,,2,4,15,12,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,NET,2016,B_[ORD]_ENTRBCTR,,2,4,15,12,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,NET,2017,B_[ORD]_ENTRBCTR,,2,4,15,12,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,NET,2018,B_[ORD]_ENTRBCTR,,2,4,15,12,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,NET,2019,B_[ORD]_ENTRBCTR,,2,4,15,12,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,NET,2020,B_[ORD]_ENTRBCTR,,,,,,TRUE,TRUE
+Klebsiella pneumoniae,Aminoglycosides,NET,2021,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,NET,2022,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,NET,2023,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,NET,2024,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,NET,2025,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,TOB,2015,B_[ORD]_ENTRBCTR,,2,4,17,14,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,TOB,2016,B_[ORD]_ENTRBCTR,,2,4,17,14,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,TOB,2017,B_[ORD]_ENTRBCTR,,2,4,17,14,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,TOB,2018,B_[ORD]_ENTRBCTR,,2,4,17,14,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,TOB,2019,B_[ORD]_ENTRBCTR,,2,4,17,14,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,TOB,2020,B_[ORD]_ENTRBCTR,,,,,,TRUE,TRUE
+Klebsiella pneumoniae,Aminoglycosides,TOB,2021,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,TOB,2022,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,TOB,2023,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,TOB,2024,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Klebsiella pneumoniae,Aminoglycosides,TOB,2025,B_[ORD]_ENTRBCTR,,,,,,FALSE,FALSE
+Klebsiella pneumoniae,Carbapenems,IPM,2015,B_[ORD]_ENTRBCTR,,2,8,22,16,FALSE,FALSE
+Klebsiella pneumoniae,Carbapenems,IPM,2016,B_[ORD]_ENTRBCTR,,2,8,22,16,FALSE,FALSE
+Klebsiella pneumoniae,Carbapenems,IPM,2017,B_[ORD]_ENTRBCTR,,2,8,22,16,FALSE,FALSE
+Klebsiella pneumoniae,Carbapenems,IPM,2018,B_[ORD]_ENTRBCTR,,2,8,22,16,FALSE,FALSE
+Klebsiella pneumoniae,Carbapenems,IPM,2019,B_[ORD]_ENTRBCTR,,2,4,22,17,TRUE,TRUE
+Klebsiella pneumoniae,Carbapenems,IPM,2020,B_[ORD]_ENTRBCTR,,2,4,22,17,FALSE,FALSE
+Klebsiella pneumoniae,Carbapenems,IPM,2021,B_[ORD]_ENTRBCTR,,2,4,22,19,FALSE,TRUE
+Klebsiella pneumoniae,Carbapenems,IPM,2022,B_[ORD]_ENTRBCTR,,2,4,22,19,FALSE,FALSE
+Klebsiella pneumoniae,Carbapenems,IPM,2023,B_[ORD]_ENTRBCTR,,2,4,22,19,FALSE,FALSE
+Klebsiella pneumoniae,Carbapenems,IPM,2024,B_[ORD]_ENTRBCTR,,2,4,22,19,FALSE,FALSE
+Klebsiella pneumoniae,Carbapenems,IPM,2025,B_[ORD]_ENTRBCTR,,2,4,22,19,FALSE,FALSE
+Klebsiella pneumoniae,Carbapenems,MEM,2015,B_[ORD]_ENTRBCTR,,2,8,22,16,FALSE,FALSE
+Klebsiella pneumoniae,Carbapenems,MEM,2016,B_[ORD]_ENTRBCTR,,2,8,22,16,FALSE,FALSE
+Klebsiella pneumoniae,Carbapenems,MEM,2017,B_[ORD]_ENTRBCTR,,2,8,22,16,FALSE,FALSE
+Klebsiella pneumoniae,Carbapenems,MEM,2018,B_[ORD]_ENTRBCTR,,2,8,22,16,FALSE,FALSE
+Klebsiella pneumoniae,Carbapenems,MEM,2019,B_[ORD]_ENTRBCTR,,2,8,22,16,FALSE,FALSE
+Klebsiella pneumoniae,Carbapenems,MEM,2020,B_[ORD]_ENTRBCTR,,2,8,22,16,FALSE,FALSE
+Klebsiella pneumoniae,Carbapenems,MEM,2021,B_[ORD]_ENTRBCTR,Non-meningitis,2,8,22,16,FALSE,FALSE
+Klebsiella pneumoniae,Carbapenems,MEM,2022,B_[ORD]_ENTRBCTR,Non-meningitis,2,8,22,16,FALSE,FALSE
+Klebsiella pneumoniae,Carbapenems,MEM,2023,B_[ORD]_ENTRBCTR,Non-meningitis,2,8,22,16,FALSE,FALSE
+Klebsiella pneumoniae,Carbapenems,MEM,2024,B_[ORD]_ENTRBCTR,Non-meningitis,2,8,22,16,FALSE,FALSE
+Klebsiella pneumoniae,Carbapenems,MEM,2025,B_[ORD]_ENTRBCTR,Non-meningitis,2,8,22,16,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,CIP,2015,B_[ORD]_ENTRBCTR,,0.5,1,22,19,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,CIP,2016,B_[ORD]_ENTRBCTR,,0.5,1,22,19,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,CIP,2017,B_[ORD]_ENTRBCTR,,0.25,0.5,26,24,TRUE,TRUE
+Klebsiella pneumoniae,Fluoroquinolones,CIP,2018,B_[ORD]_ENTRBCTR,,0.25,0.5,26,24,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,CIP,2019,B_[ORD]_ENTRBCTR,,0.25,0.5,25,22,FALSE,TRUE
+Klebsiella pneumoniae,Fluoroquinolones,CIP,2020,B_[ORD]_ENTRBCTR,,0.25,0.5,25,22,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,CIP,2021,B_[ORD]_ENTRBCTR,,0.25,0.5,25,22,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,CIP,2022,B_[ORD]_ENTRBCTR,,0.25,0.5,25,22,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,CIP,2023,B_[ORD]_ENTRBCTR,Non-meningitis,0.25,0.5,25,22,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,CIP,2024,B_[ORD]_ENTRBCTR,Non-meningitis,0.25,0.5,25,22,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,CIP,2025,B_[ORD]_ENTRBCTR,Non-meningitis,0.25,0.5,25,22,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,LVX,2015,B_[ORD]_ENTRBCTR,,1,2,22,19,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,LVX,2016,B_[ORD]_ENTRBCTR,,1,2,22,19,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,LVX,2017,B_[ORD]_ENTRBCTR,,0.5,1,23,19,TRUE,TRUE
+Klebsiella pneumoniae,Fluoroquinolones,LVX,2018,B_[ORD]_ENTRBCTR,,0.5,1,23,19,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,LVX,2019,B_[ORD]_ENTRBCTR,,0.5,1,23,19,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,LVX,2020,B_[ORD]_ENTRBCTR,,0.5,1,23,19,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,LVX,2021,B_[ORD]_ENTRBCTR,,0.5,1,23,19,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,LVX,2022,B_[ORD]_ENTRBCTR,,0.5,1,23,19,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,LVX,2023,B_[ORD]_ENTRBCTR,,0.5,1,23,19,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,LVX,2024,B_[ORD]_ENTRBCTR,,0.5,1,23,19,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,LVX,2025,B_[ORD]_ENTRBCTR,,0.5,1,23,19,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,OFX,2015,B_[ORD]_ENTRBCTR,,0.5,1,22,19,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,OFX,2016,B_[ORD]_ENTRBCTR,,0.5,1,22,19,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,OFX,2017,B_[ORD]_ENTRBCTR,,0.25,0.5,24,22,TRUE,TRUE
+Klebsiella pneumoniae,Fluoroquinolones,OFX,2018,B_[ORD]_ENTRBCTR,,0.25,0.5,24,22,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,OFX,2019,B_[ORD]_ENTRBCTR,,0.25,0.5,24,22,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,OFX,2020,B_[ORD]_ENTRBCTR,,0.25,0.5,24,22,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,OFX,2021,B_[ORD]_ENTRBCTR,,0.25,0.5,24,22,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,OFX,2022,B_[ORD]_ENTRBCTR,,0.25,0.5,24,22,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,OFX,2023,B_[ORD]_ENTRBCTR,,0.25,0.5,24,22,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,OFX,2024,B_[ORD]_ENTRBCTR,,0.25,0.5,24,22,FALSE,FALSE
+Klebsiella pneumoniae,Fluoroquinolones,OFX,2025,B_[ORD]_ENTRBCTR,,0.25,0.5,24,22,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CAZ,2015,B_[ORD]_ENTRBCTR,,1,4,22,19,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CAZ,2016,B_[ORD]_ENTRBCTR,,1,4,22,19,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CAZ,2017,B_[ORD]_ENTRBCTR,,1,4,22,19,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CAZ,2018,B_[ORD]_ENTRBCTR,,1,4,22,19,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CAZ,2019,B_[ORD]_ENTRBCTR,,1,4,22,19,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CAZ,2020,B_[ORD]_ENTRBCTR,,1,4,22,19,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CAZ,2021,B_[ORD]_ENTRBCTR,,1,4,22,19,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CAZ,2022,B_[ORD]_ENTRBCTR,,1,4,22,19,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CAZ,2023,B_[ORD]_ENTRBCTR,,1,4,22,19,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CAZ,2024,B_[ORD]_ENTRBCTR,,1,4,22,19,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CAZ,2025,B_[ORD]_ENTRBCTR,,1,4,22,19,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CRO,2015,,,,,,,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CRO,2016,,,,,,,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CRO,2017,,,,,,,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CRO,2018,,,,,,,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CRO,2019,B_[ORD]_ENTRBCTR,,1,2,25,22,TRUE,TRUE
+Klebsiella pneumoniae,Third-generation cephalosporins,CRO,2020,B_[ORD]_ENTRBCTR,,1,2,25,22,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CRO,2021,B_[ORD]_ENTRBCTR,Non-meningitis,1,2,25,22,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CRO,2022,B_[ORD]_ENTRBCTR,Non-meningitis,1,2,25,22,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CRO,2023,B_[ORD]_ENTRBCTR,Non-meningitis,1,2,25,22,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CRO,2024,B_[ORD]_ENTRBCTR,Non-meningitis,1,2,25,22,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CRO,2025,B_[ORD]_ENTRBCTR,Non-meningitis,1,2,27,24,FALSE,TRUE
+Klebsiella pneumoniae,Third-generation cephalosporins,CTX,2015,B_[ORD]_ENTRBCTR,,1,2,20,17,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CTX,2016,B_[ORD]_ENTRBCTR,,1,2,20,17,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CTX,2017,B_[ORD]_ENTRBCTR,,1,2,20,17,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CTX,2018,B_[ORD]_ENTRBCTR,,1,2,20,17,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CTX,2019,B_[ORD]_ENTRBCTR,,1,2,20,17,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CTX,2020,B_[ORD]_ENTRBCTR,,1,2,20,17,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CTX,2021,B_[ORD]_ENTRBCTR,Non-meningitis,1,2,20,17,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CTX,2022,B_[ORD]_ENTRBCTR,Non-meningitis,1,2,20,17,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CTX,2023,B_[ORD]_ENTRBCTR,Non-meningitis,1,2,20,17,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CTX,2024,B_[ORD]_ENTRBCTR,Non-meningitis,1,2,20,17,FALSE,FALSE
+Klebsiella pneumoniae,Third-generation cephalosporins,CTX,2025,B_[ORD]_ENTRBCTR,Non-meningitis,1,2,20,17,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,GEN,2015,B_PSDMN,,4,4,15,15,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,GEN,2016,B_PSDMN,,4,4,15,15,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,GEN,2017,B_PSDMN,,4,4,15,15,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,GEN,2018,B_PSDMN,,4,4,15,15,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,GEN,2019,B_PSDMN,,4,4,15,15,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,GEN,2020,B_PSDMN,,,,,,TRUE,TRUE
+Pseudomonas aeruginosa,Aminoglycosides,GEN,2021,B_PSDMN,,,,,,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,GEN,2022,B_PSDMN,,,,,,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,GEN,2023,B_PSDMN,,,,,,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,GEN,2024,B_PSDMN,,,,,,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,GEN,2025,B_PSDMN,,,,,,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,NET,2015,B_PSDMN,,4,4,12,12,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,NET,2016,B_PSDMN,,4,4,12,12,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,NET,2017,B_PSDMN,,4,4,12,12,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,NET,2018,B_PSDMN,,4,4,12,12,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,NET,2019,B_PSDMN,,4,4,12,12,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,NET,2020,B_PSDMN,,,,,,TRUE,TRUE
+Pseudomonas aeruginosa,Aminoglycosides,NET,2021,B_PSDMN,,,,,,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,NET,2022,B_PSDMN,,,,,,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,NET,2023,B_PSDMN,,,,,,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,NET,2024,B_PSDMN,,,,,,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,NET,2025,B_PSDMN,,,,,,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,TOB,2015,B_PSDMN,,4,4,16,16,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,TOB,2016,B_PSDMN,,4,4,16,16,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,TOB,2017,B_PSDMN,,4,4,16,16,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,TOB,2018,B_PSDMN,,4,4,16,16,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,TOB,2019,B_PSDMN,,4,4,16,16,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,TOB,2020,B_PSDMN,,,,,,TRUE,TRUE
+Pseudomonas aeruginosa,Aminoglycosides,TOB,2021,B_PSDMN,,,,,,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,TOB,2022,B_PSDMN,,,,,,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,TOB,2023,B_PSDMN,,,,,,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,TOB,2024,B_PSDMN,,,,,,FALSE,FALSE
+Pseudomonas aeruginosa,Aminoglycosides,TOB,2025,B_PSDMN,,,,,,FALSE,FALSE
+Pseudomonas aeruginosa,Carbapenems,IPM,2015,B_PSDMN,,4,8,20,17,FALSE,FALSE
+Pseudomonas aeruginosa,Carbapenems,IPM,2016,B_PSDMN,,4,8,20,17,FALSE,FALSE
+Pseudomonas aeruginosa,Carbapenems,IPM,2017,B_PSDMN,,4,8,20,17,FALSE,FALSE
+Pseudomonas aeruginosa,Carbapenems,IPM,2018,B_PSDMN,,4,8,20,17,FALSE,FALSE
+Pseudomonas aeruginosa,Carbapenems,IPM,2019,B_PSDMN,,4,4,20,20,TRUE,TRUE
+Pseudomonas aeruginosa,Carbapenems,IPM,2020,B_PSDMN,,1e-04,4,50,20,TRUE,TRUE
+Pseudomonas aeruginosa,Carbapenems,IPM,2021,B_PSDMN,,1e-04,4,50,20,FALSE,FALSE
+Pseudomonas aeruginosa,Carbapenems,IPM,2022,B_PSDMN,,1e-04,4,50,20,FALSE,FALSE
+Pseudomonas aeruginosa,Carbapenems,IPM,2023,B_PSDMN,,1e-04,4,50,20,FALSE,FALSE
+Pseudomonas aeruginosa,Carbapenems,IPM,2024,B_PSDMN,,1e-04,4,50,20,FALSE,FALSE
+Pseudomonas aeruginosa,Carbapenems,IPM,2025,B_PSDMN,,1e-04,4,50,20,FALSE,FALSE
+Pseudomonas aeruginosa,Carbapenems,MEM,2015,B_PSDMN,,2,8,24,18,FALSE,FALSE
+Pseudomonas aeruginosa,Carbapenems,MEM,2016,B_PSDMN,,2,8,24,18,FALSE,FALSE
+Pseudomonas aeruginosa,Carbapenems,MEM,2017,B_PSDMN,,2,8,24,18,FALSE,FALSE
+Pseudomonas aeruginosa,Carbapenems,MEM,2018,B_PSDMN,,2,8,24,18,FALSE,FALSE
+Pseudomonas aeruginosa,Carbapenems,MEM,2019,B_PSDMN,,2,8,24,18,FALSE,FALSE
+Pseudomonas aeruginosa,Carbapenems,MEM,2020,B_PSDMN,,2,8,24,18,FALSE,FALSE
+Pseudomonas aeruginosa,Carbapenems,MEM,2021,B_PSDMN,Non-meningitis,2,8,24,18,FALSE,FALSE
+Pseudomonas aeruginosa,Carbapenems,MEM,2022,B_PSDMN_AERG,Non-meningitis,2,8,20,14,FALSE,TRUE
+Pseudomonas aeruginosa,Carbapenems,MEM,2023,B_PSDMN_AERG,Non-meningitis,2,8,20,14,FALSE,FALSE
+Pseudomonas aeruginosa,Carbapenems,MEM,2024,B_PSDMN_AERG,Non-meningitis,2,8,20,14,FALSE,FALSE
+Pseudomonas aeruginosa,Carbapenems,MEM,2025,B_PSDMN_AERG,Non-meningitis,2,8,20,14,FALSE,FALSE
+Pseudomonas aeruginosa,Ceftazidime,CAZ,2015,B_PSDMN,,8,8,16,16,FALSE,FALSE
+Pseudomonas aeruginosa,Ceftazidime,CAZ,2016,B_PSDMN,,8,8,17,17,FALSE,TRUE
+Pseudomonas aeruginosa,Ceftazidime,CAZ,2017,B_PSDMN,,8,8,17,17,FALSE,FALSE
+Pseudomonas aeruginosa,Ceftazidime,CAZ,2018,B_PSDMN,,8,8,17,17,FALSE,FALSE
+Pseudomonas aeruginosa,Ceftazidime,CAZ,2019,B_PSDMN,,8,8,17,17,FALSE,FALSE
+Pseudomonas aeruginosa,Ceftazidime,CAZ,2020,B_PSDMN,,1e-04,8,50,17,TRUE,TRUE
+Pseudomonas aeruginosa,Ceftazidime,CAZ,2021,B_PSDMN,,1e-04,8,50,17,FALSE,FALSE
+Pseudomonas aeruginosa,Ceftazidime,CAZ,2022,B_PSDMN,,1e-04,8,50,17,FALSE,FALSE
+Pseudomonas aeruginosa,Ceftazidime,CAZ,2023,B_PSDMN,,1e-04,8,50,17,FALSE,FALSE
+Pseudomonas aeruginosa,Ceftazidime,CAZ,2024,B_PSDMN,,1e-04,8,50,17,FALSE,FALSE
+Pseudomonas aeruginosa,Ceftazidime,CAZ,2025,B_PSDMN,,1e-04,8,50,17,FALSE,FALSE
+Pseudomonas aeruginosa,Fluoroquinolones,CIP,2015,B_PSDMN,,0.5,1,25,22,FALSE,FALSE
+Pseudomonas aeruginosa,Fluoroquinolones,CIP,2016,B_PSDMN,,0.5,1,25,22,FALSE,FALSE
+Pseudomonas aeruginosa,Fluoroquinolones,CIP,2017,B_PSDMN,,0.5,0.5,26,26,TRUE,TRUE
+Pseudomonas aeruginosa,Fluoroquinolones,CIP,2018,B_PSDMN,,0.5,0.5,26,26,FALSE,FALSE
+Pseudomonas aeruginosa,Fluoroquinolones,CIP,2019,B_PSDMN,,0.5,0.5,26,26,FALSE,FALSE
+Pseudomonas aeruginosa,Fluoroquinolones,CIP,2020,B_PSDMN,,1e-04,0.5,50,26,TRUE,TRUE
+Pseudomonas aeruginosa,Fluoroquinolones,CIP,2021,B_PSDMN,,1e-04,0.5,50,26,FALSE,FALSE
+Pseudomonas aeruginosa,Fluoroquinolones,CIP,2022,B_PSDMN,,1e-04,0.5,50,26,FALSE,FALSE
+Pseudomonas aeruginosa,Fluoroquinolones,CIP,2023,B_PSDMN,,1e-04,0.5,50,26,FALSE,FALSE
+Pseudomonas aeruginosa,Fluoroquinolones,CIP,2024,B_PSDMN,,1e-04,0.5,50,26,FALSE,FALSE
+Pseudomonas aeruginosa,Fluoroquinolones,CIP,2025,B_PSDMN,,1e-04,0.5,50,26,FALSE,FALSE
+Pseudomonas aeruginosa,Fluoroquinolones,LVX,2015,B_PSDMN,,1,2,20,17,FALSE,FALSE
+Pseudomonas aeruginosa,Fluoroquinolones,LVX,2016,B_PSDMN,,1,2,20,17,FALSE,FALSE
+Pseudomonas aeruginosa,Fluoroquinolones,LVX,2017,B_PSDMN,,1,1,22,22,TRUE,TRUE
+Pseudomonas aeruginosa,Fluoroquinolones,LVX,2018,B_PSDMN,,1,1,22,22,FALSE,FALSE
+Pseudomonas aeruginosa,Fluoroquinolones,LVX,2019,B_PSDMN,,1,1,22,22,FALSE,FALSE
+Pseudomonas aeruginosa,Fluoroquinolones,LVX,2020,B_PSDMN,,1e-04,1,50,22,TRUE,TRUE
+Pseudomonas aeruginosa,Fluoroquinolones,LVX,2021,B_PSDMN,,1e-04,1,50,22,FALSE,FALSE
+Pseudomonas aeruginosa,Fluoroquinolones,LVX,2022,B_PSDMN,,1e-04,2,50,18,TRUE,TRUE
+Pseudomonas aeruginosa,Fluoroquinolones,LVX,2023,B_PSDMN,,1e-04,2,50,18,FALSE,FALSE
+Pseudomonas aeruginosa,Fluoroquinolones,LVX,2024,B_PSDMN,,1e-04,2,50,18,FALSE,FALSE
+Pseudomonas aeruginosa,Fluoroquinolones,LVX,2025,B_PSDMN,,1e-04,2,50,18,FALSE,FALSE
+Pseudomonas aeruginosa,PiperacillinTazobactam,TZP,2015,B_PSDMN,,16,16,18,18,FALSE,FALSE
+Pseudomonas aeruginosa,PiperacillinTazobactam,TZP,2016,B_PSDMN,,16,16,18,18,FALSE,FALSE
+Pseudomonas aeruginosa,PiperacillinTazobactam,TZP,2017,B_PSDMN,,16,16,18,18,FALSE,FALSE
+Pseudomonas aeruginosa,PiperacillinTazobactam,TZP,2018,B_PSDMN,,16,16,18,18,FALSE,FALSE
+Pseudomonas aeruginosa,PiperacillinTazobactam,TZP,2019,B_PSDMN,,16,16,18,18,FALSE,FALSE
+Pseudomonas aeruginosa,PiperacillinTazobactam,TZP,2020,B_PSDMN,,1e-04,16,50,18,TRUE,TRUE
+Pseudomonas aeruginosa,PiperacillinTazobactam,TZP,2021,B_PSDMN,,1e-04,16,50,18,FALSE,FALSE
+Pseudomonas aeruginosa,PiperacillinTazobactam,TZP,2022,B_PSDMN,,1e-04,16,50,18,FALSE,FALSE
+Pseudomonas aeruginosa,PiperacillinTazobactam,TZP,2023,B_PSDMN,,1e-04,16,50,18,FALSE,FALSE
+Pseudomonas aeruginosa,PiperacillinTazobactam,TZP,2024,B_PSDMN,,1e-04,16,50,18,FALSE,FALSE
+Pseudomonas aeruginosa,PiperacillinTazobactam,TZP,2025,B_PSDMN,,1e-04,16,50,18,FALSE,FALSE
+Staphylococcus aureus,Meticillin (MRSA),FOX,2015,,,,,22,22,FALSE,FALSE
+Staphylococcus aureus,Meticillin (MRSA),FOX,2016,,,,,22,22,FALSE,FALSE
+Staphylococcus aureus,Meticillin (MRSA),FOX,2017,B_STPHY_AURS,,4,4,22,22,TRUE,FALSE
+Staphylococcus aureus,Meticillin (MRSA),FOX,2018,B_STPHY_AURS,,4,4,22,22,FALSE,FALSE
+Staphylococcus aureus,Meticillin (MRSA),FOX,2019,B_STPHY_AURS,,,,22,22,TRUE,FALSE
+Staphylococcus aureus,Meticillin (MRSA),FOX,2020,B_STPHY_AURS,,,,22,22,FALSE,FALSE
+Staphylococcus aureus,Meticillin (MRSA),FOX,2021,B_STPHY_AURS,,,,22,22,FALSE,FALSE
+Staphylococcus aureus,Meticillin (MRSA),FOX,2022,B_STPHY_AURS,,,,22,22,FALSE,FALSE
+Staphylococcus aureus,Meticillin (MRSA),FOX,2023,B_STPHY_AURS,,,,22,22,FALSE,FALSE
+Staphylococcus aureus,Meticillin (MRSA),FOX,2024,B_STPHY_AURS,,,,22,22,FALSE,FALSE
+Staphylococcus aureus,Meticillin (MRSA),FOX,2025,B_STPHY_AURS,,,,22,22,FALSE,FALSE
+Staphylococcus aureus,Meticillin (MRSA),OXA,2015,,,,,,,FALSE,FALSE
+Staphylococcus aureus,Meticillin (MRSA),OXA,2016,,,,,,,FALSE,FALSE
+Staphylococcus aureus,Meticillin (MRSA),OXA,2017,B_STPHY_AURS,,2,2,,,TRUE,FALSE
+Staphylococcus aureus,Meticillin (MRSA),OXA,2018,B_STPHY_AURS,,2,2,,,FALSE,FALSE
+Staphylococcus aureus,Meticillin (MRSA),OXA,2019,B_STPHY,,,,,,TRUE,FALSE
+Staphylococcus aureus,Meticillin (MRSA),OXA,2020,B_STPHY,,,,,,FALSE,FALSE
+Staphylococcus aureus,Meticillin (MRSA),OXA,2021,B_STPHY,,,,,,FALSE,FALSE
+Staphylococcus aureus,Meticillin (MRSA),OXA,2022,B_STPHY,,,,,,FALSE,FALSE
+Staphylococcus aureus,Meticillin (MRSA),OXA,2023,B_STPHY,,,,,,FALSE,FALSE
+Staphylococcus aureus,Meticillin (MRSA),OXA,2024,B_STPHY,,,,,,FALSE,FALSE
+Staphylococcus aureus,Meticillin (MRSA),OXA,2025,B_STPHY,,,,,,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,AZM,2015,B_STRPT_PNMN,,0.25,0.5,,,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,AZM,2016,B_STRPT_PNMN,,0.25,0.5,,,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,AZM,2017,B_STRPT_PNMN,,0.25,0.5,,,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,AZM,2018,B_STRPT_PNMN,,0.25,0.5,,,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,AZM,2019,B_STRPT_PNMN,,0.25,0.5,,,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,AZM,2020,B_STRPT_PNMN,,0.25,0.5,,,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,AZM,2021,B_STRPT_PNMN,,0.25,0.5,,,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,AZM,2022,B_STRPT_PNMN,,0.25,0.5,,,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,AZM,2023,B_STRPT_PNMN,,0.25,0.25,,,TRUE,FALSE
+Streptococcus pneumoniae,Macrolides,AZM,2024,B_STRPT_PNMN,,0.25,0.25,,,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,AZM,2025,B_STRPT_PNMN,,0.25,0.25,,,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,CLR,2015,B_STRPT_PNMN,,0.25,0.5,,,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,CLR,2016,B_STRPT_PNMN,,0.25,0.5,,,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,CLR,2017,B_STRPT_PNMN,,0.25,0.5,,,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,CLR,2018,B_STRPT_PNMN,,0.25,0.5,,,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,CLR,2019,B_STRPT_PNMN,,0.25,0.5,,,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,CLR,2020,B_STRPT_PNMN,,0.25,0.5,,,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,CLR,2021,B_STRPT_PNMN,,0.25,0.5,,,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,CLR,2022,B_STRPT_PNMN,,0.25,0.5,,,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,CLR,2023,B_STRPT_PNMN,,0.25,0.25,,,TRUE,FALSE
+Streptococcus pneumoniae,Macrolides,CLR,2024,B_STRPT_PNMN,,0.25,0.25,,,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,CLR,2025,B_STRPT_PNMN,,0.25,0.25,,,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,ERY,2015,B_STRPT_PNMN,,0.25,0.5,22,19,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,ERY,2016,B_STRPT_PNMN,,0.25,0.5,22,19,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,ERY,2017,B_STRPT_PNMN,,0.25,0.5,22,19,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,ERY,2018,B_STRPT_PNMN,,0.25,0.5,22,19,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,ERY,2019,B_STRPT_PNMN,,0.25,0.5,22,19,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,ERY,2020,B_STRPT_PNMN,,0.25,0.5,22,19,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,ERY,2021,B_STRPT_PNMN,,0.25,0.5,22,19,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,ERY,2022,B_STRPT_PNMN,,0.25,0.5,22,19,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,ERY,2023,B_STRPT_PNMN,,0.25,0.25,22,22,TRUE,TRUE
+Streptococcus pneumoniae,Macrolides,ERY,2024,B_STRPT_PNMN,,0.25,0.25,22,22,FALSE,FALSE
+Streptococcus pneumoniae,Macrolides,ERY,2025,B_STRPT_PNMN,,0.25,0.25,22,22,FALSE,FALSE
+Streptococcus pneumoniae,Penicillins,OXA,2015,,,,,,,FALSE,FALSE
+Streptococcus pneumoniae,Penicillins,OXA,2016,,,,,,,FALSE,FALSE
+Streptococcus pneumoniae,Penicillins,OXA,2017,,,,,,,FALSE,FALSE
+Streptococcus pneumoniae,Penicillins,OXA,2018,,,,,,,FALSE,FALSE
+Streptococcus pneumoniae,Penicillins,OXA,2019,B_STRPT_PNMN,,,,,,FALSE,FALSE
+Streptococcus pneumoniae,Penicillins,OXA,2020,B_STRPT_PNMN,,,,,,FALSE,FALSE
+Streptococcus pneumoniae,Penicillins,OXA,2021,B_STRPT_PNMN,,,,,,FALSE,FALSE
+Streptococcus pneumoniae,Penicillins,OXA,2022,B_STRPT_PNMN,,,,,,FALSE,FALSE
+Streptococcus pneumoniae,Penicillins,OXA,2023,B_STRPT_PNMN,,,,,,FALSE,FALSE
+Streptococcus pneumoniae,Penicillins,OXA,2024,B_STRPT_PNMN,,,,,,FALSE,FALSE
+Streptococcus pneumoniae,Penicillins,OXA,2025,B_STRPT_PNMN,,,,,,FALSE,FALSE
+Streptococcus pneumoniae,Penicillins,PEN,2015,B_STRPT_PNMN,Non-meningitis,0.064,2,,,FALSE,FALSE
+Streptococcus pneumoniae,Penicillins,PEN,2016,B_STRPT_PNMN,Non-meningitis,0.064,2,,,FALSE,FALSE
+Streptococcus pneumoniae,Penicillins,PEN,2017,B_STRPT_PNMN,Non-meningitis,0.064,2,,,FALSE,FALSE
+Streptococcus pneumoniae,Penicillins,PEN,2018,B_STRPT_PNMN,Non-meningitis,0.064,2,,,FALSE,FALSE
+Streptococcus pneumoniae,Penicillins,PEN,2019,B_STRPT_PNMN,Non-meningitis,0.064,2,,,FALSE,FALSE
+Streptococcus pneumoniae,Penicillins,PEN,2020,B_STRPT_PNMN,Non-meningitis,0.064,2,,,FALSE,FALSE
+Streptococcus pneumoniae,Penicillins,PEN,2021,B_STRPT_PNMN,Non-meningitis,0.064,2,,,FALSE,FALSE
+Streptococcus pneumoniae,Penicillins,PEN,2022,B_STRPT_PNMN,Non-meningitis,0.064,2,,,FALSE,FALSE
+Streptococcus pneumoniae,Penicillins,PEN,2023,B_STRPT_PNMN,Non-meningitis,0.064,2,,,FALSE,FALSE
+Streptococcus pneumoniae,Penicillins,PEN,2024,B_STRPT_PNMN,Non-meningitis,0.064,2,,,FALSE,FALSE
+Streptococcus pneumoniae,Penicillins,PEN,2025,B_STRPT_PNMN,"Non-meningitis, Non-endocarditis",0.064,1,,,TRUE,FALSE

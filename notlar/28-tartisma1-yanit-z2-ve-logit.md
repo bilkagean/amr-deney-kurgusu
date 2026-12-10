@@ -171,3 +171,9 @@ Kullanıcı (10.12.2026), tartışmanın dört seçeneği (a z² · b logit · c
 - [ ] B · tek evrende çatal
 
 Kararlardan sonra ön kayıt (0.9) bu belgeye göre güncellenir. Tartışmanın sıradaki konusu: **etki büyüklüğü ve güç** (`notlar/27`, 2.2). Y-3 ve Y-4 bu konuyla kesişiyor.
+
+---
+
+## 6. Verilen kararlar (10.12.2026)
+
+`notlar/29` üzerinden ("Önerilerin okey"): Y-1 A, Y-2 A, Y-3 A, Y-4 B, Y-5 A, Y-6 A, Y-7 A.
