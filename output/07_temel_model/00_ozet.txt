@@ -1,0 +1,9 @@
+Keşif grubu: 15 ülke, 388 seri, 3386 gizli yıl (eğitim), 3245 gözlem (eğitim, 2005–2014)
+Eğitimde gözlemi olmayan, yalnız 2015–2016'da görülen seri: 0
+Önsel öngörü: gözlenen 0.692; önsel dağılım %5 0.784, medyan 1.357, %95 2.531; gözlenenin yüzdeliği 0.00
+Uyum 1. 4 × (1000 + 1000): 394 sn; R̂ 1.3232, bulk-ESS 10, tail-ESS 82, ıraksama 18 -> geçmedi
+Uyum 2. adapt_delta 0,95: 437 sn; R̂ 1.0987, bulk-ESS 27, tail-ESS 72, ıraksama 2 -> geçmedi
+Uyum 3. 2000 + 2000, adapt_delta 0,95: 785 sn; R̂ 1.4245, bulk-ESS 8, tail-ESS 12, ıraksama 1488 -> geçmedi
+
+DURDU: yakınsama kuralı ön kayıttaki üç denemede de sağlanmadı.
+Bölüm 5.4: model düzeltme döngüsü kullanıcıya sorulur.

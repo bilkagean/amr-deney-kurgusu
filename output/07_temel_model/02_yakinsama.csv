@@ -1,0 +1,4 @@
+deneme,sure_sn,en_buyuk_rhat,en_kucuk_ess_bulk,en_kucuk_ess_tail,iraksama,gecti
+1. 4 × (1000 + 1000),394,1.3232,10,82,18,FALSE
+"2. adapt_delta 0,95",437,1.0987,27,72,2,FALSE
+"3. 2000 + 2000, adapt_delta 0,95",785,1.4245,8,12,1488,FALSE

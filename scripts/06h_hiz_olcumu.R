@@ -24,6 +24,7 @@ SZ_CEK  <- if (length(arg) >= 5) as.integer(arg[5]) else 20L
 MODEL   <- if (length(arg) >= 6) arg[6] else "temel_model"      # stan/<MODEL>.stan
 SUZGEC  <- if (length(arg) >= 7) arg[7] else "R"                # R, cpp ya da hizli
 INIT    <- if (length(arg) >= 8) as.numeric(arg[8]) else NULL   # başlangıç aralığı (yoksa Stan varsayılanı 2)
+ADAPT   <- if (length(arg) >= 9) as.numeric(arg[9]) else 0.8    # adapt_delta
 PARCACIK <- 1000L
 
 kok <- normalizePath(".")
@@ -34,7 +35,8 @@ for (s in readLines(file.path(kok, "data", "raw", "SHA256SUMS.txt"))) {
 }
 cik <- file.path(kok, "output", "06h_hiz_olcumu")
 dir.create(cik, showWarnings = FALSE, recursive = TRUE)
-etiket <- sprintf("%s_I%d_w%d_s%d_c%d_%s%s", MODEL, I_ULKE, ISINMA, ORNEK, ZINCIR, SUZGEC, if (is.null(INIT)) "" else paste0("_init", INIT))
+etiket <- sprintf("%s_I%d_w%d_s%d_c%d_%s%s%s", MODEL, I_ULKE, ISINMA, ORNEK, ZINCIR, SUZGEC, if (is.null(INIT)) "" else paste0("_init", INIT),
+                  if (ADAPT == 0.8) "" else paste0("_ad", ADAPT))
 
 # ---- 1. Yapay veri (yapı ön kayıttaki gibi; değerler uydurma) ------------------------------
 gruplar <- data.table(
@@ -104,7 +106,7 @@ t0 <- Sys.time()
 fit <- mod$sample(data = stan_veri, chains = ZINCIR, parallel_chains = ZINCIR,
                   iter_warmup = ISINMA, iter_sampling = ORNEK, seed = 20261215,
                   refresh = 0, show_messages = FALSE, output_dir = cikti_klasoru,
-                  init = if (is.null(INIT)) NULL else INIT)
+                  init = if (is.null(INIT)) NULL else INIT, adapt_delta = ADAPT)
 duvar_sn <- as.numeric(difftime(Sys.time(), t0, units = "secs"))
 zt <- fit$time()$chains
 csv_mb <- sum(file.size(fit$output_files())) / 1e6
@@ -142,6 +144,15 @@ uo[aile == "delta_g", gercek := delta_g[gidx]]
 uo[, bagli_grup := !is.na(gidx) & gidx %in% which(gruplar$bagli)]   # Acinetobacter: modelde bağlı, veride serbest üretildi
 uo[, etiket := etiket]
 fwrite(uo, file.path(cik, "04_ust_parametre_ozeti.csv"), append = file.exists(file.path(cik, "04_ust_parametre_ozeti.csv")))
+# Denklik kontrolü 2 (notlar/32 Bölüm 8): ortalama, SS, %5 ve %95 nicelikleri ve MCSE'leri; üst parametreler ve v_raw
+ozet2 <- function(vars) as.data.table(fit$summary(variables = vars, mean = mean, sd = sd, mcse_mean = mcse_mean,
+  q05 = ~quantile(.x, 0.05), q95 = ~quantile(.x, 0.95),
+  mcse_q05 = ~mcse_quantile(.x, 0.05), mcse_q95 = ~mcse_quantile(.x, 0.95), rhat = rhat, ess_bulk = ess_bulk))
+uo2 <- merge(ozet2(ust2), uo[, .(variable, aile, gidx, gercek, bagli_grup)], by = "variable")
+uo2[, etiket := etiket]
+fwrite(uo2, file.path(cik, "04b_ust_parametre_ozeti.csv"), append = file.exists(file.path(cik, "04b_ust_parametre_ozeti.csv")))
+vo <- ozet2("v_raw")[, etiket := etiket]
+fwrite(vo, file.path(cik, "06_vraw_ozeti.csv"), append = file.exists(file.path(cik, "06_vraw_ozeti.csv")))
 ss <- fit$sampler_diagnostics(format = "draws_df")
 ort_derinlik <- mean(ss$treedepth__); ort_adim <- mean(ss$n_leapfrog__); ort_adim_boyu <- mean(ss$stepsize__)
 
