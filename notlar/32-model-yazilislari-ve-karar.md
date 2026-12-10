@@ -178,3 +178,13 @@ Dondurulmuş tasarımlarda yük artık tamamen süzgeçten geliyor. Süzgeçteki
   - en hızlı sürüm.
 - **M-2:** Gerçek veride kural geçilmezse ön kayıttaki yedek (adapt_delta 0,95; 2000 + 2000) büyük olasılıkla yeterli. Şimdilik ek bir adım gerekmiyor.
 - **M-3:** 7. adımdan sonra.
+
+---
+
+## 7. Verilen kararlar (11.12.2026)
+
+Kullanıcı: "Gemini onay vermemi istiyor. Önemli bir konu yoksa devam edelim." Aktardığı öneri: M-1 v5-hızlı onay, M-2 gerek yok, M-3 7. adımdan sonra.
+
+- **M-1:** 7. adımın temel modeli `stan/temel_model_v5h.stan` (v5-hızlı). Model ve önseller ön kayıt Bölüm 5.1 ile aynı; ilk sürümle denkliği Bölüm 6.3'te gösterildi. Ön kayıttan sapma değil; şeffaflık için `output/sapmalar.md`'ye uygulama notu olarak yazıldı.
+- **M-2:** Ek yedek adım yok; ön kayıttaki yedek sıra aynen.
+- **M-3:** Benzetim tasarımına 7. adımdan sonra karar verilecek.

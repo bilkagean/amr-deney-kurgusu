@@ -22,3 +22,13 @@ CLAUDE.md gereği ön kayıttan sapmalar gerekçesiyle buraya yazılır. Ön kay
 ## Kilit sonrası sapmalar
 
 (Henüz yok.)
+
+## Kilit sonrası uygulama notları (sapma değil)
+
+### U-01 · Temel modelin Stan yazılışı (11.12.2026)
+- Ön kayıt Bölüm 5.1'deki model, `stan/temel_model_v5h.stan` yazılışıyla kestirilecek (`notlar/32`, M-1; kullanıcının onayı).
+- Model, önseller ve yakınsama kuralı değişmedi. Değişen yalnız hesaplanış:
+  - (μ, v_s) Kalman süzgeciyle integre ediliyor;
+  - Student-t, normal–gama karışımı olarak ve ağırlıkları standartlaştırılarak yazılıyor;
+  - θ veriden ön koşullandırılıyor.
+- Ön kaydın dönüşümsüz yazılışıyla (`stan/temel_model.stan`) aynı sonsal dağılımı verdiği yapay veride gösterildi (`notlar/32` Bölüm 6.3; `output/06h_hiz_olcumu/05_denklik_ozeti.txt`).
