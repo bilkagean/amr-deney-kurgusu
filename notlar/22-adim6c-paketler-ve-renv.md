@@ -130,3 +130,22 @@ Kullanıcı ("Hepsi önerinle") üçünde de A'yı seçti:
 - **6c.1** `renv` proje kütüphanesi; şimdiye kadar kullanılan paketler mevcut sürümleriyle (genel kütüphaneden kopyalanır), yeni paketler CRAN güncel, bayesplot ve loo CRAN sürümüne (1.17.0, 2.10.1). cmdstanr Stan deposundan. CmdStan sürümü ayrı dosyaya. Genel kütüphaneye dokunulmaz.
 - **6c.2** Wild cluster bootstrap elle yazılır (WCR, Webb ağırlıkları, 9 999 tekrar); doğruluğu benzetimde sınanır.
 - **6c.3** Listeye tek onay: `renv` + 12 yeni paket ve bağımlılıkları, yalnız CRAN'dan (cmdstanr Stan deposundan, kurulu sürüm). Kurulum betiği `scripts/06c_renv_kurulum.R` çalıştırılmadan önce kullanıcıya gösterilir.
+
+---
+
+## 8. Kurulumun sonucu (10.12.2026)
+
+Betik: `scripts/06c_renv_kurulum.R` (tohum 20261211). Çıktılar: `renv.lock`, `renv/` (`activate.R`, `settings.json`; kütüphane git dışı), `.Rprofile`, `output/06c_ortam/` (`paketler.csv`, `cmdstan_surum.txt`, `99_oturum_06c.txt`, `SHA256SUMS_06c.txt`).
+
+- **Sonuç:** proje kütüphanesinde 123 paket; `renv.lock`'ta 131 paket (R 4.5.1; R ile gelen önerilen paketler dahil). `renv::status()`: "No issues found". CmdStan 2.40.0 (`~/.cmdstan/cmdstan-2.40.0`), cmdstanr 0.9.0.
+- **Sürüm denetimi:** önceki adımlarda kullanılan 10 paket mevcut sürümleriyle (data.table 1.17.0, readxl 1.4.5, digest 0.6.37, knitr 1.50, ggplot2 3.5.2, lme4 1.1-37, future 1.83.0, future.apply 1.21.0, posterior 1.8.1, cmdstanr 0.9.0); 13 yeni ya da değişen paket notlar/22 Bölüm 3'teki sürümlerle. Betik farkı denetledi; fark yok.
+- **Genel kütüphane değişmedi** (kurulum öncesi ve sonrası parmak izi aynı; bayesplot ve loo'nun geliştirme sürümleri genel kütüphanede duruyor).
+- **Kaynaklar:** CRAN (bayesplot ikili paketi Posit'in CRAN yansısından, "RSPM"); posterior ve cmdstanr Stan deposundan (`stan-dev.r-universe.dev`; posterior genel kütüphanede oradan kurulmuştu, sürüm CRAN'la aynı).
+- **SHA-256:** `renv.lock` `6bf842b7…6fc6f15` (`output/06c_ortam/SHA256SUMS_06c.txt`).
+
+**Çalıştırma geçmişi (dürüstlük notu).** Betik beşinci çalıştırmada hatasız bitti. Önceki dört durma betiğin kendi hatasıydı; hiçbiri veri ya da analizle ilgili değil:
+1. İlk çalıştırmada paketler kuruldu, ama `renv::snapshot` yalnız proje kütüphanesine baktığı için R ile gelen `nnet`i bulamadı ve durdu.
+2. Proje artık `renv` altında açıldığı için `install.packages` renv'i geçici klasör yerine proje kütüphanesine kurdu; geçici klasörden yükleme başarısız oldu. Adım koşullu yapıldı.
+3. `renv` etkinken `.Library`, renv'in yalnız R ile gelen paketleri içeren "sandbox"ıdır; genel kütüphanenin yolu `R.home()`'dan alınacak şekilde düzeltildi.
+4. `installed.packages` "Repository" sütununu ancak istenirse verir; düzeltildi.
+Son olarak `renv::status()` henüz betiklerde çağrılmayan paketler için uyarı verdiği için kayıt türü "all" yapıldı ve betik yeniden çalıştırıldı (6. çalıştırma). Genel kütüphane her aşamada değişmeden kaldı. Bundan sonra bu klasörde çalışan her R oturumu proje kütüphanesini kullanır.

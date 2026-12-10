@@ -1,0 +1,4 @@
+CmdStan sürümü: 2.40.0
+CmdStan yolu: /Users/bilgekaankaplan/.cmdstan/cmdstan-2.40.0
+cmdstanr: 0.9.0
+Not: renv CmdStan'i kaydetmez; bu dosya renv.lock ile birlikte kilitlenir (6e).

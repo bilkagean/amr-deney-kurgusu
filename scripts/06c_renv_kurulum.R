@@ -14,6 +14,10 @@
 #   6. Genel kütüphanenin değişmediğini denetler.
 # Hiçbir veri okunmaz (yalnız ham dosyaların SHA-256'sı). Hiçbir analiz yapılmaz.
 #
+# Düzeltme (10.12.2026, ilk çalıştırma): renv::snapshot(type = "all", library = proje) R ile gelen
+# önerilen paketleri (nnet vb.) bulamadığı için durdu; paketler kurulmuştu. Kayıt artık istenen
+# paketler ve bağımlılıkları için, iki kütüphaneden yapılır; init force = TRUE ile yinelenebilir.
+#
 # Yan etkiler (bilerek):
 #   - Proje köküne .Rprofile, renv/ ve renv.lock yazılır. Bundan sonra bu klasörde
 #     çalışan her R oturumu proje kütüphanesini kullanır.
@@ -27,7 +31,10 @@ CRAN <- "https://cloud.r-project.org"
 STAN <- "https://stan-dev.r-universe.dev"
 options(repos = c(CRAN = CRAN, STAN = STAN), renv.consent = TRUE)
 
-genel_kutuphane <- .libPaths()[1]
+# Genel kütüphane = R'ın kurulum klasöründeki kütüphane. .libPaths() ve .Library kullanılmaz:
+# renv etkinken ilk yol proje kütüphanesidir ve .Library yerine renv'in "sandbox"ı (yalnız
+# R ile gelen paketler) konur.
+genel_kutuphane <- normalizePath(file.path(R.home(), "library"))
 cikti <- file.path(kok, "output", "06c_ortam")
 dir.create(cikti, recursive = TRUE, showWarnings = FALSE)
 
@@ -50,10 +57,16 @@ genel_iz_once <- genel_iz()
 
 # ---- 1. renv: geçici klasöre kur, projede başlat ----------------------------------------
 gecici <- file.path(tempdir(), "renv_bootstrap"); dir.create(gecici, showWarnings = FALSE)
-install.packages("renv", lib = gecici, repos = CRAN)
-library(renv, lib.loc = gecici)
-stopifnot(as.character(packageVersion("renv", lib.loc = gecici)) == "1.3.1")
-renv::init(project = kok, bare = TRUE, restart = FALSE, load = TRUE)
+# İlk çalıştırmada renv yoktur: geçici klasöre kurulur. Proje zaten renv altındaysa
+# (.Rprofile etkin) renv proje kütüphanesinden yüklüdür; bu adım atlanır.
+if ("renv" %in% loadedNamespaces()) {
+  library(renv)
+} else {
+  install.packages("renv", lib = gecici, repos = CRAN)
+  library(renv, lib.loc = gecici)
+}
+stopifnot(as.character(packageVersion("renv")) == "1.3.1")
+renv::init(project = kok, bare = TRUE, restart = FALSE, load = TRUE, force = TRUE)
 proje_kutuphane <- renv::paths$library(project = kok)
 cat("Proje kütüphanesi:", proje_kutuphane, "\n")
 
@@ -79,10 +92,15 @@ fark_yeni <- names(yeni)[ip[names(yeni)] != yeni]
 if (length(fark_eski)) stop("Mevcut sürümden farklı kuruldu: ", paste(fark_eski, collapse = ", "))
 if (length(fark_yeni)) stop("İstenen sürümden farklı kuruldu: ", paste(fark_yeni, collapse = ", "))
 cat("Sürüm denetimi tamam.\n")
-renv::snapshot(project = kok, library = proje_kutuphane, type = "all", prompt = FALSE)
+# Kayıt: proje kütüphanesindeki her paket + R ile gelen önerilen paketler (nnet, survival, ...;
+# renv'in sandbox'ı = .Library). snapshot.type "all" projenin ayarına da yazılır; böylece
+# renv::status() henüz betiklerde çağrılmayan paketler için uyarı vermez.
+renv::settings$snapshot.type("all", project = kok)
+renv::snapshot(project = kok, library = c(proje_kutuphane, .Library), type = "all", prompt = FALSE)
+stopifnot(isTRUE(renv::status(project = kok)$synchronized))
 
 # ---- 5. Ortam kaydı ----------------------------------------------------------------------
-ipt <- as.data.frame(installed.packages(lib.loc = proje_kutuphane)[, c("Package", "Version", "Repository")])
+ipt <- as.data.frame(installed.packages(lib.loc = proje_kutuphane, fields = "Repository")[, c("Package", "Version", "Repository")])
 ipt$istenen <- ifelse(ipt$Package %in% c(eski, names(yeni)), "evet", "bağımlılık")
 write.csv(ipt[order(ipt$Package), ], file.path(cikti, "paketler.csv"), row.names = FALSE)
 
