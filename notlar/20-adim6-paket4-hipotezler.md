@@ -426,3 +426,25 @@ Olay listesi H_D'nin olay kuklasını, "olaylı ülke–yıllar dışarıda" ça
 1. Kararların "Verilen kararlar" bölümü olarak bu belgeye, kısa satırlarla `DENEY-KURGUSU.md`'ye (Bölüm 7, 8.2–8.5, 11) ve `notlar/13`'e işlenmesi; commit ve push.
 2. **Paket 5** karar belgesi: benzetimin etki büyüklükleri, güç yetmezse ülke aktarma kuralı, çoklu evrenin "sağlam" kuralı, GLASS ilaç → grup eşlemesi, "tekrar tuttu" ölçütü, GLASS uyum kontrolünün karar kuralı.
 3. 4.14A seçilirse Liste 5'ten olay listesinin hesaplanması (yalnız metaveri). Betik önce sana gösterilir, onayınla çalıştırılır.
+
+---
+
+## 10. Verilen kararlar (10.12.2026)
+
+Kullanıcı ("Hepsi önerinle") toplu kabulü ve 15 kararın hepsinde A'yı seçti:
+- **Toplu kabul (T1–T13):** kabul. K4 Δ = ±0,1 logit; K9 2020–2021 (2022 ayrı katsayı); K11 eğim küresel testte, kırılma tek tek işaretlemede birincil; Holm aile α = 0,05; kesişim-birleşim ilkesi; CR2 + Satterthwaite birincil, wild cluster bootstrap duyarlılık; dengeli panel ve kompozisyon kovaryatlarının tanımı T12'deki gibi.
+- **4.1** *Acinetobacter* H1'in birincilinde yok, duyarlılıkta var. Birincilde müdahale 6 grup.
+- **4.2** Birincil kontrol: 2017–2025'te hiç "etkilenen" yılı olmayan 8 grup. Sonradan değişen 5 grup ikincil olay analizinde kendi yıllarıyla. "Henüz değişmemiş" kontrol duyarlılık. Kısmen etkilenen gruplar ilk sonraki "etkilenen" yılında sansürlenir.
+- **4.3** Rehberin H1 modeline ülke × yıl sabit etkileri ve hastane sınıfı × 2020–2021 terimi eklenir; iki kohort birincilde; Sun–Abraham birincil, Callaway–Sant'Anna (eklemesiz) duyarlılık; kohort başına etkiler ikincil. Rehberin formülüne ek: ön kayıtta gerekçesiyle yazılır.
+- **4.4** 2017 v7.0 florokinolon: kısmen etkilenen analizinde *E. coli* ve *K. pneumoniae* florokinolon için 2017 olay terimi. Bozulma 2017'de görülürse dört florokinolon grubu çıkarılarak tekrar; kaybolursa "v7.0 standart değişikliğiyle uyumlu", sürerse kompozisyon okuması.
+- **4.5** z² için eşdeğerlik sınırı Δ_z² = ±0,17 (rehberin %93–97 kapsama bandından türetilmiş).
+- **4.6** H1 karar kuralı Bölüm 4'teki işlemsel tanımla. Ön trend: k = −4, −3, −2 öncül katsayılarının her birinin %90 güven aralığı ±0,17 içinde.
+- **4.7** H2 geri dönüş: 2023–2025 olay katsayılarının ortalaması 2020–2021 ortalamasından tek yönlü anlamlı küçük.
+- **4.8** ECDC yoğun bakım: raporlanan haftaların ölçeklemesiz toplamı; ≥ 40 hafta kullanılır, < 40 "bilinmiyor"; Avusturya "bilinmiyor" (doluluk yatışa çevrilmez).
+- **4.9** Cassini: birincil vaka-ağırlıklı sınıf; ikincil testin duyarlılıkları yalnız doğrudan 21 grup ve ağırlıksız sınıf; ölçülmüş 3 grup betimsel; sınırlılık yazılır.
+- **4.10** H3: LRT Holm düzeltmeli p < 0,05 ve eğim standart sapması × 8 ≥ 0,1 logit.
+- **4.11** H3 işaretleme ve elemeler Bölüm 6'daki eşiklerle; ayar yalnız q ∈ {0,01; 0,05; 0,10} ve kalıcılık ∈ {2; 3} yıl arasında, keşif grubunun eğitim parametreleriyle kurulan benzetimde yanlış alarm ≤ %5 olan en duyarlı birleşim.
+- **4.12** CLSI → EUCAST geçiş olayı: aday A (≥ 5 puan artış ya da %100'e ulaşma; 28 olay). B ve C listeleri raporda gösterilir.
+- **4.13** 2019 bileşim olayı ayrı olay türü; H1 duyarlılığı 2018'de payı %100 olan ülkelerle (doğrulamada 11 ülke).
+- **4.14** Olay listesi: sabit liste (Ek 1 + İsveç 2009) + Liste 2 olayları + Liste 5 kuralı (laboratuvar sayısı oranı ≥ 1,5 ya da ≤ 1/1,5; kapsam ≥ 20 puan; ağ değişimi) + ATLAS N kuralı (ülke × patojen N'i iki katı ya da yarısı; 2005–2014 ve metaverisi bilinmeyen hücreler). Liste 5 kısmı 6d'de onayla hesaplanır; ATLAS N kısmı kilitten sonra.
+- **4.15** Doz tablosu işareti analizde kullanılmaz; listede ve raporda gösterilir.

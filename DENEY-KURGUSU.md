@@ -1,6 +1,6 @@
 # Deney kurgusu (tek belge)
 
-Son güncelleme: 09.12.2026 · Durum: **TASLAK — kilitli değil.**
+Son güncelleme: 10.12.2026 · Durum: **TASLAK — kilitli değil.**
 
 - Bu belge kurgunun tek kaynağıdır. `notlar/06` (eski yol haritası), `notlar/07` (ön kayıt taslağı), `notlar/08` (körlük beyanı) ve `notlar/09` (yol haritası) buraya taşındı; o dosyalar artık güncellenmez.
 - Kilitlenince bu belgenin son hâli `00-onkayit/on_kayit.md` olarak kopyalanır, SHA-256 özeti ve tarihi alınır, `renv.lock` eklenir (Rehber 02 Aşama 0; R kılavuzu "Kurulum").
@@ -183,14 +183,14 @@ K1-b ayrıntıları (`notlar/02` S2–S6). **Kapandı (09.12.2026);** verilen ka
 | K1 | Keşif–doğrulama | b + c: tabakalı ülke yarıları + GLASS AB/AEA dışı tekrar; güç yetmezse a, "keşifsel" | ✓ b + c. c: Bölüm 4. b: 3. adımda yapıldı (Bölüm 5; `output/03_bolme/`) |
 | K2 | Küçük / bastırılmış hücreler | Sayımlarıyla modelde; "iki yılda da N ≥ 30" duyarlılık | ✓ Varsayılan (zaten çatal) |
 | K3 | Makalenin %5–70 filtresi | Birincilde hayır; duyarlılıkta evet | ✓ Varsayılan |
-| K4 | Eşdeğerlik sınırı Δ | Logit ölçeğinde ±0,1 | ○ |
+| K4 | Eşdeğerlik sınırı Δ | Logit ölçeğinde ±0,1 | ✓ ±0,1 logit (logit düzey); z² için ±0,17, rehberin %93–97 kapsama bandından (6. adım, Paket 4: T1, 4.5) |
 | K5 | Model ailesi | B: hiyerarşik binom yerel düzey (ana); A: binom GLMM (yardımcı); C: Var(d) (köprü); D (seri başına ARIMA) kullanılmaz; E (GEE) duyarlılık | ✓ Rehberin varsayılanı (5. adım): Bayesçi yerel düzey ana (kalın kuyruklu geçici hata, grup başına varyans); beta-binom GLMM yardımcı; Var(d) köprü; ARIMA yok. GEE duyarlılığı 6. adımda |
 | K6 | Zaman ayrımı | 2005–2014 eğitim / 2015–2016 doğrulama / 2017–2025 test; genişleyen pencere | ◐ Bölüm 5 |
 | K7 | Kırılma yılı | Önceden yazılı yıllarda (2019, 2020) panel Chow öngörü birincil; sup-Wald ikincil | ✓ 2019 ve 2020 Chow (Holm) + kapsama < %93 koşulu; sup-Wald, kapsama, Christoffersen ikincil (6. adım, 3.3) |
 | K8 | Standart geçiş yılı | Ülkenin geçiş yılı (EARS-Net protokolü ve ülke özetleri) | ✓ Ortak 2019 (ülke özetleri sürüm bilgisi vermiyor); 2020 duyarlılık; CLSI→EUCAST geçişleri olay (`notlar/16`, L3) |
-| K9 | COVID dönemi | 2020–2021 birincil; 2022 olay çalışmasında ayrı katsayı | ○ |
+| K9 | COVID dönemi | 2020–2021 birincil; 2022 olay çalışmasında ayrı katsayı | ✓ Varsayılan; 2020–2022 çatal (Paket 4, T2) |
 | K10 | Dış COVID verisi | Eurostat aşırı ölüm (demo_mexrt) birincil; ECDC yoğun bakım duyarlılık | ✓ Varsayılan; yıllık çevirme, eksik kuralı ve GLASS için DSÖ yıllık P-skoru (`notlar/16`, L5 ve 8.1) |
-| K11 | Ayrışma tanımı | b (eğim) + c (kırılma) birincil; a (düzey) betimsel; d (varyans) ikincil | ○ |
+| K11 | Ayrışma tanımı | b (eğim) + c (kırılma) birincil; a (düzey) betimsel; d (varyans) ikincil | ✓ Eğim küresel testte, kırılma tek tek işaretlemede birincil (Paket 4, T3) |
 | K12 | Metaveri doğrulanamazsa | "Bilinmiyor" kodu; yedek: ATLAS'ın N'i (log N, N sıçraması kuklası) | ✓ Varsayılan |
 
 ---
@@ -216,10 +216,10 @@ Geçemezse Aşama 4'e geçilmez; düzeltme "keşifsel" raporlanır. — Seçim: 
 - Gruplar: müdahale (EUCAST 2019 v9.0 ve sonraki sürümlerde kırılma noktası ya da I tanımı değişen çiftler; EARS-Net 2020 aminoglikozit grubunun GEN, TOB ile sınırlanması); kısmen etkilenen (ayrı grup); kontrol. Liste sürüm notlarından, veriden değil.
 - Model: kademeli olay çalışması; Callaway–Sant'Anna ya da Sun–Abraham. Yanıtlar: z², logit(R/N), I payı (multinom).
 - Kontroller: ön trend TOST; plasebo yıllar 2014, 2015; plasebo çiftler; patojen blokları içinde permütasyon.
-- Çıkarım: ülke düzeyinde wild cluster bootstrap (H1 metni) / CR2 + Satterthwaite birincil, wild bootstrap duyarlılık (Ek B). **Rehberde iki ifade var → karar gerekli.**
+- Çıkarım: ülke düzeyinde wild cluster bootstrap (H1 metni) / CR2 + Satterthwaite birincil, wild bootstrap duyarlılık (Ek B). ✓ CR2 + Satterthwaite birincil, wild cluster bootstrap duyarlılık (Ek B; Paket 4, T6).
 - Karar kuralı: z²'de δ'nın alt GA > 0 **ve** ön trendler eşdeğer **ve** plasebolar boş **ve** dengeli panelde korunuyor.
 - GLASS tekrarı: sınanmaz (CLSI kullanan ülkeler; geçiş öncesi yalnız 2018; I payı yok).
-- Seçim: ○
+- Seçim: ✓ Paket 4 (`notlar/20`, 10.12.2026): *Acinetobacter* birincilde yok (4.1A); müdahale 6 grup (2019: üç karbapenem; 2020: üç aminoglikozit), kontrol hiç değişmeyen 8 grup, henüz değişmemiş kontrol duyarlılık (4.2A); ülke × yıl sabit etkileri + hastane sınıfı × 2020–2021, Sun–Abraham birincil, Callaway–Sant'Anna duyarlılık (4.3A, rehbere ek); 2017 v7.0 florokinolon olay terimi ve bozulma ayrımı kuralı (4.4A); karar kuralı: δ tek yönlü Holm p < 0,05, öncül k = −4..−2 her biri %90 GA ±0,17 içinde, plasebo yıllar 2014–2015 ve 8 plasebo grup boş, dengeli panel ve kompozisyon kovaryatlarıyla korunuyor (4.5A, 4.6A); 2019 bileşim olayı için H1 duyarlılığı (4.13A); doz tablosu işareti kullanılmaz (4.15A)
 
 ### 8.3 · H2: COVID
 - Kestirilecek büyüklük: 2020–2021'de z² varyans artışının COVID yüküyle eğimi (doz-yanıt).
@@ -228,7 +228,7 @@ Geçemezse Aşama 4'e geçilmez; düzeltme "keşifsel" raporlanır. — Seçim: 
 - Tasarım: ortak nabız (yıl sabit etkisi yok); patojen sınıfı × dönem DiD; yoğunluk × dönem (yıl sabit etkisiyle; en güçlü kanıt); olay çalışması 2017–2025.
 - Karar kuralı: yoğunluk × dönem alt GA > 0 **ve** olay çalışmasında 2022 sonrası geri dönüş **ve** log N eklendikten sonra sürüyor.
 - GLASS tekrarı: **sınanır.** Dönemler 2018–2019 / 2020–2021 / 2022–2024; AB/AEA dışı ülkeler için COVID yükü ayrı kaynaktan (Bölüm 12).
-- Seçim: ○
+- Seçim: ✓ Paket 4: yoğunluk = o yılın Eurostat aşırı ölüm yüzdesi (2020, 2021; 2022 ayrı), log N birincil modelde (T10); geri dönüş: 2023–2025 olay katsayıları ortalaması 2020–2021 ortalamasından tek yönlü anlamlı küçük (4.7A); ECDC yoğun bakım ≥ 40 hafta, ölçeklemesiz, Avusturya bilinmiyor (4.8A); Cassini duyarlılıkları: yalnız doğrudan 21 grup ve ağırlıksız sınıf (4.9A)
 
 ### 8.4 · H3: Ayrışma
 - Tanım: bir ülke–serinin Avrupa ortak yörüngesinden, örnekleme hatası ve ortak aşırı yayılımın açıklayamayacağı kadar ve kalıcı biçimde uzaklaşması.
@@ -237,14 +237,14 @@ Geçemezse Aşama 4'e geçilmez; düzeltme "keşifsel" raporlanır. — Seçim: 
 - Üç eleme: kalıcılık (≥ 2 yıl); metaveri olayıyla örtüşme; tür içi tutarlılık. Sonuç sınıfları: epidemiyolojik aday, kompozisyon adayı, tanım adayı, geçici.
 - İşaretleme kuralı keşif yarısında ayarlanır, doğrulamada değiştirilmeden uygulanır.
 - GLASS tekrarı: **sınırlı sınanır** (küresel varyans testi; seriler ≤ 7 yıl, kalıcılık elemesi dar).
-- Seçim: ○
+- Seçim: ✓ Paket 4: küresel kural LRT Holm p < 0,05 ve eğim SD × 8 ≥ 0,1 logit (4.10A); işaretleme BY q, kalıcılık (sonraki ≥ 2 yıl, Laney 2σ), metaveri penceresi t ± 1, tür içi nominal %5; ayar yalnız q ∈ {0,01; 0,05; 0,10} ve kalıcılık ∈ {2; 3}, benzetimde yanlış alarm ≤ %5 (4.11A)
 
 ### 8.5 · H_D: Kompozisyon (zorunlu rakip)
 - Testler: (1) dengeli panelle tekrar; (2) log N kovaryatı; (3) metaveri kovaryatları; (4) olay kuklası ve olaylı ülke–yıllar dışarıda; (5) bir ülke dışarıda (jackknife).
 - Bilinen olaylar (Ek 1): UK 2016 ve 2020, İtalya 2018, Yunanistan ve Kıbrıs 2019, Fransa 2020 ve 2023, Almanya 2024. **Eklenen (5. adım, 4. adımın yapısal bulgusu):** İsveç 2009 (toplam N 29.191 → 8).
 - Karar kuralı: H1, H2 ya da H3'ün etkisinin GA'sı dengeli panelde ve kompozisyon kovaryatlarıyla da sıfırı dışlamalı; aksi hâlde "kompozisyon değişimiyle karışık".
 - GLASS tekrarında da uygulanır (ülke sayısı 65 → 85).
-- Seçim: ○
+- Seçim: ✓ Paket 4: dengeli panel ve kompozisyon kovaryatlarının tanımı (T12); olay listesi = Ek 1 + İsveç 2009 + CLSI→EUCAST aday A (28) + 2019 bileşim olayı (ayrı tür) + Liste 5 kuralı (laboratuvar oranı ≥ 1,5 ya da ≤ 1/1,5; kapsam ≥ 20 puan; ağ değişimi) + ATLAS N kuralı (iki katı / yarısı) (4.12A–4.14A)
 
 ---
 
