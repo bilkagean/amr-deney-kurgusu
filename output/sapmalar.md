@@ -21,7 +21,22 @@ CLAUDE.md gereği ön kayıttan sapmalar gerekçesiyle buraya yazılır. Ön kay
 
 ## Kilit sonrası sapmalar
 
-(Henüz yok.)
+Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (Bölüm 15).
+
+### S-04 · Yazım hatası düzeltmesi: Bölüm 11'de buluta giden veri (11.12.2026)
+- **Ön kayıt metni:** "7. adımda ve benzetimde yalnız keşif grubunun 2005–2014 ATLAS hücreleri ve yapay veri".
+- **Doğrusu:** "keşif grubunun 2005–2016 ATLAS hücreleri". 7. adımın "iyi model" sınavı tanımı gereği iç doğrulama dilimini (keşif grubu, 2015–2016) kullanır (Bölüm 5.3, 14). Bu sınav başka bir veriyle yapılamaz: 2005–2014 eğitim verisidir, 2017–2025 ve doğrulama ülkeleri körlük altındadır.
+- **Görülen veri:** Keşif grubunun 2015–2016 direnç değerleri 4. adımda görülmüştü (Bölüm 2, madde 4). Körlüğe etkisi yok.
+- **Modelin kestirimi değişmedi:** yine yalnız keşif grubu, 2005–2014 (Bölüm 5.1).
+- **Onay:** kullanıcı, 11.12.2026 ("Onay").
+
+### S-05 · 7. adımın hesap yeri (11.12.2026)
+- **Ön kayıt:** bütün hesaplar Google Cloud'da (Bölüm 11; `notlar/21` 11.2).
+- **Uygulama:** 7. adım (temel model, önsel kontrolleri, "iyi model" sınavı) bu Mac'te çalıştırılır. Benzetim ve sonrası için Google Cloud kararı geçerli.
+- **Gerekçe:** Temel modelin yeni yazılışıyla (`notlar/32`) tek uyum birkaç dakika sürüyor; bulut kurulumu tek başına yaklaşık bir saat. Veri bu Mac'ten çıkmadığı için gizlilik açısından da daha korunaklı.
+- **Görülen veri:** 7. adım yalnız keşif grubunun 2005–2016 verisini kullanır.
+- **Hesap ortamı raporlanır:** Apple M3, R 4.5.1, CmdStan 2.40.0 (`renv.lock`).
+- **Onay:** kullanıcı, 11.12.2026 ("bu Mac'te").
 
 ## Kilit sonrası uygulama notları (sapma değil)
 
