@@ -172,7 +172,7 @@ Her madde için iki kutudan birini işaretle (`[ ]` yerine `[x]` yaz) ya da bana
 
 ### Bölüm 4 · Olay etkisi analizi (ön kayda ikincil analiz olarak)
 Önerim: **EKLE**
-- [ ] Ekle
+- [x] Ekle
 - [ ] Ekleme
 
 ### O1–O7 · Zaten kararlaştırılmış olay türleri (Paket 4, 4.12A–4.14A)
@@ -223,8 +223,40 @@ Kullanıcı: "tamam önerdiğin 3 taneyi de ekleyerek devam edelim".
 - **E1, E2, E3: eklenir.** Temsiliyet kategorisi değişimi, kan kültürü oranı sıçraması, sonraki EUCAST sürümlerinin standart olayları.
 - **E4–E7: eklenmez.** Kullanıcı yalnız önerilen üç olay türünü ekledi.
 - **Bölüm 4 · olay etkisi analizi: karar bekliyor.** Bu mesajda anılmadı; ayrıca soruldu.
+  - **Karar (10.12.2026, kullanıcı: "evet olay etkisini ekle, betiği çalıştır"): eklenir.** Ön kayıt taslağına Bölüm 6.1'deki biçimiyle ikincil analiz olarak yazıldı (Bölüm 10; BH ailesi). E3 standart olaylarına da uygulanır (karşılaştırma: aynı yıl değişmeyen gruplar).
 
 **Uygulama kuralları** (betikte ve ön kayıtta böyle yazılır):
 - **E1:** temsiliyet değerleri sıraya çevrilir: Poor = 1, Low = 2, Medium = 3, Medium/High = 3,5, High = 4 (yazım farkı "HIgh" High sayılır). Aynı ağda, ardışık iki yılda en az 1 basamak fark olay sayılır. Kapsamı ülke–yıl (ağa özgü satırlarda ülke × ağ × yıl). "Bilinmiyor" atlanır.
 - **E2:** 1000 hasta-günü başına kan kültürü setinde ardışık iki yılın oranı ≥ 1,5 ya da ≤ 1/1,5. Kapsamı ülke–yıl.
 - **E3:** Liste 1'de bir grubun "etkilenen" olduğu her yıl, 2020–2025 (v10.0–v15.0). Kapsamı grup × yıl, bütün ülkeler. Kompozisyon olayı değil, standart olayıdır: H_D'nin olay kuklasına ve "olaylı ülke–yıllar dışarıda" çatalına **girmez**. Yalnız H3'te kullanılır: ayrışmanın başladığı yıl t için t − 1, t ya da t + 1'de o grubun standart olayı varsa seri "tanım adayı" sayılır.
+
+---
+
+## 8. Olay listesinin hesaplanması (10.12.2026)
+
+Kullanıcının onayıyla ("betiği çalıştır") `scripts/06d_olay_listesi.R` çalıştırıldı (tohum 20261212). Ham veri ve dış listelerin SHA-256'ları tuttu. Yalnız metaveri, EUCAST payları, Liste 1 ve ülke bölmesi okundu; direnç verisi açılmadı.
+
+| Olay türü | Satır |
+|---|---|
+| Sabit liste | 9 |
+| CLSI→EUCAST tanım olayı | 18 |
+| 2019 bileşim olayı | 10 |
+| Laboratuvar sayısı sıçraması | 132 (0 geçişi yok; en çok 2019 ve 2020'de, 25 ve 26) |
+| Nüfus kapsamı değişimi | 8 |
+| Ağ değişimi | 1 (Belçika 2018) |
+| Temsiliyet değişimi (E1) | 28 |
+| Kan kültürü sıçraması (E2) | 10 |
+| **Toplam** | **216** (`06_olay_listesi.csv`) |
+| Standart olayı (E3) | 14 grup × yıl (`06b_standart_olaylari.csv`; 2020'de 9) |
+
+**Olaylı ülke–yıl:** doğrulama 38, keşif 55.
+
+**İç tutarlılık denetimi.** Sabit listenin 2015 sonrasındaki 7 olayının 6'sı metaveri kurallarıyla bağımsız olarak da yakalandı:
+- CYP 2019, GRC 2019, ITA 2018, GBR 2016: laboratuvar sayısı sıçraması;
+- DEU 2024: laboratuvar sayısı ve temsiliyet;
+- FRA 2020: laboratuvar sayısı, nüfus kapsamı ve kan kültürü;
+- FRA 2023: nüfus kapsamı ve temsiliyet.
+
+Yakalanmayan GBR 2020, Birleşik Krallık'ın panelden çıktığı yıl; ECDC metaverisinde o yıl yok. İsveç 2009 metaverinin kapsadığı yıllardan (2015 öncesi) önce.
+
+**Dikkat çeken değer.** İspanya'da kan kültürü oranı 2022'de 165,4'ten 705,3'e çıkıyor (oran 4,26). Değer ECDC raporundan doğru okunmuş: metaveri bağımsız ikinci çıkarımla 5 000/5 000 tuttu (`notlar/19`). Raporlama biriminde bir değişiklik olabilir. Olay olarak listede; ayrıca not edildi.

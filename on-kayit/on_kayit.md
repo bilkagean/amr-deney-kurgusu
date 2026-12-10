@@ -1,9 +1,10 @@
 # Ön kayıt: Avrupa'da antimikrobiyal direnç serilerinde yıllar arası değişkenliğin yapısı — standart değişikliği, COVID ve ülke ayrışması
 
-**Durum: TASLAK — kilitli değil.** Sürüm 0.4 · 10.12.2026
+**Durum: TASLAK — kilitli değil.** Sürüm 0.5 · 10.12.2026
 - 0.2: temel modele rehberin eğilim terimi eklendi; "iyi model" kuralında Kupiec ve Christoffersen koşul oldu (`notlar/23`, 2. sürüm).
 - 0.3: Ö-1–Ö-7 karara bağlandı (hepsi A; `notlar/23` Bölüm 5); keşifsel 2026–2027 tahmini eklendi (Bölüm 16).
 - 0.4: olay listesine temsiliyet değişimi ve kan kültürü sıçraması eklendi; H3'ün "tanım adayı" sınıfına standart olayları eklendi (`notlar/24` Bölüm 7: E1–E3).
+- 0.5: olay etkisi analizi ikincil analiz olarak eklendi (Bölüm 10; `notlar/24` Bölüm 6–7).
 
 Bu metin kilit anında (6e) `00-onkayit/on_kayit.md` olarak kopyalanır. Kopyalama kullanıcının o ana ait açık izniyle ve bir kez yapılır (CLAUDE.md'ye tek seferlik istisna, `output/sapmalar.md`'de kayıtlı). Ardından SHA-256 özeti ve tarih alınır, git etiketi konur. Kilitten sonra yalnız bu metindeki hipotezler, testler, α değerleri ve karar kuralları uygulanır. Her sapma gerekçesiyle `output/sapmalar.md`'ye yazılır ve raporda ayrı bir tabloda verilir.
 
@@ -366,6 +367,12 @@ Patojen blokları içinde permütasyon p-değeri raporlanır, karara girmez. Bü
   7. **Kan kültürü sıçraması (E2):** 1000 hasta-günü başına kan kültürü setinde ardışık iki yılın oranı ≥ 1,5 ya da ≤ 1/1,5.
   - Standart olayları (E3) kompozisyon olayı değildir; olay kuklasına ve "olaylı ülke–yıllar dışarıda" çatalına girmez, yalnız H3'ün "tanım adayı" sınıfında kullanılır.
 - **GLASS tekrarında** da uygulanır (dengeli panel, log N, N kuralı).
+- **Olay etkisi analizi (ikincil; `notlar/24` Bölüm 6–7).** Soru: olay listesindeki her olay türünün yıllarında (E3 standart olayları dahil) ölçümde istatistiksel bir değişim var mı?
+  - Pencere t − 1 (referans), t, t + 1. Yanıtlar: z² ve logit düzey.
+  - Karşılaştırma grubu: patojene özgü olaylarda aynı ülke–yılda olay yaşamayan patojenler; ülke düzeyindeki olaylarda aynı yıl olay yaşamayan ülkeler; standart olaylarında aynı yıl değişmeyen gruplar.
+  - Model: seri ve yıl sabit etkili olay çalışması; ülke kümeli CR2 + Satterthwaite. Olay türleri arasında BH.
+  - Doğrulama grubu, 2015–2025. Keşif grubunda yalnız betimsel. Tek tek olaylar betimsel (o yılın z değerleri).
+  - Yorum: anlamlı katsayı "verilerle uyumlu" diye yazılır; eş zamanlılığın nedensellik olmadığı her tabloda yazılır; anlamsız katsayı "gösterilemedi" diye yazılır.
 
 ---
 
@@ -409,7 +416,7 @@ Patojen blokları içinde permütasyon p-değeri raporlanır, karara girmez. Bü
 |---|---|---|
 | Ön koşul | H_A | Sabit sıra; içinde iki yıl için Holm |
 | Birincil | H1, H2, H3 | Holm, aile boyu α = 0,05 |
-| İkincil | S/I/R biçimi, patojen sınıfı, olay çalışması katsayıları, kohort etkileri, kısmen etkilenen grup | Benjamini–Hochberg |
+| İkincil | S/I/R biçimi, patojen sınıfı, olay çalışması katsayıları, kohort etkileri, kısmen etkilenen grup, olay etkisi analizi | Benjamini–Hochberg |
 | Keşifsel | Tek tek ülke–seri ayrışmaları | Benjamini–Yekutieli |
 | Tekrar | GLASS: H2, H3 | Kendi ailesi; Holm |
 
@@ -557,7 +564,29 @@ Patojen blokları içinde permütasyon p-değeri raporlanır, karara girmez. Bü
 Her kararın hangi belgede, hangi tarihte, hangi seçenekle verildiği: kilitte `notlar/10–23`'ün "Verilen kararlar" bölümlerinden derlenip eklenir.
 
 ## Ek C. Olay listesi
-Sabit liste, Liste 2 olayları (aday A, 2019 bileşim) ve Liste 5 kuralının sonucu. Kilitten önce hesaplanıp eklenecek (betik ayrıca onaylanır).
+
+**Dosyalar.**
+- `data/external/turetilmis/06_olay_listesi.csv` (216 satır; SHA-256 `2e5c9aaf927d3e49a5e4a7d6f0e10c05429a59d9e9d932f6cb19212ee9ff43be`).
+- `data/external/turetilmis/06b_standart_olaylari.csv` (14 grup × yıl; SHA-256 `c46cac98c3eed29971e2e11c3878a6e0471961b5076416f9db0ed79c741c8780`).
+
+Betik: `scripts/06d_olay_listesi.R` (tohum 20261212), 10.12.2026. Yalnız metaveri okundu.
+
+| Olay türü | Kapsam | Satır |
+|---|---|---|
+| Sabit liste | ülke–yıl | 9 |
+| CLSI→EUCAST tanım olayı (aday A, bileşim hariç) | ülke–yıl | 18 |
+| 2019 bileşim olayı | ülke–yıl | 10 |
+| Laboratuvar sayısı sıçraması | ülke × patojen × yıl | 132 |
+| Nüfus kapsamı değişimi | ülke × ağ × yıl | 8 |
+| Ağ değişimi | ülke–yıl | 1 |
+| Temsiliyet değişimi (E1) | ülke–yıl ya da ülke × ağ × yıl | 28 |
+| Kan kültürü sıçraması (E2) | ülke–yıl | 10 |
+| **Toplam (H_D)** | | **216** |
+| Standart olayı (E3; yalnız H3) | grup × yıl | 14 |
+
+**Olaylı ülke–yıl sayısı** (herhangi bir türde): doğrulama grubunda 38, keşif grubunda 55.
+
+ATLAS N kuralı (2005–2014 ve metaverisi bilinmeyen hücreler) kilitten sonra eklenecek.
 
 ## Ek D. Çoklu evrenin geçerli birleşimleri
 C12 uyum kurallarıyla elenenler ve kalan birleşim sayıları; kilitten önce eklenecek.

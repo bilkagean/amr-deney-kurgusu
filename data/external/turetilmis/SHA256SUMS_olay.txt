@@ -1,0 +1,2 @@
+2e5c9aaf927d3e49a5e4a7d6f0e10c05429a59d9e9d932f6cb19212ee9ff43be  06_olay_listesi.csv
+c46cac98c3eed29971e2e11c3878a6e0471961b5076416f9db0ed79c741c8780  06b_standart_olaylari.csv
