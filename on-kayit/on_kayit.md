@@ -1,6 +1,6 @@
 # Ön kayıt: Avrupa'da antimikrobiyal direnç serilerinde yıllar arası değişkenliğin yapısı — standart değişikliği, COVID ve ülke ayrışması
 
-**Durum: TASLAK — kilitli değil.** Sürüm 0.1 · 10.12.2026
+**Durum: TASLAK — kilitli değil.** Sürüm 0.2 · 10.12.2026 (0.2: temel modele rehberin eğilim terimi eklendi; "iyi model" kuralında Kupiec ve Christoffersen koşul oldu — `notlar/23`, 2. sürüm)
 
 Bu metin kilit anında (6e) `00-onkayit/on_kayit.md` olarak kopyalanır. Kopyalama kullanıcının o ana ait açık izniyle ve bir kez yapılır (CLAUDE.md'ye tek seferlik istisna, `output/sapmalar.md`'de kayıtlı). Ardından SHA-256 özeti ve tarih alınır, git etiketi konur. Kilitten sonra yalnız bu metindeki hipotezler, testler, α değerleri ve karar kuralları uygulanır. Her sapma gerekçesiyle `output/sapmalar.md`'ye yazılır ve raporda ayrı bir tabloda verilir.
 
@@ -175,10 +175,12 @@ Seri s (ülke i, grup g), yıl t:
 ```
 R_st ~ Binom(N_st, logit⁻¹(θ_st))
 θ_st = μ_st + ε_st,      ε_st ~ Student-t(ν_g, 0, σ_ε,g)     (geçici değişim, kalın kuyruklu)
-μ_st = μ_s,t−1 + η_st,   η_st ~ Normal(0, σ_η,g)             (kalıcı değişim, rastgele yürüyüş)
-μ_s,ilk ~ Normal(m_g, τ_g)                                    (serinin başlangıç düzeyi; ülke etkisi buradan)
+μ_st = μ_s,t−1 + δ_s + η_st,   η_st ~ Normal(0, σ_η,g)       (kalıcı değişim: eğilim + rastgele yürüyüş)
+δ_s = δ_g + u_i + v_s,  u_i ~ Normal(0, s_u), v_s ~ Normal(0, s_v)   (eğilim: grup ortalaması, ülke ve seri sapmaları)
+μ_s,ilk ~ Normal(m_g, τ_g)                                    (serinin başlangıç düzeyi)
 ```
 
+- **Dayanak:** Rehber 02, Aşama 3 modeli (eğilim terimi dahil) + 5. adımın iki ayarı: ε kalın kuyruklu; varyanslar patojen başına değil patojen–grup başına.
 - **Varyanslar grup başına ve hiyerarşik:**
   - log σ_η,g ~ Normal(log σ̄_η, ω_η); log σ_ε,g ~ Normal(log σ̄_ε, ω_ε).
   - *Acinetobacter* gruplarının σ_η, σ_ε ve ν değerleri, diğer Gram-negatif grupların (*E. coli*, *K. pneumoniae*, *P. aeruginosa*) log ölçekteki ortalamasına eşittir: "varyanslar ortak".
@@ -186,6 +188,7 @@ R_st ~ Binom(N_st, logit⁻¹(θ_st))
 - **Önseller** (Paket 3, 3.2A: zayıf bilgili, veriden bağımsız):
   - m_g ~ Normal(0; 2,5);
   - τ_g ~ yarım normal(0; 2,5);
+  - δ_g ~ Normal(0; 0,5); s_u, s_v ~ yarım normal(0; 0,25);
   - σ̄_η, σ̄_ε ~ yarım normal(0; 1);
   - ω_η, ω_ε ~ yarım normal(0; 0,5);
   - ν_g ~ Gamma(2; 0,1), ν > 2 ile kesilmiş (sonlu varyans; z'nin tanımı için gerekli).
@@ -195,18 +198,18 @@ R_st ~ Binom(N_st, logit⁻¹(θ_st))
 - **Yakınsama kuralı [Ö-7]:** bütün parametrelerde R̂ < 1,01, ESS > 400, ıraksama 0. Sağlanmazsa önce adapt_delta 0,95, sonra 2000 + 2000 yineleme. Yine sağlanmazsa 5.4'teki yedek kural uygulanır.
 
 ### 5.2 Tahmin ve z [Ö-3, Ö-4]
-- **Dondurma.** σ_η,g, σ_ε,g, ν_g ve üst parametreler keşif grubunun 2005–2014 sonsalından alınır ve sonra değişmez. Doğrulama grubu dahil her serinin düzeyi (μ) kendi gözlemleriyle süzülür.
+- **Dondurma.** σ_η,g, σ_ε,g, ν_g, eğilim parametreleri (δ_g, s_u, s_v, ülke ve seri sapmaları) ve üst parametreler keşif grubunun 2005–2014 sonsalından alınır ve sonra değişmez. Doğrulama grubu dahil her serinin düzeyi (μ) kendi gözlemleriyle süzülür.
 - **Tahmin dağılımı.** Seri s ve yıl t için, o seride t − 1'e kadarki gözlemlere koşullu bir adım ileri tahmin dağılımı. Hesap: sonsaldan 200 parametre çekilişinin her biri için 1 000 parçacıklı süzgeç; çekilişlerin karışımı. Tohum raporlanır.
   - Bu dağılım şunları içerir: düzey belirsizliği, η, ε, parametre belirsizliği, o yılın N'iyle binom örnekleme.
 - **z = (y − E[ỹ]) / SD[ỹ]**, ampirik logit ölçeğinde. Burada ỹ, tahmin dağılımından üretilen R̃ ile hesaplanan ampirik logittir. Model doğruyken E[z²] = 1.
 - **%95 tahmin aralığı:** ỹ'nin %2,5 ve %97,5 nicelikleri. Kapsama = gözlemin bu aralıkta olması.
 
 ### 5.3 "İyi model" kuralı (iç doğrulama dilimi 2015–2016; keşif grubunun serileri birlikte) [Ö-5]
-Model, aşağıdaki dördünün **hepsini** sağlarsa "iyi" sayılır. Yalnız 1. maddedeki MASE bir sayı ölçütüdür; diğerleri α = 0,05 ile sınanır.
+Model, aşağıdaki dördünün **hepsini** sağlarsa "iyi" sayılır (Rehber 02, Aşama 3). Yalnız 1. maddedeki MASE bir sayı ölçütüdür; diğerleri α = 0,05 ile sınanır.
 1. **MASE < 1.** Ölçek: naif tahminin (bir önceki yılın ampirik logiti) eğitim dönemindeki ortalama mutlak hatası.
 2. **Diebold-Mariano (HLN düzeltmeli), kare hata kaybı.** Kayıp farkının ortalaması ülke kümeli CR2 ile, tek yönlü sınanır. Model hem naif tahminden hem seri başına doğrusal eğilimden anlamlı iyi olmalı.
-3. **Mincer-Zarnowitz:** y = a + b · ŷ, ülke kümeli CR2. a = 0, b = 1 ortak hipotezi reddedilmemeli.
-4. **%95 kapsama %93–97 içinde eşdeğer:** TOST; %90 güven aralığı ülke kümesi bootstrap'ıyla. Kupiec ve Christoffersen testleri raporlanır.
+3. **Mincer-Zarnowitz:** y = a + b · ŷ, ülke kümeli standart hata. Rehberin "HAC"ı yerine bu kullanılır, çünkü iki yıllık dilimde zaman yönünde HAC kurulamaz. a = 0, b = 1 ortak hipotezi reddedilmemeli.
+4. **%95 kapsama %93–97 içinde eşdeğer:** TOST; %90 güven aralığı ülke kümesi bootstrap'ıyla. **Ve** havuzlanmış Kupiec ile Christoffersen testleri %5'te reddetmez (p ülke kümesi bootstrap'ıyla).
 
 Kural olaylı ülke–yıllar dahil ve hariç raporlanır; karar "dahil" sürümüyle verilir. Grup başına sonuçlar ayrıca raporlanır.
 
