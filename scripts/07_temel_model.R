@@ -26,6 +26,7 @@ sha_kontrol(file.path(kok, "data", "raw", "SHA256SUMS.txt"), file.path(kok, "dat
 sha_kontrol(file.path(kok, "data", "derived", "SHA256SUMS_atlas.txt"), file.path(kok, "data", "derived"))
 sha_kontrol(file.path(kok, "output", "03_bolme", "SHA256SUMS_bolme.txt"), file.path(kok, "output", "03_bolme"))
 cik <- file.path(kok, "output", "07_temel_model"); dir.create(cik, showWarnings = FALSE, recursive = TRUE)
+dir.create(file.path(cik, "stan_csv"), showWarnings = FALSE)
 gunluk <- character()
 yaz_g <- function(...) { x <- sprintf(...); cat(x, "\n"); gunluk <<- c(gunluk, x) }
 
