@@ -92,13 +92,21 @@ Her hipotezde birincil birleşim tek bir hücredir. Örneğin bozulmada: 2019 ve
 
 | | Ne yapılır | Rehbere göre | Betimsel veriye göre | Seçersen sonucu |
 |---|---|---|---|---|
-| **A** | Makalenin yönteminde log N düzeyi **uyumsuz** sayılır. Kompozisyon çatalı bu yöntemde 2 düzeye iner: "yok" / "olaylı ülke–yıllar dışarıda" | ✓ C9 Yol D: kompozisyon olaylı ve olaysız hücreler ayrılarak kontrol edilir. ✓ C12 ve C14: tanımsız birleşim evrene girmez. Diğer yöntemlerde log N düzeyi yerinde kalır; C9'un "bütün yollarda log N" şartı çalışmanın geneli için sağlanır | Veriye bağlı değil, yöntem sorusu. Olay listesinde (`06_olay_listesi.csv`, 216 olay) laboratuvar sayısı sıçramaları zaten var; "olaylı ülke–yıllar dışarıda" düzeyi bunları kapsar | Makalenin yöntemi 2 × 3 = 6 birleşim; H1 toplam 42 |
-| **B** | log N'in Yol D'deki karşılığı kurulur: N sabiti ve β, **izolat sayısı sıçrayan** çiftlerde (N₁/N₀ ≥ 1,5 ya da ≤ 1/1,5) ve sıçramayan çiftlerde ayrı kestirilir | ✓ C9 Yol D'nin mantığı ve K12'deki "N sıçraması kuklası". ~ Eşik (1,5) yeni bir seçim; rehber vermiyor, olay listesindeki oran eşiğinden alınır | ~ Laboratuvar sayısı sıçramalarıyla büyük ölçüde örtüşür; iki düzey birbirini tekrarlayabilir | 9 birleşim; H1 toplam 45. Alt kümeler küçülür, β'nın aralığı genişler |
+| **A** | Makalenin yönteminde log N düzeyi **uyumsuz** sayılır. Kompozisyon çatalı bu yöntemde 2 düzeye iner: "yok" / "olaylı ülke–yıllar dışarıda" | ✓ C9 Yol D: kompozisyon olaylı ve olaysız hücreler ayrılarak kontrol edilir. ✓ C12 ve C14: tanımsız birleşim evrene girmez. ~ C9'un "bütün yollarda log N" şartı (s. 42) makalenin yönteminin içinde sağlanmaz; yalnız çalışmanın genelinde (diğer iki yöntemde) sağlanır | Veriye bağlı değil, yöntem sorusu | Makalenin yöntemi 2 × 3 = 6 birleşim; H1 toplam 42. Kompozisyon çatalı H1'in üç yönteminde dengesiz olur (3, 3, 2 düzey) |
+| **B** | log N'in Yol D'deki karşılığı kurulur. Tanım olay listesindeki **O7**'den alınır (4.14A): ülke × patojen toplam N'i önceki yıla göre iki katına ya da yarısına iniyorsa o yıl "N sıçraması"dır. Bir değişim çiftinin (t₀, t₁] aralığında N sıçraması varsa çift "sıçrayan" sayılır. N sabiti ve β, sıçrayan ve sıçramayan çiftlerde ayrı kestirilir | ✓ C9 Yol D'nin mantığı: ayrı kestir, farkı kompozisyonun payı say. ✓ K12'deki "N sıçraması kuklası". ✓ Yeni eşik yok, kararlaştırılmış O7 tanımı kullanılır. ✓ C9'un "bütün yollarda log N" şartı makalenin yönteminin içinde de sağlanır | ✓ "Olaylı ülke–yıllar dışarıda" düzeyiyle örtüşmesi sınırlı. O7 o düzeyde yalnız **yedek**: 2005–2014 ve metaverisi bilinmeyen hücreler için kullanılır (`notlar/24`, O7 ve V1). H1'in 2015–2025 penceresinde metaverisi bilinen hücrelerde N sıçraması olay sayılmaz; B o pencerede yeni bilgi getirir. Gerçek örtüşme oranı bilinmiyor: O7 doğrulama ülkelerinin N'ine dokunduğu için kilitten sonra hesaplanır | 9 birleşim; H1 toplam 45; evren toplamı 179. Kompozisyon çatalı H1'in üç yönteminde de 3 düzeyli; çatal başına varyans payı dengeli hesaplanır. Bedeli: parametreler daha çok alt kümede (etkilenen / etkilenmeyen × önce / sonra × sıçrayan / sıçramayan) kestirilir; bazı alt kümeler az çiftle kalabilir. Bunun için bir alt sınır kuralı gerekir (aşağıda) |
 | **C** | log N, değişimlerin karesine (d²) ek bir regresyon terimi olarak konur | ✗ Makalenin modeli değiştirilmiş olur; bu düzey artık "makalenin yöntemi" değil. C14: eşdeğer olmayan seçenek | Veriye bağlı değil | 9 birleşim; H1 toplam 45; makalenin yöntemiyle karşılaştırma bulanıklaşır |
 
-**Önerim: A.**
-- Makalenin yöntemi rehberin öngördüğü kompozisyon kontrolüyle evrende kalır.
-- B'nin getireceği "N sıçraması" bilgisi, olay listesindeki laboratuvar sayısı olaylarıyla büyük ölçüde örtüşür. Üstelik yeni bir eşik seçimi ister.
+**Düzeltme (10.12.2026, ikinci).** Bu tablonun bir önceki sürümünde B için "laboratuvar sayısı sıçramalarıyla büyük ölçüde örtüşür; iki düzey birbirini tekrarlayabilir" yazmıştım. Bu veriyle kontrol edilmemiş bir varsayımdı ve dayanağı da yanlıştı:
+- İzolat sayısı laboratuvar sayısı değişmeden de sıçrayabilir (ör. test yoğunluğu artınca). Laboratuvar sayısı da izolat sayısı sıçramadan değişebilir.
+- Olay listesinde N sıçraması (O7) zaten var, ama yalnız yedek olarak kullanılıyor.
+
+Ayrıca B için önerdiğim 1,5 eşiği gereksiz bir yeni seçimdi; B artık O7'nin kararlaştırılmış tanımını kullanıyor. Bu iki düzeltmeyle A'nın B'ye karşı üstünlüğü kalmadı. Önerim bu yüzden değişti.
+
+**Önerim: B** (önceki öneri A idi).
+- Rehberin iki ayrı yerine dayanıyor (C9 Yol D ve K12). C9'un "bütün yollarda log N" şartını makalenin yönteminde de sağlıyor.
+- Yeni bir eşik getirmiyor; O7 tanımı kararlaştırılmıştı.
+- Kompozisyon çatalını H1'in üç yönteminde dengeli tutuyor. "Sonuç kompozisyon kontrolüne bağlı mı" sorusu böylece yöntemden bağımsız okunabiliyor.
+- Bedeli az çiftle kalan alt kümeler. Bunun için şu ek kural gerekir: **bir alt kümede 30'dan az değişim çifti varsa o birleşim "kestirilemedi" diye raporlanır ve sağlamlık oranlarının paydasından çıkar.** 30 benim önerim, rehberde yok. Çalışmanın küçük N çatalındaki "N ≥ 30" eşiğiyle aynı büyüklükte seçildi.
 
 #### Ç-3 · "Uç ülke–yıllar"ın tanımı
 
@@ -148,13 +156,13 @@ Her hipotezde birincil birleşim tek bir hücredir. Örneğin bozulmada: 2019 ve
 | Hipotez | Geçerli birleşim | Hesap |
 |---|---|---|
 | Bozulma | **54** | Uyumsuz birleşim yok. "Test başlangıcı" düzeyleri: 2017 (T = 2017 tek Chow testi, taban 2015–2016) / 2019 ve 2020 (birincil, Holm) / 2020–2021 hariç (T = 2019, COVID yılları dışarıda) |
-| H1 | **42** | Farkların farkı 2 × 3 × 3 = 18 · karma model etkileşimi 2 × 3 × 3 = 18 · makalenin modeli 1 × 2 × 3 = 6 (Ç-1A, Ç-2A, 3.1). Ç-2'de B ya da C seçilirse makalenin modeli 9, H1 45, toplam 179 |
+| H1 | **45** | Farkların farkı 2 × 3 × 3 = 18 · karma model etkileşimi 2 × 3 × 3 = 18 · makalenin modeli 1 × 3 × 3 = 9 (Ç-1A, Ç-2B, 3.1). Ç-2'de A seçilirse makalenin modeli 6, H1 42, toplam 176 |
 | H2 | **24** | Uyumsuz birleşim yok |
 | H3 | **54** | Uyumsuz birleşim yok (düzeyler "uçlar dahil / uç ülke–yıllar hariç" diye adlandırılır; Ç-3'ün hiçbir seçeneği sayıyı değiştirmez) |
 | GLASS | **2** | |
-| **Toplam** | **176** | (elemeden önce 188) |
+| **Toplam** | **179** | (elemeden önce 188) |
 
-**"Sağlam" kuralı** (Paket 5, 5.4A) her hipotezde kendi geçerli birleşimleri üzerinden işler: ≥ %90'ında aynı yön ve ≥ %50'sinde anlamlı. Örneğin H1'de 42 birleşimin en az 38'inde aynı yön ve en az 21'inde anlamlılık.
+**"Sağlam" kuralı** (Paket 5, 5.4A) her hipotezde kendi geçerli birleşimleri üzerinden işler: ≥ %90'ında aynı yön ve ≥ %50'sinde anlamlı. Örneğin H1'de 45 birleşimin en az 41'inde aynı yön ve en az 23'ünde anlamlılık ("kestirilemedi" birleşimler paydadan çıkar).
 
 **Evrende hangi kestirici:** hızlı kestiriciler (karma model, sabit etkili panel). z² yanıtı temel modelden bir kez hesaplanır ve evrenin her birleşiminde aynı z'ler kullanılır. Bayesçi model yeniden çalıştırılmaz (rehber: "ağır modeller çatal değil").
 
@@ -168,7 +176,7 @@ Her hipotezde birincil birleşim tek bir hücredir. Örneğin bozulmada: 2019 ve
 - [ ] B
 
 ### Ç-2 · Makalenin yöntemi × log N
-Önerim: **A** (log N bu yöntemde uyumsuz; kompozisyon "yok / olaylı ülke–yıllar dışarıda")
+Önerim: **B** (O7 tanımıyla N sıçrayan ve sıçramayan çiftlerde ayrı kestirim; alt kümede < 30 çift → "kestirilemedi"). Önceki öneri A idi; gerekçe Ç-2'deki ikinci düzeltmede
 - [ ] A · uyumsuz sayılır
 - [ ] B · N sıçrayan ve sıçramayan çiftlerde ayrı kestirim
 - [ ] C · log N, d²'ye regresyon terimi
