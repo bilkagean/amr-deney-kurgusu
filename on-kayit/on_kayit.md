@@ -8,6 +8,7 @@
 - 0.6: bütün hesaplar Google Cloud'da; buluta giden veri aşamaya bağlı (Bölüm 11; `notlar/21` Bölüm 11.2).
 - 0.7: çoklu evrenin geçerli birleşimleri karara bağlandı (Ç-1 A, Ç-2 B, Ç-3 A; `notlar/25` Bölüm 6): Bölüm 12 ve Ek D dolduruldu; 179 birleşim.
 - 0.8: bu çalışmaya özgü kurallar her zaman değiştirilebilir (Bölüm 15); temel model geçemezse keşif verisiyle model düzeltme döngüsü, otomatik keşifsel yok (Bölüm 5.4) (`notlar/27` Bölüm 4).
+- **Bekleyen:** H1 ve H2'de z² ve logit düzey birlikte birincil (kullanıcı kararı "c", 10.12.2026; `notlar/28`). Bölüm 7, 8, 11, 12 ve Ek D, Y-1–Y-7 kararlarından sonra 0.9'da güncellenecek; o zamana kadar bu bölümlerin metni eski hâlindedir.
 
 Bu metin kilit anında (6e) `00-onkayit/on_kayit.md` olarak kopyalanır. Kopyalama kullanıcının o ana ait açık izniyle ve bir kez yapılır (CLAUDE.md'ye tek seferlik istisna, `output/sapmalar.md`'de kayıtlı). Ardından SHA-256 özeti ve tarih alınır, git etiketi konur. Kilitten sonra yalnız bu metindeki hipotezler, testler, α değerleri ve karar kuralları uygulanır. Her sapma gerekçesiyle `output/sapmalar.md`'ye yazılır ve raporda ayrı bir tabloda verilir.
 
