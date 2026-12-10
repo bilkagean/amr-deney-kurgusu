@@ -1,9 +1,8 @@
 # Ön kayıt: Avrupa'da antimikrobiyal direnç serilerinde yıllar arası değişkenliğin yapısı — standart değişikliği, COVID ve ülke ayrışması
 
-**Durum: TASLAK — kilitli değil.** Sürüm 0.4 · 10.12.2026
+**Durum: TASLAK — kilitli değil.** Sürüm 0.3 · 10.12.2026
 - 0.2: temel modele rehberin eğilim terimi eklendi; "iyi model" kuralında Kupiec ve Christoffersen koşul oldu (`notlar/23`, 2. sürüm).
 - 0.3: Ö-1–Ö-7 karara bağlandı (hepsi A; `notlar/23` Bölüm 5); keşifsel 2026–2027 tahmini eklendi (Bölüm 16).
-- 0.4: olay etkisi analizi ikincil analiz olarak eklendi (Bölüm 10; `notlar/24` Bölüm 6).
 
 Bu metin kilit anında (6e) `00-onkayit/on_kayit.md` olarak kopyalanır. Kopyalama kullanıcının o ana ait açık izniyle ve bir kez yapılır (CLAUDE.md'ye tek seferlik istisna, `output/sapmalar.md`'de kayıtlı). Ardından SHA-256 özeti ve tarih alınır, git etiketi konur. Kilitten sonra yalnız bu metindeki hipotezler, testler, α değerleri ve karar kuralları uygulanır. Her sapma gerekçesiyle `output/sapmalar.md`'ye yazılır ve raporda ayrı bir tabloda verilir.
 
@@ -363,12 +362,6 @@ Patojen blokları içinde permütasyon p-değeri raporlanır, karara girmez. Bü
   4. **Liste 5 kuralı (2015–2025):** bir patojenin laboratuvar sayısında önceki yıla göre oran ≥ 1,5 ya da ≤ 1/1,5; nüfus kapsamında ≥ 20 puan değişim; ağ değişimi. *Kilitten önce hesaplanıp Ek C'ye eklenecek.*
   5. **ATLAS N kuralı** (2005–2014 ve metaverisi bilinmeyen hücreler): ülke × patojen toplam N'i önceki yıla göre iki katı ya da yarısı. Kilitten sonra aynı kuralla hesaplanır.
 - **GLASS tekrarında** da uygulanır (dengeli panel, log N, N kuralı).
-- **Olay etkisi analizi (ikincil; `notlar/24` Bölüm 6).** Soru: olay listesindeki her olay türünün yıllarında ölçümde istatistiksel bir değişim var mı?
-  - Pencere t − 1 (referans), t, t + 1. Yanıtlar: z² ve logit düzey.
-  - Karşılaştırma grubu: patojene özgü olaylarda aynı ülke–yılda olay yaşamayan patojenler; ülke düzeyindeki olaylarda aynı yıl olay yaşamayan ülkeler; standart olaylarında aynı yıl değişmeyen gruplar.
-  - Model: seri ve yıl sabit etkili olay çalışması; ülke kümeli CR2 + Satterthwaite. Olay türleri arasında BH.
-  - Doğrulama grubu, 2015–2025. Keşif grubunda yalnız betimsel. Tek tek olaylar betimsel (o yılın z değerleri).
-  - Yorum: anlamlı katsayı "verilerle uyumlu" diye yazılır; eş zamanlılığın nedensellik olmadığı her tabloda yazılır; anlamsız katsayı "gösterilemedi" diye yazılır.
 
 ---
 
@@ -412,7 +405,7 @@ Patojen blokları içinde permütasyon p-değeri raporlanır, karara girmez. Bü
 |---|---|---|
 | Ön koşul | H_A | Sabit sıra; içinde iki yıl için Holm |
 | Birincil | H1, H2, H3 | Holm, aile boyu α = 0,05 |
-| İkincil | S/I/R biçimi, patojen sınıfı, olay çalışması katsayıları, kohort etkileri, kısmen etkilenen grup, olay etkisi analizi | Benjamini–Hochberg |
+| İkincil | S/I/R biçimi, patojen sınıfı, olay çalışması katsayıları, kohort etkileri, kısmen etkilenen grup | Benjamini–Hochberg |
 | Keşifsel | Tek tek ülke–seri ayrışmaları | Benjamini–Yekutieli |
 | Tekrar | GLASS: H2, H3 | Kendi ailesi; Holm |
 

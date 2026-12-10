@@ -130,12 +130,13 @@ Seçimlerinden sonra `scripts/06d_olay_listesi.R` güncellenir ve çalıştırma
 
 ---
 
-## 6. Verilen kararlar (10.12.2026)
+## 6. Not: olay etkisi analizinin yöntemi (karar DEĞİL)
 
-- **Bölüm 4 · Olay etkisi analizi: eklenir.** Kullanıcı (sesli görüşme): "notlar kısmına ... istatistik değişim olup olmayacağını kontrol edeceğimizi de ekle. Yeri geldiğinde bunu da deneyelim." Analiz ön kayıt taslağına ikincil analiz olarak yazıldı (Bölüm 10, "Olay etkisi analizi"). Kilitten sonra, H_D analiziyle birlikte (`15_kompozisyon.R`) yapılır. Olay listesine sonradan eklenecek bütün olay türlerine uygulanır.
-- **E1–E7:** karar bekliyor.
+**Durum: karar bekliyor.** Kullanıcı sesli görüşmede yöntemin notlara yazılmasını istedi: "notlar kısmına ... istatistik değişim olup olmayacağını kontrol edeceğimizi de ekle. Yeri geldiğinde bunu da deneyelim". Bu bir karar değildir.
 
-### 6.1 Olay etkisi analizinin nasıl yapılacağı (ön kayda yazılan biçim)
+**Düzeltme (10.12.2026).** Bu bölüm önce "Verilen kararlar · eklenir" başlığıyla yazılmış ve analiz ön kayıt taslağına eklenmişti (commit `faaa0fb`). Kullanıcı karar vermediğini belirtti. Başlık düzeltildi ve taslak önceki hâline (0.3) döndürüldü. Ön kayda ancak kullanıcı Bölüm 5'teki formda karar verirse eklenir. E1–E7 de karar bekliyor.
+
+### 6.1 Önerilen yöntem (karar verilirse ön kayda bu biçimde yazılır)
 
 **Soru.** Olay listesindeki bir olayın yılında, ölçülen dirençte istatistiksel olarak bir değişim var mı? Olay türü olay türü sorulur.
 
