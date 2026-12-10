@@ -128,6 +128,8 @@ Dış listeler doğru çıkarıldı ama aşağıdaki beş bulgu hipotezlerin tas
 | **Cassini'de ölçüm ve varsayım** | H2 | 26 grubun yalnız 3'ü (*E. coli* ve *K. pneumoniae* 3. kuşak sefalosporin, MRSA) ölçülmüş veriden tahmin; geri kalanı yazarların varsayımı (%100 ya da %0). Önerilen: sınırlılık olarak yazılır ve H2'nin hastane-toplum karşılaştırması yalnız ölçülmüş birleşimlerle duyarlılık analizi olarak tekrarlanır | `03_hastane_baglantisi_sinifi.csv` (`kanit_turu`) |
 
 ### Paket 5 · Benzetim, çoklu test, çoklu evren, tekrar
+> **Paket 5'in karar belgesi:** `notlar/21-adim6-paket5-benzetim-evren-tekrar.md` (10.12.2026). Aşağıdaki maddelere ek olarak benzetimde temel modelin hesap yükü, GLASS'ta H2'nin yanıtı, uyum ve revizyon kontrolünün karar tablosu ve K5'te açık kalan GEE duyarlılığı.
+
 | Madde | Rehber varsayılanı | Ön önerim |
 |---|---|---|
 | Benzetim tasarımı | Faktöriyel; hücre başına ≥ 1000 tekrar; parametreler eğitim döneminden | Varsayılan; etki büyüklükleri **ayrı sorulacak** |
