@@ -117,7 +117,7 @@ Ayrıca B için önerdiğim 1,5 eşiği gereksiz bir yeni seçimdi; B artık O7'
 | Terim | Anlamı |
 |---|---|
 | **z** | Temel modelin bir adım ileri tahmin hatası, kendi standart sapmasına bölünmüş (Ö-4A; ön kayıt 5.2). Model doğruyken E[z²] = 1. Regresyondaki "studentize artık"ın bu modeldeki karşılığı |
-| **Hücre** | Bir ülke, bir grup (patojen–ilaç), bir yıl. Bir ülke–yılda en çok 24 hücre var |
+| **Hücre** | Bir ülke, bir grup (patojen–ilaç), bir yıl. Bir ülke–yılda en çok 26 hücre var (26 ATLAS grubu; ön kayıt 3.2). *Düzeltme: önceki sürümde 24 yazıyordu* |
 | **Ülke–yıl** | Bir ülkenin bir yıldaki bütün hücreleri. Çatal bu birimi dışarıda bırakır |
 | **MAD** | Medyan mutlak sapma: değerlerin medyandan uzaklıklarının medyanı. Uç değerlerden etkilenmeyen bir yayılım ölçüsü |
 | **Değiştirilmiş z (M)** | M = 0,6745 · (z − medyan) / MAD. Ortalama ve standart sapma yerine medyan ve MAD ile hesaplanan, z'nin dayanıklı hâli |

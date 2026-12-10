@@ -363,7 +363,7 @@ Patojen blokları içinde permütasyon p-değeri raporlanır, karara girmez. Bü
   1. **Sabit liste:** UK 2016 ve 2020, İtalya 2018, Yunanistan 2019, Kıbrıs 2019, Fransa 2020 ve 2023, Almanya 2024, İsveç 2009.
   2. **CLSI→EUCAST tanım olayları:** aday A, 28 ülke–yıl.
   3. **2019 bileşim olayları:** 10 ülke.
-  4. **Liste 5 kuralı (2015–2025):** bir patojenin laboratuvar sayısında önceki yıla göre oran ≥ 1,5 ya da ≤ 1/1,5; nüfus kapsamında ≥ 20 puan değişim; ağ değişimi. *Kilitten önce hesaplanıp Ek C'ye eklenecek.*
+  4. **Liste 5 kuralı (2015–2025):** bir patojenin laboratuvar sayısında önceki yıla göre oran ≥ 1,5 ya da ≤ 1/1,5; nüfus kapsamında ≥ 20 puan değişim; ağ değişimi. Hesaplandı (10.12.2026); Ek C.
   5. **ATLAS N kuralı** (2005–2014 ve metaverisi bilinmeyen hücreler): ülke × patojen toplam N'i önceki yıla göre iki katı ya da yarısı. Kilitten sonra aynı kuralla hesaplanır.
   6. **Temsiliyet değişimi (E1):** coğrafi, hastane ya da izolat temsiliyetinde aynı ağda, ardışık iki yılda en az 1 basamak değişim (Poor 1, Low 2, Medium 3, Medium/High 3,5, High 4).
   7. **Kan kültürü sıçraması (E2):** 1000 hasta-günü başına kan kültürü setinde ardışık iki yılın oranı ≥ 1,5 ya da ≤ 1/1,5.
