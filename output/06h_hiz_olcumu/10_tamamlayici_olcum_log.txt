@@ -1,0 +1,62 @@
+Warning messages:
+1: package ‘Rcpp’ was built under R version 4.5.2 
+2: package ‘fixest’ was built under R version 4.5.2 
+3: package ‘clubSandwich’ was built under R version 4.5.2 
+4: package ‘did’ was built under R version 4.5.2 
+5: package ‘cmdstanr’ was built under R version 4.5.3 
+6: package ‘posterior’ was built under R version 4.5.3 
+=== ÖLÇÜM 1: H1 CR2 çözümü, denklik ve gerçek test süreleri (15 ve 30 ülke) ===
+     ulke                   test feols_CR2_sn demean_CR2_sn max_fark_sunab_ATT
+    <int>                 <char>        <num>         <num>              <num>
+ 1:    15           H1_z2_CR2_lc       0.4059        0.3688           2.08e-17
+ 2:    15        H1_logit_CR2_lc       0.1707        0.2481           2.50e-16
+ 3:    15 H1_TWFE_ve_CS_z2_logit       0.0799        0.0799                 NA
+ 4:    15              H2_z2_CR2       1.5471        1.3502                 NA
+ 5:    15           H2_logit_CR2       1.0946        1.0392                 NA
+ 6:    15         HA_T19_T20_CR2       2.8602        2.4333                 NA
+ 7:    30           H1_z2_CR2_lc       0.5419        0.4977           2.78e-17
+ 8:    30        H1_logit_CR2_lc       0.4235        0.3049           1.67e-16
+ 9:    30 H1_TWFE_ve_CS_z2_logit       0.0694        0.0694                 NA
+10:    30              H2_z2_CR2       2.9326        2.5875                 NA
+11:    30           H2_logit_CR2       1.9154        2.2093                 NA
+12:    30         HA_T19_T20_CR2       5.2156        4.3175                 NA
+    max_fark_SE max_fark_df
+          <num>       <num>
+ 1:    1.05e-04       13.00
+ 2:    4.24e-02        9.08
+ 3:          NA          NA
+ 4:    5.25e-02       12.90
+ 5:    6.72e-02        9.41
+ 6:    1.32e-15        1.55
+ 7:    1.04e-04       27.90
+ 8:    1.64e-02       18.80
+ 9:          NA          NA
+10:    1.25e-02       27.80
+11:    1.19e-02       23.10
+12:    3.12e-15        2.21
+
+=== ÖLÇÜM 2: 30 ülke Yol A DOĞRUDAN ölçümü (bit-birebir eşitlik + gerçek süre) ===
+30 ülke Yol A (1 çekiliş, 24 hücre birlikte): 5.570 sn | max_bit_fark: 0.000e+00 | 50 çekiliş x 2.000 ağaç: 154.7 M3 çek.-sa
+
+=== ÖLÇÜM 3: Gerçekçi sentetik 15 ülkeli E1 Stan kalibrasyon uyumu ===
+                     ayar duvar_sn cekirdek_sn en_buyuk_rhat en_kucuk_bulk_ess
+                   <char>    <num>       <num>         <num>             <num>
+1: 4x(1000+1000), ad=0.85    391.1      1505.9        1.0415               108
+   en_kucuk_tail_ess iraksama  gecti kalib500_m3_cek_sa
+               <num>    <num> <lgcl>              <num>
+1:                56        0  FALSE              209.1
+1000+1000 yakınsamadı -> 4x(2000+4000), ad=0.85 (U-02) ölçülüyor...
+Warning: 1 of 16000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+Warning: 1 of 16000 (0.0%) transitions hit the maximum treedepth limit of 10.
+See https://mc-stan.org/misc/warnings for details.
+
+                            ayar duvar_sn cekirdek_sn en_buyuk_rhat
+                          <char>    <num>       <num>         <num>
+1: 4x(2000+4000), ad=0.85 (U-02)    980.4      3350.9        1.0086
+   en_kucuk_bulk_ess en_kucuk_tail_ess iraksama  gecti kalib500_m3_cek_sa
+               <num>             <num>    <num> <lgcl>              <num>
+1:               702               866        1  FALSE              465.4
+
+=== TAMAMLANDI ===
