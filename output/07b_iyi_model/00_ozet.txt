@@ -1,0 +1,9 @@
+Süzgeç: 200 çekiliş × 1000 parçacık, 388 seri, 23 sn
+Hücre: 766 (2015–2016, keşif), ülke: 15; MASE ölçeği (naif, eğitim) 0.493
+1. MASE = 0.755 -> sağlandı
+2. DM (HLN, CR2): naife karşı t = -3.62, df = 14.0, p = 0.0014; doğrusal eğilime karşı t = -4.37, df = 14.0, p = 0.0003 -> sağlandı
+3. Mincer-Zarnowitz: a = -0.085, b = 0.983, ortak test p = 0.0755 -> sağlandı
+4. Kapsama 0.957 (%90 GA 0.939–0.972; TOST eşdeğer değil); Kupiec p = 0.4733 (bootstrap), Christoffersen p = 0.0943 (bootstrap) -> SAĞLANMADI
+İYİ MODEL (dahil sürümü, karar): HAYIR
+Olaylı ülke–yıllar hariç (589 hücre): MASE 0.763, DM p 0.0058 / 0.0036, MZ p 0.1537, kapsama 0.951 -> EVET
+Ortalama z² = 1.043 (model doğruyken 1)
