@@ -94,7 +94,7 @@ $$\log \sigma_{\eta,g} = \log S_g - \tfrac12\log(1 + e^{-\eta_{\rho,g}}), \qquad
 > - **Gerekçe:** Gerçek keşif eğitim verisinde (2005–2014) ön kayıttaki model hem `v5h` ile 3 denemede (`notlar/33`) hem 0-sapmalı `v6` yazılış denemesinde (`notlar/35`) yakınsamadı. Teşhis, 20 grupta $\sigma_\varepsilon \approx 0{,}015\text{–}0{,}035$ iken 2–3 düşük dirençli/nadir grupta (*E. coli* karbapenem, *S. pneumoniae* penisilin, *E. faecalis* aminopenisilin) yüksek toplam oynaklığın bağımsız $\log\sigma_{\varepsilon,g}$ hiyerarşisinde iki-modluluk ($r(\omega_\varepsilon, \sigma_\varepsilon[12]) = +0{,}78$; yüksek $\omega_\varepsilon$ çeyreğinde %34 ıraksama) yarattığını gösterdi. `E1` bu yapısal iki-modluluğu kalıcı/geçici ayrımını kaybetmeden giderir.
 > - **Görülen veri:** Yalnız keşif grubunun (15 ülke) 2005–2014 eğitim verisi (`07_temel_model.R`) ve 4. adımda görülmüş keşif 2015–2016 betimselleri. **Doğrulama ülkelerine (15 ülke) ve 2017–2025 verisine hiç dokunulmadı (K1 körlüğü tam).**
 > - **Raporlama:** Rehber 02 s. 11 ve Bölüm 5.4 gereği bu model düzeltmesi ve deneme sayısı raporda "keşifsel düzeltme" notuyla raporlanır; hipotez testleri körlük altındaki doğrulama grubunda doğrulayıcı olarak yapılır.
-> - **İkinci göz ve onay:** *[kullanıcı onayı + ikinci göz kaydı buraya işlenecek]*.
+> - **İkinci göz ve onay:** Kullanıcı onayı alındı (11.12.2026, "Tamamdır yap"); `output/sapmalar.md`'ye `S-06` olarak işlendi.
 
 ---
 

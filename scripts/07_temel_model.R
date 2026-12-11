@@ -3,11 +3,11 @@
 #   1. Veri: R/veri_kesif.R (körlük denetimli).
 #   2. Önsel öngörü kontrolü: önsellerden üretilen yapay serilerin yıllık ampirik logit değişimi SS'si,
 #      gerçek eğitim verisindekiyle kabaca uyumlu mu? Yalnız kontrol; önseller buna göre ayarlanmaz.
-#   3. Uyum: stan/temel_model_v5h.stan (notlar/32 M-1; sapmalar.md U-01), 4 zincir × 1000 + 1000.
+#   3. Uyum: stan/temel_model_e1.stan (sapmalar.md S-06; E1: S_g, rho_g + v5h motoru), 4 zincir × 1000 + 1000.
 #   4. Yakınsama kuralı (Ö-7A): bütün parametrelerde R̂ < 1,01, bulk- ve tail-ESS > 400, ıraksama 0.
 #      Sağlanmazsa önce adapt_delta 0,95; sonra 2000 + 2000. Yine sağlanmazsa DURUR (Bölüm 5.4: düzeltme
 #      döngüsü kullanıcıya sorulur).
-#   5. Önsel duyarlılığı: bütün önsel ölçekleri ×0,5 ve ×2 (stan/temel_model_v5h_onsel.stan).
+#   5. Önsel duyarlılığı: bütün önsel ölçekleri ×0,5 ve ×2 (stan/temel_model_e1_onsel.stan).
 #   6. Dondurulmuş sonsal: süzgecin kullanacağı parametrelerin çekilişleri kaydedilir.
 # Hesap yeri: bu Mac (sapma S-05).
 
@@ -51,8 +51,10 @@ ob <- v$ob; egit <- v$egit
 for (b in seq_len(onsel_cek)) {
   m_g <- rnorm(26, 0, 2.5); tau_g <- hn(26, 2.5); delta_g <- rnorm(26, 0, 0.5)
   s_u <- hn(1, 0.25); s_v <- hn(1, 0.25)
-  seb <- hn(1, 1); spb <- hn(1, 1); oe <- hn(1, 0.5); op <- hn(1, 0.5)
-  se_g <- exp(log(seb) + oe * rnorm(26)); sp_g <- exp(log(spb) + op * rnorm(26))
+  S_bar <- hn(1, 1); om_S <- hn(1, 0.5); mu_r <- rnorm(1, 0, 2.5); om_r <- hn(1, 1)
+  S_g <- exp(log(S_bar) + om_S * rnorm(26))
+  rho_g <- plogis(mu_r + om_r * rnorm(26))
+  se_g <- S_g * sqrt(rho_g); sp_g <- S_g * sqrt(1 - rho_g)
   nu_g <- numeric(26); for (g in 1:26) repeat { x <- rgamma(1, 2, 0.1); if (x > 2) { nu_g[g] <- x; break } }
   bg <- v$gruplar$bagli; gn <- v$gruplar$gram_negatif
   se_g[bg] <- exp(mean(log(se_g[gn]))); sp_g[bg] <- exp(mean(log(sp_g[gn]))); nu_g[bg] <- exp(mean(log(nu_g[gn])))
@@ -76,7 +78,7 @@ yaz_g("Önsel öngörü: gözlenen %.3f; önsel dağılım %%5 %.3f, medyan %.3f
       gozlenen, onsel_tab$onsel_q05, onsel_tab$onsel_medyan, onsel_tab$onsel_q95, onsel_tab$gozlenenin_yuzdeligi)
 
 # ---- 3–4. Uyum ve yakınsama kuralı -----------------------------------------------------------
-mod <- cmdstan_model(file.path(kok, "stan", "temel_model_v5h.stan"), stanc_options = list("O1"), quiet = TRUE)
+mod <- cmdstan_model(file.path(kok, "stan", "temel_model_e1.stan"), stanc_options = list("O1"), quiet = TRUE)
 yakinsama <- function(fit) {
   oz <- as.data.table(fit$summary(NULL, "rhat", "ess_bulk", "ess_tail"))[variable != "lp__"]
   dg <- fit$diagnostic_summary(quiet = TRUE)
@@ -108,26 +110,30 @@ fwrite(yk_tab, file.path(cik, "02_yakinsama.csv"))
 aile <- yk$oz[, .(n = .N, en_buyuk_rhat = round(max(rhat, na.rm = TRUE), 4), en_kucuk_ess_bulk = round(min(ess_bulk, na.rm = TRUE)),
                   en_kucuk_ess_tail = round(min(ess_tail, na.rm = TRUE))), by = .(aile = sub("\\[.*$", "", variable))]
 fwrite(aile, file.path(cik, "03_aile_teshisi.csv"))
+ust <- c("S_bar", "omega_S", "mu_rho", "omega_rho", "s_u", "s_v",
+         "m_g", "tau_g", "delta_g", "sigma_eta", "sigma_eps", "nu", "S_g", "rho_g")
 if (!yk$gecti) {
-  writeLines(c(gunluk, "", "DURDU: yakınsama kuralı ön kayıttaki üç denemede de sağlanmadı.",
+  t_oz <- as.data.table(fit$summary(ust, "mean", "rhat", "ess_bulk", "ess_tail"))
+  t_oz[, g := suppressWarnings(as.integer(sub("^.*\\[([0-9]+)\\]$", "\\1", variable)))]
+  t_oz <- merge(t_oz, v$gruplar[, .(g, patojen, grup)], by = "g", all.x = TRUE)[order(-rhat)]
+  fwrite(t_oz, file.path(cik, "06_teshis_e1.csv"))
+  writeLines(c(gunluk, "", "DURDU: yakınsama kuralı ön kayıttaki üç denemede de sağlanmadı (E1, S-06).",
                "Bölüm 5.4: model düzeltme döngüsü kullanıcıya sorulur."), file.path(cik, "00_ozet.txt"))
   stop("Yakınsama kuralı sağlanmadı; kullanıcıya sorulacak.")
 }
 
 # ---- 6. Dondurulmuş sonsal ---------------------------------------------------------------------
-ust <- c("sigma_eta_bar", "sigma_eps_bar", "omega_eta", "omega_eps", "s_u", "s_v",
-         "m_g", "tau_g", "delta_g", "sigma_eta", "sigma_eps", "nu")
 dondur <- fit$draws(variables = c(ust, "u_raw", "v_raw"), format = "draws_matrix")
 saveRDS(list(cekilisler = dondur, seri = v$seri, gruplar = v$gruplar, ulkeler = v$ulkeler,
-             model = "stan/temel_model_v5h.stan", tohum = 20261217, deneme = yk_tab[.N, deneme]),
+             model = "stan/temel_model_e1.stan", tohum = 20261217, deneme = yk_tab[.N, deneme]),
         file.path(cik, "dondurulmus_sonsal.rds"))
 ust_oz <- as.data.table(fit$summary(ust, "mean", "sd", ~quantile(.x, c(.05, .5, .95)), "rhat", "ess_bulk", "ess_tail"))
-ust_oz <- merge(ust_oz, data.table(variable = c(paste0("m_g[", 1:26, "]")), grup = paste(v$gruplar$patojen, v$gruplar$grup, sep = " – ")),
-                by = "variable", all.x = TRUE)
+ust_oz[, g := suppressWarnings(as.integer(sub("^.*\\[([0-9]+)\\]$", "\\1", variable)))]
+ust_oz <- merge(ust_oz, v$gruplar[, .(g, patojen, grup)], by = "g", all.x = TRUE)
 fwrite(ust_oz, file.path(cik, "04_ust_parametreler.csv"))
 
 # ---- 5. Önsel duyarlılığı (×0,5 ve ×2) -------------------------------------------------------
-mod_o <- cmdstan_model(file.path(kok, "stan", "temel_model_v5h_onsel.stan"), stanc_options = list("O1"), quiet = TRUE)
+mod_o <- cmdstan_model(file.path(kok, "stan", "temel_model_e1_onsel.stan"), stanc_options = list("O1"), quiet = TRUE)
 son <- denemeler[[match(yk_tab[.N, deneme], vapply(denemeler, `[[`, "", "ad"))]]
 duy <- list(data.table(onsel_k = 1, as.data.table(fit$summary(ust, "mean", "sd"))))
 for (k in c(0.5, 2)) {

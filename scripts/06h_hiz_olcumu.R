@@ -93,14 +93,15 @@ stan_veri$ob_n <- ob_n
 stan_veri$ob_bas <- as.integer(c(1L, head(cumsum(ob_n), -1) + 1L))
 stan_veri$ob_t <- as.integer(ob$yil - ob$ilk_yil + 1L)
 stan_veri$ob_g <- as.integer(ob$g)                  # v3, v5 için gözlemin grubu
-# v5h için ön koşullandırma sabitleri (veriden; dağılımı değiştirmez)
+# v5h ve e1 için ön koşullandırma sabitleri (veriden; dağılımı değiştirmez)
+emp_se <- sqrt(1 / (ob$R + 0.5) + 1 / (ob$N - ob$R + 0.5))
 stan_veri$theta_hat <- log((ob$R + 0.5) / (ob$N - ob$R + 0.5))
-stan_veri$theta_se <- pmin(sqrt(1 / (ob$R + 0.5) + 1 / (ob$N - ob$R + 0.5)), 0.5)
+stan_veri$theta_se <- if (grepl("_e1", MODEL)) emp_se else pmin(emp_se, 0.5)
 cat(sprintf("Yapay veri: %d ülke, %d seri, %d gizli durum, %d gözlem (eğitim)\n", I_ULKE, S, nrow(egit), nrow(ob)))
 
 # ---- 3. Uyum ve süre ------------------------------------------------------------------------
 mod <- cmdstan_model(file.path(kok, "stan", paste0(MODEL, ".stan")), quiet = TRUE,
-                     stanc_options = if (MODEL == "temel_model_v5h") list("O1") else list())
+                     stanc_options = if (MODEL %in% c("temel_model_v5h", "temel_model_e1")) list("O1") else list())
 cikti_klasoru <- file.path(tempdir(), etiket); dir.create(cikti_klasoru, showWarnings = FALSE)
 t0 <- Sys.time()
 fit <- mod$sample(data = stan_veri, chains = ZINCIR, parallel_chains = ZINCIR,
@@ -111,8 +112,8 @@ duvar_sn <- as.numeric(difftime(Sys.time(), t0, units = "secs"))
 zt <- fit$time()$chains
 csv_mb <- sum(file.size(fit$output_files())) / 1e6
 
-ust <- c("sigma_eta_bar", "sigma_eps_bar", "omega_eta", "omega_eps", "s_u", "s_v",
-         "delta_g", "m_g", "tau_g", "sigma_eta", "sigma_eps", "nu")
+ust_hiyer <- if (grepl("_e1", MODEL)) c("S_bar", "omega_S", "mu_rho", "omega_rho") else c("sigma_eta_bar", "sigma_eps_bar", "omega_eta", "omega_eps")
+ust <- c(ust_hiyer, "s_u", "s_v", "delta_g", "m_g", "tau_g", "sigma_eta", "sigma_eps", "nu")
 ozet_ust <- fit$summary(variables = ust, "rhat", "ess_bulk", "ess_tail")
 diag <- fit$diagnostic_summary(quiet = TRUE)
 # Parametre ailelerine göre teşhis (yakınsama sorununun yeri)
@@ -128,8 +129,7 @@ tum_ess_tail <- min(oz[aile != "lp__", ess_tail], na.rm = TRUE)
 fwrite(aile_ozet, file.path(cik, "02_aile_teshisi.csv"), append = file.exists(file.path(cik, "02_aile_teshisi.csv")))
 print(aile_ozet)
 # Üst parametrelerin sonsal özeti ve gerçek değerleri (yazılışlar arası denklik kontrolü için)
-ust2 <- c("sigma_eta_bar", "sigma_eps_bar", "omega_eta", "omega_eps", "s_u", "s_v",
-          "sigma_eta", "sigma_eps", "nu", "m_g", "tau_g", "delta_g")
+ust2 <- c(ust_hiyer, "s_u", "s_v", "sigma_eta", "sigma_eps", "nu", "m_g", "tau_g", "delta_g")
 uo <- as.data.table(fit$summary(variables = ust2, "mean", "sd", "mcse_mean", "rhat", "ess_bulk"))
 uo[, gidx := suppressWarnings(as.integer(sub("^.*\\[([0-9]+)\\]$", "\\1", variable)))]
 uo[, aile := sub("\\[.*$", "", variable)]

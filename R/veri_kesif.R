@@ -55,7 +55,7 @@ hazirla_kesif <- function(kok, EGITIM_BAS = 2005L, EGITIM_SON = 2014L, DILIM_SON
     ob_bas = as.integer(c(1L, head(cumsum(ob_n), -1) + 1L)), ob_n = as.integer(ob_n),
     ob_t = as.integer(ob$yil - ob$ilk_yil + 1L), ob_g = as.integer(ob$g),
     theta_hat = log((ob$R + 0.5) / (ob$N - ob$R + 0.5)),
-    theta_se = pmin(sqrt(1 / (ob$R + 0.5) + 1 / (ob$N - ob$R + 0.5)), 0.5),
+    theta_se = sqrt(1 / (ob$R + 0.5) + 1 / (ob$N - ob$R + 0.5)),
     G_free = sum(!gruplar$bagli), free_idx = gruplar$free_idx,
     G_gn = sum(gruplar$gram_negatif), gn_idx = gruplar[gram_negatif == TRUE, free_idx])
   list(gruplar = gruplar, seri = seri, ulkeler = ulkeler, izgara = izgara, egit = egit, ob = ob,

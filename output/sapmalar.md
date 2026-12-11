@@ -38,6 +38,18 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
 - **Hesap ortamı raporlanır:** Apple M3, R 4.5.1, CmdStan 2.40.0 (`renv.lock`).
 - **Onay:** kullanıcı, 11.12.2026 ("bu Mac'te").
 
+### S-06 · 7. adım: Temel modelin grup varyans hiyerarşisi (`E1`: $S_g, \rho_g$) ve Bölüm 5.4 sırası (11.12.2026)
+- **Ön kayıt metni:**
+  1. Bölüm 5.1: $\log\sigma_{\eta,g} \sim N(\log\bar\sigma_\eta, \omega_\eta^2)$ ve $\log\sigma_{\varepsilon,g} \sim N(\log\bar\sigma_\varepsilon, \omega_\varepsilon^2)$ (bağımsız hiyerarşiler; $\bar\sigma_\eta, \bar\sigma_\varepsilon \sim N^+(0; 1)$, $\omega_\eta, \omega_\varepsilon \sim N^+(0; 0,5)$).
+  2. Bölüm 5.4: Bayesçi model ön kayıttaki 3 denemede yakınsamazsa önce yardımcı karma model (`glmmTMB`), ikisi de geçemezse model düzeltme döngüsü uygulanır.
+- **Yeni uygulama:**
+  1. Yardımcı karma modele (`glmmTMB`) geçmeden önce, Bölüm 5.4 düzeltme döngüsü kapsamında (1. model düzeltme denemesi) Bayesçi durum-uzay modeli korunarak yalnız grup varyans hiyerarşisi toplam oynaklık + kalıcı pay (`E1`) olarak güncellenir: 23 serbest grup için $\log S_g \sim N(\log\bar S, \omega_S^2)$, $\mathrm{logit}(\rho_g) \sim N(\mu_\rho, \omega_\rho^2)$, $\sigma_{\eta,g} = S_g\sqrt{\rho_g}$, $\sigma_{\varepsilon,g} = S_g\sqrt{1-\rho_g}$; önseller $\bar S \sim N^+(0; 1)$, $\omega_S \sim N^+(0; 0,5)$, $\mu_\rho \sim N(0; 2,5)$, $\omega_\rho \sim N^+(0; 1)$. Diğer bütün denklemler, önseller, *Acinetobacter* Gram-negatif geometrik ortalama bağı, yakınsama kuralı (Ö-7A), önsel duyarlılığı ($\times 0,5$ ve $\times 2$) ve "iyi model" sınavı değişmez.
+  2. `v5h` Kalman + `z_lam` + `theta_z` motorunda `theta_se` için 0,5 üst sınırı kaldırılır (doğrudan ampirik logit SH; sabit doğrusal dönüşüm, sonsal dağılımı değiştirmez).
+- **Gerekçe:** Gerçek keşif eğitim verisinde (2005–2014) ön kayıttaki model hem `v5h` ile 3 denemede (`notlar/33`) hem 0-sapmalı `v6` yazılış denemesinde (`notlar/35`) yakınsamadı. Teşhis, 20 grupta $\sigma_\varepsilon \approx 0,015\text{–}0,035$ iken 2–3 düşük dirençli/nadir grupta (*E. coli* karbapenem, *S. pneumoniae* penisilin, *E. faecalis* aminopenisilin) yüksek toplam oynaklığın bağımsız $\log\sigma_{\varepsilon,g}$ hiyerarşisinde iki-modluluk ($r(\omega_\varepsilon, \sigma_\varepsilon[12]) = +0,78$; yüksek $\omega_\varepsilon$ çeyreğinde %34 ıraksama) yarattığını gösterdi. `E1` bu yapısal iki-modluluğu kalıcı/geçici ayrımını kaybetmeden giderir.
+- **Görülen veri:** Yalnız keşif grubunun (15 ülke) 2005–2014 eğitim verisi (`07_temel_model.R`) ve 4. adımda görülmüş keşif 2015–2016 betimselleri. **Doğrulama ülkelerine (15 ülke) ve 2017–2025 verisine hiç dokunulmadı (K1 körlüğü tam).**
+- **Raporlama:** Rehber 02 s. 11 ve Bölüm 5.4 gereği bu model düzeltmesi ve deneme sayısı raporda "keşifsel düzeltme" notuyla raporlanır; hipotez testleri körlük altındaki doğrulama grubunda doğrulayıcı olarak yapılır.
+- **Onay:** kullanıcı, 11.12.2026 (taslak sunulduktan sonra açık onay: "Tamamdır yap"; kaynak: `notlar/35`).
+
 ## Kilit sonrası uygulama notları (sapma değil)
 
 ### U-01 · Temel modelin Stan yazılışı (11.12.2026)
