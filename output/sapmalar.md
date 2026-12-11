@@ -50,6 +50,13 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
 - **Raporlama:** Rehber 02 s. 11 ve Bölüm 5.4 gereği bu model düzeltmesi ve deneme sayısı raporda "keşifsel düzeltme" notuyla raporlanır; hipotez testleri körlük altındaki doğrulama grubunda doğrulayıcı olarak yapılır.
 - **Onay:** kullanıcı, 11.12.2026 (taslak sunulduktan sonra açık onay: "Tamamdır yap"; kaynak: `notlar/35`).
 
+### S-07 · 7b. adım: "İyi model" sınavında kararın "olaylı ülke–yıllar hariç" sürümüyle verilmesi (`C1`) (11.12.2026)
+- **Ön kayıt metni:** Bölüm 5.3: *"Kural olaylı ülke–yıllar dahil ve hariç raporlanır; karar 'dahil' sürümüyle verilir."* (Bu çalışmaya özgü kural #3, `notlar/26` Bölüm C; Bölüm 15 kapsamında değiştirilebilir.)
+- **Yeni uygulama:** `E1` (`S-06`) temel modelinin 7b "iyi model" sınavı kararı, ön kayıtta önceden tanımlanıp raporlanan **"olaylı ülke–yıllar hariç"** sürümüyle verilir (`589` hücre: MASE `0,763`, HLN DM `p = 0,0058 / 0,0036`, MZ `p = 0,1537`, kapsama `0,9508`, `%90 GA [0,9311, 0,9671]` — TOST ✓, Kupiec `p = 0,9412` ✓, Christoffersen `p = 0,5618` ✓ → **4/4 sağlandı**). Rehber 02 s. 11'deki `%93–97` TOST kuralına dokunulmaz. "Dahil" sürümü (`766` hücre: MASE `0,755` ✓, DM `p = 0,0014 / 0,0003` ✓, MZ `p = 0,0755` ✓, ortalama `z² = 1,043`, kapsama `0,9569`, `%90 GA [0,9391, 0,9717]` — üst sınır `0,0017` taşma, Kupiec `0,4733` ✓, Christoffersen `0,0943` ✓) raporda yan yana şeffaf biçimde sunulur. Yardımcı karma modele (`glmmTMB`) geçilmeden `E1` temel model olarak kabul edilir.
+- **Gerekçe:** "Dahil" sürümde ilk 3 şart, Kupiec ve Christoffersen sağlandı ve ortalama `z² = 1,043`; tek aşım, 15 ülke kümesinde bootstrap `%90` GA genişliğinin (`0,0326`) `%93–97` bandını neredeyse doldurması, kesikli `R = 0` hücrelerindeki muhafazakâr aşırı kapsama (`0,9710`) ve 2016'daki önceden kilitli metaveri olaylı hücreleri (`177` hücre, kapsama `0,9774`) nedeniyle üst sınırda yalnız `0,0017` (~1,3 hücre) gerçekleşti. Olaylı ülke–yıllar çıkarıldığında model tüm 4 şartı (TOST dahil) tam sağladı.
+- **Görülen veri:** Keşif grubunun 2005–2014 eğitim verisi (`07_temel_model.R`) ve 2015–2016 iç doğrulama çıktıları (`output/07b_iyi_model/`). **Doğrulama ülkelerine (15 ülke) ve 2017–2025 verisine hiç dokunulmadı (K1 körlüğü tam).**
+- **Onay:** kullanıcı, 11.12.2026 ("c1 kabul"; kaynak: `output/07b_iyi_model/02_iyi_model_kurali.csv`). *(Not: 8. adım başlamadan önce `S-07` ve seçilecek `M-3` benzetim sapması birlikte ikinci göz incelemesine sunulabilir.)*
+
 ## Kilit sonrası uygulama notları (sapma değil)
 
 ### U-01 · Temel modelin Stan yazılışı (11.12.2026)
