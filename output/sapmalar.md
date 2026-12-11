@@ -57,16 +57,18 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
 - **Görülen veri:** Keşif grubunun 2005–2014 eğitim verisi (`07_temel_model.R`) ve 2015–2016 iç doğrulama çıktıları (`output/07b_iyi_model/`). **Doğrulama ülkelerine (15 ülke) ve 2017–2025 verisine hiç dokunulmadı (K1 körlüğü tam).**
 - **Onay:** kullanıcı, 11.12.2026 ("c1 kabul"; kaynak: `output/07b_iyi_model/02_iyi_model_kurali.csv`). *(Not: 8. adım başlamadan önce `S-07` ve seçilecek `M-3` benzetim sapması birlikte ikinci göz incelemesine sunulabilir.)*
 
-### S-08 · 8. adım (Benzetim): Dondurulmuş `E1` modeli + 500 eşleştirilmiş Stan kalibrasyonu (`M-3` = `2a`) (11.12.2026)
+### S-08 · 8. adım (Benzetim): Dondurulmuş `E1` modeli + `50` çekiliş + `500` eşleştirilmiş Stan kalibrasyonu (`M-3` = `2a`) (11.12.2026)
 - **Ön kayıt metni:** Bölüm 11: *"Temel model her tekrarda Bayesçi modelle kestirilir (5.2B). Uygulama: her yapay veri setinde keşif benzeri eğitim verisinde Stan uyumu, sonra 5.2'deki süzgeçle z (Ö-4A)."* (96 hücre × 1.000 tekrar; süzgeçte 200 çekiliş.)
 - **Yeni uygulama:**
   1. **Tam faktöriyel `96 hücre × 1.000 tekrar` (96.000 tekrar) korunur** (hiçbir faktöriyel hücre eksiltilmez).
-  2. Her tekrarda Stan yeniden kurmak yerine, temel `E1` modeli (`S-06`) 4 eğitim koşulunda (`aşırı yayılım {düşük, yüksek} × ülke sayısı {15, 30}`) kurulup dondurulur; 96.000 tekrarda yapay veriler üzerinde `z` değerleri dondurulmuş sonsaldan çekilen **`100` çekiliş × `1.000` parçacık** ile (yerel hız doğrulamasına göre bütçe ₺1.000–1.500 içinde kalacak biçimde `50` veya `100` çekiliş) hesaplanır. Gerçek doğrulama analizinde (`09_suzgec_z.R`) `200` çekiliş korunur.
-  3. **Kalibrasyon alt benzetimi:** Dondurma ve çekiliş sayısının I. tip hatayı bozmadığını denetlemek için en kritik 2 boş hücrede (`Standart = yok, COVID = yok, Kompozisyon ∈ {yok, var}`, 15 ülke) **`2 × 250 = 500` tekrarda tam Stan yeniden uyumu** (ortak rastgele sayılarla eşleştirilmiş karşılaştırma + `50/100` vs `200` çekiliş kontrolü) yapılır.
-  4. Hesap ortamı Google Cloud `teori1453` (`us-central1`, Spot `c2d-highcpu`, checkpoint'li).
-- **Gerekçe:** 96.000 tekrarda tam Stan yeniden kurma ~34.000–48.000 vCPU-saat (~`$1.500–3.000`, haftalar) gerektirir (`notlar/31`, `notlar/32`). Dondurulmuş tasarım gerçek analizin yapısını (model dondurulur, süzgeçle `z` hesaplanır) doğrudan taklit eder; 500 eşleştirilmiş tam Stan kalibrasyonu `notlar/34`'teki 200 tekrarlı kalibrasyon hassasiyeti (`±3,1` puan) endişesini giderir.
+  2. Her tekrarda Stan yeniden kurmak yerine, temel `E1` modeli (`S-06`) 4 eğitim koşulunda (`aşırı yayılım {düşük, yüksek} × ülke sayısı {15, 30}`) kurulup dondurulur; 96.000 tekrarda yapay veriler üzerinde `z` değerleri dondurulmuş sonsaldan çekilen **kesin `50` çekiliş × `1.000` parçacık** ile hesaplanır. Gerçek doğrulama analizinde (`09_suzgec_z.R`) kilitli **`200` çekiliş** korunur.
+  3. **Kalibrasyon alt benzetimi:** Dondurma ve `50` çekilişin sonuçları bozmadığını denetlemek için en kritik 2 boş hücrede (`Standart = yok, COVID = yok, Kompozisyon ∈ {yok, var}`, 15 ülke) **`2 × 250 = 500` tekrarda tam Stan yeniden uyumu + `200` çekiliş** yapılır.
+     - **Kalibrasyon ölçütü:** Aynı 500 yapay veri üzerinde (ortak rastgele sayılarla, eşleştirilmiş) yalnız ret/kabul kararları değil, **test istatistiklerinin ve kestirimlerin kendisi (`t`, `δ`, `p`, `E[z²]`)** yan yana karşılaştırılır; ret kararı uyuşmazlığı da raporlanır.
+     - **Yakınsamayan kalibrasyon uyumları:** Her kalibrasyon Stan uyumunun yakınsama durumu (`R̂ < 1,01`, `ESS > 400`, `ıraksama = 0`) kaydedilir ve raporlanır; yakınsamayan uyum oranı **`%5`'i aşarsa durulur** ve kullanıcıya sorulur (sessizce dışlama yapılmaz).
+  4. **Hesap ortamı ve bütçe onayı:** Hedef ortam Google Cloud `teori1453` (`us-central1`, `amr-r451-cmdstan240` imajı, checkpoint'li). Projenin mevcut `PREEMPTIBLE_CPUS` (Spot) kotası `0` ve `CPUS_ALL_REGIONS` kotası `32`'dir (destek kaydı `#78590178` incelemede). Bulut makinesi açılmadan önce tek tam tekrar (süzgeç + bütün testler + 1 sentetik Stan uyumu) ölçülür ve kesin maliyet/süre kullanıcı onayına sunulur.
+- **Gerekçe:** 96.000 tekrarda tam Stan yeniden kurma on binlerce vCPU-saat gerektirir (`notlar/31`, `notlar/32`). Dondurulmuş tasarım gerçek analizin yapısını (model dondurulur, süzgeçle `z` hesaplanır) doğrudan taklit eder; 500 eşleştirilmiş tam Stan kalibrasyonu hem dondurmanın hem `50` çekilişin etkisini doğrudan sınar.
 - **Görülen veri:** Yalnız keşif grubu 2005–2016 ve yapay veri. **Doğrulama ülkelerine (15 ülke) ve 2017–2025 verisine hiç dokunulmadı (K1 körlüğü tam).**
-- **Onay:** kullanıcı, 11.12.2026 ("2a için bulut ortamını hazırlayalım" ve `/btw` aktarımıyla açık onay).
+- **Onay:** kullanıcı, 11.12.2026 ("2a için bulut ortamını hazırlayalım", "tamam 50 çekilişle devam edeceğiz", ve Claude ikinci göz düzeltmeleriyle güncelleme).
 
 ## Kilit sonrası uygulama notları (sapma değil)
 

@@ -1,0 +1,19 @@
+ulke,test,sure_sn,durum
+15,H1_feols_sunab,0.0304,OK
+15,H1_clubSandwich_CR2_on_fixest,0.3907,"HATA: replacement has 22 rows, data has 13"
+15,H1_TWFE_feols,0.0039,OK
+15,H1_CS_did_att_gt,0.0438,OK
+15,H2_feols_z2,0.004,OK
+15,H2_clubSandwich_CR2_on_fixest,1.4054,OK
+15,HA_feols_Chow_CR2,1.1857,OK
+15,H3_glmmTMB_bos_LRT0,12.8315,OK
+15,H3_glmmTMB_tam_LRT1,15.1607,OK
+30,H1_feols_sunab,0.0188,OK
+30,H1_clubSandwich_CR2_on_fixest,0.5813,"HATA: replacement has 22 rows, data has 13"
+30,H1_TWFE_feols,0.0055,OK
+30,H1_CS_did_att_gt,0.0349,OK
+30,H2_feols_z2,0.0052,OK
+30,H2_clubSandwich_CR2_on_fixest,2.724,OK
+30,HA_feols_Chow_CR2,2.28,OK
+30,H3_glmmTMB_bos_LRT0,24.7968,OK
+30,H3_glmmTMB_tam_LRT1,27.3874,OK

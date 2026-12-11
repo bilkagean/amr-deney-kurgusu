@@ -1,0 +1,94 @@
+Warning messages:
+1: package ‘Rcpp’ was built under R version 4.5.2 
+2: package ‘fixest’ was built under R version 4.5.2 
+3: package ‘clubSandwich’ was built under R version 4.5.2 
+4: package ‘did’ was built under R version 4.5.2 
+5: package ‘glmmTMB’ was built under R version 4.5.2 
+6: In check_dep_version(dep_pkg = "TMB") : package version mismatch: 
+glmmTMB was built with TMB package version 1.9.25
+Current TMB package version is 1.9.27
+Please re-install glmmTMB from source or restore original ‘TMB’ package (see '?reinstalling' for more information)
+=== ÖLÇÜM 1: Gerçek E1 sonsalında (keşif 2015–2016, 766 hücre) 50 vs 100 vs 200 çekiliş ===
+200 çekiliş (388 seri, 2005–2016, 4 çekirdek): 13.9 sn
+        D deneme ort_z2_D ort_z2_200 fark_ort_z2    kor_z   kor_z2
+    <int>  <int>    <num>      <num>       <num>    <num>    <num>
+ 1:    50      1  1.05443    1.04428     0.01015 0.999513 0.997685
+ 2:    50      2  1.04735    1.04428     0.00308 0.999763 0.999590
+ 3:    50      3  1.05150    1.04428     0.00723 0.999742 0.999521
+ 4:    50      4  1.04678    1.04428     0.00250 0.999707 0.999461
+ 5:    50      5  1.04669    1.04428     0.00241 0.999755 0.999548
+ 6:   100      1  1.04503    1.04428     0.00075 0.999917 0.999833
+ 7:   100      2  1.04604    1.04428     0.00176 0.999898 0.999618
+ 8:   100      3  1.04470    1.04428     0.00042 0.999917 0.999750
+ 9:   100      4  1.04936    1.04428     0.00509 0.999923 0.999859
+10:   100      5  1.04099    1.04428    -0.00329 0.999915 0.999773
+    medyan_SD_orani p95_abs_SD_fark_pct
+              <num>               <num>
+ 1:         0.99729                2.24
+ 2:         0.99831                2.40
+ 3:         0.99845                1.87
+ 4:         1.00020                2.11
+ 5:         0.99976                1.57
+ 6:         1.00054                1.21
+ 7:         1.00020                1.62
+ 8:         1.00074                1.27
+ 9:         0.99895                1.36
+10:         1.00194                1.26
+
+Özet (5 alt küme ortalaması / en büyük mutlak fark):
+       D ort_fark_z2 en_buyuk_abs_fark_z2 ort_kor_z2 ort_p95_SD_fark_pct
+   <int>       <num>                <num>      <num>               <num>
+1:    50     0.00507              0.01015   0.999161                2.04
+2:   100     0.00095              0.00509   0.999767                1.34
+
+=== ÖLÇÜM 2: Yol A vs Saf 24 hücre (15 ülke, 2005–2025; bit-birebir eşitlik + hızlanma) ===
+Saf 24 hücre (1 çekiliş): 15.410 sn | Yol A (1 çekiliş): 2.813 sn | GERÇEK hızlanma: 5.48x
+Saf vs Yol A en büyük mutlak fark (4.290 hücre): 0.000e+00 (0 ise bit-birebir eşit!)
+
+=== ÖLÇÜM 3: Tüm istatistik testlerinin GERÇEK süreleri (15 ve 30 ülke) ===
+     ulke                          test sure_sn
+    <int>                        <char>   <num>
+ 1:    15                H1_feols_sunab  0.0304
+ 2:    15 H1_clubSandwich_CR2_on_fixest  0.3907
+ 3:    15                 H1_TWFE_feols  0.0039
+ 4:    15              H1_CS_did_att_gt  0.0438
+ 5:    15                   H2_feols_z2  0.0040
+ 6:    15 H2_clubSandwich_CR2_on_fixest  1.4054
+ 7:    15             HA_feols_Chow_CR2  1.1857
+ 8:    15           H3_glmmTMB_bos_LRT0 12.8315
+ 9:    15           H3_glmmTMB_tam_LRT1 15.1607
+10:    30                H1_feols_sunab  0.0188
+11:    30 H1_clubSandwich_CR2_on_fixest  0.5813
+12:    30                 H1_TWFE_feols  0.0055
+13:    30              H1_CS_did_att_gt  0.0349
+14:    30                   H2_feols_z2  0.0052
+15:    30 H2_clubSandwich_CR2_on_fixest  2.7240
+16:    30             HA_feols_Chow_CR2  2.2800
+17:    30           H3_glmmTMB_bos_LRT0 24.7968
+18:    30           H3_glmmTMB_tam_LRT1 27.3874
+                                         durum
+                                        <char>
+ 1:                                         OK
+ 2: HATA: replacement has 22 rows, data has 13
+ 3:                                         OK
+ 4:                                         OK
+ 5:                                         OK
+ 6:                                         OK
+ 7:                                         OK
+ 8:                                         OK
+ 9:                                         OK
+10:                                         OK
+11: HATA: replacement has 22 rows, data has 13
+12:                                         OK
+13:                                         OK
+14:                                         OK
+15:                                         OK
+16:                                         OK
+17:                                         OK
+18:                                         OK
+
+--- GERÇEK ÖLÇÜLMÜŞ TOPLAM YÜK HESABI (M3 çekirdek-saat) ---
+Yol A süzgeç (15 ülke, 24 hücre birlikte, 50 çekiliş): 140.6 sn -> 1.000 tekrar × 2 aşırı yayılım = 78.1 M3 çek.-sa
+Yol A süzgeç (15 + 30 ülke birlikte, 30 ülke ≈ 2,1x): toplam ~242 M3 çek.-sa
+Test süreleri (15 ülke, 1 tekrar): H1+H2+HA+CS = 2.673 sn (48.000 tekrar = 35.6 çek.-sa) | H3 glmmTMB (LRT0+1) = 27.992 sn (48.000 tekrar = 373.2 çek.-sa)
+Test süreleri (30 ülke, 1 tekrar): H1+H2+HA+CS = 5.068 sn (48.000 tekrar = 67.6 çek.-sa) | H3 glmmTMB (LRT0+1) = 52.184 sn (48.000 tekrar = 695.8 çek.-sa)
