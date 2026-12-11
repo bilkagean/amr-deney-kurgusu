@@ -1,0 +1,2 @@
+c94c1168ea526c3b55a279665debbcad8b72196ce0eb989fa8f726eec9e6e435  e4_dogrulama.txt
+a7074abbda9cb35527e5d9f2b09fe903ef425f629f6f74d5af0c9a965a946f60  e4_paket_karsilastirma.csv

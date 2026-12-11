@@ -1,0 +1,22 @@
+Tarih (UTC): 2026-12-11 04:33:21
+R sürümü: 4.5.1 (kilit: 4.5.1)
+CmdStan sürümü: 2.40.0 (kilit: 2.40.0)
+Toplam renv.lock paketi: 131; kurulan: 131; eksik: 0
+Birebir aynı sürüm sayısı: 88 / 131
+Derlenmiş Stan: /opt/amr/precompiled/temel_model_e1
+suzgec_hizli2 testi: ort=24.9764, sd=4.3164
+
+Kritik paketler:
+        paket    kilit    bulut  esit
+          AMR    3.1.0    3.1.0  TRUE
+ clubSandwich    0.7.1    0.7.1  TRUE
+     cmdstanr    0.9.0    0.9.0  TRUE
+   data.table   1.17.0 1.18.6.1 FALSE
+          did    2.5.1    2.5.1  TRUE
+       digest   0.6.37   0.6.39 FALSE
+       fixest   0.14.2   0.14.2  TRUE
+      glmmTMB 1.1.15.2 1.1.15.2  TRUE
+         lme4   1.1-37    2.1-0 FALSE
+  matrixStats    1.5.0    1.5.0  TRUE
+    posterior    1.8.1    1.8.1  TRUE
+         Rcpp    1.1.2    1.1.2  TRUE
