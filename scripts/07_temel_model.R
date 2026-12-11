@@ -4,9 +4,11 @@
 #   2. Önsel öngörü kontrolü: önsellerden üretilen yapay serilerin yıllık ampirik logit değişimi SS'si,
 #      gerçek eğitim verisindekiyle kabaca uyumlu mu? Yalnız kontrol; önseller buna göre ayarlanmaz.
 #   3. Uyum: stan/temel_model_e1.stan (sapmalar.md S-06; E1: S_g, rho_g + v5h motoru), 4 zincir × 1000 + 1000.
-#   4. Yakınsama kuralı (Ö-7A): bütün parametrelerde R̂ < 1,01, bulk- ve tail-ESS > 400, ıraksama 0.
-#      Sağlanmazsa önce adapt_delta 0,95; sonra 2000 + 2000. Yine sağlanmazsa DURUR (Bölüm 5.4: düzeltme
-#      döngüsü kullanıcıya sorulur).
+#   4. Yakınsama kuralı (Ö-7A + U-02): bütün parametrelerde R̂ < 1,01, bulk- ve tail-ESS > 400, ıraksama 0.
+#      Sıra: 1000+1000 (ad 0,8), 1000+1000 (ad 0,95), 2000+2000 (ad 0,95), 2000+4000 (ad 0,85; U-02).
+#      Yine sağlanmazsa DURUR (Bölüm 5.4: düzeltme döngüsü kullanıcıya sorulur).
+#      İsteğe bağlı komut satırı argümanı <basla_deneme> (varsayılan 1): önceki denemeler zaten kaydedildiyse
+#      doğrudan o basamaktan sürdürülür (aynı tohumla birebir aynı koşu).
 #   5. Önsel duyarlılığı: bütün önsel ölçekleri ×0,5 ve ×2 (stan/temel_model_e1_onsel.stan).
 #   6. Dondurulmuş sonsal: süzgecin kullanacağı parametrelerin çekilişleri kaydedilir.
 # Hesap yeri: bu Mac (sapma S-05).
@@ -89,9 +91,21 @@ yakinsama <- function(fit) {
 }
 denemeler <- list(list(ad = "1. 4 × (1000 + 1000)", w = 1000, s = 1000, ad_d = 0.8),
                   list(ad = "2. adapt_delta 0,95", w = 1000, s = 1000, ad_d = 0.95),
-                  list(ad = "3. 2000 + 2000, adapt_delta 0,95", w = 2000, s = 2000, ad_d = 0.95))
+                  list(ad = "3. 2000 + 2000, adapt_delta 0,95", w = 2000, s = 2000, ad_d = 0.95),
+                  list(ad = "4. 2000 + 4000, adapt_delta 0,85 (U-02)", w = 2000, s = 4000, ad_d = 0.85))
+arg <- commandArgs(trailingOnly = TRUE)
+basla <- if (length(arg) >= 1) as.integer(arg[1]) else 1L
 yk_tab <- list(); fit <- NULL; yk <- NULL
-for (dn in denemeler) {
+if (basla > 1L && file.exists(file.path(cik, "02_yakinsama.csv"))) {
+  onceki <- fread(file.path(cik, "02_yakinsama.csv"))[seq_len(min(.N, basla - 1L))]
+  yk_tab[[1]] <- onceki
+  for (r in seq_len(nrow(onceki))) {
+    yaz_g("Önceki uyum %s: %.0f sn; R̂ %.4f, bulk-ESS %.0f, tail-ESS %.0f, ıraksama %d -> %s",
+          onceki$deneme[r], onceki$sure_sn[r], onceki$en_buyuk_rhat[r], onceki$en_kucuk_ess_bulk[r],
+          onceki$en_kucuk_ess_tail[r], onceki$iraksama[r], if (onceki$gecti[r]) "GEÇTİ" else "geçmedi")
+  }
+}
+for (dn in denemeler[basla:length(denemeler)]) {
   t0 <- Sys.time()
   fit <- mod$sample(data = sv, chains = 4, parallel_chains = 4, iter_warmup = dn$w, iter_sampling = dn$s,
                     adapt_delta = dn$ad_d, seed = 20261217, init = 0.2, refresh = 0, show_messages = FALSE,

@@ -1,0 +1,32 @@
+Referans: temel_model_e1_ham_I4_w1500_s1500_c4_hizli_init0.2_ad0.95
+Yeni:     temel_model_e1_I4_w1500_s1500_c4_hizli_init0.2_ad0.95
+
+== Üst parametreler (Acinetobacter'in bağlı 9 parametresi hariç) (153 değişken)
+  Ortalama farkı z: ortalama 0.006, SS 0.967, |z|>2: 4 (beklenen ~7.0), |z|>3: 0 (beklenen ~0.4)
+  %5 niceliği farkı z: ortalama 0.174, SS 0.956, |z|>2: 7 (beklenen ~7.0), |z|>3: 0 (beklenen ~0.4)
+  %95 niceliği farkı z: ortalama -0.055, SS 0.999, |z|>2: 5 (beklenen ~7.0), |z|>3: 0 (beklenen ~0.4)
+  Sonsal SS oranı (yeni / referans): medyan 0.999, çeyrekler 0.985–1.013, aralık 0.905–1.138
+  Referansın yakınsaması: en büyük R̂ 1.0295, en küçük bulk-ESS 204; yeninin: 1.0118, 493
+
+== v_raw (serilere özgü eğilim sapması / s_v) (99 değişken)
+  Ortalama farkı z: ortalama 0.149, SS 1.087, |z|>2: 7 (beklenen ~4.5), |z|>3: 0 (beklenen ~0.3)
+  %5 niceliği farkı z: ortalama 0.138, SS 0.992, |z|>2: 4 (beklenen ~4.5), |z|>3: 0 (beklenen ~0.3)
+  %95 niceliği farkı z: ortalama 0.151, SS 1.067, |z|>2: 7 (beklenen ~4.5), |z|>3: 0 (beklenen ~0.3)
+  Sonsal SS oranı (yeni / referans): medyan 1.002, çeyrekler 0.988–1.011, aralık 0.945–1.038
+  Referansın yakınsaması: en büyük R̂ 1.0043, en küçük bulk-ESS 1348; yeninin: 1.0017, 4263
+
+Üst parametre aileleri (ortalama z'ler; aile içi değerler ortak üst parametre yüzünden bağımlıdır):
+         aile     n z_ort z_q05 z_q95 sd_orani
+       <char> <int> <num> <num> <num>    <num>
+ 1:     S_bar     1  0.66  0.03  2.64    1.007
+ 2:   delta_g    26 -0.43 -0.18 -0.43    0.995
+ 3:       m_g    26  0.10 -0.11  0.23    0.999
+ 4:    mu_rho     1 -0.76 -0.61  0.00    1.015
+ 5:        nu    23  0.01  0.50 -0.40    0.989
+ 6:   omega_S     1 -0.39 -0.74 -1.75    0.984
+ 7: omega_rho     1 -0.78 -0.58  0.09    1.011
+ 8:       s_u     1  0.43  1.21  0.06    1.001
+ 9:       s_v     1  1.11  1.19  1.55    1.017
+10: sigma_eps    23  0.99  0.80  0.73    0.995
+11: sigma_eta    23 -0.79 -0.43 -0.44    1.009
+12:     tau_g    26  0.17  0.52 -0.12    0.999

@@ -44,9 +44,16 @@ karsilastir <- function(tab, ad) {
   list(k = k, satir = satir)
 }
 
-ust <- fread(file.path(cik, "04b_ust_parametre_ozeti.csv"))
+norm_col <- function(dt) {
+  if ("5%" %in% names(dt)) setnames(dt, "5%", "q05")
+  if ("95%" %in% names(dt)) setnames(dt, "95%", "q95")
+  if ("mcse_q5" %in% names(dt)) setnames(dt, "mcse_q5", "mcse_q05")
+  dt
+}
+
+ust <- norm_col(fread(file.path(cik, "04b_ust_parametre_ozeti.csv")))
 ust <- ust[!(bagli_grup == TRUE & aile %in% c("sigma_eta", "sigma_eps", "nu"))]   # bağlı 9 parametre çift sayılmasın
-vr <- fread(file.path(cik, "06_vraw_ozeti.csv"))
+vr <- norm_col(fread(file.path(cik, "06_vraw_ozeti.csv")))
 u <- karsilastir(ust, "Üst parametreler (Acinetobacter'in bağlı 9 parametresi hariç)")
 w <- karsilastir(vr, "v_raw (serilere özgü eğilim sapması / s_v)")
 aile <- u$k[, .(n = .N, z_ort = round(mean(z_ort), 2), z_q05 = round(mean(z_q05), 2), z_q95 = round(mean(z_q95), 2),

@@ -13,7 +13,7 @@
 #   tam:    Rscript scripts/06h_hiz_olcumu.R 15 1000 1000 4 20
 
 set.seed(20261215)
-suppressMessages({ library(data.table); library(digest); library(cmdstanr); library(matrixStats); library(parallel) })
+suppressMessages({ library(data.table); library(digest); library(cmdstanr); library(posterior); library(matrixStats); library(parallel) })
 
 arg <- commandArgs(trailingOnly = TRUE)
 I_ULKE  <- if (length(arg) >= 1) as.integer(arg[1]) else 15L

@@ -59,3 +59,8 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
   - Student-t, normal–gama karışımı olarak ve ağırlıkları standartlaştırılarak yazılıyor;
   - θ veriden ön koşullandırılıyor.
 - Ön kaydın dönüşümsüz yazılışıyla (`stan/temel_model.stan`) aynı sonsal dağılımı verdiği yapay veride gösterildi (`notlar/32` Bölüm 6.3; `output/06h_hiz_olcumu/05_denklik_ozeti.txt`).
+
+### U-02 · 7. adımda 4. yakınsama yineleme adımı (`4 × (2000 + 4000)`, `adapt_delta = 0,85`) (11.12.2026)
+- **Ne yapıldı:** `S-06` (`E1`) modeli ön kayıttaki ilk üç denemede 0 ıraksama ve tail-ESS `560` verdi; yalnız 2 nadir grupta (`S_g[6]`, `S_g[12]`) kıl payı $\hat R = 1{,}0137$ ve bulk-ESS `303` çıktı (`output/07_temel_model/06_teshis_e1.csv`). Model ve yakınsama ölçütleri ($\hat R < 1{,}01$, bulk- ve tail-ESS $> 400$, ıraksama $0$) değişmeden yineleme basamağına 4. adım eklendi: `4 × (2000 + 4000)`, `adapt_delta = 0,85` (önsel duyarlılığı $\times 0{,}5$ ve $\times 2$ de aynı ayarla çalışır).
+- **Görülen veri:** Yalnız keşif grubu 2005–2014; doğrulama verisi ve 2017–2025 kapalı (K1).
+- **Onay:** kullanıcı, 11.12.2026 ("Devamke").
