@@ -30,24 +30,26 @@
 
 \title{Analiz planının kurulması:\\[0.3em]
 \large yöntem seçimi, ön kayıt kararları, dış listeler ve denetimleri\\[0.2em]
-\normalsize Rapor 3 (5. adım ve 6. adımın 6a kısmı)}
+\normalsize Rapor 3 (5. adım ve 6. adım: ön kayıt ve kilit)}
 \author{Bilgekaan Kaplan}
-\date{9 Aralık 2026}
+\date{9 Aralık 2026; güncelleme 11 Aralık 2026 (Bölüm \ref{sec:paket4}--\ref{sec:acik})}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Bu rapor, Rapor 2'den (betimsel inceleme) sonra yapılan bütün işleri ve verilen bütün kararları anlatır. Üç kısımdan oluşur. \textbf{Birinci kısım} 5. adımdır: araştırmanın her aşamasının hangi istatistik yöntemle yürütüleceği seçildi. \textbf{İkinci kısım} 6. adımın, yani ön kaydın ilk kararlarıdır: sürecin nasıl yürüyeceği, tasarımın tanımı, veri kuralları, temel model ve bozulma testi. \textbf{Üçüncü kısım} 6a alt adımıdır: hipotezlerin ihtiyaç duyduğu ve veriden değil belgelerden gelen beş dış liste indirildi, çıkarıldı ve bağımsız olarak denetlendi. Denetimde ilk çıkarım betiğinde iki gerçek hata bulunup düzeltildi; üç kural belirsizliği kullanıcı kararıyla netleştirildi. Bu süreçte hiçbir hipotez ya da varsayım testi yapılmadı, hiçbir model kurulmadı ve Rapor 2'de bakılanın dışında hiçbir direnç değerine bakılmadı. Henüz açık olan kararlar (hipotezlerin karar kuralları, benzetim, çoklu test, tekrar) Bölüm~\ref{sec:acik}'te listelenir.
+Bu rapor, Rapor 2'den (betimsel inceleme) sonra yapılan bütün işleri ve verilen bütün kararları anlatır. Üç kısımdan oluşur. \textbf{Birinci kısım} 5. adımdır: araştırmanın her aşamasının hangi istatistik yöntemle yürütüleceği seçildi. \textbf{İkinci kısım} 6. adımın, yani ön kaydın ilk kararlarıdır: sürecin nasıl yürüyeceği, tasarımın tanımı, veri kuralları, temel model ve bozulma testi. \textbf{Üçüncü kısım} 6a alt adımıdır: hipotezlerin ihtiyaç duyduğu ve veriden değil belgelerden gelen beş dış liste indirildi, çıkarıldı ve bağımsız olarak denetlendi. Denetimde ilk çıkarım betiğinde iki gerçek hata bulunup düzeltildi; üç kural belirsizliği kullanıcı kararıyla netleştirildi. Bu süreçte hiçbir hipotez ya da varsayım testi yapılmadı, hiçbir model kurulmadı ve Rapor 2'de bakılanın dışında hiçbir direnç değerine bakılmadı. \textbf{11 Aralık güncellemesi:} raporun sonuna 6. adımın geri kalanı eklendi: hipotezlerin karar kuralları (Paket 4), benzetim, çoklu test, çoklu evren ve tekrar (Paket 5), R paketleri (6c), ön kayıt metni (6d) ve kilit (6e). Ön kayıt 10 Aralık 2026'da kilitlendi. Kilitten sonraki model ölçümleri Rapor 4'tedir.
 \end{abstract}
 
 \section*{Bu raporun yeri}
 \begin{itemize}
   \item \textbf{Rapor 1} (\dosya{raporlar/rapor00/}): ham veri, temizlik, ATLAS ile GLASS'ın karşılaştırılması ve ülkelerin keşif ve doğrulama gruplarına bölünmesi (1.--3. adım).
   \item \textbf{Rapor 2} (\dosya{raporlar/rapor01/}): betimsel parametreler (4. adım).
-  \item \textbf{Rapor 3} (\dosya{raporlar/rapor02/}, bu rapor): yöntem seçimi (5. adım) ve ön kaydın ilk kısmı (6. adım, 6a'ya kadar).
+  \item \textbf{Rapor 3} (\dosya{raporlar/rapor02/}, bu rapor): yöntem seçimi (5. adım), ön kayıt kararları ve kilit (6. adım).
+  \item \textbf{Rapor 4} (\dosya{raporlar/rapor03/}): kilitten sonra temel modelin hesaplanış biçiminde yapılan değişiklikler, formülleri ve hız ölçümleri (yalnız yapay veri).
+  \item \textbf{Rapor 5} (\dosya{raporlar/rapor04/}): 7. adımdan itibaren temel modelin gerçek keşif verisinde kurulması, ``iyi model'' sınavı ve 8. adım hazırlıkları.
 \end{itemize}
-Klasör adları sıfırdan başladığı için Rapor 3'ün klasörü \dosya{rapor02}'dir. Rapor kararların kendisini anlatır; her kararın bütün seçenekleri ve ayrıntılı gerekçeleri karar belgelerindedir (\dosya{notlar/12}--\dosya{notlar/19}).
+Klasör adları sıfırdan başladığı için Rapor 3'ün klasörü \dosya{rapor02}'dir. Rapor kararların kendisini anlatır; her kararın bütün seçenekleri ve ayrıntılı gerekçeleri karar belgelerindedir (\dosya{notlar/12}--\dosya{notlar/29}).
 
 \section*{Terimler}
 \textbf{Ad notu.} ``ATLAS'', Avrupa Hastalık Önleme ve Kontrol Merkezi'nin (ECDC) veri portalıdır (verisi EARS-Net ağından gelir). ``GLASS'', Dünya Sağlık Örgütü'nün (DSÖ) küresel direnç izleme sistemidir.
@@ -198,12 +200,13 @@ GLASS tekrarı & İlaç $\to$ grup eşleme: temsilci ilaç / en dirençli ilaç 
 Alt adım & Ne yapılır & Durum \\
 \midrule
 6a · Dış listeler & Beş dış liste belgelerden çıkarılır & \textbf{Tamamlandı} (Bölüm~\ref{sec:dis}--\ref{sec:denetim}) \\
-6b · Açık maddeler & Kurgu belgesindeki açık maddeler 5 karar paketinde kapanır & Paket 1--3 tamam; 4--5 açık \\
-6c · Paketler & R paketlerinin kurulması, sürümlerin \dosya{renv.lock} ile kilitlenmesi & Açık (onay gerekecek) \\
-6d · Ön kayıt metni & Tek, okunur bir \dosya{on\_kayit.md} & Açık \\
-6e · Kilit & SHA-256, tarih, git etiketi & Açık \\
+6b · Açık maddeler & Kurgu belgesindeki açık maddeler 5 karar paketinde kapanır & \textbf{Tamamlandı} (Paket 1--3: Bölüm~\ref{sec:paket13}; Paket 4--5: Bölüm~\ref{sec:paket4}--\ref{sec:paket5}) \\
+6c · Paketler & R paketlerinin kurulması, sürümlerin \dosya{renv.lock} ile kilitlenmesi & \textbf{Tamamlandı} (Bölüm~\ref{sec:6c}) \\
+6d · Ön kayıt metni & Tek, okunur bir \dosya{on\_kayit.md} & \textbf{Tamamlandı} (Bölüm~\ref{sec:6d}) \\
+6e · Kilit & SHA-256, tarih, git etiketi & \textbf{Tamamlandı} (Bölüm~\ref{sec:kilit}) \\
 \bottomrule
 \end{tabular}
+\tnot{9 Aralık 2026 ilk sürümünde 6b (Paket 4--5), 6c, 6d ve 6e açıktı; 11 Aralık 2026 güncellemesiyle tüm alt adımlar kapatılıp ilgili bölümlere eklendi.}
 \end{table}
 
 \begin{longtable}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{6.4cm}}
@@ -221,7 +224,7 @@ Karar & Seçilen & Neden ve sonucu \\
 6 · Revizyon kontrolü & \textbf{A.} Kilitten sonra, 9. adımda; yöntemi (Bland--Altman, Lin) ve karar kuralı şimdi ön kayda yazılır & Resmî ATLAS ile üçüncü taraf kopyalarının karşılaştırılması doğrulama grubunun direnç değerlerine bakar; kilitten önce yapılamaz \\
 \end{longtable}
 
-\section{Karar paketleri 1--3: tasarım, veri kuralları, temel model}
+\section{Karar paketleri 1--3: tasarım, veri kuralları, temel model}\label{sec:paket13}
 \textit{Karar belgesi: \dosya{notlar/14-adim6-paket1-3.md}.}
 
 \subsection{Toplu kabul edilen rehber varsayılanları}
@@ -324,8 +327,8 @@ Kaynak: 11 EUCAST sürümünün Changes sayfası ve iki EARS-Net protokolü. Ön
 
 \begin{itemize}
   \item \textbf{Ana analiz: 9 etkilenen, 4 kısmen etkilenen, 13 etkilenmeyen grup.} Etkilenenlerin 5'inde 2019'da MIC kırılma noktası değişti: dört karbapenem grubunda imipenem R sınırı 8'den 4'e indi, \emph{Acinetobacter} florokinolonda siprofloksasin değişti. Kalan 4'ünde EARS-Net 2020 verisinden itibaren aminoglikozit grubunu daralttı (netilmisin, \emph{P. aeruginosa}'da gentamisin de çıktı).
-  \item \textbf{2017 (v7.0):} dört florokinolon grubunda MIC değişikliği var. 2017 test döneminin ilk yılıdır ve bu gruplar H1'de kontrol tarafındadır; Paket 4'te ele alınacak.
-  \item \textbf{2020 (v10.0):} \emph{P. aeruginosa} piperasilin-tazobaktam, seftazidim ve florokinolonlarda ``S $\leq$ 0,001'' değişikliği var. Bu gruplar ana analizde kontrol ya da kısmen tarafında; kontrol grubunu kirletebilir. Paket 4'te ele alınacak.
+  \item \textbf{2017 (v7.0):} dört florokinolon grubunda MIC değişikliği var. 2017 test döneminin ilk yılıdır ve bu gruplar H1'de kontrol tarafındadır (Paket 4'te karara bağlandı; bkz.\ Bölüm~\ref{sec:paket4}, karar 4.4).
+  \item \textbf{2020 (v10.0):} \emph{P. aeruginosa} piperasilin-tazobaktam, seftazidim ve florokinolonlarda ``S $\leq$ 0,001'' değişikliği var. Bu gruplar ana analizde kontrol ya da kısmen tarafında; kontrol grubunu kirletebilir (Paket 4'te karara bağlandı; bkz.\ Bölüm~\ref{sec:paket4}, karar 4.2).
 \end{itemize}
 
 \input{tablolar/t2_l1_yillik.tex}
@@ -335,7 +338,7 @@ Kaynak: 11 EUCAST sürümünün Changes sayfası ve iki EARS-Net protokolü. Ön
 \subsection{Liste 2: ülkelerin EUCAST'e geçişi (H1)}
 Kaynak: ECDC ülke özetlerinde ``EUCAST ya da EUCAST uyumlu kılavuz kullanan laboratuvar yüzdesi'' satırı, 31 ülke $\times$ 2015--2025 (330 ülke--yıl; Lihtenştayn 2020--2021 bilinmiyor). Ortak v9.0 geçiş yılı 2019'dur (L3). Ayrıca payın sıçradığı ülke--yıllar listelendi.
 
-İlk çıkarımda ``sıçrama'' onaysız bir eşikle tanımlanmıştı (5 puan). Bu eşik kararlaştırılmadığı için üç aday kural yan yana yazıldı; hangisinin kullanılacağına Paket 4'te karar verilecek:
+İlk çıkarımda ``sıçrama'' onaysız bir eşikle tanımlanmıştı (5 puan). Bu eşik kararlaştırılmadığı için üç aday kural yan yana yazıldı; Paket 4'te \textbf{Aday A} seçildi (bkz.\ Bölüm~\ref{sec:paket4}, karar 4.12--4.14):
 \begin{itemize}
   \item \textbf{Aday A:} önceki pay $<$ \%100 ve (artış $\geq$ 5 puan ya da pay \%100'e ulaştı). 28 ülke--yıl.
   \item \textbf{Aday B:} önceki pay $<$ \%100 ve (artış $\geq$ 20 puan ya da pay \%50 eşiğini aşağıdan yukarı geçti). 12 ülke--yıl.
@@ -351,7 +354,7 @@ Kaynak: ECDC ülke özetlerinde ``EUCAST ya da EUCAST uyumlu kılavuz kullanan l
 
 \begin{itemize}
   \item Birincil sınıf: \textbf{20 hastane kaynaklı, 6 toplum ağırlıklı} grup.
-  \item \textbf{Ölçüm ve varsayım.} 26 grubun yalnız 3'ü ölçülmüş veriden tahmin edilmiştir: \emph{E. coli} 3. kuşak sefalosporin (\%43), \emph{K. pneumoniae} 3. kuşak sefalosporin (\%68) ve MRSA (\%68). Cassini \emph{Acinetobacter}, \emph{P. aeruginosa}, enterokoklar ve karbapeneme dirençli enfeksiyonları \%100 hastane kaynaklı, \emph{S. pneumoniae}'yı \%0 varsaymıştır. Bu bir çıkarım hatası değil, kaynağın kendisidir. Sınırlılık olarak yazılacak ve H2'nin hastane--toplum karşılaştırması yalnız ölçülmüş birleşimlerle duyarlılık olarak tekrarlanacak (Paket 4).
+  \item \textbf{Ölçüm ve varsayım.} 26 grubun yalnız 3'ü ölçülmüş veriden tahmin edilmiştir: \emph{E. coli} 3. kuşak sefalosporin (\%43), \emph{K. pneumoniae} 3. kuşak sefalosporin (\%68) ve MRSA (\%68). Cassini \emph{Acinetobacter}, \emph{P. aeruginosa}, enterokoklar ve karbapeneme dirençli enfeksiyonları \%100 hastane kaynaklı, \emph{S. pneumoniae}'yı \%0 varsaymıştır. Bu bir çıkarım hatası değil, kaynağın kendisidir. Sınırlılık olarak yazılır ve H2'nin hastane--toplum karşılaştırması yalnız ölçülmüş birleşimlerle duyarlılık olarak tekrarlanır (Bölüm~\ref{sec:paket4}, karar 4.9).
 \end{itemize}
 
 \subsection{Liste 4: COVID yükü (H2)}
@@ -359,7 +362,7 @@ Kaynak: ECDC ülke özetlerinde ``EUCAST ya da EUCAST uyumlu kılavuz kullanan l
 \tnot{``Tam'': yılın bütün ayları (Eurostat, DSÖ) ya da en az 50 haftası (ECDC) var. ``Kısmi'': ECDC'de 1--49 hafta. ``Bilinmiyor'': hiç veri yok. Medyan ve aralık: Eurostat ve DSÖ için yıllık aşırı ölüm yüzdesi; ECDC için yalnız tam yıllarda 100 bin kişi başına yıllık yoğun bakım yatışı. Kaynak: \dosya{04a\_covid\_yuku\_eurostat.csv}, \dosya{04b\_covid\_yuku\_ecdc\_icu.csv}, \dosya{04c\_covid\_yuku\_dso\_glass.csv}.}
 \begin{itemize}
   \item \textbf{Eurostat} 30 AB/AEA ülkesinin hepsini 2020--2022'de eksiksiz kapsar. Birleşik Krallık yok; ama ATLAS'ta Birleşik Krallık'ın 2020 sonrası verisi de yok.
-  \item \textbf{ECDC yoğun bakım} verisinde 15 ülke hiç haftalık yoğun bakım yatışı raporlamamış; raporlayanların bir kısmında kısmi yıllar var (ör. Kıbrıs 2020'de 26 hafta). Avusturya'da bu gösterge hiç yok, yalnız günlük doluluk var. Kısmi yıl eşiği Paket 4'te belirlenecek.
+  \item \textbf{ECDC yoğun bakım} verisinde 15 ülke hiç haftalık yoğun bakım yatışı raporlamamış; raporlayanların bir kısmında kısmi yıllar var (ör. Kıbrıs 2020'de 26 hafta). Avusturya'da bu gösterge hiç yok, yalnız günlük doluluk var. Kısmi yıl eşiği Paket 4'te en az 40 hafta olarak belirlendi (Bölüm~\ref{sec:paket4}, karar 4.8).
   \item \textbf{DSÖ}: 57 GLASS tekrar ülkesinin 54'ü eksiksiz; Hong Kong, Filistin ve Kosova dosyada yok.
 \end{itemize}
 
@@ -401,7 +404,7 @@ Ayrıca ilk betikte ham veri parmak izi denetimi yoktu; eklendi.
 Küçük listelerin tamamı, büyük listelerden tohumlu rastgele örneklem ve iki yöntemin ayrıştığı bütün satırlar kaynağın kendisine bakılarak (PDF sayfası, Excel hücresi) tek tek doğrulandı.
 
 \input{tablolar/t8_elle.tex}
-\tnot{``Doğru'': çıkarılan değer ve sınıf kaynakla aynı. ``Kural yorumu'': değer kaynakla aynı ama kuralın nasıl okunacağı belirsiz; karara bağlandı (Bölüm~\ref{sec:kararlar2}). ``Yanlış alarm'': iki yöntem ayrıştı ama ilk betik doğruydu. ``Gerçek hata'': ilk betik yanlıştı; düzeltildi. 260 satırın 13'ü, düzeltmeden önceki örneklemde denetlenip düzeltmeden sonra örneklemden çıkan satırlardır. Kaynak: \dosya{92\_elle\_denetim\_sonuclari.csv}.}\label{tab:elle}
+\tnot{``Doğru'': çıkarılan değer ve sınıf kaynakla aynı. ``Kural yorumu'': değer kaynakla aynı ama kuralın nasıl okunacağı belirsiz; karara bağlandı (Bölüm~\ref{sec:kararlar2}). ``Yanlış alarm'': iki yöntem ayrıştı ama ilk betik doğruydu. ``Gerçek hata'': ilk betik yanlıştı; düzeltildi. 260 satırın 13'ü, düzeltmeden önceki örneklemde denetlenip düzeltmeden sonra örneklemden çıkan satırlardır. Kaynak: \dosya{92\_elle\_denetim\_sonuclari.csv}.}
 
 Üçler kuralıyla: EUCAST değişiklik satırlarında 41 satırda hiç hata bulunmadı, yani hata oranı büyük olasılıkla \%7'nin altında. ``Kısmen etkilenen'' sınıfında 30 satırda hata yok, yani hata oranı \%10'un altında. Grup--ilaç eşlemesi (26), ``etkilenen'' sınıfı (33), Cassini (26) ve geçiş adayları (28) tamamen denetlendi. Cassini'nin olgu sayıları makalenin Tablo 1'iyle de karşılaştırıldı; altısı da aynı.
 
@@ -418,6 +421,7 @@ EUCAST'in bir sürümünde (v15.0, \emph{Enterococcus}) değişiklik ilaç adıy
 EUCAST Changes sayfasının ayrı ``Dosages'' (doz tablosu) satırı okunmuyordu & Kuralın yorumuna bağlıydı & Karar 1A \\
 \bottomrule
 \end{tabular}
+\tnot{Bağımsız ikinci çıkarım ve elle denetimde tespit edilen üç kayıt. İlk ikisi çıkarım hatası olup düzeltildi; üçüncüsü kural yorumu olarak Karar 1A ile kapatıldı (Bölüm~\ref{sec:kararlar2}).}
 \end{table}
 
 \section{Denetimden sonra verilen kararlar ve teyitler}\label{sec:kararlar2}
@@ -442,24 +446,99 @@ Karar & Seçilen & Neden ve sonucu \\
 \end{itemize}
 Ayrıca kullanıcı çıkarım ve denetim betiklerinin çalıştırılmasını açıkça onayladı. Kararlar uygulandıktan sonra çıkarım betiği yeniden çalıştırıldı ve bütün listeler önceki halleriyle tam olarak karşılaştırıldı: yalnız beklenen hücreler değişti.
 
-\section{Açık kalanlar ve sonraki adımlar}\label{sec:acik}
-\textbf{Paket 4 (hipotezler).} Her biri seçenek--sonuç tablosuyla ayrıca sorulacak:
+\section{Paket 4: hipotezlerin karar kuralları}\label{sec:paket4}
+\textit{Karar belgesi: \dosya{notlar/20}. Tarih: 10 Aralık 2026. Kullanıcının cevabı: ``Hepsi önerinle''. Rehber varsayılanları (T1--T13) toplu kabul edildi; 15 kararın hepsinde A seçildi.}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{11.8cm}}
+\caption{Paket 4'te kilitlenen kararlar}\\
+\toprule Konu & Seçilen \\ \midrule\endfirsthead
+\toprule Konu & Seçilen \\ \midrule\endhead
+\bottomrule\endfoot
+Genel ilkeler (T1--T13) & Birincil hipotezler arasında Holm düzeltmesi (aile boyu $\alpha=0{,}05$); her hipotezin şartları aynı düzeyde ve hepsi birden sağlanmalı (kesişim--birleşim ilkesi); standart hatalar ülke kümeli CR2 + Satterthwaite; uyum sınırı $\Delta=\pm0{,}1$ logit; COVID dönemi 2020--2021 (2022 ayrı katsayı) \\
+4.1 \emph{Acinetobacter} & H1'in birincilinde yok (serileri 2012'de başlıyor), duyarlılık analizinde var. Birincilde müdahale grubu 6 grup \\
+4.2 Kontrol grubu & 2017--2025'te hiç ``etkilenen'' yılı olmayan 8 grup. Sonradan değişen gruplar ikincil olay analizinde kendi yıllarıyla \\
+4.3 H1 modeli & Rehberin formülüne ülke $\times$ yıl sabit etkileri ve ``hastane sınıfı $\times$ 2020--2021'' terimi eklendi. Kestirici Sun--Abraham; Callaway--Sant'Anna duyarlılık \\
+4.4 2017 florokinolon & EUCAST v7.0 değişikliği için kısmen etkilenen analizinde 2017 olay terimi \\
+4.5--4.6 H1 karar kuralı & z² için eşdeğerlik sınırı $\pm0{,}17$; ön trend: değişiklikten 2--4 yıl önceki katsayıların her birinin \%90 güven aralığı bu sınır içinde \\
+4.7 H2 geri dönüş & 2023--2025 olay katsayılarının ortalaması 2020--2021 ortalamasından anlamlı küçük \\
+4.8 ECDC yoğun bakım & En az 40 haftası raporlanan yıllar; Avusturya ``bilinmiyor'' \\
+4.9 Hastane sınıfı & Cassini ve ark. 2019, vaka-ağırlıklı \\
+4.10 H3 küresel test & Eğim varyansı testi Holm sonrası $p<0{,}05$ \emph{ve} eğim SS'si $\times 8 \ge 0{,}1$ logit \\
+4.11 H3 tek tek & İşaretleme, kalıcılık, metaveri ve tür içi tutarlılık elemeleri; ayar keşif grubunda benzetimle (yanlış alarm $\le$ \%5) \\
+4.12--4.14 Olay tanımları & CLSI$\to$EUCAST geçişi aday A; 2019 bileşim olayı ayrı tür; metaveri olayları (laboratuvar sayısı oranı $\ge1{,}5$ ya da $\le1/1{,}5$, kapsamda $\ge20$ puan, ağ değişimi) ve ATLAS N kuralı (N iki katı ya da yarısı) \\
+4.15 Doz tablosu & Kullanılmaz \\
+\end{longtable}
+
+\section{Paket 5: benzetim, çoklu test, çoklu evren, tekrar}\label{sec:paket5}
+\textit{Karar belgesi: \dosya{notlar/21}. Tarih: 10 Aralık 2026. Kullanıcının seçimi: 5.1 A, 5.2 B, 5.3 C, 5.4--5.9 A.}
+
+\textbf{Benzetim} (gerçeği bildiğimiz yapay veride yöntemlerin denenmesi):
 \begin{itemize}
-  \item H1, H2 ve H3'ün karar kuralları; H3'ün eşikleri ve üç elemesi; kompozisyon karar kuralı.
-  \item \textbf{6a'dan gelenler:}
-  \begin{itemize}
-    \item CLSI'den EUCAST'e geçiş eşiği (aday A, B ya da C) ve 2019 bileşim olayının nasıl sayılacağı.
-    \item EUCAST v10.0 (2020) \emph{P. aeruginosa} değişikliklerinin kontrol grubunu kirletmesi.
-    \item EUCAST v7.0 (2017) florokinolon değişiklikleri.
-    \item ECDC yoğun bakım verisinde kısmi yıl eşiği (Avusturya'da gösterge yok).
-    \item Cassini'de ölçüm ve varsayım: H2'nin yalnız ölçülmüş üç birleşimle tekrarı.
-    \item Doz tablosu işaretinin bir duyarlılık analizinde kullanılıp kullanılmayacağı.
-  \end{itemize}
+  \item \textbf{Etki büyüklükleri (5.1 A):} z² ölçeğinde küçük $0{,}17$ ve orta $0{,}42$. Bunlar modelin \%95 tahmin aralığının gerçekte \%93 ve \%90 tutmasına karşılık gelir.
+  \item \textbf{Hesap biçimi (5.2 B):} 6 faktörlü tam faktöriyel, 96 hücre $\times$ 1000 tekrar; her tekrarda temel Bayesçi model yeniden kurulur. Bu kararın gerçek hesap yükü Rapor 4'te ölçüldü.
+  \item \textbf{Güç yetmezse (5.3 C):} önce eğitim 2000'den başlar; yine yetmezse ülke bölmesi bırakılır ve sonuçlar keşifsel olur. Ülke aktarılmaz.
+\end{itemize}
+\textbf{Çoklu evren} (makul analiz seçeneklerinin bütün geçerli birleşimlerinde sonucun tekrarlanması): bir hipotez, geçerli birleşimlerin en az \%90'ında aynı yönde ve en az \%50'sinde anlamlıysa ``sağlam'' sayılır (5.4 A).\\
+\textbf{GLASS tekrarı} (Avrupa dışı ülkelerde aynı etkinin aranması): ilaç$\to$grup eşleme kuralı, d² yanıtıyla H2, ``tekrar tuttu'' için dört sınıf, uyum kontrolü ($\Delta=\pm0{,}1$, Bland-Altman, Lin) ve tekrarın uyumdan bağımsızlığı (5.5--5.9 A).\\
+\textbf{Hesap ortamı:} bütün hesaplar Google Cloud'da (\dosya{teori1453}). Buluta giden veri aşamaya bağlı: benzetim bitene kadar yalnız keşif grubunun 2005--2014 verisi ve yapay veri.
+
+\section{6c: R paketleri ve sürüm kilidi}\label{sec:6c}
+\textit{Karar belgesi: \dosya{notlar/22}. Kararlar 6c.1--6c.3, hepsi A.}
+\begin{itemize}
+  \item Projeye özel paket kütüphanesi (\dosya{renv}); \dosya{renv.lock}'ta 131 paket, R 4.5.1. Kilit dosyasının parmak izi \dosya{6bf842b7…6fc6f15}.
+  \item CmdStan 2.40.0 ve cmdstanr 0.9.0 (Bayesçi modeli çalıştıran Stan yazılımı).
+  \item Wild cluster bootstrap (az kümede güvenilir standart hata için yeniden örnekleme) elle yazılacak: WCR, Webb ağırlıkları, 9 999 tekrar.
 \end{itemize}
 
-\textbf{Paket 5.} Benzetimin etki büyüklükleri; güç yetmezse ülke aktarma kuralı; çoklu evrende ``sağlam'' kuralı; GLASS ilaç $\to$ grup eşleme kuralı; ``tekrar tuttu'' ölçütü; GLASS uyum kontrolünün karar kuralı.
+\section{6d: ön kayıt metni}\label{sec:6d}
+\subsection{İlk kez kesinleşen noktalar (Ö-1--Ö-7)}
+\textit{Karar belgesi: \dosya{notlar/23}; hepsi A.} Temel modelin denklemleri ve önselleri (Rapor 4, Bölüm 1); parametrelerin yalnız keşif grubunun 2005--2014 verisiyle kestirilip dondurulması; z'nin parçacık süzgeciyle hesabı; ``iyi model'' kuralı (MASE $<1$; Diebold-Mariano; Mincer-Zarnowitz; \%95 kapsama \%93--97 aralığında eşdeğer, Kupiec ve Christoffersen testleriyle); bozulma testi (panel Chow; taban 2015 ile $T-1$ arası); yakınsama kuralı ($\hat R<1{,}01$, ESS $>400$, ıraksama 0). Kullanıcının isteğiyle keşifsel 2026--2027 tahmini eklendi.
 
-\textbf{Sonraki alt adımlar.} 6c: R paketlerinin kurulması ve \dosya{renv.lock}; burada \dosya{AMR} paketiyle Liste 1'in ek bir bağımsız kontrolü yapılacak (kurulum için onay istenecek). 6d: ön kayıt metni. 6e: kilit.
+\subsection{Olay listesi}
+\textit{Karar belgesi: \dosya{notlar/24}.} Kompozisyon olaylarına iki tür eklendi: temsiliyet kategorisi değişimi (E1) ve kan kültürü oranı sıçraması (E2). Sonraki EUCAST sürümlerinin standart olayları (E3) yalnız H3'ün ``tanım adayı'' sınıfında kullanılır. Liste yalnız metaveriden hesaplandı: 216 olay ve 14 standart olayı; olaylı ülke--yıl sayısı doğrulama grubunda 38, keşif grubunda 55. İkincil bir ``olay etkisi analizi'' eklendi: her olay türünün yılında ölçümde istatistiksel bir değişim olup olmadığı.
+
+\subsection{Çoklu evrenin geçerli birleşimleri}
+\textit{Karar belgesi: \dosya{notlar/25}. Seçim: Ç-1 A, Ç-2 B, Ç-3 A.}
+\begin{itemize}
+  \item \textbf{Ç-1 A:} H1'in pencere çatalı 2015--2025 / 2017--2025 / 2020--2021 hariç.
+  \item \textbf{Ç-2 B:} makalenin yönteminde kompozisyon kontrolü, N sıçrayan ve sıçramayan değişim çiftlerinde ayrı kestirimle; 30'dan az çiftli alt küme ``kestirilemedi''.
+  \item \textbf{Ç-3 A:} ``uç ülke--yıl'' = dayanıklı z (medyan ve MAD ile) $|M|>3{,}5$ olan en az 2 hücre (Rehber 01, s.~5).
+\end{itemize}
+188 birleşimden 179'u geçerli.
+
+\subsection{Esneklik ve yedek model}
+\textit{Karar belgesi: \dosya{notlar/27}.}
+\begin{itemize}
+  \item Bu çalışmaya özgü kurallar (eşikler, sınıflar) kullanıcının kararıyla her zaman değiştirilebilir. Her değişiklik \dosya{output/sapmalar.md}'ye gerekçe, tarih ve o ana kadar görülen veriyle yazılır.
+  \item Temel model ``iyi model'' kuralını geçemezse otomatik keşifsele geçilmez. Yalnız keşif ülkelerinin 2005--2016 verisine bakılarak yeni model denenir; her deneme onayla (Rehber 02, s.~11).
+\end{itemize}
+
+\subsection{Yanıt değişkeni ve son kararlar}
+\textit{Karar belgeleri: \dosya{notlar/28} ve \dosya{notlar/29}.}
+\begin{itemize}
+  \item H1 ve H2'de z² ve logit düzey \textbf{birlikte birincil}; birincil test sayısı 5 (H1-z², H1-logit, H2-z², H2-logit, H3), tek Holm ailesi.
+  \item İki yanıttan biri karar kuralını sağlarsa hipotez desteklenir; dört sonuç deseninin rapor cümlesi önceden yazıldı.
+  \item Logit için etki büyüklükleri grubun keşif dönemindeki yıllık logit oynamasından: küçük $0{,}5\times$SS, orta $1\times$SS (medyan odds oranı 1,40 ve 1,96); logit ön trend sınırı $\pm0{,}31$.
+  \item Güç: her hipotezde iki yanıttan en az biri orta etkiye karşı \%80, tek yönlü $\alpha=0{,}05/5$.
+  \item \textbf{Liste 1'in bağımsız kontrolü:} AMR adlı R paketinin EUCAST tablolarıyla. 286 grup--yılın 282'sinde aynı sonuç; kalan 4'ü paketin veri tabanında eksik yıllardan. Liste 1 değişmedi.
+\end{itemize}
+
+\section{6e: kilit}\label{sec:kilit}
+Ön kayıt 10 Aralık 2026, 23:24'te sürüm 1.0 olarak kilitlendi.
+\begin{itemize}
+  \item Parmak izi: \dosya{6767ab6459df48a9471c743571b5eab4}\allowbreak\dosya{3a3277302f8440e9a1eb14aa92602f54}.
+  \item Git etiketi \dosya{onkayit-v1.0}; \dosya{00-onkayit/on\_kayit.md}'ye bir kez kopyalandı (tek seferlik istisna; \dosya{sapmalar.md}, S-02).
+  \item Rehberler, karar notları, betikler, \dosya{renv.lock} ve dış listeler dahil 64 dosyanın parmak izi \dosya{on-kayit/\allowbreak SHA256SUMS\_kilit.txt}'te.
+\end{itemize}
+
+\section{Kilitten sonra ve sonraki adımlar}\label{sec:acik}
+Kilitten sonra temel modelin Stan kodu yazıldı ve \textbf{yalnız yapay veriyle} hız ve yakınsama ölçümleri yapıldı. Bu ölçümler, modelin hesaplanış biçiminde yapılan değişiklikler ve benzetimin gerçek yükü \textbf{Rapor 4}'te (\dosya{raporlar/rapor03/}) anlatılır. Sıradaki adımlar:
+\begin{enumerate}
+  \item Modelin yakınsama sorununun çözülmesi (yapay veride).
+  \item Bulut kurulumu ve 7. adım: temel modelin gerçek keşif verisinde (2005--2014) kurulması ve ``iyi model'' kuralı.
+  \item Benzetimin tasarımına ilişkin karar (Rapor 4, Bölüm 13 ve 15) ve benzetim.
+\end{enumerate}
+Bu adımlardan 7. adım (gerçek keşif verisinde temel modelin kurulması ve ``iyi model'' sınavı) ile 8. adım hazırlıkları \textbf{Rapor 5}'te (\dosya{raporlar/rapor04/}) anlatılır.
 
 \section*{Sayıların kaynağı}
 \begin{table}[H]
@@ -474,6 +553,10 @@ Liste 1--5 & \dosya{scripts/06a\_dis\_listeler.R} $\to$ \dosya{data/external/tur
 Elle denetim sonuçları & \dosya{92\_elle\_denetim\_sonuclari.csv} (denetçi: Claude, Opus 5.5) \\
 Bu rapordaki tablolar & \dosya{scripts/r02\_rapor\_tablolar.R} $\to$ \dosya{raporlar/rapor02/tablolar/} \\
 Parmak izleri & \dosya{data/external/SHA256SUMS\_external.txt}, \dosya{turetilmis/SHA256SUMS\_turetilmis.txt}, \dosya{turetilmis/SHA256SUMS\_denetim.txt} \\
+Paket 4--5, 6c, 6d kararları & \dosya{notlar/20}--\dosya{notlar/29} \\
+Olay listesi & \dosya{scripts/06d\_olay\_listesi.R} $\to$ \dosya{turetilmis/06\_olay\_listesi.csv} \\
+AMR kontrolü, logit etki büyüklükleri & \dosya{scripts/06f\_amr\_liste1\_kontrol.R}, \dosya{scripts/06g\_logit\_etki\_buyuklugu.R} $\to$ \dosya{output/06f\_amr\_kontrol/}, \dosya{output/06g\_logit\_etki/} \\
+Kilit & \dosya{on-kayit/KILIT.txt}, \dosya{on-kayit/SHA256SUMS\_kilit.txt} \\
 Sapmalar & \dosya{output/sapmalar.md} \\
 \bottomrule
 \end{tabular}

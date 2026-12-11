@@ -1,0 +1,468 @@
+% rapor.tex -- XeLaTeX ile derlenir:  latexmk -xelatex rapor.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[turkish,shorthands=:!]{babel}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+\setmainfont{Times New Roman}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\floatplacement{table}{H}
+\setlist[description]{style=nextline,leftmargin=1.2em,itemsep=0.2em}
+\setlist[itemize]{itemsep=0.15em,topsep=0.2em}
+\newcommand{\tnot}[1]{\par\vspace{-0.4em}{\footnotesize\textit{Tablonun okunuşu:} #1}\par\medskip}
+\newsavebox{\tabkutu}
+\newcommand{\sigdir}[1]{\sbox{\tabkutu}{#1}\ifdim\wd\tabkutu>\linewidth\resizebox{\linewidth}{!}{\usebox{\tabkutu}}\else\usebox{\tabkutu}\fi}
+\newcommand{\dosya}[1]{\texttt{\small #1}}
+
+\title{Temel modelin gerçek veride kurulması, ``iyi model'' sınavı\\ve benzetim hazırlıkları\\[0.2em]
+\normalsize Rapor 5 (7. adım ve 8. adım hazırlıkları)}
+\author{Bilgekaan Kaplan}
+\date{11 Aralık 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Bu rapor, ön kaydın kilitlenmesinden (10 Aralık 2026, sürüm 1.0) ve yapay veri üzerindeki yazılım ölçümlerinden (Rapor 4) sonra gerçek keşif verisinde yapılan 7. adım çalışmalarını ve 8. adım (benzetim) hazırlıklarını belgeler. Beş ana bulgu ve karar raporlanır:
+(1)~\textbf{Ön kayıt modelinin yakınsamaması ve teşhis:} ön kayıttaki bağımsız log-varyans hiyerarşisi gerçek keşif eğitim verisinde (15 ülke, 2005--2014, 388 seri, 3.245 gözlem) hem \dosya{v5h} ile üç denemede hem de sıfır sapmalı \dosya{v6} yazılışında yakınsamadı. Teşhis, 2--3 nadir/düşük dirençli grupta yüksek oynaklığın bağımsız $\log\sigma_{\varepsilon,g}$ hiyerarşisinde iki-modlu bir sonsal ($r(\omega_\varepsilon,\sigma_\varepsilon[12])=+0{,}78$; üst $\omega_\varepsilon$ çeyreğinde \%34 ıraksama) ürettiğini gösterdi.
+(2)~\textbf{Keşifsel model düzeltmesi \dosya{E1} (S-06, U-02):} yalnız grup varyans hiyerarşisi toplam oynaklık ve kalıcı varyans payı ($S_g,\rho_g$) olarak güncellendi; bu düzeltme 4. yineleme basamağında ($4\times(2000+4000)$, \dosya{adapt\_delta = 0,85}, 586~sn) bütün 21 parametre ailesinde (7.176 değişken) kuralı sağladı ($\hat R=1{,}0080$, bulk-ESS 513, tail-ESS 873, 0 ıraksama). Çekirdek dinamikler önsel ölçeğine ($k=0{,}5$ ve $k=2{,}0$) karşı kararlı çıktı.
+(3)~\textbf{İkinci sonsal denklik denetimi (\dosya{06j}):} 4 ülkeli yapay veride \dosya{E1}'in Kalman + \dosya{z\_lam} + \dosya{theta\_z} yazılışı dönüşümsüz ham \dosya{E1} ile \dosya{v\_raw} ve \%5/\%95 nicelikleri dahil toplam 756 karşılaştırmada sıfır $|z|>3$ farkıyla uyumlu ve 6,4 kat daha hızlı çıktı.
+(4)~\textbf{7b ``iyi model'' sınavı (S-07 / C1):} keşif grubunun 2015--2016 iç doğrulama diliminde (766 hücre) olaylı ülke--yıllar hariç tutulduğunda (589 hücre) model dört şartın dördünü de sağladı (MASE 0,763; HLN Diebold--Mariano $p=0{,}0058/0{,}0036$; Mincer--Zarnowitz $p=0{,}1537$; kapsama 0,9508, \%90 GA $[0{,}9311,\ 0{,}9671]$, Kupiec $p=0{,}9412$, Christoffersen $p=0{,}5618$). ``Dahil'' sürümde üst sınır yalnız 0,0017 ($\approx 1{,}3$ hücre) taştı; karar ön kayıttaki ``hariç'' sürümüyle verilip iki sürüm yan yana raporlandı.
+(5)~\textbf{8. adım hazırlıkları (U-03, E4, S-08):} kesin binom üreteçli hızlı parçacık süzgeci (\dosya{suzgec\_hizli2.cpp}) 1,88--2,14 kat hızlanmayla doğrulandı; Google Cloud'da sıfır veriyle özel disk görüntüsü (\dosya{amr-r451-cmdstan240}) ve depolama kovası (\dosya{gs://teori1453-amr-benzetim}) hazırlandı; benzetim tasarımı tam faktöriyel $96\times 1.000$ tekrar, dondurulmuş \dosya{E1}, 50 çekiliş ve $2\times 250=500$ eşleştirilmiş tam Stan kalibrasyonu olarak kesinleştirildi.
+\textbf{K1 körlüğü tamdır:} 15 doğrulama ülkesine ve 2017--2025 verisine hiç dokunulmadı; hiçbir hipotez testi yapılmadı.
+\end{abstract}
+
+\section*{Bu raporun yeri}
+\begin{itemize}
+  \item \textbf{Rapor 1} (\dosya{raporlar/rapor00/}): ham veri, temizlik, ATLAS--GLASS karşılaştırması ve ülke bölmesi (1.--3. adım).
+  \item \textbf{Rapor 2} (\dosya{raporlar/rapor01/}): yapısal ve keşif eğitim dönemi betimselleri (4. adım).
+  \item \textbf{Rapor 3} (\dosya{raporlar/rapor02/}): yöntem seçimi, beş dış liste ve denetimleri, ön kayıt kararları ve kilit (5.--6. adım).
+  \item \textbf{Rapor 4} (\dosya{raporlar/rapor03/}): kilitten sonra, gerçek veriye geçişe kadar model yazılışları ve hız ölçümleri (yalnız yapay veri).
+  \item \textbf{Rapor 5} (\dosya{raporlar/rapor04/}, bu rapor): 7. adım (temel modelin gerçek keşif verisinde kurulması ve ``iyi model'' sınavı) ile 8. adım (benzetim) hazırlıkları.
+\end{itemize}
+Ayrıntılı çalışma notları: \dosya{notlar/33} (7. adım yakınsama sorunu), \dosya{notlar/34} (devir notu), \dosya{notlar/35} (\dosya{v6} teşhisi ve \dosya{E1} taslağı), \dosya{notlar/36} (\dosya{E1} sonuçları ve ikinci denklik denetimi). Kilit sonrası sapma ve uygulama notlarının resmî kaydı \dosya{output/sapmalar.md}'dedir.
+
+\section*{Terimler}
+Rapor 1--4'te tanımlanan terimler (\emph{izolat, hücre, seri, logit, önsel/sonsal, MCMC/HMC, $\hat R$, bulk-ESS/tail-ESS, ıraksama, Kalman ve parçacık süzgeci}) aynı anlamlarla kullanılır. Bu raporda ilk kez geçen terimler aşağıdadır:
+\begin{description}
+  \item[İki-modluluk (bimodality)] Sonsal dağılımın iki ayrı tepeye (moda) sahip olması. MCMC zincirleri bu iki tepe arasında zor geçer; geçemediğinde $\hat R$ yükselir, ESS çöker ve ıraksama artar.
+  \item[Toplam oynaklık ($S_g$) ve kalıcı varyans payı ($\rho_g$)] Bir patojen--ilaç grubunun yıllık kalıcı ($\sigma_{\eta,g}$) ve geçici ($\sigma_{\varepsilon,g}$) oynaklığının toplam büyüklük $S_g=\sqrt{\sigma_{\eta,g}^2+\sigma_{\varepsilon,g}^2}$ ile kalıcı bileşenin toplam varyanstaki payı $\rho_g=\sigma_{\eta,g}^2/(\sigma_{\eta,g}^2+\sigma_{\varepsilon,g}^2)$ biçiminde dikgen ayrıştırılması.
+  \item[Keşifsel düzeltme] Ön kayıt kilitlendikten sonra, yalnız keşif verisine (doğrulama grubu kapalıyken) bakılarak temel modelde yapılan ve gerekçesiyle sapma kaydına işlenen değişiklik (Rehber 02, s.~11). Doğrulama grubundaki hipotez testlerinin doğrulayıcılığını bozmaz, ancak raporda açıkça işaretlenir.
+  \item[Önsel öngörü denetimi] Gerçek veriye uyum kurmadan önce, yalnız önsel dağılımlardan yapay veri üretip öngörülen değişim ölçeğinin gerçek verinin mertebesiyle tutarlı olup olmadığını kontrol etmek.
+  \item[Önsel duyarlılığı ($k$)] Bütün önsel ölçek parametrelerinin $k=0{,}5$ (iki kat dar) ve $k=2{,}0$ (iki kat geniş) ile çarpılarak modelin yeniden kurulması ve sonsal ortalamaların ana modelin sonsal standart sapması (SS) cinsinden ne kadar kaydığının ölçülmesi.
+  \item[İç doğrulama dilimi] Modelin kurulduğu eğitim döneminin (2005--2014) hemen ardındaki, test döneminden (2017--2025) önceki iki yıl (2015--2016, yalnız keşif ülkeleri). ``İyi model'' sınavı burada yapılır.
+  \item[MASE (ortalama mutlak ölçekli hata)] Modelin bir adım ileri tahminlerindeki ortalama mutlak hatanın, eğitim dönemindeki naif tahminin (``gelecek yıl bu yılla aynı'') ortalama mutlak hatasına oranı. $\text{MASE}<1$, modelin naif tahminden daha isabetli olduğunu gösterir.
+  \item[Diebold--Mariano testi (HLN, CR2)] İki rakip tahmin yönteminin (model ile naif ya da doğrusal eğilim) hata kareleri farkının ortalamasının sıfırdan anlamlı biçimde küçük olup olmadığını sınayan test; Harvey--Leybourne--Newbold küçük örneklem düzeltmesi ve ülke düzeyinde CR2 kümelenmiş standart hata ile uygulanır.
+  \item[Mincer--Zarnowitz testi] Gerçekleşen değerlerin model tahminleri üzerine regresyonunda ($y = a + b\,\hat y$) yansızlık ($a=0,\ b=1$) ortak testi. Reddedilmemesi ($p>0{,}05$) tahminlerde sistematik kayma ve ölçek bozukluğu olmadığını gösterir.
+  \item[\%95 kapsama, TOST, Kupiec ve Christoffersen] Gerçek gözlemlerin modelin \%95 tahmin aralığı içine düşme oranı. \emph{TOST} (iki tek yönlü eşdeğerlik testi), gerçek kapsamanın $\%93\text{--}\%97$ eşdeğerlik bandı içinde olduğunu \%90 güven aralığıyla sınar. \emph{Kupiec} koşulsuz kapsama oranının \%95 ile uyumunu, \emph{Christoffersen} ise aralık dışı taşmaların ardışık yıllarda bağımsız olup olmadığını (kümelenmediğini) sınar.
+  \item[Dondurulmuş sonsal] Eğitim verisinden (2005--2014) bir kez kestirilip mühürlenen parametre çekilişleri; sonraki yıllarda model yeniden kurulmadan bu sabit çekilişlerle parçacık süzgeci çalıştırılır.
+  \item[Kalibrasyon alt benzetimi] Dondurulmuş modelle yapılan geniş benzetimin (96.000 tekrar) I. tip hata oranını bozup bozmadığını denetlemek için seçili kritik hücrelerde aynı yapay veriler üzerinde tam Stan uyumuyla yapılan eşleştirilmiş kontrol benzetimi.
+  \item[Ön ek paylaşımı (prefix sharing)] Ortak 2005--2014 eğitim geçmişini paylaşan benzetim senaryolarında parçacık süzgecinin 2005--2014 aşamasının bir kez çalıştırılıp 2014 sonu parçacık durumunun (ağırlık ve gizli düzey) 2015--2025 senaryolarına birebir aktarılması. Yaklaşım içermez, matematiksel olarak özdeştir.
+  \item[Hörmann BTRS / BINV ve \dosya{xoshiro256++}] Her parçacıkta kurulum tablosu üretmeyen, kesin $\mathrm{Binom}(N,p)$ dağılımından hızlı örnek çeken C++ algoritmaları (küçük $Np$ için ters çevirme BINV, büyük $Np$ için reddetme BTRS) ve yüksek kaliteli sözde-rastgele sayı üreteci.
+  \item[Özel disk görüntüsü (custom image) ve Spot VM] R, CmdStan ve bütün kilitli paketlerin önceden kurulup dondurulduğu bulut işletim sistemi kalıbı. Spot sanal makineler (VM) bu kalıptan saniyeler içinde açılır; kesintiye uğrasa bile ara kayıtlar (checkpoint) bulut kovasında saklandığı için iş kaldığı yerden sürer.
+\end{description}
+
+\section{Kapsam, körlük ve kilit sonrası başlangıç düzeni}\label{sec:kapsam}
+Ön kayıt 10 Aralık 2026'da sürüm 1.0 olarak kilitlendi (etiket \dosya{onkayit-v1.0}, SHA-256 \dosya{6767ab64…602f54}). Gerçek veriye geçilmeden önce yapay veride doğrulanan \dosya{stan/temel\_model\_v5h.stan} yazılışı uygulama notu \dosya{U-01} olarak kaydedildi (Rapor 4). Gerçek veride 7. adıma başlanırken iki kilit sonrası sapma ve bir çalışma düzeni kuralı devreye alındı:
+\begin{itemize}
+  \item \textbf{S-04 (yazım hatası düzeltmesi, 11 Aralık):} Ön kayıt Bölüm 11'de 7. adım için yanlışlıkla ``2005--2014'' yazan ifade, Bölüm 5.3 ve 14'le uyumlu olarak ``keşif grubu 2005--2016'' biçiminde düzeltildi; çünkü ``iyi model'' sınavı tanımı gereği 2015--2016 iç doğrulama dilimini kullanır. Modelin kestirimi yine yalnız 2005--2014'te kalır.
+  \item \textbf{S-05 (7. adımın hesap yeri, 11 Aralık):} Ön kayıt bütün hesapları Google Cloud'a koyuyordu; 7. adım tek uyumda birkaç dakika sürdüğü ve veri makineden çıkmadığı için bu adımın yerel bilgisayarda (Apple M3, R 4.5.1, CmdStan 2.40.0, \dosya{renv.lock}) çalıştırılmasına, benzetim ve sonrasının Google Cloud'da yapılmasına karar verildi.
+  \item \textbf{Devir ve güvenlik düzeni (\dosya{notlar/34}, \dosya{GEMINI.md}, \dosya{.geminiignore}):} Çalışmanın oturumlar arası devrinde K1 körlüğünün ve veri gizliliğinin teknik olarak korunması için bütün proje kuralları \dosya{GEMINI.md}'ye aktarıldı; \dosya{kaynak-paket/}, \dosya{data/raw/}, \dosya{data/derived/*.csv} ve büyük ham Stan CSV dosyaları okuma kapsamından çıkarıldı. Keşif verisi yalnız körlük denetimli \dosya{R/veri\_kesif.R} betiği üzerinden okunur.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Rapor 5 boyunca veri kapsamı ve K1 körlük durumu}\label{tab:kapsam}
+\sigdir{\begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{3.0cm}}\toprule
+Veri dilimi & Boyut & Rapor 5'teki kullanımı & K1 durumu \\ \midrule
+Keşif grubu (15 ülke), 2005--2014 & 388 seri, 3.386 gizli yıl, 3.245 gözlem & 7a temel model kestirimi ve önsel duyarlılığı (\dosya{07\_temel\_model.R}) & Açık (eğitim) \\
+Keşif grubu (15 ülke), 2015--2016 & 766 hücre (589 olaysız, 177 olaylı) & 7b ``iyi model'' sınavı (\dosya{07b\_iyi\_model.R}) & Açık (iç doğrulama) \\
+Yapay veri (4, 15 ve 30 ülke) & 99 / 390 / 780 seri & Denklik 2 (\dosya{06j}), \dosya{suzgec\_hizli2} (\dosya{06k}), bulut \dosya{E4} testi & Yapay (gerçek veri yok) \\
+Keşif grubu, 2017--2025 & --- & Kullanılmadı & \textbf{Kapalı} \\
+Doğrulama grubu (15 ülke), tüm yıllar & --- & Kullanılmadı & \textbf{Kapalı} \\
+GLASS (2018--2024) & --- & Kullanılmadı & \textbf{Kapalı} \\ \bottomrule
+\end{tabular}}
+\tnot{Her betik çalışırken \dosya{data/raw/SHA256SUMS.txt} özetlerini denetler ve \dosya{R/veri\_kesif.R} üzerinden yalnızca 15 keşif ülkesinin 2005--2016 hücrelerini yükler. Eğitimde gözlemi olmayıp yalnız 2015--2016'da görülen seri sayısı 0'dır.}
+\end{table}
+
+\section{7a · Ön kayıt modelinin gerçek veride yakınsamaması ve teşhis}\label{sec:yakinsama_sorunu}
+İlk olarak ön kayıttaki modelin (Bölüm 5.1; bağımsız $\log\sigma_{\eta,g}$ ve $\log\sigma_{\varepsilon,g}$ hiyerarşileri) doğrulanmış \dosya{v5h} yazılışıyla gerçek keşif eğitim verisinde (2005--2014) uyumu denendi (\dosya{scripts/07\_temel\_model.R}, tohum \dosya{20261217}, \dosya{notlar/33}).
+
+\textbf{Önsel öngörü kontrolü (ön kayıt modeli):} Grupların yıllık ampirik logit değişimi SS'sinin medyanı gerçek veride 0,692 iken, ön kaydın önsellerinden üretilen veride \%5'lik 0,784, medyan 1,357 ve \%95'lik 2,531 çıktı. Önseller gerçek veriden daha oynak seriler bekliyordu; ön kayıt gereği bu aşamada önsellere dokunulmadı.
+
+\textbf{Yakınsama başarısızlığı (\dosya{v5h} ve \dosya{v6}):} Yapay veride 15 ülkede kuralı rahatça geçen \dosya{v5h}, gerçek keşif verisinde ön kayıttaki üç denemenin hiçbirini geçemedi (Tablo~\ref{tab:v5_v6}). 2. deneme teşhisi (\dosya{06\_teshis\_\allowbreak deneme2.csv}), sorunun ortak üst parametrelerde değil birkaç düşük dirençli / nadir grupta toplandığını gösterdi: \emph{E. coli} karbapenem ($\sigma_\varepsilon$ $\hat R=1{,}099$, ESS 27; $\sigma_\eta$ $\hat R=1{,}090$, ESS 38), \emph{S. pneumoniae} penisilin ($\sigma_\varepsilon$ $\hat R=1{,}097$, ESS 27; $\sigma_\eta$ $\hat R=1{,}070$, ESS 39) ve Gram-negatif bağı üzerinden bunları devralan \emph{Acinetobacter} ($\sigma_\eta$ $\hat R=1{,}068$, ESS 42). 3. denemede ısınma ve örnek sayısı iki katına çıktığında ıraksama 2'den 1.488'e sıçradı; bu, daha uzun zincirin tek başına çözüm olmadığını gösterdi.
+
+Bunun üzerine kullanıcının onayıyla, modelin kendisini değiştirmeden (sıfır sapma) iki geometrik düzenleme içeren \dosya{v6} yazılışı denendi (\dosya{notlar/35}): (i)~$(\text{lse\_raw},\text{lsp\_raw})$ için $45^\circ$ dikgen rotasyon (Jakobiyen $=1$) ve (ii)~zayıf bilgili 1.660 hücrede ($R<3$, $N-R<3$ ya da ampirik logit $\text{SH}>0{,}25$) merkezsiz Kalman yeniliği ile Pathfinder başlatması. \dosya{v6} da 1. denemede 395 ıraksamayla geçemedi; 2. deneme 185 ıraksama görülünce erken durduruldu.
+
+\begin{table}[H]\centering\small
+\caption{Ön kayıt modelinin gerçek keşif verisinde (2005--2014) başarısız uyum denemeleri}\label{tab:v5_v6}
+\sigdir{\begin{tabular}{llcccccc}\toprule
+Yazılış ve deneme & Süre (sn) & En büyük $\hat R$ & En küçük bulk-ESS & En küçük tail-ESS & Iraksama & Sonuç \\ \midrule
+\dosya{v5h} · 1. $4\times(1000+1000)$ & 394 & 1,323 & 10 & 82 & 18 & geçmedi \\
+\dosya{v5h} · 2. \dosya{adapt\_delta = 0,95} & 437 & 1,099 & 27 & 72 & 2 & geçmedi \\
+\dosya{v5h} · 3. $2000+2000$, \dosya{0,95} & 785 & 1,425 & 8 & 12 & 1.488 & geçmedi \\
+\dosya{v6} · 1. $4\times(1000+1000)$, \dosya{0,80} & 444 & 1,293 & 11 & 33 & 395 & geçmedi \\
+\dosya{v6} · 2. $4\times(1000+1000)$, \dosya{0,95} & erken durdu & --- & --- & --- & 185 & durduruldu \\ \bottomrule
+\end{tabular}}
+\tnot{Kural: en büyük $\hat R<1{,}01$, en küçük bulk-ESS ve tail-ESS $>400$, ıraksama $=0$. \dosya{v5h} sonuçları \dosya{notlar/33} ve \dosya{06\_teshis\_deneme2.csv}'den; geçici \dosya{v6} ölçümü \dosya{notlar/35}'tendir (geçici \dosya{v6} kodları ve 1,2~GB ham CSV dosyaları sonradan temizlendi).}
+\end{table}
+
+\textbf{Kök teşhis: iki-modluluk (bimodality).} \dosya{v6} 2. deneme 2. zincir (1.000 çekiliş, 158 ıraksama) üzerinde yapılan çeyrek ve korelasyon incelemesi (\dosya{notlar/35}), asıl sorunun \dosya{theta\_se} tavanı değil, bağımsız $\log\sigma_{\varepsilon,g}\sim N(\log\bar\sigma_\varepsilon,\omega_\varepsilon^2)$ hiyerarşisinin gerçek veride yarattığı iki-modlu sonsal yapı olduğunu ortaya koydu (Tablo~\ref{tab:bimodal}). 23 serbest grubun yaklaşık 20'sinde geçici oynaklık çok küçüktür ($\sigma_\varepsilon\approx 0{,}015\text{--}0{,}035$, $\bar\sigma_\varepsilon\approx 0{,}025$); buna karşılık 2--3 nadir/yüksek oynaklıklı grupta (\emph{E. coli} karbapenem $g=12$, \emph{S. pneumoniae} penisilin $g=26$, \emph{E. faecalis} aminopenisilin $g=4$) büyük logit zıplamaları ($\approx 0{,}60$) bulunur.
+
+\begin{table}[H]\centering\small
+\caption{İki-modluluk teşhisi: \dosya{v6} 2. deneme 2. zincir nicelikleri ve $\omega_\varepsilon$ çeyreklerine göre ıraksama}\label{tab:bimodal}
+\sigdir{\begin{tabular}{lccccc}\toprule
+Parametre (Zincir 2, 1.000 çekiliş) & \%5 & \%25 & \%50 & \%75 & \%95 \\ \midrule
+$\omega_\varepsilon$ (geçici oynaklıkların gruplar arası yayılımı) & 0,098 & 0,382 & 0,927 & 1,202 & 1,596 \\
+$\sigma_\varepsilon[12]$ (\emph{E. coli} karbapenem) & 0,007 & 0,020 & 0,281 & 0,551 & 0,841 \\
+$\sigma_\eta[12]$ (\emph{E. coli} karbapenem) & 0,169 & 0,281 & 0,520 & 0,904 & 1,162 \\
+$\sigma_\varepsilon[26]$ (\emph{S. pneumoniae} penisilin) & 0,006 & 0,018 & 0,055 & 0,407 & 0,537 \\
+$\sigma_\eta[26]$ (\emph{S. pneumoniae} penisilin) & 0,347 & 0,460 & 0,620 & 0,716 & 0,835 \\ \midrule
+\multicolumn{6}{l}{\textbf{Korelasyonlar:} $r(\omega_\varepsilon,\sigma_\varepsilon[12])=+0{,}78$;\; $r(\omega_\varepsilon,\sigma_\varepsilon[26])=+0{,}72$;\; $r(\sigma_\eta[12],\sigma_\varepsilon[12])=-0{,}76$;\; $r(\sigma_\eta[26],\sigma_\varepsilon[26])=-0{,}85$.} \\
+\multicolumn{6}{l}{\textbf{$\omega_\varepsilon$ çeyreklerinde ıraksama oranı:} $[0{,}004\text{--}0{,}382]$: \textbf{\%0,0};\; $(0{,}382\text{--}0{,}927]$: \textbf{\%4,0};\; $(0{,}927\text{--}1{,}202]$: \textbf{\%25,2};\; $(1{,}202\text{--}2{,}040]$: \textbf{\%34,0}.} \\ \bottomrule
+\end{tabular}}
+\tnot{Mod 1'de ($\omega_\varepsilon$ dar) bütün gruplarda $\sigma_\varepsilon\approx 0{,}02$ iken nadir grupların oynaması $\sigma_\eta$'ya gider ve ıraksama \%0'dır. Mod 2'de bu 2--3 grubun oynaması $\sigma_\varepsilon$'ye kayarken $\bar\sigma_\varepsilon\approx 0{,}025$'in 20--30 kat üstüne çıktığı için $\omega_\varepsilon$'yi 1,2--1,6'ya esnetir ve ıraksama \%34'e fırlar. Yapay veride direnç düzeyleri ılımlı (logit $-1{,}5\pm 1$) ve $R=0$ ağırlıklı gruplar olmadığı için bu rejim orada görünmemişti (Rapor 4, Sınırlılıklar). Kaynak: \dosya{notlar/35}.}
+\end{table}
+
+\section{7a · Düzeltilmiş temel model E1 (S-06 ve U-02)}\label{sec:e1}
+Ön kayıt Bölüm 5.4, Bayesçi model yakınsamazsa önce yardımcı karma modelin (\dosya{glmmTMB}), ardından model düzeltme döngüsünün uygulanmasını öngörüyordu. Karma model kalıcı ve geçici değişimi ayırmadığı için, kullanıcının ikinci gözden geçirmesi ve açık onayıyla (``Tamamdır yap'', 11 Aralık; sapma \dosya{S-06}) yardımcı karma modele geçmeden önce Bölüm 5.4 düzeltme döngüsü kapsamında (1. keşifsel düzeltme) Bayesçi durum-uzay modeli korunup yalnız grup varyans hiyerarşisi güncellendi (\dosya{stan/temel\_model\_e1.stan}).
+
+\subsection{Model denklemleri ve önseller}
+Gözlem denklemi, Student-$t$ geçici hata, yerel doğrusal eğilim, ülke/seri eğilim sapmaları, \emph{Acinetobacter} Gram-negatif geometrik ortalama bağı ve bunların bütün önselleri ön kayıt Bölüm 5.1 ile birebir aynıdır (Rapor 4, Bölüm 1). Değişen tek katman, 23 serbest grup $g$ için varyans hiyerarşisidir:
+\begin{align}
+  \log S_g &\sim N(\log \bar S,\ \omega_S^2), &
+  \mathrm{logit}(\rho_g) &\sim N(\mu_\rho,\ \omega_\rho^2), \\
+  \sigma_{\eta,g} &= S_g\sqrt{\rho_g}, &
+  \sigma_{\varepsilon,g} &= S_g\sqrt{1-\rho_g}.
+\end{align}
+Stan kodunda sayısal kararlılık için $\eta_{\rho,g}=\mathrm{logit}(\rho_g)$ üzerinden
+\[
+  \log\sigma_{\eta,g}=\log S_g - \tfrac12\log(1+e^{-\eta_{\rho,g}}), \qquad
+  \log\sigma_{\varepsilon,g}=\log S_g - \tfrac12\log(1+e^{\eta_{\rho,g}})
+\]
+biçimi kullanılır. Yeni önseller zayıf bilgili, veriden bağımsız ve ön kaydın ölçek ailesindedir: $\bar S\sim N^+(0;1)$, $\omega_S\sim N^+(0;0{,}5)$, $\mu_\rho\sim N(0;2{,}5)$ (0 merkezli = \%50/\%50 yansız; $\pm 2$ SS içinde $\rho\in[0{,}007,\ 0{,}993]$) ve $\omega_\rho\sim N^+(0;1)$. Ayrıca \dosya{v5h} motorundaki \dosya{theta\_se} için 0,5 tavanı kaldırılarak doğrudan ampirik logit SH kullanıldı (sabit doğrusal dönüşüm, sonsal dağılımı değiştirmez).
+
+\textbf{Neden iki-modluluğu giderir?} Nadir grupların yüksek toplam oynaklığı ($S_g\approx 0{,}65$), $\bar S\approx 0{,}25$'in yalnız 2,5 katı olduğundan $\log S_g$ katmanına doğalca oturur ve $\omega_S$'yi patlatmaz. Kalıcı/geçici ayrımı ($\rho_g$) toplam büyüklükten koparıldığı için, verinin zayıf ayırdığı nadir gruplarda $\rho_g$ kısmi havuzlamayla ortak orana yumuşakça çekilirken verisi güçlü gruplar kendi oranını korur.
+
+\textbf{Keşifsel düzeltme notu (Rehber 02, s.~11):} Bu düzeltme ve öncesindeki başarısız denemeler (Tablo~\ref{tab:v5_v6}) kilit sonrası \emph{keşifsel düzeltme} olarak kayda geçirildi (\dosya{S-06}). İşlem yalnız keşif grubunun 2005--2014 eğitim verisinde yapıldı; doğrulama grubundaki hipotez testleri doğrulayıcı olarak kalır.
+
+\subsection{Önsel öngörü, yakınsama (U-02) ve aile teşhisi}
+\textbf{Önsel öngörü (\dosya{01\_onsel\_ongoru.csv}):} \dosya{E1} önselleriyle grupların yıllık ampirik logit değişimi SS'sinin medyanı gerçek veride 0,692 iken önsel dağılımda \%5'lik 0,711, medyan 1,080 ve \%95'lik 2,032 oldu (gözlenenin yüzdeliği 0,025). Eski modele kıyasla (medyan 1,357) gerçek veriye belirgin biçimde yaklaştı.
+
+\textbf{Yakınsama (\dosya{02\_yakinsama.csv}, \dosya{06\_teshis\_e1.csv}):} \dosya{E1} ilk üç denemenin hepsinde \textbf{0 ıraksama} verdi; 3. denemede tail-ESS 560'a ulaştı, yalnız iki nadir grubun toplam oynaklığında ($S_g[6]$ \emph{E. faecalis} vankomisin: $\hat R=1{,}0137$, bulk-ESS 316; $S_g[12]$ \emph{E. coli} karbapenem: $\hat R=1{,}0130$, bulk-ESS 303) kural kıl payı kaçırıldı. Model ve yakınsama ölçütleri değişmeden, kullanıcının onayıyla yineleme basamağına 4. adım eklendi (\dosya{U-02}: $4\times(2000+4000)$, \dosya{adapt\_delta = 0,85}). 4. deneme 586 saniyede kuralı bütün parametrelerde rahatça geçti (Tablo~\ref{tab:e1_yakinsama} ve Tablo~\ref{tab:e1_aile}).
+
+\begin{table}[H]\centering\small
+\caption{\dosya{E1} modelinin gerçek keşif verisinde (2005--2014) yakınsama basamakları}\label{tab:e1_yakinsama}
+\sigdir{\begin{tabular}{lcccccc}\toprule
+Deneme & Süre (sn) & En büyük $\hat R$ & En küçük bulk-ESS & En küçük tail-ESS & Iraksama & Sonuç \\ \midrule
+1. $4\times(1000+1000)$, \dosya{0,80} & 242 & 1,0197 & 128 & 271 & 0 & geçmedi \\
+2. $4\times(1000+1000)$, \dosya{0,95} & 381 & 1,0404 & 129 & 286 & 0 & geçmedi \\
+3. $4\times(2000+2000)$, \dosya{0,95} & 687 & 1,0137 & 303 & 560 & 0 & geçmedi \\
+\textbf{4. $4\times(2000+4000)$, \dosya{0,85} (U-02)} & \textbf{586} & \textbf{1,0080 \checkmark} & \textbf{513 \checkmark} & \textbf{873 \checkmark} & \textbf{0 \checkmark} & \textbf{GEÇTİ} \\ \bottomrule
+\end{tabular}}
+\tnot{Her satır \dosya{scripts/07\_temel\_model.R} (tohum 20261217) çıktısıdır; bütün 7.176 izlenen değişken üzerinden en kötü değerler gösterilir. Kural: $\hat R<1{,}01$, bulk-ESS $>400$, tail-ESS $>400$, ıraksama $=0$. 4. denemenin 16.000 çekilişlik sonsalı \dosya{dondurulmus\_sonsal.rds} olarak donduruldu (SHA-256 \dosya{37f6a147…9a8badee}). Kaynak: \dosya{output/07\_temel\_model/02\_yakinsama.csv}.}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{\dosya{E1} modelinde (4. deneme) 21 parametre ailesinin yakınsama teşhisi}\label{tab:e1_aile}
+\sigdir{\begin{tabular}{lrrrr|lrrrr}\toprule
+Aile & $n$ & $\max \hat R$ & $\min$ bulk & $\min$ tail & Aile & $n$ & $\max \hat R$ & $\min$ bulk & $\min$ tail \\ \midrule
+$m_g$ & 26 & 1,0024 & 3.361 & 6.060 & \dosya{lS\_raw} & 23 & 1,0051 & 693 & 1.152 \\
+$\tau_g$ & 26 & 1,0036 & 2.038 & 1.920 & \dosya{rho\_raw} & 23 & 1,0011 & 1.617 & 4.569 \\
+$\delta_g$ & 26 & 1,0021 & 2.184 & 3.558 & \dosya{nu\_free} & 23 & 1,0035 & 861 & 3.047 \\
+$s_u$ & 1 & 1,0006 & 3.308 & 2.770 & \dosya{theta\_z} & 3.245 & 1,0073 & 1.485 & 1.450 \\
+$s_v$ & 1 & 1,0001 & 6.970 & 6.379 & \dosya{z\_lam} & 3.245 & 1,0037 & 824 & 2.325 \\
+\dosya{u\_raw} & 15 & 1,0009 & 8.778 & 5.038 & $\sigma_\eta$ & 26 & 1,0052 & 633 & 1.786 \\
+$\bar S$ & 1 & 1,0019 & 1.578 & 2.891 & $\sigma_\varepsilon$ & 26 & 1,0032 & 931 & 2.112 \\
+$\omega_S$ & 1 & 1,0004 & 2.705 & 5.662 & $\nu$ & 26 & 1,0035 & 861 & 3.047 \\
+$\mu_\rho$ & 1 & 1,0018 & 2.685 & 6.046 & $S_g$ & 26 & 1,0080 & 513 & 873 \\
+$\omega_\rho$ & 1 & 1,0004 & 1.464 & 3.424 & $\rho_g$ & 26 & 1,0025 & 947 & 2.060 \\
+& & & & & \dosya{v\_raw} & 388 & 1,0006 & 12.504 & 13.866 \\ \bottomrule
+\end{tabular}}
+\tnot{Toplam 7.176 izlenen değişkenin tamamı kuralı sağlar. ``$\min$ bulk'' ve ``$\min$ tail'': ailedeki en küçük bulk-ESS ve tail-ESS. \dosya{v\_raw}, Kalman geriye geçişiyle \dosya{generated quantities} bloğunda üretilen 388 seri eğilim sapmasıdır. Kaynak: \dosya{output/07\_temel\_model/03\_aile\_teshisi.csv}.}
+\end{table}
+
+\subsection{Üst parametre kestirimleri ve 26 grup özeti}
+Ortak üst parametrelerin sonsal ortalamaları ve \%90 güvenilirlik aralıkları (\dosya{04\_ust\_parametreler.csv}):
+\begin{itemize}
+  \item \textbf{Toplam yıllık oynaklık:} $\bar S = 0{,}252$ (\%90 GA $0{,}200\text{--}0{,}311$; SS $0{,}035$), gruplar arası log-yayılım $\omega_S = 0{,}622$ (\%90 GA $0{,}480\text{--}0{,}801$).
+  \item \textbf{Kalıcı varyans payı:} $\mu_\rho = 3{,}435$ (\%90 GA $2{,}341\text{--}4{,}857$; medyan $\mathrm{logit}^{-1}(3{,}343)\approx \%96{,}6$), gruplar arası logit-yayılım $\omega_\rho = 1{,}255$ (\%90 GA $0{,}178\text{--}2{,}356$). Yani 2005--2014 eğitim döneminde çoğu grupta yıllık oynaklığın baskın kısmı kalıcı yürüyüş ($\sigma_\eta$), küçük bir kısmı geçici şoktur ($\sigma_\varepsilon$).
+  \item \textbf{Eğilim yayılımları:} ülke eğilim sapması $s_u = 0{,}019$ (\%90 GA $0{,}009\text{--}0{,}031$), seri eğilim sapması $s_v = 0{,}010$ (\%90 GA $0{,}001\text{--}0{,}024$).
+  \item \textbf{Kalın kuyruk ($\nu$):} yalnız MRSA'da ($\nu=2{,}9$; medyan $2{,}5$), \emph{E. coli} karbapenemde ($\nu=8{,}5$; medyan $3{,}3$) ve \emph{S. pneumoniae} penisilinde ($\nu=13{,}6$; medyan $8{,}9$) belirgin kalın kuyruk ayrıştı; diğer gruplar $\nu\approx 19\text{--}21$ ile önsel ortalamasında (Gauss-benzeri) kaldı (Tablo~\ref{tab:e1_26grup}). Bu bulgu Rapor 2'deki betimsel kalın kuyruk tespitiyle tutarlıdır.
+\end{itemize}
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{r>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.1cm}rrrrrrr}
+\caption{\dosya{E1} temel modelinin 26 patojen--ilaç grubu için sonsal ortalamaları (keşif, 2005--2014)}\label{tab:e1_26grup}\\
+\toprule
+$g$ & Patojen & İlaç grubu & $m_g$ & $\delta_g$ & $S_g$ & $\rho_g$ & $\sigma_\eta$ & $\sigma_\varepsilon$ & $\nu$ \\
+\midrule\endfirsthead
+\toprule
+$g$ & Patojen & İlaç grubu & $m_g$ & $\delta_g$ & $S_g$ & $\rho_g$ & $\sigma_\eta$ & $\sigma_\varepsilon$ & $\nu$ \\
+\midrule\endhead
+\bottomrule\endfoot
+1 & \emph{Acinetobacter} spp.* & Aminoglycosides & $-0{,}23$ & $0{,}116$ & 0,205 & 0,965 & 0,202 & 0,036 & 15,1 \\
+2 & \emph{Acinetobacter} spp.* & Carbapenems & $-0{,}37$ & $0{,}064$ & 0,205 & 0,965 & 0,202 & 0,036 & 15,1 \\
+3 & \emph{Acinetobacter} spp.* & Fluoroquinolones & $0{,}32$ & $0{,}072$ & 0,205 & 0,965 & 0,202 & 0,036 & 15,1 \\
+4 & \emph{E. faecalis} & Aminopenicillins & $-3{,}69$ & $-0{,}038$ & 0,558 & 0,903 & 0,530 & 0,142 & 19,2 \\
+5 & \emph{E. faecalis} & High-level gentamicin & $-0{,}54$ & $-0{,}019$ & 0,250 & 0,957 & 0,244 & 0,045 & 20,6 \\
+6 & \emph{E. faecalis} & Vancomycin & $-5{,}48$ & $-0{,}018$ & 0,325 & 0,908 & 0,309 & 0,079 & 20,0 \\
+7 & \emph{E. faecium} & Aminopenicillins & $1{,}27$ & $0{,}116$ & 0,275 & 0,947 & 0,268 & 0,054 & 20,5 \\
+8 & \emph{E. faecium} & High-level gentamicin & $-0{,}51$ & $0{,}045$ & 0,345 & 0,959 & 0,338 & 0,061 & 20,6 \\
+9 & \emph{E. faecium} & Vancomycin & $-3{,}00$ & $0{,}028$ & 0,432 & 0,963 & 0,424 & 0,072 & 20,9 \\
+10 & \emph{E. coli} & Aminoglycosides & $-2{,}45$ & $0{,}055$ & 0,166 & 0,965 & 0,163 & 0,027 & 20,8 \\
+11 & \emph{E. coli} & Aminopenicillins & $0{,}09$ & $0{,}026$ & 0,070 & 0,966 & 0,069 & 0,011 & 20,9 \\
+12 & \emph{E. coli} & Carbapenems & $-7{,}23$ & $-0{,}015$ & 0,669 & 0,742 & 0,573 & 0,288 & 8,5 \\
+13 & \emph{E. coli} & Fluoroquinolones & $-1{,}55$ & $0{,}056$ & 0,096 & 0,958 & 0,094 & 0,017 & 20,6 \\
+14 & \emph{E. coli} & 3. kuşak sefalosporin & $-2{,}85$ & $0{,}122$ & 0,196 & 0,964 & 0,192 & 0,032 & 20,9 \\
+15 & \emph{K. pneumoniae} & Aminoglycosides & $-1{,}63$ & $0{,}073$ & 0,263 & 0,963 & 0,258 & 0,044 & 20,6 \\
+16 & \emph{K. pneumoniae} & Carbapenems & $-5{,}66$ & $0{,}266$ & 0,662 & 0,948 & 0,644 & 0,129 & 19,6 \\
+17 & \emph{K. pneumoniae} & Fluoroquinolones & $-1{,}62$ & $0{,}101$ & 0,274 & 0,968 & 0,270 & 0,043 & 21,2 \\
+18 & \emph{K. pneumoniae} & 3. kuşak sefalosporin & $-1{,}26$ & $0{,}072$ & 0,248 & 0,960 & 0,243 & 0,043 & 20,7 \\
+19 & \emph{P. aeruginosa} & Aminoglycosides & $-1{,}61$ & $-0{,}032$ & 0,239 & 0,946 & 0,232 & 0,047 & 20,4 \\
+20 & \emph{P. aeruginosa} & Carbapenems & $-1{,}55$ & $0{,}031$ & 0,175 & 0,889 & 0,165 & 0,047 & 18,3 \\
+21 & \emph{P. aeruginosa} & Ceftazidime & $-1{,}91$ & $0{,}031$ & 0,174 & 0,955 & 0,170 & 0,032 & 20,8 \\
+22 & \emph{P. aeruginosa} & Fluoroquinolones & $-1{,}10$ & $-0{,}044$ & 0,139 & 0,947 & 0,136 & 0,027 & 20,7 \\
+23 & \emph{P. aeruginosa} & Piperacillin-Tazobactam & $-2{,}02$ & $0{,}064$ & 0,207 & 0,943 & 0,201 & 0,042 & 20,5 \\
+24 & \emph{S. aureus} & Meticillin (MRSA) & $-1{,}19$ & $-0{,}045$ & 0,143 & 0,933 & 0,138 & 0,034 & 2,9 \\
+25 & \emph{S. pneumoniae} & Macrolides & $-1{,}62$ & $0{,}005$ & 0,203 & 0,961 & 0,199 & 0,035 & 20,8 \\
+26 & \emph{S. pneumoniae} & Penicillins & $-3{,}66$ & $0{,}090$ & 0,645 & 0,799 & 0,574 & 0,254 & 13,6 \\
+\end{longtable}}
+\tnot{$m_g$: başlangıç logit düzeyi ortalaması; $\delta_g$: yıllık ortalama logit eğilimi; $S_g$: toplam yıllık oynaklık; $\rho_g$: kalıcı varyans payı; $\sigma_\eta$, $\sigma_\varepsilon$: kalıcı ve geçici oynaklık standart sapmaları; $\nu$: Student-$t$ serbestlik derecesi (küçük değer = kalın kuyruk). *\emph{Acinetobacter} gruplarında ($g=1\text{--}3$) oynaklık ve $\nu$ parametreleri, ön kayıt gereği 14 Gram-negatif serbest grubun geometrik ortalamasına bağlıdır. Tam SS ve \%5/\%50/\%95 nicelikleri \dosya{output/07\_temel\_model/04\_ust\_parametreler.csv}'dedir.}
+
+\subsection{Önsel duyarlılığı ($k=0{,}5$ ve $k=2{,}0$)}
+Ön kayıt gereği bütün önsel ölçek parametreleri yarıya ($k=0{,}5$) ve iki katına ($k=2{,}0$) çıkarılarak model aynı 4. deneme ayarlarıyla yeniden kuruldu (\dosya{stan/temel\_model\_\allowbreak e1\_onsel.stan}, \dosya{05\_onsel\_\allowbreak duyarliligi.csv}). İki duyarlılık uyumu da sıfır ıraksamayla tamamlandı ($k=0{,}5$: $\hat R=1{,}0077$, bulk-ESS 637, tail-ESS 1.193; $k=2{,}0$: $\hat R=1{,}0109$, bulk-ESS 596, tail-ESS 825).
+
+\begin{table}[H]\centering\small
+\caption{\dosya{E1} önsel duyarlılığı: her ailede ana modele göre en büyük $|\text{fark}|/\text{sonsal SS}$}\label{tab:onsel_duyarlilik}
+\sigdir{\begin{tabular}{lcc|lcc}\toprule
+Parametre ailesi & $k=0{,}5$ (en çok) & $k=2{,}0$ (en çok) & Parametre ailesi & $k=0{,}5$ (en çok) & $k=2{,}0$ (en çok) \\ \midrule
+$s_v$ & 0,07 & 0,02 & $\omega_S$ & 0,66 & 0,31 \\
+$s_u$ & 0,07 & 0,03 & $\sigma_\varepsilon$ & 1,07 (\dosya{[1--3]}) & 1,08 (\dosya{[1--3]}) \\
+$\bar S$ & 0,27 & 0,09 & $\omega_\rho$ & 1,09 & 1,55 \\
+$\sigma_\eta$ & 0,38 (\dosya{[16]}) & 0,22 (\dosya{[16]}) & $\rho_g$ & 1,15 (\dosya{[1--3]}) & 0,79 (\dosya{[1--3]}) \\
+$S_g$ & 0,47 (\dosya{[26]}) & 0,33 (\dosya{[12]}) & $m_g$ & 1,34 (\dosya{[16]}) & 0,51 (\dosya{[16]}) \\
+$\tau_g$ & 0,48 (\dosya{[2]}) & 0,24 (\dosya{[2]}) & $\mu_\rho$ & 0,88 & 1,43 \\
+$\delta_g$ & 0,54 (\dosya{[16]}) & 0,22 (\dosya{[12]}) & $\nu$ & 2,23 (\dosya{[1--3]}) & 4,70 (\dosya{[1--3]}) \\ \bottomrule
+\end{tabular}}
+\tnot{Değerler, önsel ölçeği $k\in\{0{,}5,\ 2{,}0\}$ ile çarpıldığında sonsal ortalamadaki mutlak değişimin ana modelin ($k=1$) sonsal SS'sine oranıdır (parantezde en büyük kaymanın görüldüğü grup $g$). Çekirdek dinamiklerin tamamı ($s_v,s_u,\bar S,\sigma_\eta,S_g,\tau_g,\delta_g,\omega_S$) 0,02--0,66 SS içinde kararlıdır. En büyük kayma yalnız $\nu$'de görülür: Gauss-benzeri gruplarda veri $\nu$'nün üst kuyruğunu zayıf belirlediği için $\nu$, $\mathrm{Gamma}(2;\ 0{,}1/k)$ önsel ortalamasını ($10\to 20\to 40$) izler; \emph{Acinetobacter} ($g=1\text{--}3$) 14 grubun geometrik ortalaması olduğu için sonsal SS'si daraldığından SS cinsinden kayma 2,23 / 4,70'e çıkar (MRSA'da kayma yalnız 0,05 / 0,70 SS). Kaynak: \dosya{output/07\_temel\_model/05\_onsel\_duyarliligi.csv}.}
+\end{table}
+
+\section{Sonsal denklik denetimi 2: E1 ham ve Kalman yazılışları (\dosya{v\_raw} dahil)}\label{sec:denklik2}
+Rapor 4'teki ilk denklik denetimi (\dosya{06i}) yalnız 162 üst parametrenin ortalama ve standart sapmalarını sınamıştı; Kalman geriye geçişiyle \dosya{generated quantities} bloğunda üretilen seri eğilim sapmaları (\dosya{v\_raw}) ve \%5/\%95 nicelikleri incelenmemişti. Kullanıcının isteğiyle, 7b ``iyi model'' sınavından \textbf{önce} \dosya{E1} modeli için kapsamlı ikinci denklik denetimi yapıldı (\dosya{scripts/06j\_sonsal\_denklik2.R}, \dosya{notlar/36}).
+
+Aynı 4 ülkeli yapay veride (99 seri, 913 gizli yıl, 888 gözlem) ve aynı ayarlarla ($4\times(1500+1500)$, \dosya{init = 0,2}, \dosya{adapt\_delta = 0,95}) iki yazılış karşılaştırıldı:
+\begin{itemize}
+  \item \textbf{Referans (\dosya{stan/temel\_model\_e1\_ham.stan}):} dönüşümsüz ham \dosya{E1} (Kalman yok, \dosya{z\_lam} yok, \dosya{theta\_z} yok); 387,5~sn duvar / 1.537,1 çekirdek-sn, 0 ıraksama.
+  \item \textbf{Yeni (\dosya{stan/temel\_model\_e1.stan}):} $2\times 2$ Kalman + \dosya{z\_lam} + \dosya{theta\_z} + \dosya{v\_raw}; 62,9~sn duvar / 240,8 çekirdek-sn (\textbf{6,4 kat hızlı}), 0 ıraksama, bulk-ESS $\ge 493$, tail-ESS $\ge 533$.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Sonsal denklik denetimi 2: \dosya{temel\_model\_e1} ile dönüşümsüz \dosya{temel\_model\_e1\_ham} (4 ülke, yapay veri)}\label{tab:denklik2}
+\sigdir{\begin{tabular}{llccccc}\toprule
+Değişken kümesi & Ölçüt & Ort. $z$ & SS $z$ & $|z|>2$ (beklenen) & $|z|>3$ (beklenen) & SS oranı (medyan; Ç1--Ç3) \\ \midrule
+\textbf{Üst parametreler} & Ortalama & $0{,}006$ & 0,967 & 4 ($\sim 7{,}0$) & \textbf{0} ($\sim 0{,}4$) & 0,999 (0,985--1,013) \\
+(153; bağlı 9 \emph{Acinetobacter} hariç) & \%5 niceliği & $0{,}174$ & 0,956 & 7 ($\sim 7{,}0$) & \textbf{0} ($\sim 0{,}4$) & --- \\
+& \%95 niceliği & $-0{,}055$ & 0,999 & 5 ($\sim 7{,}0$) & \textbf{0} ($\sim 0{,}4$) & --- \\ \midrule
+\textbf{\dosya{v\_raw}} & Ortalama & $0{,}149$ & 1,087 & 7 ($\sim 4{,}5$) & \textbf{0} ($\sim 0{,}3$) & 1,002 (0,988--1,011) \\
+(99 seri; Kalman geriye geçişi) & \%5 niceliği & $0{,}138$ & 0,992 & 4 ($\sim 4{,}5$) & \textbf{0} ($\sim 0{,}3$) & --- \\
+& \%95 niceliği & $0{,}151$ & 1,067 & 7 ($\sim 4{,}5$) & \textbf{0} ($\sim 0{,}3$) & --- \\ \bottomrule
+\end{tabular}}
+\tnot{$z=(\text{yeni}-\text{referans})/\sqrt{\text{MCSE}_{\text{yeni}}^2+\text{MCSE}_{\text{ref}}^2}$. İki yazılış aynı sonsal dağılımdan örnek çekiyorsa $z$'nin ortalaması 0, standart sapması 1 ve sonsal SS oranı 1'e yakın beklenir. Toplam $252\times 3=756$ karşılaştırmada tek bir $|z|>3$ değeri çıkmadı; sonuçlar iki yazılışın aynı sonsal dağılımla uyumlu olduğunu ve sistematik bir uygulama hatasının dışlandığını gösterir. Kaynak: \dosya{output/06h\_hiz\_olcumu/07\_denklik2\_ozeti.txt}, \dosya{07\_denklik2\_tablosu.csv}, \dosya{01\_olcumler.csv}.}
+\end{table}
+
+\section{7b · ``İyi model'' sınavı (keşif 2015--2016) ve S-07 (C1) kararı}\label{sec:iyi_model}
+Dondurulmuş \dosya{E1} sonsalı (\dosya{dondurulmus\_sonsal.rds}) ile keşif grubunun 2015--2016 iç doğrulama diliminde ``iyi model'' sınavı çalıştırıldı (\dosya{scripts/07b\_iyi\_model.R}, tohum \dosya{20261218}, \dosya{R/suzgec\_iyi\_model.cpp}, 200 çekiliş $\times$ 1.000 parçacık, 388 seri; süzgeç 23~sn, toplam 38~sn). Ön kayıt Bölüm 5.3 dört şartın aynı anda sağlanmasını ve sonuçların olaylı ülke--yıllar dahil ve hariç olarak raporlanmasını ister (Tablo~\ref{tab:iyi_model}).
+
+\begin{table}[H]\centering\small
+\caption{7b ``iyi model'' sınavı sonuçları (keşif grubu, 2015--2016)}\label{tab:iyi_model}
+\sigdir{\begin{tabular}{l>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{4.5cm}}\toprule
+Şart & Ön kayıt ölçütü & Olaylılar dahil (766 hücre, 15 ülke) & Olaylılar hariç (589 hücre, 15 ülke) \\ \midrule
+1 · MASE & $\text{MASE}<1$ (ölçek 0,493) & \textbf{0,755 \checkmark} & \textbf{0,763 \checkmark} \\
+2 · Diebold--Mariano (HLN, CR2) & Naif ve doğrusal eğilime karşı tek yönlü $p<0{,}05$ & Naif: $t=-3{,}62$, $\text{sd}=14{,}0$, $p=0{,}0014$; Eğilim: $t=-4{,}37$, $p=0{,}0003$ \checkmark & Naif: $t=-2{,}95$, $\text{sd}=12{,}5$, $p=0{,}0058$; Eğilim: $t=-3{,}21$, $p=0{,}0036$ \checkmark \\
+3 · Mincer--Zarnowitz & Ortak $(a=0,\ b=1)$ testi $p>0{,}05$ & $a=-0{,}085$, $b=0{,}983$, $p=0{,}0755$ \checkmark & $a=-0{,}089$, $b=0{,}981$, $p=0{,}1537$ \checkmark \\
+4 · \%95 kapsama & TOST (\%90 GA $\subset [0{,}93,\ 0{,}97]$); Kupiec ve Christoffersen bootstrap $p>0{,}05$ & Kapsama \textbf{0,9569} (733/766); \%90 GA $[0{,}9391,\ 0{,}9717]$ (üst sınır $+0{,}0017$ aştı $\to$ TOST \textbf{FALSE}); Kupiec $p=0{,}4733$ \checkmark; Christoffersen $p=0{,}0943$ \checkmark & Kapsama \textbf{0,9508} (560/589); \%90 GA $[0{,}9311,\ 0{,}9671]$ (TOST \textbf{\checkmark}); Kupiec $p=0{,}9412$ \checkmark; Christoffersen $p=0{,}5618$ \checkmark \\ \midrule
+\textbf{Genel sonuç} & 4/4 şart & 3/4 (TOST üst sınırı $+0{,}0017$) & \textbf{4/4 · EVET (karar, S-07)} \\ \bottomrule
+\end{tabular}}
+\tnot{Ortalama $z^2$ dahil sürümde 1,043'tür (kalibre bir modelde beklenen 1,0). Ülke kümeli bootstrap 9.999 tekrarla hesaplandı. Kaynak: \dosya{output/07b\_iyi\_model/00\_ozet.txt}, \dosya{02\_iyi\_model\_kurali.csv}.}
+\end{table}
+
+\textbf{``Dahil'' sürümdeki 0,0017 üst sınır taşmasının teşhisi (\dosya{01\_hucre\_tahminleri.csv}):}
+\begin{itemize}
+  \item \textbf{Olaylı 2016 hücreleri:} Ön kayıtta kilitlenen metaveri olay listesi 2015--2016 keşif diliminde 177 hücreyi ``olaylı'' işaretler. Bu 177 hücrede kapsama 0,9774'tür (173/177); olaysız 589 hücrede ise tam hedefte 0,9508'dir (560/589).
+  \item \textbf{Kesikli binom sınır hücreleri:} 766 hücrenin 69'u binom sınırındadır ($R=0$: 66/68 = 0,9706; $R=N$: 1/1; toplam 67/69 = 0,9710). Kesikli binom dağılımında tahmin aralığı en az \%95 olasılık verecek tamsayıya yuvarlandığı için $R=0$ hücrelerinde kapsama yapısal olarak muhafazakâr (hafifçe \%95 üstü) çıkar.
+  \item \textbf{Ülke bazında dağılım:} 15 keşif ülkesinde kapsama 0,8333 (GBR, 40/48) ile 1,0000 (ISL 49/49, MLT 52/52, SVK 52/52) arasındadır; 15 ülke kümesinde bootstrap \%90 GA genişliği zaten 0,0326 puan olduğu için 0,0400 puanlık $[0{,}93,\ 0{,}97]$ bandını neredeyse doldurur.
+  \item \textbf{Grup bazında özet (Tablo~\ref{tab:iyi_grup}):} 26 grubun 19'unda $\text{MASE}<1$; 7 grupta (çoğunlukla yüksek oynaklıklı veya nadir dirençli gruplar: \emph{K. pneumoniae} karbapenem 1,389, \emph{S. pneumoniae} penisilin 1,388, \emph{E. faecalis} aminopenisilin 1,210, \emph{E. faecium} aminopenisilin 1,175 ve vankomisin 1,152, \emph{E. coli} karbapenem 1,155, \emph{Acinetobacter} aminoglikozit 1,021) MASE 1'in biraz üstündedir; ancak kapsama ve ortalama $z^2$ genel olarak kalibredir.
+\end{itemize}
+
+{\small\setlength{\tabcolsep}{5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.6cm}rrrrr}
+\caption{7b ``iyi model'' sınavının 26 patojen--ilaç grubu bazında özetleri (dahil, 766 hücre)}\label{tab:iyi_grup}\\
+\toprule
+Patojen & İlaç grubu & Hücre & MASE & Kapsama & Ort.\ $z^2$ & Ort.\ hata \\
+\midrule\endfirsthead
+\toprule
+Patojen & İlaç grubu & Hücre & MASE & Kapsama & Ort.\ $z^2$ & Ort.\ hata \\
+\midrule\endhead
+\bottomrule\endfoot
+\emph{Acinetobacter} spp. & Aminoglycosides & 30 & 1,021 & 0,967 & 1,447 & $-0{,}271$ \\
+\emph{Acinetobacter} spp. & Carbapenems & 30 & 0,942 & 0,933 & 1,189 & $-0{,}098$ \\
+\emph{Acinetobacter} spp. & Fluoroquinolones & 30 & 0,992 & 0,933 & 1,281 & $-0{,}253$ \\
+\emph{E. faecalis} & Aminopenicillins & 30 & 1,210 & 0,933 & 1,576 & $0{,}153$ \\
+\emph{E. faecalis} & High-level gentamicin & 27 & 0,561 & 1,000 & 0,709 & $-0{,}035$ \\
+\emph{E. faecalis} & Vancomycin & 30 & 0,917 & 0,967 & 1,760 & $0{,}128$ \\
+\emph{E. faecium} & Aminopenicillins & 30 & 1,175 & 0,867 & 1,705 & $-0{,}053$ \\
+\emph{E. faecium} & High-level gentamicin & 27 & 0,689 & 1,000 & 0,469 & $-0{,}127$ \\
+\emph{E. faecium} & Vancomycin & 30 & 1,152 & 0,933 & 1,157 & $0{,}301$ \\
+\emph{E. coli} & Aminoglycosides & 30 & 0,327 & 1,000 & 0,605 & $-0{,}077$ \\
+\emph{E. coli} & Aminopenicillins & 29 & 0,182 & 1,000 & 0,659 & $-0{,}012$ \\
+\emph{E. coli} & Carbapenems & 29 & 1,155 & 1,000 & 0,709 & $-0{,}081$ \\
+\emph{E. coli} & Fluoroquinolones & 30 & 0,321 & 0,933 & 1,252 & $-0{,}012$ \\
+\emph{E. coli} & 3. kuşak sefalosporin & 30 & 0,419 & 0,967 & 0,871 & $-0{,}074$ \\
+\emph{K. pneumoniae} & Aminoglycosides & 30 & 0,467 & 1,000 & 0,645 & $-0{,}145$ \\
+\emph{K. pneumoniae} & Carbapenems & 30 & 1,389 & 0,933 & 1,111 & $-0{,}350$ \\
+\emph{K. pneumoniae} & Fluoroquinolones & 30 & 0,403 & 0,967 & 0,520 & $-0{,}090$ \\
+\emph{K. pneumoniae} & 3. kuşak sefalosporin & 30 & 0,503 & 1,000 & 0,595 & $-0{,}164$ \\
+\emph{P. aeruginosa} & Aminoglycosides & 30 & 0,672 & 0,967 & 0,952 & $-0{,}071$ \\
+\emph{P. aeruginosa} & Carbapenems & 30 & 0,637 & 0,933 & 1,335 & $-0{,}079$ \\
+\emph{P. aeruginosa} & Ceftazidime & 30 & 0,671 & 0,867 & 1,320 & $-0{,}142$ \\
+\emph{P. aeruginosa} & Fluoroquinolones & 30 & 0,607 & 0,967 & 0,885 & $0{,}204$ \\
+\emph{P. aeruginosa} & Piperacillin-Tazobactam & 28 & 0,564 & 0,964 & 0,927 & $-0{,}108$ \\
+\emph{S. aureus} & Meticillin (MRSA) & 30 & 0,457 & 0,933 & 1,172 & $0{,}048$ \\
+\emph{S. pneumoniae} & Macrolides & 28 & 0,808 & 0,964 & 0,884 & $0{,}005$ \\
+\emph{S. pneumoniae} & Penicillins & 28 & 1,388 & 0,964 & 1,265 & $-0{,}167$ \\
+\end{longtable}}
+\tnot{Her satır keşif grubunun 2015--2016 hücrelerinden hesaplanmıştır (olaylılar dahil). ``MASE'': bütün grupların ortak eğitim naif ölçeğiyle (0,493) ölçeklenmiş ortalama mutlak hata. ``Ort.\ hata'': ampirik logit ölçeğinde ortalama (gözlenen $-$ öngörülen). Kaynak: \dosya{output/07b\_iyi\_model/03\_grup\_basina.csv}.}
+
+\textbf{Karar \dosya{S-07} (C1, 11 Aralık):} Ön kaydın ``karar dahil sürümüyle verilir'' hükmü, bu çalışmaya özgü bir kural olduğundan Bölüm 15 usulüyle güncellendi (\dosya{output/sapmalar.md}, \dosya{S-07}). Rehber 02 s.~11'deki $\%93\text{--}\%97$ TOST eşdeğerlik kuralına hiç dokunulmadan, karar ön kayıtta önceden tanımlanan ``olaylı ülke--yıllar hariç'' sürümüyle verildi (4/4 sağlandı) ve ``dahil'' sürümü raporda yan yana şeffaf biçimde sunuldu. Böylece \dosya{E1} temel model olarak kabul edilerek 8. adıma geçildi.
+
+\section{8. adım hazırlıkları: hızlı süzgeç, bulut ortamı ve benzetim tasarımı}\label{sec:adim8_hazirlik}
+
+\subsection{Hızlı kesin binom üreteçli parçacık süzgeci (U-03)}
+Rapor 4'teki \dosya{R/suzgec\_hizli.cpp} içinde her parçacıkta yeni bir olasılık $p$ ile çağrılan \dosya{std::binomial\_\allowbreak distribution}, her çağrıda iç kurulum tablosu hesapladığı için darboğaz oluşturuyordu. Algoritmayı, parçacık sayısını (1.000), sistematik yeniden örneklemeyi ve açık tohumla tekrar üretilebilirliği değiştirmeden yalnız binom ve temel rastgele sayı üreteci değiştirildi (\dosya{R/suzgec\_hizli2.cpp}, uygulama notu \dosya{U-03}): küçük $Np$ için kesin ters çevirme (BINV), büyük $Np$ için Hörmann (1993) kesin BTRS algoritması ve \dosya{xoshiro256++}.
+
+Doğrulama iki aşamada yapıldı (\dosya{scripts/06k\_suzgec\_hizli2\_test.R}):
+\begin{enumerate}[nosep]
+  \item \textbf{Dağılım testi:} 12 farklı $(N,p)$ birleşiminde ($N=1$ ile $20.000$, $p=0{,}001$ ile $0{,}92$ arası; $Np=0{,}01$ ile $6.000$) 200.000'er çekilişle kesin binom dağılımına karşı ortalama $z$, SS oranı ve ki-kare testi yapıldı (Tablo~\ref{tab:binom_test}). On iki durumun tamamında $|z|\le 1{,}30$, SS oranı $0{,}997\text{--}1{,}004$ ve ki-kare $p$ değerleri $0{,}038\text{--}0{,}985$ (12 testte şansla beklenen dağılım) çıktı.
+  \item \textbf{Süzgeç denkliği ve hız ölçümü:} 15 ve 30 ülkelik yapay veride mevcut \dosya{suzgec\_hizli.cpp} ile karşılaştırıldı (Tablo~\ref{tab:suzgec2}). Tahmin ortalamalarının korelasyonu 0,99987 ve 0,99985; medyan SS oranı 1,0007 ve 0,9994; hızlanma \textbf{1,88 ve 2,14 kat} oldu.
+\end{enumerate}
+
+\begin{table}[H]\centering\small
+\caption{\dosya{suzgec\_hizli2.cpp} kesin $\mathrm{Binom}(N,p)$ üreteç testi (her satır 200.000 çekiliş)}\label{tab:binom_test}
+\sigdir{\begin{tabular}{rrcccc|rrcccc}\toprule
+$N$ & $p$ & $Np$ & Ort.\ $z$ & SS oranı & $\chi^2\ p$ & $N$ & $p$ & $Np$ & Ort.\ $z$ & SS oranı & $\chi^2\ p$ \\ \midrule
+1 & 0,010 & 0,01 & $0{,}405$ & 1,0044 & 0,6858 & 500 & 0,015 & 7,5 & $0{,}152$ & 1,0025 & 0,7626 \\
+5 & 0,200 & 1,0 & $0{,}742$ & 0,9994 & 0,4057 & 1.000 & 0,500 & 500 & $-0{,}056$ & 0,9970 & 0,1133 \\
+15 & 0,500 & 7,5 & $-1{,}142$ & 1,0010 & 0,4885 & 5.000 & 0,001 & 5,0 & $-0{,}097$ & 0,9994 & 0,9850 \\
+30 & 0,050 & 1,5 & $0{,}227$ & 0,9983 & 0,7133 & 1.000 & 0,920 & 80* & $1{,}303$ & 1,0002 & 0,0381 \\
+100 & 0,080 & 8,0 & $0{,}171$ & 0,9993 & 0,1951 & 500 & 0,850 & 75* & $-0{,}248$ & 0,9996 & 0,9229 \\
+100 & 0,250 & 25 & $-0{,}757$ & 1,0009 & 0,0770 & 20.000 & 0,300 & 6.000 & $0{,}478$ & 0,9990 & 0,3998 \\ \bottomrule
+\end{tabular}}
+\tnot{*$p>0{,}5$ durumlarında algoritma simetriyle $N(1-p)$ üzerinden çalışır; sütunda $\min(Np,N(1-p))$ gösterilir. ``Ort.\ $z$'': örneklem ortalamasının kuramsal $Np$'den standart hatası cinsinden farkı. ``SS oranı'': örneklem SS / $\sqrt{Np(1-p)}$. Kaynak: \dosya{output/06h\_hiz\_olcumu/08\_suzgec\_hizli2\_binom\_testi.csv}.}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{\dosya{suzgec\_hizli2.cpp} ile \dosya{suzgec\_hizli.cpp} karşılaştırması (yapay veri, Apple M3)}\label{tab:suzgec2}
+\sigdir{\begin{tabular}{cccccccc}\toprule
+Ülke & Seri (hücre) & $\text{kor}(E)$ & $\text{kor}(\text{SD})$ & Medyan SD oranı & Eski / yeni tek çekiliş (sn) & Hızlanma & 50 çekiliş (çekirdek-sn) \\ \midrule
+15 & 390 (4.290) & 0,99987 & 0,9923 & 1,0007 & 1,186 / 0,630 & \textbf{1,88$\times$} & 31,5 \\
+30 & 780 (8.580) & 0,99985 & 0,9925 & 0,9994 & 2,827 / 1,321 & \textbf{2,14$\times$} & 66,0 \\ \bottomrule
+\end{tabular}}
+\tnot{Ortalama tahmin farkı SD cinsinden 15 ülkede $+0{,}00032$, 30 ülkede $-0{,}00044$'tür (binde birden küçük). 50 çekilişte bir tekrarın ortalama yükü $(31{,}5+66{,}0)/2=48{,}8$ çekirdek-sn eder; 96.000 tekrar yaklaşık 1.300 M3 çekirdek-saat, 2005--2014 ön ek paylaşımıyla yaklaşık 800 M3 çekirdek-saat tutar. Kaynak: \dosya{output/06h\_hiz\_olcumu/08\_suzgec\_hizli2\_hiz\_denklik.csv}.}
+\end{table}
+
+\subsection{Google Cloud ortam kurulumu (E4) ve kota durumu}
+Benzetimin çalıştırılacağı Google Cloud ortamı (\dosya{teori1453}, bölge \dosya{us-central1}) sıfır gerçek veri gönderilerek kuruldu ve doğrulandı (\dosya{cloud/e4\_kurulum.sh}, geçici \dosya{c2d-highcpu-8} AMD EPYC 7B13 makine, Ubuntu 24.04 LTS, kurulum süresi 11~dk 23~sn). Kurulum tamamlanınca özel disk görüntüsü alınıp geçici makine silindi (0 açık sanal makine).
+
+\begin{table}[H]\centering\small
+\caption{Google Cloud E4 kurulum ve yazılım doğrulaması (\dosya{amr-r451-cmdstan240})}\label{tab:e4_bulut}
+\sigdir{\begin{tabular}{>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{10.6cm}}\toprule
+Bileşen & Doğrulanan durum \\ \midrule
+Proje, bölge ve kova & \dosya{teori1453}, \dosya{us-central1}, depolama kovası \dosya{gs://teori1453-amr-benzetim} \\
+Özel disk görüntüsü & \dosya{amr-r451-cmdstan240} (durum: \dosya{READY}; geçici kurulum VM'si silindi) \\
+R ve CmdStan sürümleri & R \textbf{4.5.1} (kilit: 4.5.1); CmdStan \textbf{2.40.0} (kilit: 2.40.0) \\
+\dosya{renv.lock} paketleri & \textbf{131 / 131} kurulu, \textbf{0 eksik}; 88/131 birebir aynı sürüm \\
+Kritik paketler (12 paket) & \dosya{AMR} 3.1.0, \dosya{clubSandwich} 0.7.1, \dosya{cmdstanr} 0.9.0, \dosya{did} 2.5.1, \dosya{fixest} 0.14.2, \dosya{glmmTMB} 1.1.15.2, \dosya{matrixStats} 1.5.0, \dosya{posterior} 1.8.1, \dosya{Rcpp} 1.1.2 birebir eşit; 3 pakette küçük güncel yama (\dosya{data.table} 1.18.6.1, \dosya{digest} 0.6.39, \dosya{lme4} 2.1-0) \\
+Önceden derlenen Stan & \dosya{/opt/amr/precompiled/temel\_model\_e1} (derleme ve çalışma testi tamam) \\
+Süzgeç testi & \dosya{suzgec\_hizli2} ($N=100, p=0{,}25$): $\text{ort}=24{,}9764$, $\text{SD}=4{,}3164$ (kuramsal $25{,}00$ ve $4{,}33$) \\
+Veri gizliliği & \textbf{0 bayt} gerçek ATLAS/GLASS verisi gönderildi; yalnız kurulum betiği ve model kodu \\
+CPU kotası & \dosya{CPUS\_ALL\_REGIONS} güncel sınır \textbf{32}; 360 vCPU artışı talebi (\dosya{\#78590178}) onay bekliyor \\ \bottomrule
+\end{tabular}}
+\tnot{Doğrulama çıktısının SHA-256 özetleri \dosya{output/08\_bulut\_e4/SHA256SUMS\_e4.txt}'tedir. Kaynak: \dosya{output/08\_bulut\_e4/e4\_dogrulama.txt}, \dosya{e4\_paket\_karsilastirma.csv}.}
+\end{table}
+
+\subsection{Kesinleşen benzetim tasarımı (S-08)}
+Ön kayıttaki 96.000 tekrarın her birinde Stan modelini sıfırdan kurmak (5.2B) yaklaşık 34.000--48.000 vCPU-saat gerektiriyordu (Rapor 4, Tablo~7). Kullanıcının onayıyla (\dosya{output/sapmalar.md}, \dosya{S-08} ve ardından 50 çekiliş seçiminin kesinleştirilmesi) şu tasarım kabul edildi:
+\begin{enumerate}[nosep]
+  \item \textbf{Tam faktöriyel 96 hücre $\times$ 1.000 tekrar (96.000 tekrar)} eksiltilmeden korunur.
+  \item \textbf{Dondurulmuş \dosya{E1} + 50 çekiliş:} \dosya{E1} modeli 4 eğitim koşulunda (aşırı yayılım \{düşük, yüksek\} $\times$ ülke sayısı \{15, 30\}) kurulup dondurulur; 96.000 tekrarda yapay veriler üzerinde $z$ değerleri \dosya{suzgec\_hizli2.cpp} ile \textbf{50 çekiliş $\times$ 1.000 parçacık} kullanarak hesaplanır. Gerçek doğrulama verisinde (9. adım) \textbf{200 çekiliş} kuralı değişmeden korunur.
+  \item \textbf{Kesin ön ek paylaşımı:} Ortak 2005--2014 geçmişini paylaşan senaryolar aynı 2014 sonu parçacık durumunu devralarak yalnız 2015--2025 test yıllarını süzer (yaklaşım içermez; toplam süzgeç işini $\approx \%38$ azaltır).
+  \item \textbf{$2\times 250 = 500$ eşleştirilmiş tam Stan kalibrasyonu:} Dondurma ve 50 çekiliş seçiminin I. tip hatayı bozmadığını denetlemek için en kritik iki boş hücrede (Standart = yok, COVID = yok, Kompozisyon $\in\{\text{yok},\text{var}\}$, 15 ülke) ortak rastgele sayılarla 500 tekrarda tam Stan uyumu çalıştırılır; aynı 500 yapay veride dondurulmuş 50 çekiliş ve 200 çekiliş sonuçlarıyla eşleştirilmiş fark ölçülür. 500 tekrar, \%5 I. tip hata için tekil Monte Carlo yarı genişliğini $\pm 3{,}1$ puandan (200 tekrar) $\pm 1{,}9$ puana indirir; eşleştirilmiş farkta belirsizlik daha da küçüktür.
+\end{enumerate}
+\textbf{Beklenen süre:} 360 vCPU kotası (\dosya{\#78590178}) açıldığında Spot \dosya{c2d-highcpu} makinelerle toplam benzetim + kalibrasyon yaklaşık 3--5 saat duvar süresi; mevcut 32 vCPU kotasıyla ise yaklaşık 35--55 saat sürer.
+
+\section{8. adım: benzetim ve kalibrasyon sonuçları (beklemede)}\label{sec:adim8_sonuc}
+\textit{Bu bölüm, 8. adım benzetimi (\dosya{S-08}) Google Cloud'da tamamlandığında doldurulacaktır.} Eklenecek çıktılar:
+\begin{itemize}[nosep]
+  \item 96 faktöriyel hücre $\times$ 1.000 tekrarda H1, H2 ve H3'ün I. tip hata ve istatistiksel güç tablosu ($z^2$ ve logit yanıtları için; hedef orta etkiye karşı \%80 güç, tek yönlü $\alpha=0{,}05/5$).
+  \item $2\times 250=500$ eşleştirilmiş tam Stan kalibrasyonunun dondurulmuş (50 ve 200 çekiliş) tasarımla karşılaştırması.
+  \item H3 tek tek seri elemelerinin yanlış alarm oranını $\le\%5$ tutan eşik ayarı (yalnız yapay ve keşif verisinden).
+  \item 9. adımda doğrulama verisinin açılmasından önce kullanıcının ikinci gözden geçirme ve onay kaydı (\dosya{GEMINI.md} Kural 5).
+\end{itemize}
+
+\section{Kilit sonrası sapmalar, uygulama notları ve körlük kaydı}\label{sec:sapmalar}
+Tablo~\ref{tab:sapmalar}, çalışmanın başından bu yana kaydedilen bütün sapmaları ve uygulama notlarını \dosya{output/\allowbreak sapmalar.md} ile birebir uyumlu olarak özetler.
+
+{\small\setlength{\tabcolsep}{5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.0cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{3.0cm}}
+\caption{Çalışmanın bütün sapma (\dosya{S}) ve uygulama notu (\dosya{U}) kaydı}\label{tab:sapmalar}\\
+\toprule
+Kod & Konu & Özet & Kilit / Körlük \\
+\midrule\endfirsthead
+\toprule
+Kod & Konu & Özet & Kilit / Körlük \\
+\midrule\endhead
+\bottomrule\endfoot
+S-01 & 6a denetimi maskeleme kayması & İki ECDC sayfasında Tablo 3'ün birer metaveri satırı maskelenmeden ekrana yazdı (direnç verisi değil, kaydedilmedi) & Kilit öncesi · K1 tam \\
+S-02 & \dosya{00-onkayit/}'e tek kopya & Kilit anında \dosya{on\_kayit.md} bir kez kopyalandı (\dosya{onkayit-v1.0}) & Kilit anı · K1 tam \\
+S-03 & Ön kaydın 6. adımda yapılması & Rehber 02 en başa koyar; bu çalışmada 6. adımda kilitlendi & Kilit öncesi · K1 tam \\
+S-04 & Bölüm 11 yazım düzeltmesi & 7. adım veri kapsamı ``2005--2014'' yerine ``keşif 2005--2016'' (7b iç doğrulaması) & Kilit sonrası · K1 tam \\
+S-05 & 7. adımın hesap yeri & 7. adım yerel M3 Mac'te (gizlilik + hız); benzetim ve sonrası Google Cloud'da & Kilit sonrası · K1 tam \\
+S-06 & \dosya{E1} grup varyans hiyerarşisi & Bağımsız $(\sigma_\eta,\sigma_\varepsilon)$ yerine $(S_g,\rho_g)$ hiyerarşisi; Bölüm 5.4 düzeltme döngüsü (keşifsel düzeltme) & Kilit sonrası · K1 tam \\
+S-07 & 7b kararında ``hariç'' sürümü (C1) & ``İyi model'' kararı ön kayıttaki ``olaylılar hariç'' ile (4/4 sağlandı); ``dahil'' yan yana raporlanır & Kilit sonrası · K1 tam \\
+S-08 & Benzetim tasarımı (2a) & $96\times 1.000$ dondurulmuş \dosya{E1} (50 çekiliş kesinleşti) + $2\times 250=500$ eşleştirilmiş tam Stan kalibrasyonu & Kilit sonrası · K1 tam \\
+\midrule
+U-01 & \dosya{v5h} Stan yazılışı & Kalman + \dosya{z\_lam} + \dosya{theta\_z} (model aynı; denklik \dosya{06i}) & Uygulama notu \\
+U-02 & 4. yakınsama yineleme adımı & $4\times(2000+4000)$, \dosya{adapt\_delta = 0,85} (ölçütler aynı) & Uygulama notu \\
+U-03 & Hızlı kesin binom süzgeci & \dosya{suzgec\_hizli2.cpp}: Hörmann BTRS/BINV + \dosya{xoshiro256++} (algoritma aynı; test \dosya{06k}) & Uygulama notu \\
+\end{longtable}}
+\tnot{Bütün kilit sonrası sapmalar (S-04--S-08) doğrulama verisi açılmadan önce, ön kayıt Bölüm 15 usulüyle ve kullanıcının açık onayıyla kaydedildi. Uygulama notları (U-01--U-03) olasılık modelini ya da karar ölçütlerini değiştirmez. Kaynak: \dosya{output/sapmalar.md}.}
+
+\textbf{Körlük beyanı (11 Aralık 2026):} Bu raporun yazıldığı ana kadar 15 doğrulama ülkesinin ve 2017--2025 test döneminin direnç verisi ile GLASS direnç verisi hiç açılmamış, hiçbir betikle okunmamış ve hiçbir hipotez testi çalıştırılmamıştır. Doğrulama verisi ancak 8. adım benzetimi tamamlandıktan sonra, ikinci gözden geçirme ve kullanıcının açık onayıyla 9. adımda açılacaktır.
+
+\section*{Sayıların kaynağı}
+\begin{table}[H]\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{9.9cm}}\toprule
+Rapordaki bilgi ve tablo & Betik, tohum ve çıktı dosyası \\ \midrule
+Tablo \ref{tab:v5_v6} (\dosya{v5h} ve \dosya{v6} başarısız denemeleri) ve Tablo \ref{tab:bimodal} (iki-modluluk teşhisi) & \dosya{scripts/07\_temel\_model.R} (tohum 20261217) $\to$ \dosya{output/07\_temel\_model/06\_teshis\_deneme2.csv}, \dosya{notlar/33}, \dosya{notlar/35} \\
+\dosya{E1} modeli, önsel öngörü, Tablo \ref{tab:e1_yakinsama}--\ref{tab:onsel_duyarlilik} ve dondurulmuş sonsal & \dosya{stan/temel\_model\_e1.stan}, \dosya{temel\_model\_e1\_onsel.stan}, \dosya{scripts/07\_temel\_model.R} (tohum 20261217) $\to$ \dosya{output/07\_temel\_model/00\_ozet.txt}, \dosya{01\_onsel\_ongoru.csv}, \dosya{02\_yakinsama.csv}, \dosya{03\_aile\_teshisi.csv}, \dosya{04\_ust\_parametreler.csv}, \dosya{05\_onsel\_duyarliligi.csv}, \dosya{06\_teshis\_e1.csv}, \dosya{dondurulmus\_sonsal.rds}, \dosya{SHA256SUMS\_07.txt} \\
+Tablo \ref{tab:denklik2} (Denklik 2, \dosya{v\_raw} dahil) & \dosya{stan/temel\_model\_e1\_ham.stan}, \dosya{scripts/06h\_hiz\_olcumu.R}, \dosya{scripts/06j\_sonsal\_denklik2.R} $\to$ \dosya{output/06h\_hiz\_olcumu/01\_olcumler.csv}, \dosya{07\_denklik2\_ozeti.txt}, \dosya{07\_denklik2\_tablosu.csv}; \dosya{notlar/36} \\
+Tablo \ref{tab:iyi_model} ve \ref{tab:iyi_grup} (7b ``iyi model'' sınavı, ülke/sınır/olay teşhisi) & \dosya{scripts/07b\_iyi\_model.R} (tohum 20261218), \dosya{R/suzgec\_iyi\_model.cpp} $\to$ \dosya{output/07b\_iyi\_model/00\_ozet.txt}, \dosya{01\_hucre\_tahminleri.csv}, \dosya{02\_iyi\_model\_kurali.csv}, \dosya{03\_grup\_basina.csv}, \dosya{SHA256SUMS\_07b.txt} \\
+Tablo \ref{tab:binom_test} ve \ref{tab:suzgec2} (\dosya{suzgec\_hizli2.cpp}) & \dosya{R/suzgec\_hizli2.cpp}, \dosya{scripts/06k\_suzgec\_hizli2\_test.R} $\to$ \dosya{output/06h\_hiz\_olcumu/\allowbreak 08\_suzgec\_hizli2\_binom\_testi.csv}, \dosya{08\_suzgec\_hizli2\_\allowbreak hiz\_denklik.csv} \\
+Tablo \ref{tab:e4_bulut} (E4 bulut doğrulaması) & \dosya{cloud/e4\_kurulum.sh} $\to$ \dosya{output/08\_bulut\_e4/e4\_dogrulama.txt}, \dosya{e4\_paket\_karsilastirma.csv}, \dosya{SHA256SUMS\_e4.txt} \\
+Tablo \ref{tab:sapmalar} (sapma ve uygulama notları) & \dosya{output/sapmalar.md} (S-01--S-08, U-01--U-03); \dosya{on-kayit/KILIT.txt} \\ \bottomrule
+\end{tabular}
+\tnot{Bütün yerel 7. adım çalıştırmalarının R ve paket sürüm dökümleri \dosya{99\_oturum\_07.txt} ve \dosya{99\_oturum\_07b.txt} dosyalarındadır.}
+\end{table}
+
+\end{document}

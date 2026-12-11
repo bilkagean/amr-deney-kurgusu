@@ -1,0 +1,382 @@
+% rapor.tex -- XeLaTeX ile derlenir:  latexmk -xelatex rapor.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[turkish,shorthands=:!]{babel}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+\setmainfont{Times New Roman}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\floatplacement{table}{H}
+\setlist[description]{style=nextline,leftmargin=1.2em,itemsep=0.2em}
+\setlist[itemize]{itemsep=0.15em,topsep=0.2em}
+\newcommand{\tnot}[1]{\par\vspace{-0.4em}{\footnotesize\textit{Tablonun okunuşu:} #1}\par\medskip}
+\newsavebox{\tabkutu}
+\newcommand{\sigdir}[1]{\sbox{\tabkutu}{#1}\ifdim\wd\tabkutu>\linewidth\resizebox{\linewidth}{!}{\usebox{\tabkutu}}\else\usebox{\tabkutu}\fi}
+\newcommand{\dosya}[1]{\texttt{\small #1}}
+\title{Temel modelin hesaplanması:\\[0.3em]
+\large model sürümleri, formülleri, hız ve yakınsama ölçümleri\\[0.2em]
+\normalsize Rapor 4 (kilitten sonra, 7. adımdan önce)}
+\author{Bilgekaan Kaplan}
+\date{11 Aralık 2026 (son hâli: gerçek veriye geçişten önce)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Ön kayıt 10 Aralık 2026'da kilitlendikten sonra temel modelin Stan kodu yazıldı ve \textbf{yalnız yapay veriyle} iki şey ölçüldü: bir uyumun ne kadar sürdüğü ve örnekleyicinin ön kayıttaki yakınsama kuralını geçip geçmediği. Bu rapor ölçümleri ve bunlara yanıt olarak denenen sekiz hesaplanış biçimini anlatır. \textbf{Modelin kendisi değiştirilmedi}: sekiz sürümün hepsinde denklemler, önseller ve ortak olasılık dağılımı ön kayıttaki gibidir; değişen yalnız Stan'in hangi değişkenleri örneklediğidir. Ana bulgular: (1) ilk yazılışta yakınsama sorunu iki parametrede toplanıyordu: kalıcı şokların oynaklığı ($\sigma_\eta$) ve serilerin kendi eğilimlerinin yayılımı ($s_v$); veri bu ikisini zor ayırıyor. (2) Bu sorunu çözmek için denenen yazılışlardan Sürüm 5h (Kalman süzgeci ile log-ölçekte standartlaştırılmış Student-$t$ ağırlıkları), 15 ülkelik yapay veride ön kayıttaki kuralı ilk kez geçti: ıraksama 0, en büyük $\hat R$ 1,009, en küçük bulk-ESS 544, tail-ESS 617; uyum da 2,4 kat hızlandı. 30 ülkede tek bir hücrede $\hat R$ 1,0106 ile eşiğin hemen üstünde. Ayrı bir denklik denetimi, Sürüm 5h'nin ön kayıttaki dönüşümsüz yazılışla aynı sonsalı verdiğini gösterdi; 7. adımda bu sürüm kullanılacak. (3) Benzetim ön kayıttaki hâliyle Sürüm 5h ile de yaklaşık 34.300 çekirdek-saat; dondurulmuş model tasarımıyla 2.200--8.700 çekirdek-saate iniyor. Gerçek veriye dokunulmadı; hiçbir hipotez testi yapılmadı.
+\end{abstract}
+
+\section*{Bu raporun yeri}
+\begin{itemize}
+  \item Rapor 1 (\dosya{rapor00}): ham veri, temizlik, ülke bölmesi. Rapor 2 (\dosya{rapor01}): betimseller.
+  \item Rapor 3 (\dosya{rapor02}): yöntem seçimi, ön kayıt kararları ve kilit.
+  \item \textbf{Rapor 4} (\dosya{rapor03}, bu rapor): kilitten sonra, gerçek veriye geçişe kadar modelin hesaplanışı ve ölçümler.
+  \item Rapor 5 (\dosya{rapor04}): 7. adım ve sonrası (gerçek veri).
+\end{itemize}
+Ayrıntılı notlar: \dosya{notlar/30} (ilk ölçüm), \dosya{notlar/31} (Sürüm 1), \dosya{notlar/32} (Sürüm 2--4 ve kararlar). Sürüm 5, 5h, denklik denetimi ve verilen kararlar \dosya{notlar/32} Bölüm 6--7'de.
+
+\section*{Terimler}
+\begin{description}
+  \item[Bayesçi model, önsel, sonsal] Parametreler hakkında veriden önceki inanç dağılımı önsel, veriyle güncellenmiş hâli sonsaldır. Model sonsalı doğrudan hesaplayamaz; ondan örnek çeker.
+  \item[MCMC, HMC, Stan] Sonsaldan örnek çekme yöntemleri. HMC (Hamilton Monte Carlo), parametre uzayında fizik benzetmesiyle ``kayarak'' ilerleyen bir MCMC türüdür. Stan bu yöntemi uygulayan yazılımdır.
+  \item[Zincir, ısınma, örnek] Bir zincir, rastgele bir başlangıçtan ilerleyen bağımsız bir örnek dizisidir. İlk 1000 adım ısınmadır (ayar), sonraki 1000 adım sonsal örnektir. Ön kayıt 4 zincir ister.
+  \item[$\hat R$] Zincirlerin aynı dağılıma varıp varmadığı. 1'e yakın olmalı; ön kayıt $<1{,}01$ ister.
+  \item[Bulk-ESS, tail-ESS] Etkin örneklem büyüklüğünün dağılımın ortası ve kuyrukları için ayrı ayrı hesaplanan iki hâli (Bölüm~\ref{sec:karsilastirma}).
+  \item[ESS] Etkin örneklem büyüklüğü: birbirine benzeyen ardışık örneklerin kaç bağımsız örneğe denk geldiği. Ön kayıt $>400$ ister.
+  \item[Iraksama] Örnekleyicinin çok dik bir bölgede yolunu kaybettiği adım. Sıfır olmalıdır.
+  \item[Ağaç derinliği, sıçrama] HMC'nin bir adımda attığı küçük hareketlerin sayısının logaritması. Derinlik 8 = adım başına yaklaşık 255 sıçrama. Büyük derinlik, örnekleyicinin zorlandığını gösterir.
+  \item[Çekirdek-saniye] Bir işin toplam işlemci süresi. Kaç çekirdekle çalıştırılırsa çalıştırılsın aynıdır; çekirdek sayısı yalnız duvar süresini böler.
+  \item[Parametreleme] Aynı modelin bilgisayarda farklı değişkenlerle yazılması. Ortak dağılım aynı kalır; örnekleyicinin işi kolaylaşabilir ya da zorlaşabilir.
+  \item[Merkezli / merkezsiz] Bir hiyerarşik değişkeni doğrudan ($\theta\sim N(\mu,\sigma)$, merkezli) ya da standart bir değişkenin dönüşümü olarak ($\theta=\mu+\sigma z$, $z\sim N(0,1)$, merkezsiz) yazmak.
+  \item[Parçacık süzgeci] Bir durum-uzay modelinde gizli durumu, çok sayıda rastgele ``parçacık'' ile izleyip her yeni gözlemde ağırlıklandırarak bir adım ileri tahmin dağılımını hesaplama yöntemi.
+  \item[Kalman süzgeci] Doğrusal ve Gauss dağılımlı bir durum-uzay modelinde aynı hesabı rastgele parçacık olmadan, kapalı formüllerle yapan yöntem.
+  \item[Yapay veri] Modelin kendisinden, uydurma ama makul parametre değerleriyle üretilmiş veri. Gerçek veri değildir.
+\end{description}
+
+\section{Ön kayıttaki model}\label{sec:model}
+Seri $s$ (ülke $i$, grup $g$), yıl $t$. $R_{st}$ dirençli izolat sayısı, $N_{st}$ test edilen izolat sayısı (ön kayıt Bölüm 5.1):
+\begin{align}
+R_{st} &\sim \mathrm{Binom}\big(N_{st},\ \mathrm{logit}^{-1}(\theta_{st})\big) \label{eq:binom}\\
+\theta_{st} &= \mu_{st} + \varepsilon_{st}, \qquad \varepsilon_{st}\sim t_{\nu_g}(0,\ \sigma_{\varepsilon,g}) \label{eq:gecici}\\
+\mu_{st} &= \mu_{s,t-1} + \delta_s + \eta_{st}, \qquad \eta_{st}\sim N(0,\ \sigma_{\eta,g}) \label{eq:kalici}\\
+\delta_s &= \delta_g + u_i + v_s, \qquad u_i\sim N(0,s_u),\quad v_s\sim N(0,s_v) \label{eq:egilim}\\
+\mu_{s,\text{ilk}} &\sim N(m_g,\ \tau_g) \label{eq:ilk}\\
+\log\sigma_{\eta,g} &\sim N(\log\bar\sigma_\eta,\ \omega_\eta),\qquad \log\sigma_{\varepsilon,g} \sim N(\log\bar\sigma_\varepsilon,\ \omega_\varepsilon). \label{eq:varyans}
+\end{align}
+\textbf{Okunuşu.} $\theta$ hücrenin gerçek (logit ölçeğinde) direnç oranıdır. İki parçası var: kalıcı düzey $\mu$ ve o yıla özgü, ertesi yıl kaybolan geçici sapma $\varepsilon$. Kalıcı düzey her yıl bir eğilim ($\delta_s$) ve kalıcı bir şok ($\eta$) kadar değişir. Eğilim; grubun ortalaması, ülkenin sapması ($u_i$) ve serinin kendine özgü sapmasının ($v_s$) toplamıdır. Geçici sapma Student-$t$ dağılır: arada bir çok büyük sapmaya izin verir. \emph{Acinetobacter} gruplarının $\sigma_\eta$, $\sigma_\varepsilon$ ve $\nu$ değerleri, Gram-negatif grupların geometrik ortalamasıdır (log ölçekteki ortalamanın üsteli).
+
+\textbf{Önseller:} $m_g\sim N(0;2{,}5)$; $\tau_g\sim N^+(0;2{,}5)$; $\delta_g\sim N(0;0{,}5)$; $s_u,s_v\sim N^+(0;0{,}25)$; $\bar\sigma_\eta,\bar\sigma_\varepsilon\sim N^+(0;1)$; $\omega_\eta,\omega_\varepsilon\sim N^+(0;0{,}5)$; $\nu_g\sim\mathrm{Gamma}(2;0{,}1)$, $\nu_g>2$. ($N^+$: yarım normal.) \textbf{Gösterim:} bu raporda $N(a,\ b)$'nin ikinci parametresi, aksi belirtilmedikçe \emph{standart sapmadır}; Kalman formüllerinde ve çok değişkenli dağılımlarda varyans/kovaryans açıkça kare ile yazılır ($N(0,\sigma^2)$, $N(0,\Sigma)$). $\mathrm{Gamma}(a;\ b)$'de $b$ \emph{oran} (rate) parametresidir: ortalama $a/b$.
+
+\textbf{Sekiz sürümün hepsinde} denklemler \eqref{eq:binom}--\eqref{eq:varyans} ve önseller aynıdır. Sürümler yalnız Stan'in hangi değişkenleri örneklediğinde ayrılır.
+
+\section{Ölçüm düzeni}\label{sec:duzen}
+\begin{itemize}
+  \item \textbf{Yapay veri} (\dosya{scripts/06h\_hiz\_olcumu.R}, tohum 20261215): 26 grup; ülkeler grupların yaklaşık \%95'ini raporlar; \emph{Acinetobacter} 2012'de başlar; hücrelerin \%3'ü eksik; $N$ log-normal, medyan 150. Gerçek değerler uydurma: $\sigma_\eta\approx0{,}15$, $\sigma_\varepsilon\approx0{,}25$, $\nu\in[4,10]$, $s_u=s_v=0{,}03$.
+  \item \textbf{Boyutlar:} 15 ülke $\to$ 374 seri, 3.446 gizli durum, 3.341 gözlem (eğitim 2005--2014). 30 ülke $\to$ 747 seri, 6.882 gizli durum, 6.675 gözlem.
+  \item \textbf{Uyum:} ön kayıttaki ayarlar, 4 zincir $\times$ (1000 ısınma + 1000 örnek).
+  \item \textbf{Süzgeç:} 1000 parçacık, 2005--2025; 200 çekilişlik süre, tek bir çekilişin süresi $\times$ 200 olarak hesaplandı; 20 çekilişin 4 çekirdekte paralel çalıştırılması ayrıca ölçüldü ve doğrusal hızlanmayla tutarlı çıktı.
+  \item \textbf{Makine:} Apple M3 (4 performans + 4 verimlilik çekirdeği), 16 GB; zincirler performans çekirdeklerinde.
+\end{itemize}
+
+\section{Sürüm 0: ilk yazılış (\dosya{stan/temel\_model.stan})}\label{sec:v0}
+Bütün gizli değişkenler \textbf{merkezsiz}:
+\begin{gather*}
+\mu_{s,\text{ilk}} = m_g + \tau_g\, z^{(0)}_s,\qquad
+\mu_{st} = \mu_{s,t-1} + \delta_s + \sigma_{\eta,g}\, z^{(\eta)}_{st},\qquad
+\theta_{st} = \mu_{st} + \sigma_{\varepsilon,g}\, z^{(\varepsilon)}_{st},\\
+z^{(0)}_s,\ z^{(\eta)}_{st}\sim N(0,1),\qquad z^{(\varepsilon)}_{st}\sim t_{\nu_g}(0,1),\qquad
+\log\sigma_{\cdot,g} = \log\bar\sigma_\cdot + \omega_\cdot\, z_g,\quad z_g\sim N(0,1).
+\end{gather*}
+Örneklenen değişkenler: her hücre için iki ($z^{(\eta)}$, $z^{(\varepsilon)}$), her seri için iki ($z^{(0)}$, $v_s$), ayrıca grup ve üst parametreler. 15 ülkede yaklaşık 7.700, 30 ülkede yaklaşık 15.300.
+
+\section{Sürüm 1: merkezli $\theta$ (\dosya{stan/temel\_model\_v1.stan})}\label{sec:v1}
+Gözlem \eqref{eq:binom}, hücrenin $\theta$'sını doğrudan bilgilendirir; $N$ büyükken $\theta$ veriden iyi bellidir. Bu durumda $\theta$'yı merkezli örneklemek örnekleyici için daha kolaydır:
+\[
+\theta_{st}\sim t_{\nu_g}\big(\mu_{st},\ \sigma_{\varepsilon,g}\big),\qquad \varepsilon_{st} = \theta_{st}-\mu_{st}.
+\]
+$\mu$ yolu merkezsiz kalır. Ortak dağılım Sürüm 0 ile birebir aynıdır.
+
+\section{Parçacık süzgeci ve C++ sürümü}\label{sec:suzgec}
+Ön kayıt Bölüm 5.2: her sonsal çekiliş $d$ için, her seride ilk yıldan 2025'e:
+\begin{enumerate}
+  \item \textbf{Yayılım:} ilk yıl $\mu^{(k)}\sim N(m_g,\tau_g)$; sonra $\mu^{(k)}\leftarrow\mu^{(k)}+\delta_s+\sigma_{\eta,g}\,\xi$, $\xi\sim N(0,1)$; ardından $\theta^{(k)}=\mu^{(k)}+\sigma_{\varepsilon,g}\,t_{\nu_g}$. ($k=1,\dots,1000$ parçacık.)
+  \item \textbf{Tahmin} (2015 ve sonrası): $\tilde R^{(k)}\sim\mathrm{Binom}(N_{st},\mathrm{logit}^{-1}\theta^{(k)})$, $\tilde y^{(k)}=\log\frac{\tilde R^{(k)}+0{,}5}{N_{st}-\tilde R^{(k)}+0{,}5}$. Bütün çekilişlerin karışımından $E[\tilde y]$ ve $\mathrm{SD}[\tilde y]$; sonra $z=(y-E[\tilde y])/\mathrm{SD}[\tilde y]$.
+  \item \textbf{Güncelleme} (gözlem varsa): ağırlık $w^{(k)}\propto\mathrm{Binom}(R_{st}\mid N_{st},\mathrm{logit}^{-1}\theta^{(k)})$; sistematik yeniden örnekleme ile $\mu$ parçacıkları güncellenir.
+\end{enumerate}
+\textbf{C++ sürümü} (\dosya{R/suzgec.cpp}) aynı algoritmayı R'nin rastgele sayı üreteciyle uygular. \textbf{Doğrulama:} aynı sonsal çekilişte R ve C++ sürümlerinin tahmin ortalamaları ve standart sapmaları karşılaştırıldı (Tablo~\ref{tab:dogrulama}).
+
+\begin{table}[H]\centering\small
+\caption{C++ süzgecin R sürümüyle karşılaştırılması}\label{tab:dogrulama}
+\begin{tabular}{lcc}\toprule
+ & 15 ülke & 30 ülke \\ \midrule
+$E[\tilde y]$'ler arasındaki korelasyon & 0,998 & 0,999 \\
+$\mathrm{SD}[\tilde y]$'ler arasındaki korelasyon & 0,989 & 0,990 \\
+Ortalama fark (SD cinsinden) & $-0{,}002$ & $-0{,}005$ \\
+SD oranı & 1,001 & 1,001 \\
+Karşılaştırılan hücre & 4.114 & 8.217 \\ \bottomrule
+\end{tabular}
+\tnot{İki sürüm aynı dağılımı veriyor; kalan farklar 1000 parçacığın rastlantısal gürültüsü düzeyinde.}
+\end{table}
+
+\section{Ölçüm sonuçları}\label{sec:sonuc}
+\begin{table}[H]\centering\small
+\caption{Hız ve yakınsama (yapay veri)}\label{tab:olcum}
+\sigdir{\begin{tabular}{lcccc}\toprule
+ & \multicolumn{2}{c}{15 ülke} & \multicolumn{2}{c}{30 ülke} \\
+ & Sürüm 0, R süzgeç & Sürüm 1, C++ süzgeç & Sürüm 0, R süzgeç & Sürüm 1, C++ süzgeç \\ \midrule
+Uyumun duvar süresi (dk) & 5,0 & 3,4 & 12,2 & 7,3 \\
+Uyum, çekirdek-saniye & 1.162 & 684 & 2.594 & 1.518 \\
+Ortalama ağaç derinliği & 8,0 & 7,2 & -- & 7,5 \\
+Iraksama (4000 adımda) & 2 & 2 & 267 & 2 \\
+En büyük $\hat R$ & 1,058 & 1,047 & 1,038 & 1,053 \\
+En küçük ESS & 85 & 64 & 56 & 69 \\
+Süzgeç, 200 çekiliş, çekirdek-saniye & 402 & 283 & 822 & 548 \\
+\textbf{Tekrar başına toplam, çekirdek-saniye} & \textbf{1.564} & \textbf{967} & \textbf{3.416} & \textbf{2.066} \\
+Uyumun çıktı dosyası (MB) & 352 & 352 & 694 & 692 \\ \bottomrule
+\end{tabular}}
+\tnot{15 ülkede iki sürüm aynı yapay veride karşılaştırıldı. 30 ülkede Sürüm 0'ın sayıları ilk ölçümden (\dosya{01\_olcumler\_ilk.csv}); ``--'' o ölçümde kaydedilmeyen değer. Sürüm 1'in 30 ülke sayıları \dosya{01\_olcumler\_v0\_v4.csv}'den. ``En büyük $\hat R$'' ve ``en küçük ESS'' ölçüm betiğinin özetlediği üst parametrelerden.}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Yakınsamayı bozan parametreler}\label{tab:aile}
+\begin{tabular}{lcccc}\toprule
+ & \multicolumn{2}{c}{15 ülke: $\hat R$ / ESS} & 30 ülke: $\hat R$ / ESS & Kural \\
+ & Sürüm 0 & Sürüm 1 & Sürüm 1 & \\ \midrule
+$\sigma_\eta$ (gruplar) & 1,053 / 92 & 1,047 / 64 & 1,052 / 71 & $<1{,}01$ / $>400$ \\
+$\bar\sigma_\eta$ & 1,048 / 99 & 1,042 / 76 & 1,029 / 189 & \\
+$\omega_\eta$ & 1,013 / 184 & 1,037 / 107 & 1,023 / 210 & \\
+$s_v$ & 1,058 / 85 & 1,024 / 100 & 1,053 / 69 & \\
+$\nu$ (serbest gruplar) & 1,025 / 336 & 1,005 / 1.079 & 1,003 / 1.407 & \\ \bottomrule
+\end{tabular}
+\tnot{Kaynak: \dosya{02\_aile\_teshisi.csv}. Sürüm 1, $\nu$'nün sorununu çözdü; $\sigma_\eta$ ve $s_v$'nin sorunu sürüyor. Geri kalan 7.000--14.000 parametrenin çoğu kuralı geçiyor ya da sınırda.}
+\end{table}
+
+\textbf{Yorum.} Bir seri iki yoldan uzun süreli bir yön kazanabilir: kendine özgü sabit bir eğilimle ($v_s$, yayılımı $s_v$) ya da biriken kalıcı şoklarla ($\eta$, oynaklığı $\sigma_\eta$). On yıllık eğitim verisinde bu ikisi birbirinden zor ayrılır; sonsal dağılımda uzun ve dar bir ``sırt'' oluşur. Yapay veride gerçek $s_v$ değerinin sıfıra çok yakın seçilmesi (0,03) sorunu büyütmüş olabilir; gerçek veride de görülüp görülmeyeceği bilinmiyor.
+
+\section{Sürüm 2 ve 2b: Kalman süzgeçli hesaplanış (\dosya{stan/temel\_model\_v2.stan}, \dosya{v2b})}\label{sec:v2}
+Amaç, $\sigma_\eta$--$s_v$ sırtını örnekleyicinin önünden kaldırmak: $\mu$ yolunu ve $v_s$'yi örneklemek yerine \textbf{analitik olarak integre etmek}.
+
+\textbf{1. Student-$t$'nin ölçek karışımı.} Geçici sapma, Gauss dağılımlı ama ağırlıklı bir değişken olarak yazılır:
+\[
+\varepsilon_k\mid\lambda_k\sim N\!\left(0,\ \frac{\sigma_{\varepsilon,g}^2}{\lambda_k}\right),\qquad \lambda_k\sim\mathrm{Gamma}\!\left(\frac{\nu_g}{2},\frac{\nu_g}{2}\right)
+\quad\Longrightarrow\quad \varepsilon_k\sim t_{\nu_g}(0,\sigma_{\varepsilon,g}).
+\]
+$\lambda$ integre edilince \eqref{eq:gecici} aynen elde edilir; ortak dağılım değişmez.
+
+\textbf{2. Doğrusal-Gauss durum-uzay.} $\theta$ ve $\lambda$ verildiğinde, her serinin durum vektörü $x_t=(\mu_t,\ v_s)^\top$ doğrusal ve Gauss'tur:
+\[
+x_t = F x_{t-1} + c\,e_1 + w_t,\quad F=\begin{pmatrix}1&1\\0&1\end{pmatrix},\ c=\delta_g+u_i,\ w_t\sim N\!\left(0,\begin{pmatrix}\sigma_\eta^2&0\\0&0\end{pmatrix}\right),
+\qquad \theta_k = \mu_{t(k)} + \varepsilon_k.
+\]
+Başlangıç: $\mu\sim N(m_g,\tau_g^2)$, $v_s\sim N(0,s_v^2)$, bağımsız.
+
+\textbf{3. Kalman süzgeci} (her seri için; $a$ durum ortalaması, $P$ kovaryansı):
+\begin{align*}
+\text{Tahmin:}\quad & a\leftarrow F a + c\,e_1,\qquad P\leftarrow F P F^\top + \mathrm{diag}(\sigma_\eta^2,0),\\
+& \text{yani } P_{11}\leftarrow P_{11}+2P_{12}+P_{22}+\sigma_\eta^2,\ \ P_{12}\leftarrow P_{12}+P_{22}.\\
+\text{Gözlem varsa:}\quad & f = P_{11} + \sigma_\varepsilon^2/\lambda_k,\qquad e=\theta_k-a_1,\qquad \log p \mathrel{+}= \log N(\theta_k;\ a_1,\ f),\\
+& a\leftarrow a + \frac{(P_{11},P_{12})^\top}{f}\,e,\qquad P\leftarrow P - \frac{(P_{11},P_{12})^\top(P_{11},P_{12})}{f}.
+\end{align*}
+Bu, $\mu$ ve $v_s$ integre edilmiş olabilirliği kesin olarak verir. Örneklenen değişkenler yalnız gözlemli hücrelerin $\theta$'sı ve $\lambda$'sı, $u_i$ ve grup ile üst parametrelerdir.
+
+\textbf{Sürüm 2b}, aynı modelde ölçek ağırlıklarını merkezsiz yazar: $\lambda_k = g_k/(\nu_g/2)$, $g_k\sim\mathrm{Gamma}(\nu_g/2,\,1)$. Amaç, $\nu$ ile $\lambda$ arasındaki huniyi azaltmaktır.
+
+\textbf{Sonuç} (Tablo~\ref{tab:surumler}, \ref{tab:aile2}): Kalman hesaplanışı hedefini tuttu: $\sigma_\eta$ ve $s_v$'nin ESS'i 1.100--1.350'ye çıktı. Ama sorun kuyruk parametresine kaydı: $\nu$'nün bulk-ESS'i v2'de 34, v2b'de 11. Her hücrenin $\lambda$'sı ayrı bir gizli değişken olduğu için $\nu$ veriden çok bu binlerce ağırlık üzerinden belirleniyor. Bu yüzden v2 ve v2b seçilmedi.
+
+\section{Sürüm 3: $\mu$ merkezli, $v_s$ integre (\dosya{stan/temel\_model\_v3.stan})}\label{sec:v3}
+$\mu$ yolu ve gözlemli $\theta$'lar merkezli; Student-$t$ doğrudan (ölçek karışımı yok). Seri içindeki artışlar
+\[
+e_t = \mu_t-\mu_{t-1}-(\delta_g+u_i) = v_s + \eta_t,\qquad t=2,\dots,T_s,\quad n=T_s-1
+\]
+ortak olarak $e\sim N(0,\ \Sigma)$, $\Sigma = A I + B J$ dağılır ($A=\sigma_\eta^2$, $B=s_v^2$, $J$ birler matrisi). $v_s$ integre edilir; Sherman--Morrison formülüyle:
+\[
+\log|\Sigma| = (n-1)\log A + \log(A+nB),\qquad e^\top\Sigma^{-1}e = \frac{1}{A}\left(e^\top e - \frac{B\,(\textstyle\sum_t e_t)^2}{A+nB}\right).
+\]
+\textbf{Sonuç:} merkezli $\mu$ yolu $\sigma_\eta$'da huni yarattı (ESS 11, 23 ıraksama). Seçilmedi.
+
+\section{Sürüm 4: artışların ``ortalama + sapma'' ayrışması (\dosya{stan/temel\_model\_v4.stan})}\label{sec:v4}
+Sürüm 1'in (merkezli $\theta$, Student-$t$ doğrudan) üstüne kuruludur. Seri içindeki artışlar $e_t = v_s+\eta_t$ iki parçaya ayrılır:
+\[
+\bar e = \frac1n\sum_t e_t = v_s + \bar\eta,\qquad d_t = e_t-\bar e = \eta_t-\bar\eta .
+\]
+Normal dağılımda bu iki parça \textbf{bağımsızdır}: $\mathrm{Cov}(\bar e, d_t)=\sigma_\eta^2/n-\sigma_\eta^2/n=0$. Dağılımları:
+\[
+\bar e\sim N\!\left(0,\ s_v^2+\frac{\sigma_\eta^2}{n}\right),\qquad d\sim N\!\left(0,\ \sigma_\eta^2\Big(I-\frac{J}{n}\Big)\right).
+\]
+Merkezsiz yazılış:
+\[
+\bar e = \sqrt{s_v^2+\sigma_\eta^2/n}\ \ \xi_s,\quad \xi_s\sim N(0,1);\qquad d_t=\sigma_\eta\,(z_t-\bar z),\quad z_t\sim N(0,1).
+\]
+\textbf{Okunuşu.} Veri, bir serinin ortalama artışını görür; bu artışın ne kadarının serinin kendine özgü eğiliminden ($v_s$), ne kadarının şokların ortalamasından ($\bar\eta$) geldiğini göremez. Sorunlu sırt tam da bu bölüşümdü. v4 bu bölüşümü örneklemez, analitik olarak integre eder. $v_s$ gerektiğinde (parçacık süzgeci için) koşullu dağılımından çekilir:
+\[
+v_s\mid\bar e\ \sim\ N\!\left(\frac{B}{B+A/n}\,\bar e,\ \ \frac{B\,(A/n)}{B+A/n}\right),\qquad A=\sigma_\eta^2,\ B=s_v^2.
+\]
+\textbf{Tekil kovaryans.} $d$'nin kovaryansı tekildir (rangı $n-1$): elemanlarının toplamı her zaman sıfırdır. Merkezsiz yazılışta $z_t$'lerin ortalaması $\bar z$, $d_t=\sigma_\eta(z_t-\bar z)$ ile düştüğü için olabilirliğe girmez; yalnız önselden bilgi alan bu yön ortak dağılımı etkilemez.
+
+Ortak dağılım ön kayıttaki modelle birebir aynıdır.
+
+\section{Sürüm 5 ve 5h: Kalman + log-ölçekte standartlaştırılmış ağırlıklar (\dosya{stan/temel\_model\_v5.stan}, \dosya{v5h})}\label{sec:v5}
+Sürüm 2, $\sigma_\eta$ ve $s_v$'nin sorununu çözmüş ama $\nu$'de takılmıştı: her hücrenin ölçek ağırlığı $\lambda_k$ ile $\nu$ arasında güçlü bir bağ vardı. Sürüm 5, Sürüm 2'nin hesaplanışını (Kalman ile $(\mu,v_s)$ integre, Student-$t$ ölçek karışımı) korur; yalnız $\lambda$'nın yazılışını değiştirir.
+
+\textbf{1. Ağırlığın logaritması.} $a=\nu_g/2$ ve $\lambda_k\sim\mathrm{Gamma}(a,a)$ iken $y_k=\log\lambda_k$'nın kesin yoğunluğu:
+\[
+\log p(y_k) = a\log a - \log\Gamma(a) + a\,y_k - a\,e^{y_k}.
+\]
+\textbf{2. Konum ve ölçeğin ayrılması.} $y_k$, $\nu$'ye bağlı yaklaşık ortalama ve standart sapmasıyla standartlaştırılır:
+\[
+y_k = m_L(a) + s_L(a)\,z_k,\qquad m_L(a) = -\frac{1}{2a}-\frac{1}{12a^2}\ \ (\approx\psi(a)-\log a),\qquad s_L(a)=\sqrt{\frac1a+\frac{1}{2a^2}+\frac{1}{6a^3}}\ \ (\approx\sqrt{\psi'(a)}).
+\]
+Bu doğrusal bir değişken dönüşümüdür; yoğunluk Jakobiyenle kesin olarak taşınır:
+\[
+\log p(z_k) = \log p\big(y_k(z_k)\big) + \log s_L(a).
+\]
+$m_L$ ve $s_L$'nin yaklaşık olması dağılımı değiştirmez; yalnız $z_k$'nin yaklaşık standart olmasını sağlar. Böylece $\nu$ değiştiğinde binlerce $z_k$ yerinden oynamaz; $\nu$--$\lambda$ hunisi ortadan kalkar.
+
+\textbf{3. Sayısal kararlılık.} Kalman güncellemesinde $P_{11}\leftarrow P_{11}-P_{11}^2/f$ yerine eşdeğeri $P_{11}\leftarrow P_{11}\,r/f$ ve $P_{12}\leftarrow P_{12}\,r/f$ ($r=\sigma_\varepsilon^2/\lambda_k$) kullanılır; bunlar her zaman doğru işaretlidir. $P_{22}$ ise çıkarmayla ($P_{22}\leftarrow P_{22}-P_{12}^2/f$) güncellenir; $v_s$ çekilirken sayısal güvenlik için $\max(P_{22},10^{-12})$ kullanılır.
+
+\textbf{Sürüm 5h} aynı model ve aynı yazılıştır; yalnız hesap dokunuşları vardır, hiçbiri dağılımı değiştirmez:
+\begin{itemize}
+  \item $a\log a-\log\Gamma(a)$, $m_L$, $s_L$ grup başına bir kez hesaplanır.
+  \item Kalman olabilirliğinden sabit $-\tfrac12\log 2\pi$ atılır.
+  \item $\theta$ veriden ön koşullandırılır: $\theta_k = \hat\theta_k + \mathrm{se}_k\,\zeta_k$; $\hat\theta_k$ ampirik logit, $\mathrm{se}_k=\min\!\Big(\sqrt{\tfrac{1}{R_k+0{,}5}+\tfrac{1}{N_k-R_k+0{,}5}},\ 0{,}5\Big)$ (ampirik logitin Haldane--Anscombe düzeltmeli standart hatası). Bunlar veriden gelen sabitlerdir; Jakobiyen sabittir, sonsal değişmez. Örnekleyici $\zeta_k$'yi örnekler; ölçeği her hücrede aşağı yukarı 1 olur.
+  \item $\lambda$ ve $\theta$ çıktıya yazılmaz; gerektiğinde sonradan yeniden hesaplanır. Uyumun çıktı dosyası 621 MB'tan 326 MB'a iner.
+\end{itemize}
+
+\textbf{Sonuç} (Tablo~\ref{tab:surumler}, \ref{tab:aile2}): Sürüm 5h, 15 ülkede ön kayıttaki yakınsama kuralını \textbf{geçen ilk sürüm}: ıraksama 0, bütün parametrelerde $\hat R<1{,}01$ (en büyük 1,0093), en küçük bulk-ESS 544, en küçük tail-ESS 617. 30 ülkede ıraksama 0, en küçük bulk-ESS 717, tail-ESS 463; en büyük $\hat R$ 1,0106 ($\theta$'nın 6.675 elemanından birinde) eşiğin hemen üstünde. Ortalama ağaç derinliği 8'den 5,3'e, adım başına sıçrama 255'ten 39'a indi.
+
+\subsection*{Denklik denetimi: Sürüm 5h ile ilk yazılış aynı sonsalı veriyor mu?}
+Hesaplanış biçimi bu kadar değiştiğinde, kodda bir Kalman, Jakobiyen ya da indeks hatası olmadığını ayrıca göstermek gerekir. \textbf{Yöntem} (\dosya{scripts/06i\_sonsal\_denklik.R}, tohum 20261216): aynı 4 ülkelik yapay veride (99 seri) ilk yazılış (ön kaydın dönüşümsüz hâli, referans) ve Sürüm 5h ayrı ayrı uyduruldu, 4 $\times$ (1000 + 1000). 162 üst parametrenin sonsal ortalamaları standart farkla karşılaştırıldı:
+\[
+z_j = \frac{\bar\theta_j^{(5h)} - \bar\theta_j^{(0)}}{\sqrt{\mathrm{MCSE}_j^{(5h)\,2} + \mathrm{MCSE}_j^{(0)\,2}}},
+\]
+MCSE, sonsal ortalamanın Monte Carlo standart hatasıdır. İki sürüm aynı dağılımı veriyorsa $z_j$ yaklaşık $N(0,1)$ dağılır.
+
+\begin{table}[H]\centering\small
+\caption{Denklik denetimi (162 parametre)}\label{tab:denklik}
+\begin{tabular}{lcc}\toprule
+Ölçüt & Sonuç & Aynı dağılımsa beklenen \\ \midrule
+$z$'nin ortalaması & 0,16 & $\approx0$ \\
+$z$'nin standart sapması & 1,03 & $\approx1$ \\
+$|z|>3$ olan parametre & 1 ($\tau_8$, $z=-3{,}3$) & $\approx0{,}4$ \\
+$|z|>2$ olan parametre & 9 & $\approx7{,}4$ \\
+$z$'nin normalliği (Shapiro-Wilk) & $p=0{,}055$ & -- \\
+Sonsal SS oranı (5h / ilk), medyan & 1,005 (çeyrekler 0,984--1,022) & $\approx1$ \\
+Gerçek değer $\pm2$ SS içinde (140 parametre) & ilk \%98,6; 5h \%98,6 & $\approx$\%95 \\ \bottomrule
+\end{tabular}
+\tnot{Kaynak: \dosya{output/06h\_hiz\_olcumu/05\_denklik\_ozeti.txt} ve \dosya{05\_denklik\_tablosu.csv}. Son satırda \emph{Acinetobacter}'in bağlı parametreleri dışarıda.}
+\end{table}
+\textbf{Yorum.} Farklar Monte Carlo gürültüsüyle uyumlu; sistematik bir kayma yok. $\sigma_\eta$ ailesinde $z$'lerin ortalaması 0,97, ama bu ailenin 26 değeri ortak üst parametreye bağlı olduğundan birlikte hareket eder; bu, tek bir yaklaşık 1 MCSE'lik dalgalanmadır. Kodda hata olduğuna dair bir işaret yok: Sürüm 5h, ön kayıttaki modelin aynısı olarak kabul edilebilir (verilerle uyumlu; uygulama hatası açıklaması dışlandı). Aynı veride ilk yazılışın 20 ıraksaması vardı, Sürüm 5h'nin hiç yoktu; uyum süresi 770 çekirdek-saniyeden 115'e indi.
+
+\section{Hızlı süzgeç (\dosya{R/suzgec\_hizli.cpp})}\label{sec:hizli}
+Algoritma Bölüm~\ref{sec:suzgec}'tekiyle aynıdır. İki değişiklik var:
+\begin{itemize}
+  \item Binom log olabilirliği, parçacıklar arasında sabit olan $\log\binom{N}{R}$ terimi atılarak kapalı biçimde hesaplanır: $\log w^{(k)} = R\,\theta^{(k)} - N\log\!\big(1+e^{\theta^{(k)}}\big)$ (sabit, ağırlıklar normalleştirilince düşer).
+  \item Rastgele sayılar \dosya{std::mt19937\_64} ile, açık tohumla (ana tohum + çekiliş numarası) üretilir; paralel çalıştırmada da sonuç tam tekrar üretilebilir.
+\end{itemize}
+\textbf{Doğruluk:} bütün ölçümlerde R sürümüyle aynı dağılım (tahmin ortalamaları korelasyonu 0,999; SD oranı 1,00; \dosya{03\_suzgec\_cpp\_dogrulama.csv}). \textbf{Hız:} çekiliş başına 1,08 sn (15 ülke) ve 2,15 sn (30 ülke); R sürümüne göre yaklaşık 2 kat. Sınırlayan, binom ve $t$ çekilişlerinin kendisi.
+
+\section{Bütün sürümlerin karşılaştırması}\label{sec:karsilastirma}
+\begin{table}[H]\centering\small
+\caption{Sürümlerin hızı ve yakınsaması, 15 ülke (yapay veri)}\label{tab:surumler}
+\sigdir{\begin{tabular}{lcccccc}\toprule
+Sürüm & Uyum (çekirdek-sn) & Sıçrama / adım & Iraksama & En zayıf bulk-ESS & En büyük $\hat R$ & Süzgeç, 200 çekiliş (sn) \\ \midrule
+0 (ilk) & 1.162 & 255 & 2 & 85 ($s_v$) & 1,058 & 402 (R) \\
+1 & 684 & 158 & 2 & 64 ($\sigma_\eta$) & 1,047 & 283 (C++) \\
+2 & 522 & 63 & 0 & 34 ($\nu$) & 1,112 & 216 (hızlı) \\
+2b & 1.402 & 220 & 6 & 11 ($\nu$) & 1,286 & 215 (hızlı) \\
+3 & 762 & 138 & 23 & 11 ($\sigma_\eta$) & 1,353 & 214 (hızlı) \\
+4 & 806 & 191 & 0 & 129 ($\sigma_\eta$) & 1,031 & 214 (hızlı) \\
+5 & 862 & 39 & 0 & 414 ($\theta$) & 1,018 & 218 (hızlı) \\
+\textbf{5h} & \textbf{488} & \textbf{39} & \textbf{0} & \textbf{544} ($\zeta$) & \textbf{1,009} & 268 (hızlı) \\ \bottomrule
+\end{tabular}}
+\tnot{30 ülkede Sürüm 4: uyum 1.526 çekirdek-sn, 12 ıraksama (\%0,3), en zayıf bulk-ESS 210, en büyük $\hat R$ 1,022. 30 ülkede Sürüm 5h: uyum 1.435 çekirdek-sn, 0 ıraksama, en zayıf bulk-ESS 717 ve tail-ESS 463, en büyük $\hat R$ 1,0106, süzgeç 436 sn. Sürüm 0--4'te ``en zayıf ESS'' ve ``en büyük $\hat R$'' özetlenen üst parametrelerden; Sürüm 5 ve 5h'de \textbf{bütün} parametrelerden (gizli değişkenler dahil). Bütün sürümlerde 4 zincir $\times$ (1000 + 1000); Sürüm 2--5h \dosya{init = 0.2} ile başlatıldı.}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Sorunlu parametre ailelerinde $\hat R$, bulk-ESS ve tail-ESS}\label{tab:aile2}
+\sigdir{\begin{tabular}{lccccccc}\toprule
+Parametre & Sürüm 0 & Sürüm 1 & Sürüm 2 & Sürüm 3 & Sürüm 4 & Sürüm 5h & 5h, 30 ülke \\ \midrule
+$\sigma_\eta$ & 1,053 / 92 / 229 & 1,047 / 64 / 139 & 1,004 / 1.354 / 1.507 & 1,333 / 11 / 19 & 1,031 / 129 / 358 & 1,006 / 964 / 1.560 & 1,002 / 1.674 / 2.459 \\
+$\bar\sigma_\eta$ & 1,048 / 99 / 323 & 1,042 / 76 / 142 & 1,000 / 1.437 / 1.980 & 1,230 / 14 / 22 & 1,023 / 174 / 431 & 1,005 / 1.111 / 1.597 & 1,001 / 1.656 / 2.236 \\
+$\omega_\eta$ & 1,013 / 184 / 174 & 1,037 / 107 / 147 & 1,002 / 1.128 / 1.047 & 1,353 / 10 / 52 & 1,014 / 237 / 535 & 1,002 / 961 / 840 & 1,000 / 1.983 / 2.777 \\
+$s_v$ & 1,058 / 85 / 162 & 1,024 / 100 / 190 & 1,003 / 1.119 / 940 & 1,074 / 44 / 254 & 1,020 / 194 / 586 & 1,009 / 717 / 617 & 1,003 / 1.474 / 1.886 \\
+$\sigma_\varepsilon$ & 1,038 / 126 / 298 & 1,024 / 183 / 400 & 1,059 / 65 / 160 & 1,044 / 86 / 317 & 1,021 / 241 / 603 & 1,007 / 835 / 1.438 & 1,008 / 717 / 1.573 \\
+$\nu$ & 1,025 / 336 / 377 & 1,005 / 1.079 / 911 & 1,112 / 34 / 45 & 1,008 / 933 / 478 & 1,004 / 1.507 / 933 & 1,007 / 758 / 909 & 1,005 / 752 / 1.198 \\
+$\theta$ (hücreler) & -- & 1,013 / 335 / 344 & 1,016 / 347 / 158 & 1,014 / 356 / 296 & 1,014 / 504 / 491 & 1,008 / 544 / 719 & 1,011 / 789 / 463 \\ \bottomrule
+\end{tabular}}
+\tnot{Her hücrede ``en büyük $\hat R$ / en küçük bulk-ESS / en küçük tail-ESS'', o ailenin bütün elemanları üzerinden; 15 ülke (son sütun 30 ülke). Kaynak: \dosya{02\_aile\_teshisi.csv}. Sürüm 0'da $\theta$ yerine $\varepsilon$, Sürüm 5h'de $\theta$ yerine standartlaştırılmış $\zeta$ örneklenir. Sürüm 4'ün 30 ülke sonuçları: $\sigma_\eta$ 1,018 / 230 / 465; $s_v$ 1,012 / 315 / 557; $\sigma_\varepsilon$ 1,020 / 210 / 389; $\theta$ 1,012 / 711 / 802.}
+\end{table}
+
+\textbf{Bulk-ESS ve tail-ESS.} Vehtari ve ark. (2021) iki etkin örneklem büyüklüğü tanımlar. \emph{Bulk-ESS} dağılımın ortasının (ortalama, medyan), \emph{tail-ESS} kuyruklarının (\%5 ve \%95 yüzdelikleri) ne kadar güvenilir kestirildiğini söyler. Bir zincir ortada rahat dolaşıp kuyruklara nadiren uğrayabilir; tek bir ESS bunu gizler. Önerileri, 4 zincirde \textbf{ikisinin de} 400'ün üstünde ve $\hat R<1{,}01$ olmasıdır. Ön kayıt yalnız ``ESS $>400$'' diyor; hangisi olduğunu belirtmiyor. Bu çalışmada z ve \%95 kapsama dağılımın kuyruklarına dayandığı için tail-ESS özellikle önemlidir. Önceki özet tablolar yalnız bulk-ESS veriyordu; bundan sonra üçü birlikte verilir.
+
+\textbf{Sonuç.} Sürüm 4, Kalman'sız sürümler arasında en dengelisiydi ama kuralı geçmiyordu (en zayıf bulk-ESS 129). \textbf{Sürüm 5h}, Kalman hesaplanışını log-ölçekte standartlaştırılmış ağırlıklarla birleştirerek 15 ülkede kuralı ön kayıttaki ayarlarla (4 $\times$ 1000 + 1000) geçti; aynı zamanda en hızlısı oldu (488 çekirdek-saniye, 4 zincir paralel 2,4 dakika). 30 ülkede tek bir $\theta$ elemanında $\hat R$ 1,0106 ile eşiğin hemen üstünde. Gerçek veride de geçip geçmeyeceği 7. adımda görülecek.
+
+\section{Benzetimin yükü}\label{sec:yuk}
+Benzetim (ön kayıt Bölüm 11, karar 5.2B): 96 hücre $\times$ 1000 tekrar; hücrelerin yarısı 15, yarısı 30 ülke.
+\[
+\text{Toplam} = 96\,000\times\frac{T_{15}+T_{30}}{2}\ \text{çekirdek-saniye}.
+\]
+\begin{table}[H]\centering\small
+\caption{Benzetimin toplam yükü}\label{tab:yuk}
+\sigdir{\begin{tabular}{lccc}\toprule
+Hesaplanış ve tasarım & Tekrar başına (çekirdek-sn) & Toplam (çekirdek-saat) & 360 çekirdekle \\ \midrule
+Sürüm 0 + R süzgeç, tam yeniden kurma & 2.430 & 64.800 & 7,5--15 gün \\
+Sürüm 1 + C++ süzgeç, tam yeniden kurma & 1.516 & 40.400 & 4,7--9,4 gün \\
+Sürüm 4 + hızlı süzgeç, tam yeniden kurma & 1.488 & 39.700 & 4,6--9,2 gün \\
+Sürüm 4 + hızlı süzgeç, dondurulmuş model, 200 çekiliş & 323 & 8.600 & 24--48 saat \\
+Sürüm 4 + hızlı süzgeç, dondurulmuş model, 50 çekiliş & 81 & 2.150 & 6--12 saat \\
+\textbf{Sürüm 5h} + hızlı süzgeç, tam yeniden kurma & 1.287 & 34.300 & 4--8 gün \\
+\textbf{Sürüm 5h} + hızlı süzgeç, dondurulmuş model, 200 çekiliş & 326 & 8.700 & 24--48 saat \\
+\textbf{Sürüm 5h} + hızlı süzgeç, dondurulmuş model, 50 çekiliş & 82 & 2.200 & 6--12 saat \\ \bottomrule
+\end{tabular}}
+\tnot{Aralıklar, buluttaki bir sanal çekirdeğin M3 performans çekirdeğiyle aynı hızda ya da 2 kat yavaş olması varsayımlarından; bu oran ölçülmedi. Sürüm 4'te tam yeniden kurmada her tekrarın da yakınsaması için uyum kısmı 3--4 katına çıkardı; Sürüm 5h kuralı ön kayıttaki ayarlarla geçtiği için bu çarpan gerekmez. Sürüm 5h satırlarında süzgeç için \dosya{notlar/32} Bölüm 6.4'teki değerler kullanıldı (15 ülke 216 sn, 30 ülke 436 sn). ``Dondurulmuş model'': model eğitim koşulları için birkaç kez kurulur, her tekrarda yalnız süzgeç çalışır; iki kritik hücrede tam yeniden kurmalı bir kalibrasyon alt benzetimi eklenir.}
+\end{table}
+
+\section{Sınırlılıklar}\label{sec:sinir}
+\begin{itemize}
+  \item \textbf{Yapay veri ile model arasındaki küçük fark:} yapay veride \emph{Acinetobacter} gruplarının parametreleri serbest üretildi; modeldeki ``Gram-negatiflerin geometrik ortalaması'' bağı veri üretiminde yoktu.
+  \item \textbf{Tek tohum, tek parametre rejimi:} her sürüm tek bir yapay veri setinde ve tek bir gerçek parametre kümesinde ölçüldü. Yakınsama ve hız başka parametre bölgelerinde farklı olabilir; gerçek veride 7. adım bunu gösterecek.
+  \item \textbf{Tablo~\ref{tab:surumler}'in karşılaştırılabilirliği:} Sürüm 0--4'te en büyük $\hat R$ ve en küçük ESS üst parametreler üzerinden, Sürüm 5 ve 5h'de bütün parametreler üzerinden hesaplandı. Sürüm 5h'nin hızlanması tek bir nedene bağlanamaz: yazılış, \dosya{init = 0.2}, \dosya{stanc --O1} derlemesi ve daha küçük çıktı dosyasının ortak etkisidir.
+  \item \textbf{Dondurulmuş model benzetimi (Tablo~\ref{tab:yuk}):} her tekrarda modeli yeniden kurmadığı için parametre kestirimindeki belirsizliği tam yansıtmaz; bu yüzden tam yeniden kurmalı bir kalibrasyon alt benzetimi öngörülüyor. 200 tekrarlık bir kalibrasyonda \%5'lik bir I. tip hata oranının Monte Carlo hata payı yaklaşık $\pm3{,}1$ puandır ($2\sqrt{0{,}05\cdot0{,}95/200}$); küçük farkları ayırt edemez.
+  \item \textbf{Denklik denetiminin kapsamı (Tablo~\ref{tab:denklik}):} ilk denklik denetimi (\dosya{06i}) 162 üst parametrenin sonsal ortalama ve standart sapmalarını sınadı; seri eğilim sapmalarını (\dosya{v\_raw}) ve \%5/\%95 niceliklerini içermiyordu. Gerçek keşif verisi için kabul edilen \dosya{E1} modelinde hem \dosya{v\_raw} hem de kuyruk nicelikleri ikinci denklik denetiminde (\dosya{06j}, Rapor 5) sınanmıştır.
+\end{itemize}
+
+\section{Verilen kararlar ve gerçek veriye geçiş}\label{sec:acik}
+\textit{Karar belgesi: \dosya{notlar/32}, Bölüm 7. Tarih: 11 Aralık 2026.}
+\begin{itemize}
+  \item \textbf{M-1 · 7. adımın hesaplanışı: Sürüm 5h} (\dosya{stan/temel\_model\_v5h.stan}). Gerekçeler: 15 ülkede kuralı ön kayıttaki ayarlarla geçen tek sürüm; denklik denetimiyle ön kayıttaki modelin aynısı olduğu gösterildi; en hızlı sürüm. Model, önseller ve yakınsama kuralı değişmediği için ön kayıttan sapma değildir; şeffaflık için \dosya{output/sapmalar.md}'ye uygulama notu olarak yazıldı (U-01).
+  \item \textbf{M-2 · Yakınsama yedeği:} ek adım yok; ön kayıttaki sıra (adapt\_delta 0,95; 2000 + 2000; düzeltme döngüsü) aynen geçerli.
+  \item \textbf{M-3 · Benzetimin tasarımı:} 7. adımdan sonra karar verilecek. Seçenekler Tablo~\ref{tab:yuk}'te.
+  \item \textbf{ESS'nin okunuşu:} \dosya{notlar/32} Bölüm 6.2'den itibaren bütün tablolarda $\hat R$, bulk-ESS ve tail-ESS birlikte veriliyor ve kural ikisine de uygulanıyor.
+  \item \textbf{Bulut kotası:} projenin aynı anda kullanabileceği çekirdek sayısı 32; benzetimden önce artırılması gerekir.
+\end{itemize}
+
+\textbf{Bu raporun sonu.} Rapor 4, kilitten sonra gerçek veriye geçilene kadar yapılan işleri kapsar; burada anlatılan hiçbir ölçümde gerçek veri kullanılmadı. 7. adımdan (temel modelin gerçek keşif verisinde kurulması) itibaren yapılanlar \textbf{Rapor 5}'te (\dosya{raporlar/rapor04/}) anlatılacak.
+
+\section*{Sayıların kaynağı}
+\begin{table}[H]\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{9.8cm}}\toprule
+Rapordaki bilgi & Betik ve dosya \\ \midrule
+Model sürümleri & \dosya{stan/temel\_model.stan}, \dosya{temel\_model\_v1.stan}, \dosya{v2}, \dosya{v2b}, \dosya{v3}, \dosya{v4}, \dosya{v5}, \dosya{v5h} \\
+Süzgeç & \dosya{scripts/06h\_hiz\_olcumu.R} (R), \dosya{R/suzgec.cpp} (C++), \dosya{R/suzgec\_hizli.cpp} (hızlı) \\
+Tablo \ref{tab:olcum}, \ref{tab:surumler} & \dosya{output/06h\_hiz\_olcumu/01\_olcumler\_ilk.csv}, \dosya{01\_olcumler\_v0\_v4.csv}, \dosya{01\_olcumler.csv} \\
+Tablo \ref{tab:aile}, \ref{tab:aile2} & \dosya{output/06h\_hiz\_olcumu/02\_aile\_teshisi.csv} \\
+Tablo \ref{tab:denklik} & \dosya{scripts/06i\_sonsal\_denklik.R} $\to$ \dosya{output/06h\_hiz\_olcumu/05\_denklik\_*} \\
+Tablo \ref{tab:dogrulama} ve hızlı süzgecin doğruluğu & \dosya{output/06h\_hiz\_olcumu/03\_suzgec\_cpp\_dogrulama.csv} \\
+Tablo \ref{tab:yuk} & Tablo \ref{tab:olcum} ve \ref{tab:surumler}'den hesap; \dosya{notlar/30}--\dosya{notlar/32} \\
+Kararlar ve uygulama notu & \dosya{notlar/32} Bölüm 7; \dosya{output/sapmalar.md} (U-01) \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

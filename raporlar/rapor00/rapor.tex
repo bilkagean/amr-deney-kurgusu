@@ -205,12 +205,13 @@ Varyans & Aşırı yayılım varyanslarının oranı (küme bootstrap güven ara
 Uyum & Bland--Altman (logit ölçeğinde), Lin uyum katsayısı & Analiz planı kilitlendikten sonra \\
 \bottomrule
 \end{tabular}
+\tnot{Her satır, iki kaynağın doğrudan ortalama ya da varyans karşılaştırmasının yerine geçen ve direnç verisiyle körlüğü bozmadan ne zaman uygulanacağını gösteren yöntemi özetler. ``Yapıldı'' dışındaki testlerin karar kuralları ön kayıtta (Rapor 3) kilitlenir.}
 \end{table}
 
 \textbf{Neden sonraya bırakıldı?} Ortalama ve varyans testleri direnç değerlerinin kendisine bakar. GLASS yalnız 2018--2024'ü kapsar; bu dönem hipotezlerin sınandığı test dönemidir. Bu testleri analiz planı kilitlenmeden yapmak, sınanacak dönemi önceden görmek olur ve doğrulayıcı tasarımı zayıflatır. Bu nedenle bu karşılaştırmalar, kaynak kararının istatistiksel kısmı olarak analiz planının kilitlenmesinden sonraya bırakılmıştır. Karar kuralı (eşdeğer çıkarsa ne yapılacağı, çıkmazsa ne yapılacağı) kilitten önce yazılır.
 
 \subsection*{Uzman yorumu}
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+\textit{(Bu alt bölüm alan uzmanının değerlendirmesi için ayrılmıştır; değerlendirme geldiğinde buraya işlenecektir. Takip kaydı: \url{kisa-notlar/02-uzman-yorumu-bekleyen.md}.)}
 
 \section{Ülke bölmesi: keşif ve doğrulama grupları}\label{sec:bolme}
 \textbf{Neden?} Araştırmanın hipotezleri, bütün veriyi görmüş bir makaleden geliyor. Bir hipotezi bir veride bulup aynı veride sınamak geçersizdir. Bu yüzden ATLAS ülkeleri kurayla iki gruba ayrıldı. \textbf{Keşif grubunda} model kurulur ve yöntemler seçilir; \textbf{doğrulama grubunun} direnç değerlerine model kurulup benzetim bitene kadar hiç bakılmaz ve birincil sonuç bu gruptan raporlanır. Bölme yalnız yapısal bilgiyle yapıldı (ülke listesi, yıl, test edilen izolat sayısı N, seri uzunluğu); direnç değerleri okunmadı. Kura 9 Aralık 2026'da bir kez çekildi; sonuç dosyası SHA-256 parmak iziyle mühürlendi ve git deposunda \texttt{k1-bolme} etiketiyle işaretlendi.
