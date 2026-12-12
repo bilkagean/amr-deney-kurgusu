@@ -1,0 +1,55 @@
+Warning messages:
+1: package ‘cmdstanr’ was built under R version 4.5.3 
+2: package ‘posterior’ was built under R version 4.5.3 
+=== Derleme (temel_model_e1_hizli.stan) ===
+E1 tabanlı inv_metric uzunluğu: 6658 (beklenen 153 + I + 2K = 6658)
+
+=== TEST 1: Pathfinder (4 yol) ===
+Pathfinder durum: OK | süre: 27.1 sn
+
+--- A: sabit_E1_inv_metric + 300+2500 (ad=0.95) ---
+                                        deneme duvar_sn cekirdek_sn
+                                        <char>    <num>       <num>
+1: A: sabit_E1_inv_metric + 300+2500 (ad=0.95)    766.1      3012.6
+   hizlanma_vs_06m en_buyuk_rhat en_kucuk_bulk_ess en_kucuk_tail_ess iraksama
+             <num>         <num>             <num>             <num>    <num>
+1:            1.11        1.0112               447               883        0
+   max_td  gecti
+    <int> <lgcl>
+1:      0  FALSE
+
+--- B: pf_init + E1_inv_metric + 600+2500 (ad=0.95) ---
+Warning: 4 of 10000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+                                            deneme duvar_sn cekirdek_sn
+                                            <char>    <num>       <num>
+1: B: pf_init + E1_inv_metric + 600+2500 (ad=0.95)    391.7      1521.6
+   hizlanma_vs_06m en_buyuk_rhat en_kucuk_bulk_ess en_kucuk_tail_ess iraksama
+             <num>         <num>             <num>             <num>    <num>
+1:             2.2        1.0092               445               724        4
+   max_td  gecti
+    <int> <lgcl>
+1:      0  FALSE
+
+--- C: Fit1_metrik -> YENI_veri2 sabit_metrik 250+2200 (ad=0.95) ---
+Chain 1 Cannot get inverse Euclidean metric from input file.
+Chain 1 Caught exception: 
+Chain 1 mismatch in number dimensions declared and found in context; processing stage=read diag inv metric; variable name=inv_metric; dims declared=(6658); dims found=(6658,6658)
+Chain 1 Initialization failure
+Chain 2 Cannot get inverse Euclidean metric from input file.
+Chain 2 Caught exception: 
+Chain 2 mismatch in number dimensions declared and found in context; processing stage=read diag inv metric; variable name=inv_metric; dims declared=(6658); dims found=(6658,6658)
+Chain 2 Initialization failure
+Chain 3 Cannot get inverse Euclidean metric from input file.
+Chain 3 Caught exception: 
+Chain 3 mismatch in number dimensions declared and found in context; processing stage=read diag inv metric; variable name=inv_metric; dims declared=(6658); dims found=(6658,6658)
+Chain 3 Initialization failure
+Chain 4 Cannot get inverse Euclidean metric from input file.
+Chain 4 Caught exception: 
+Chain 4 mismatch in number dimensions declared and found in context; processing stage=read diag inv metric; variable name=inv_metric; dims declared=(6658); dims found=(6658,6658)
+Chain 4 Initialization failure
+Error: No chains finished successfully. Unable to retrieve the draws.
+In addition: Warning message:
+No chains finished successfully. Unable to retrieve the fit. 
+Execution halted
