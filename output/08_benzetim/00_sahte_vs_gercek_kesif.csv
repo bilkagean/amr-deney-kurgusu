@@ -1,0 +1,5 @@
+kaynak,n_hucre,direnc_medyan_pct,direnc_q25_pct,direnc_q75_pct,sifir_R_pct,tam_R_pct,N_medyan,N_iqr,yillik_dlogit_ss_medyan,buyuk_sicrama_1.5_pct,otokor_lag1
+"Gerçek Keşif (15 ülke, 2005–2016)",4011,16.667,4.143,38.501,11.917,0.399,218,646,0.671,5.962,0.929
+Sahte · medyan (50 gerçekleme medyanı),4010.5,16.643,4.167,41.221,11.41,0.825,189.5,582.25,0.65,5.492,0.943
+Sahte · dusuk (50 gerçekleme medyanı),4009.5,16.667,4.191,40.57,11.254,0.874,190,577.875,0.628,5.102,0.946
+Sahte · yuksek (50 gerçekleme medyanı),4014,16.667,4.189,41.515,11.196,0.946,190,577.25,0.663,5.95,0.942

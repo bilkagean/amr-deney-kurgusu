@@ -1,0 +1,12 @@
+metrik,gercek_kesif,sahte_medyan_q05,sahte_medyan_q50,sahte_medyan_q95,aralik_icinde
+n_hucre,4011,3995.35,4010.5,4024.55,TRUE
+direnc_medyan_pct,16.667,14.437,16.643,18.407,TRUE
+direnc_q25_pct,4.143,3.33,4.167,4.747,TRUE
+direnc_q75_pct,38.501,37.483,41.221,43.931,TRUE
+sifir_R_pct,11.917,10.067,11.41,12.446,TRUE
+tam_R_pct,0.399,0.51,0.825,1.355,FALSE
+N_medyan,218,183.45,189.5,197,FALSE
+N_iqr,646,560.338,582.25,595.625,FALSE
+yillik_dlogit_ss_medyan,0.671,0.612,0.65,0.683,TRUE
+buyuk_sicrama_1.5_pct,5.962,4.553,5.492,6.011,TRUE
+otokor_lag1,0.929,0.938,0.943,0.948,FALSE

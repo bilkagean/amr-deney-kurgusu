@@ -1,0 +1,27 @@
+gosterge_tr,patojen,grup,g,bagli,gram_negatif,free_idx,hastane,ss_logit,kucuk_logit,orta_logit,kompozisyon_kayma_logit,h1_rol,nadir_logit_haric
+Acinetobacter – Aminoglikozitler,Acinetobacter spp.,Aminoglycosides,1,TRUE,FALSE,0,1,0.703848865010833,0.351924432505417,0.703848865010833,1.40769773002167,diger,FALSE
+Acinetobacter – Karbapenemler,Acinetobacter spp.,Carbapenems,2,TRUE,FALSE,0,1,0.541880260516138,0.270940130258069,0.541880260516138,1.08376052103228,diger,FALSE
+Acinetobacter – Florokinolonlar,Acinetobacter spp.,Fluoroquinolones,3,TRUE,FALSE,0,1,0.756823733143977,0.378411866571989,0.756823733143977,1.51364746628795,diger,FALSE
+E. faecalis – Aminopenisilinler,Enterococcus faecalis,Aminopenicillins,4,FALSE,FALSE,1,1,0.86708342794628,0.43354171397314,0.86708342794628,1.73416685589256,diger,FALSE
+E. faecalis – Yüksek düzey gentamisin,Enterococcus faecalis,High-level gentamicin,5,FALSE,FALSE,2,1,0.600435432393888,0.300217716196944,0.600435432393888,1.20087086478778,kontrol,FALSE
+E. faecalis – Vankomisin,Enterococcus faecalis,Vancomycin,6,FALSE,FALSE,3,1,0.722404367178904,0.361202183589452,0.722404367178904,1.44480873435781,kontrol,TRUE
+E. faecium – Aminopenisilinler,Enterococcus faecium,Aminopenicillins,7,FALSE,FALSE,4,1,0.875016014124244,0.437508007062122,0.875016014124244,1.75003202824849,diger,FALSE
+E. faecium – Yüksek düzey gentamisin,Enterococcus faecium,High-level gentamicin,8,FALSE,FALSE,5,1,0.752703609810426,0.376351804905213,0.752703609810426,1.50540721962085,kontrol,FALSE
+E. faecium – Vankomisin,Enterococcus faecium,Vancomycin,9,FALSE,FALSE,6,1,0.749280541627493,0.374640270813747,0.749280541627493,1.49856108325499,kontrol,TRUE
+E. coli – Aminoglikozitler,Escherichia coli,Aminoglycosides,10,FALSE,TRUE,7,0,0.615518671807193,0.307759335903597,0.615518671807193,1.23103734361439,kohort_2020,FALSE
+E. coli – Aminopenisilinler,Escherichia coli,Aminopenicillins,11,FALSE,TRUE,8,0,0.215795512423152,0.107897756211576,0.215795512423152,0.431591024846304,kontrol,FALSE
+E. coli – Karbapenemler,Escherichia coli,Carbapenems,12,FALSE,TRUE,9,1,1.59116634721746,0.79558317360873,1.59116634721746,3.18233269443492,kohort_2019,TRUE
+E. coli – Florokinolonlar,Escherichia coli,Fluoroquinolones,13,FALSE,TRUE,10,0,0.465447425714662,0.232723712857331,0.465447425714662,0.930894851429324,diger,FALSE
+E. coli – 3. kuşak sefalosporinler,Escherichia coli,Third-generation cephalosporins,14,FALSE,TRUE,11,0,0.638454678674585,0.319227339337293,0.638454678674585,1.27690935734917,kontrol,FALSE
+K. pneumoniae – Aminoglikozitler,Klebsiella pneumoniae,Aminoglycosides,15,FALSE,TRUE,12,1,0.670032449107686,0.335016224553843,0.670032449107686,1.34006489821537,kohort_2020,FALSE
+K. pneumoniae – Karbapenemler,Klebsiella pneumoniae,Carbapenems,16,FALSE,TRUE,13,1,1.25833948444877,0.629169742224385,1.25833948444877,2.51667896889754,kohort_2019,TRUE
+K. pneumoniae – Florokinolonlar,Klebsiella pneumoniae,Fluoroquinolones,17,FALSE,TRUE,14,1,0.530387225603422,0.265193612801711,0.530387225603422,1.06077445120684,diger,FALSE
+K. pneumoniae – 3. kuşak sefalosporinler,Klebsiella pneumoniae,Third-generation cephalosporins,18,FALSE,TRUE,15,1,0.621072167389122,0.310536083694561,0.621072167389122,1.24214433477824,kontrol,FALSE
+P. aeruginosa – Aminoglikozitler,Pseudomonas aeruginosa,Aminoglycosides,19,FALSE,TRUE,16,1,0.617481214729326,0.308740607364663,0.617481214729326,1.23496242945865,kohort_2020,FALSE
+P. aeruginosa – Karbapenemler,Pseudomonas aeruginosa,Carbapenems,20,FALSE,TRUE,17,1,0.595136627276746,0.297568313638373,0.595136627276746,1.19027325455349,kohort_2019,FALSE
+P. aeruginosa – Seftazidim,Pseudomonas aeruginosa,Ceftazidime,21,FALSE,TRUE,18,1,0.671057942664289,0.335528971332145,0.671057942664289,1.34211588532858,diger,FALSE
+P. aeruginosa – Florokinolonlar,Pseudomonas aeruginosa,Fluoroquinolones,22,FALSE,TRUE,19,1,0.536696196227048,0.268348098113524,0.536696196227048,1.0733923924541,diger,FALSE
+P. aeruginosa – Piperasilin-tazobaktam,Pseudomonas aeruginosa,PiperacillinTazobactam,23,FALSE,TRUE,20,1,0.690508643334012,0.345254321667006,0.690508643334012,1.38101728666802,diger,FALSE
+S. aureus – MRSA,Staphylococcus aureus,Meticillin (MRSA),24,FALSE,FALSE,21,1,0.422547631738112,0.211273815869056,0.422547631738112,0.845095263476224,kontrol,FALSE
+S. pneumoniae – Makrolidler,Streptococcus pneumoniae,Macrolides,25,FALSE,FALSE,22,0,0.729999757529692,0.364999878764846,0.729999757529692,1.45999951505938,diger,FALSE
+S. pneumoniae – Penisilinler,Streptococcus pneumoniae,Penicillins,26,FALSE,FALSE,23,0,1.12862871014595,0.564314355072975,1.12862871014595,2.2572574202919,diger,FALSE
