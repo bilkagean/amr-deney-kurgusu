@@ -92,7 +92,7 @@ kars_ozet <- kars[, .(
   kaps19_fark_puan  = round(100 * mean(kaps19_50 - kaps19_200, na.rm = TRUE), 3)
 ), by = .(kompozisyon)]
 
-cat("\n=== D = 50 vs D = 200 EŞLEŞTİRİLMİŞ KARŞILAŞTIRMA (200 DAL) ===\n")
+cat(sprintf("\n=== D = 50 vs D = 200 EŞLEŞTİRİLMİŞ KARŞILAŞTIRMA (%d DAL) ===\n", length(dosyalar)))
 print(kars_ozet)
 fwrite(kars_ozet, file.path(cik, "02_pilot_50_vs_200_karsilastirma.csv"))
 fwrite(ana, file.path(cik, "03_pilot_tum_dallar.csv"))

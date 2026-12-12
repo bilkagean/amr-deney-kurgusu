@@ -2,10 +2,12 @@
 # Run 1 (Pilot: 11 Stan) ve Run 3 (Ana: kalan 189 Stan) ortak GCP Stan işçisi.
 # S-08 kuralları:
 #   - Model: stan/temel_model_e1_egitim.stan (temel_model_e1.stan ile birebir aynı model/sonsal)
-#   - Ayar:  4 zincir x (2000 ısınma + 4000 örnek), adapt_delta = 0.95, init = 0.2
+#   - Ayar:  4 zincir x (2000 ısınma + 4000 örnek), init = 0.2
+#            Deneme 1: adapt_delta = 0.95, max_treedepth = 10
+#            Deneme 2 (Ö-7A merdiveni, AYNI veri — seçim yanlılığı 0): adapt_delta = 0.99, max_treedepth = 12
+#            Deneme 3 (S-08 Kural 4 — yalnız 0.99 da geçmezse yeni tohum): adapt_delta = 0.99, max_treedepth = 12
 #   - Yakınsama kuralı: R̂ < 1.01, bulk-ESS > 400, tail-ESS > 400, ıraksama = 0 (tüm parametreler)
-#   - Geçmezse: teşhis kaydedilir, yeni eğitim verisi ve tohumla 1 kez yeniden çekilir;
-#               oran %5'i aşarsa üst denetçi durur (S-08 Kural 4).
+#   - Geçmezse: teşhis kaydedilir, raporlanır; 0.99 merdiveninde bile yakınsamayan oran %5'i aşarsa durulur.
 #   - Çıktı: 200 inceltilmiş sonsal çekilişi (160 üst/grup parametresi, ~140 KB/uyum) + teşhis CSV;
 #            her uyum biter bitmez GCS kovasına checkpoint'lenir ve ham CSV'ler silinir.
 #
@@ -104,9 +106,14 @@ tek_stan_kos <- function(sid) {
   secilen_tohum_eg <- NA_integer_
   secilen_tohum_st <- NA_integer_
 
-  for (den in 1:2) {
-    t_eg <- row$tohum_egitim + (den - 1L) * 100000L
-    t_st <- row$tohum_stan   + (den - 1L) * 100000L
+  for (den in 1:3) {
+    # Deneme 1: adapt_delta=0.95, max_treedepth=10 (orijinal veri)
+    # Deneme 2: adapt_delta=0.99, max_treedepth=12 (AYNI sentetik veri — Ö-7A merdiveni, seçim yanlılığı yok)
+    # Deneme 3: adapt_delta=0.99, max_treedepth=12 (yeni sentetik veri — S-08 Kural 4)
+    ad_val <- if (den == 1L) 0.95 else 0.99
+    td_val <- if (den == 1L) 10L  else 12L
+    t_eg   <- if (den <= 2L) row$tohum_egitim else row$tohum_egitim + 100000L
+    t_st   <- row$tohum_stan + (den - 1L) * 100000L
     eg <- uret_egitim_verisi(paket, I_ulke = row$I_ulke, asiri_duzey = row$asiri_duzey, tohum = t_eg)
 
     tmp_csv <- file.path(cikti_dir, sprintf("tmp_csv_%03d_d%d", sid, den))
@@ -118,7 +125,7 @@ tek_stan_kos <- function(sid) {
         data = eg$stan_veri,
         chains = 4L, parallel_chains = 4L,
         iter_warmup = 2000L, iter_sampling = 4000L,
-        adapt_delta = 0.95, init = 0.2, seed = t_st,
+        adapt_delta = ad_val, max_treedepth = td_val, init = 0.2, seed = t_st,
         refresh = 0L, show_messages = FALSE,
         output_dir = tmp_csv
       ),
@@ -129,7 +136,8 @@ tek_stan_kos <- function(sid) {
     if (inherits(fit, "error")) {
       tes_satirlar[[den]] <- data.table(
         stan_id = sid, I_ulke = row$I_ulke, asiri_duzey = row$asiri_duzey, m_idx = row$m_idx,
-        deneme = den, tohum_egitim = t_eg, tohum_stan = t_st,
+        deneme = den, adapt_delta = ad_val, max_treedepth = td_val,
+        tohum_egitim = t_eg, tohum_stan = t_st,
         duvar_sn = round(wall, 1), cekirdek_sn = NA_real_,
         max_rhat = NA_real_, min_bulk = NA_real_, min_tail = NA_real_,
         iraksama = NA_integer_, gecti = FALSE,
@@ -150,15 +158,16 @@ tek_stan_kos <- function(sid) {
 
     tes_satirlar[[den]] <- data.table(
       stan_id = sid, I_ulke = row$I_ulke, asiri_duzey = row$asiri_duzey, m_idx = row$m_idx,
-      deneme = den, tohum_egitim = t_eg, tohum_stan = t_st,
+      deneme = den, adapt_delta = ad_val, max_treedepth = td_val,
+      tohum_egitim = t_eg, tohum_stan = t_st,
       duvar_sn = round(wall, 1), cekirdek_sn = round(cek_sn, 1),
       max_rhat = round(rhat, 4), min_bulk = round(bulk, 1), min_tail = round(tail_e, 1),
       iraksama = as.integer(irak), gecti = gecti,
       not = if (gecti) "OK" else "YAKINSAMADI"
     )
 
-    cat(sprintf("[stan_%03d | I=%d %s | d=%d] duvar=%.0fs cek=%.0fs R̂=%.4f bulk=%.0f tail=%.0f div=%d -> %s\n",
-                sid, row$I_ulke, row$asiri_duzey, den, wall, cek_sn, rhat, bulk, tail_e, irak,
+    cat(sprintf("[stan_%03d | I=%d %s | d=%d ad=%.2f] duvar=%.0fs cek=%.0fs R̂=%.4f bulk=%.0f tail=%.0f div=%d -> %s\n",
+                sid, row$I_ulke, row$asiri_duzey, den, ad_val, wall, cek_sn, rhat, bulk, tail_e, irak,
                 if (gecti) "GECTI" else "GECMEDI"))
 
     if (gecti) {
@@ -169,7 +178,8 @@ tek_stan_kos <- function(sid) {
       cek200 <- as.matrix(dr_mat[idx200, , drop = FALSE])
       secilen_fit <- list(
         stan_id = sid, I_ulke = row$I_ulke, asiri_duzey = row$asiri_duzey, m_idx = row$m_idx,
-        deneme = den, tohum_egitim = t_eg, tohum_stan = t_st,
+        deneme = den, adapt_delta = ad_val, max_treedepth = td_val,
+        tohum_egitim = t_eg, tohum_stan = t_st,
         duvar_sn = wall, cekirdek_sn = cek_sn,
         max_rhat = rhat, min_bulk = bulk, min_tail = tail_e, iraksama = irak,
         cek200 = cek200,
@@ -206,9 +216,11 @@ gcs_yukle(ozet_yol)
 cat("\n=== BATCH ÖZETİ ===\n")
 print(son_dt)
 ilk_basarisiz <- sum(son_dt$durum != "MEVCUT" & (son_dt$deneme > 1L | !son_dt$gecti), na.rm = TRUE)
+merdiven_sonrasi_basarisiz <- sum(son_dt$durum != "MEVCUT" & (son_dt$deneme > 2L | !son_dt$gecti), na.rm = TRUE)
 toplam_yeni <- sum(son_dt$durum != "MEVCUT", na.rm = TRUE)
 if (toplam_yeni > 0L) {
-  cat(sprintf("İlk deneme yakınsamama oranı: %d / %d (%%%.1f) | Kesin başarısız: %d\n",
+  cat(sprintf("ad=0.95 geçmeyen: %d / %d (%%%.1f) | ad=0.99 merdiveni sonrası yeni tohum/başarısız: %d / %d (%%%.1f) | Kesin başarısız: %d\n",
               ilk_basarisiz, toplam_yeni, 100 * ilk_basarisiz / toplam_yeni,
+              merdiven_sonrasi_basarisiz, toplam_yeni, 100 * merdiven_sonrasi_basarisiz / toplam_yeni,
               sum(!son_dt$gecti, na.rm = TRUE)))
 }

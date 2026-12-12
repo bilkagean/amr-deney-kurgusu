@@ -102,3 +102,12 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
 - **Ne yapıldı:** `R/suzgec_hizli.cpp` içindeki her parçacıkta kurulum tablosu hesaplayan `std::binomial_distribution` yerine, **birebir aynı kesin `Binom(N, p)` dağılımını** üreten Hörmann (1993) BTRS + küçük $Np$ kesin ters çevirme (BINV) üreteci ve `xoshiro256++` üreteci kullanıldı (`R/suzgec_hizli2.cpp`). Algoritma, parçacık sayısı (`1.000`), sistematik yeniden örnekleme ve açık tohumla tekrar üretilebilirlik değişmedi.
 - **Doğrulama:** Hem dağılım ki-kare testiyle hem 15 ve 30 ülkeli yapay veride mevcut `R/suzgec_hizli.cpp` ile sayısal denklik testiyle doğrulanır (`output/06h_hiz_olcumu/`).
 - **Onay:** kullanıcı, 11.12.2026 (`2a` onayı).
+
+### U-04 · 8. adım sentetik Stan işçisinde aynı veride Ö-7A yakınsama merdiveni (`adapt_delta = 0,95 -> 0,99`) (13.12.2026)
+- **Ne yapıldı:** Run 1 GCP pilotunda (`output/08_benzetim/stan_pilot/ozet_batch_20261212_231839.csv`) `10 / 11` uyum ilk denemede (`adapt_delta = 0,95`, `max_treedepth = 10`) tam geçerken `stan_004` her iki denemesinde de `R̂ <= 1,004`, `ESS >= 1.115` olmasına karşın yalnız `2` ve `4` ıraksama (`/ 16.000`) nedeniyle geçemedi (`1 / 11 = %9,1 > %5` durma kuralı tetiklendi ve kullanıcıya soruldu). Model, önseller ve yakınsama ölçütleri (`R̂ < 1,01`, `bulk-ESS > 400`, `tail-ESS > 400`, `ıraksama = 0`) değişmeden `cloud/gcp_stan_isci.R` ön kayıt Bölüm 5.4 / Ö-7A merdivenine uygun biçimde güncellendi:
+  - **1. deneme:** `adapt_delta = 0,95`, `max_treedepth = 10` (orijinal sentetik eğitim verisi);
+  - **2. deneme:** **aynı** sentetik eğitim verisi üzerinde `adapt_delta = 0,99`, `max_treedepth = 12` (zor veriyi elemeden seçim yanlılığını önler);
+  - **3. deneme (`S-08` Kural 4):** yalnız `0,99` merdiveni de yakınsamazsa yeni sentetik eğitim tohumu + `adapt_delta = 0,99`, `max_treedepth = 12` (ve `0,99` sonrası yeni tohum/başarısız oranı `%5`'i aşarsa durulur).
+- **Run 2 pilotu:** Run 1'de yakınsayan hazır `9` adet 15-ülke Stan (`stan_001..003, 005..010` → `9 × 20 = 180` dal + `50` vs `200` eşleştirilmiş kontrol) ile hemen koşulur; `stan_004` Run 3'te yeni `0,99` merdiveniyle üretilir.
+- **Görülen veri:** Yalnız sentetik eğitim verisi (`K1` körlüğü tam).
+- **Onay:** kullanıcı, 13.12.2026 (`1 SİL 2 B`).

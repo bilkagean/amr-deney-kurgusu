@@ -100,12 +100,15 @@ def run_pilot_branch(gorev: tuple[int, int, bytes]) -> tuple[int, int, float, by
 
 @app.local_entrypoint()
 def main():
-    pilot_ids = list(range(1, 11))  # 10 adet 15-ülke Stan (yüksek aşırı yayılım)
-    eksik = [sid for sid in pilot_ids if not (STAN_PILOT_DIR / f"stan_{sid:03d}.rds").exists()]
-    if eksik:
+    aday_ids = list(range(1, 11))  # 15-ülke pilot Stan adayları (yüksek aşırı yayılım)
+    pilot_ids = [sid for sid in aday_ids if (STAN_PILOT_DIR / f"stan_{sid:03d}.rds").exists()]
+    eksik = [sid for sid in aday_ids if sid not in pilot_ids]
+    if len(pilot_ids) < 5:
         raise FileNotFoundError(
-            f"Run 1 GCP Stan dosyaları eksik: {eksik}. Önce Run 1 çıktılarını {STAN_PILOT_DIR} içine indir."
+            f"Run 1 GCP Stan dosyaları yetersiz ({len(pilot_ids)} mevcut, eksik: {eksik})."
         )
+    if eksik:
+        print(f"Not: Run 1'de yakınsamayan {eksik} atlanıyor; hazır {len(pilot_ids)} Stan ile pilot koşuluyor (Seçenek B).")
 
     out_dir = REPO / "output" / "08_benzetim" / "pilot_run2_raw"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -118,7 +121,7 @@ def main():
             if not hedef.exists():
                 gorevler.append((sid, dal, stan_cache[sid]))
 
-    print(f"=== Run 2 Modal Pilot: {len(gorevler)} yeni dal (10 Stan x 20 dal + 50/200 kontrol) ===")
+    print(f"=== Run 2 Modal Pilot: {len(gorevler)} yeni dal ({len(pilot_ids)} Stan x 20 dal + 50/200 kontrol) ===")
     t0 = time.monotonic()
     toplam_sn = 0.0
     for sid, dal, wall, veri in run_pilot_branch.map(gorevler, order_outputs=False):
