@@ -39,3 +39,7 @@ data/external/**/*.xlsx
 stan/*
 !stan/*.stan
 output/**/stan_csv/
+
+# Python önbellek
+__pycache__/
+*.pyc

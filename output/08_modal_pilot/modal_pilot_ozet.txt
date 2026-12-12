@@ -1,0 +1,25 @@
+=== MODAL PILOT OLCUM OZETI (100% YAPAY VERI) ===
+Toplam bekleme suresi (2 konteyner paralel): 680.6 sn (11.34 dk)
+Tahmini pilot maliyeti: $0.0182
+
+--- 15 ULKE (CPU: unknown, nproc=1) ---
+  Rcpp derleme: 3.53 sn | Yol A bit-farki: 0.0e+00
+  Yol A (50 cekilis):   Modal 255.89 sn  vs  M3 140.65 sn  (1.82x)
+  Panel CR2 (20 tekr.): Modal 36.86 sn  vs  M3 123.16 sn  (0.30x)
+  TOPLAM 1 demet (1 isci): Modal 292.75 sn (4.88 dk) vs M3 263.81 sn (1.11x)
+  2 isci / 1 fiz. cekirdek: efektif 147.44 sn/demet (HT verimi: 1.99x)
+  Tepe RAM (1 isci VmHWM): 667.6 MiB | Konteyner suresi: 365.0 sn
+
+--- 30 ULKE (CPU: unknown, nproc=1) ---
+  Rcpp derleme: 3.91 sn | Yol A bit-farki: 0.0e+00
+  Yol A (50 cekilis):   Modal 480.20 sn  vs  M3 278.50 sn  (1.72x)
+  Panel CR2 (20 tekr.): Modal 66.94 sn  vs  M3 221.96 sn  (0.30x)
+  TOPLAM 1 demet (1 isci): Modal 547.14 sn (9.12 dk) vs M3 500.46 sn (1.09x)
+  2 isci / 1 fiz. cekirdek: efektif 269.38 sn/demet (HT verimi: 2.03x)
+  Tepe RAM (1 isci VmHWM): 892.4 MiB | Konteyner suresi: 675.1 sn
+
+=== ANA 96.000 TEKRAR (2.000 x 15-ulke + 2.000 x 30-ulke) KESIN PROJEKSIYON ===
+  1 isci / fiz. cekirdek (cpu=1.0, 2 GiB): 466.6 fiz.cek-sa  ->  $29.46  (200 konteyner: 2.33 sa)
+  2 isci / fiz. cekirdek (cpu=1.0, 2 GiB): 231.6 fiz.cek-sa  ->  $14.62  (200 konteyner: 1.16 sa)
+  2 isci / fiz. cekirdek (cpu=1.0, 1 GiB): 231.6 fiz.cek-sa  ->  $12.77  (200 konteyner: 1.16 sa)
+  Starter $30 ucretsiz krediye sigiyor mu? -> EVET (2 isci 2 GiB)
