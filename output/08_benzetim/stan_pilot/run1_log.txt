@@ -1,0 +1,59 @@
+=== RUN 1 GCP PILOT BASLADI: 2026-12-12T22:04:09Z ===
+Hostname: amr-run1-pilot.us-central1-a.c.teori1453.internal | vCPU: 1 | RAM: 110Gi
+=== Stan derleniyor (stanc --O1) ===
+CmdStan path set to: /opt/amr/cmdstan/cmdstan-2.40.0
+Derlendi: /tmp/amr_run1/temel_model_e1_egitim 
+=== 11 pilot Stan (ID: 1..10, 101) paralel baslatiliyor ===
+=== GCP Stan İşçisi Başladı | 11 görev | paralel=11 | GCS=gs://teori1453-amr-benzetim/stan_uyumlar ===
+Warning: 2 of 16000 (0.0%) transitions hit the maximum treedepth limit of 10.
+See https://mc-stan.org/misc/warnings for details.
+
+[stan_005 | I=15 yuksek | d=1] duvar=2364s cek=7857s R̂=1.0070 bulk=1458 tail=1883 div=0 -> GECTI
+Warning: 2 of 16000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[stan_007 | I=15 yuksek | d=1] duvar=2429s cek=8524s R̂=1.0027 bulk=1069 tail=2611 div=0 -> GECTI
+[stan_003 | I=15 yuksek | d=1] duvar=2470s cek=9003s R̂=1.0081 bulk=487 tail=706 div=0 -> GECTI
+[stan_001 | I=15 yuksek | d=1] duvar=2493s cek=8488s R̂=1.0038 bulk=1743 tail=1794 div=0 -> GECTI
+[stan_002 | I=15 yuksek | d=1] duvar=2536s cek=9011s R̂=1.0050 bulk=784 tail=1471 div=0 -> GECTI
+[stan_004 | I=15 yuksek | d=1] duvar=2543s cek=9775s R̂=1.0036 bulk=1115 tail=2326 div=2 -> GECMEDI
+[stan_009 | I=15 yuksek | d=1] duvar=2546s cek=8495s R̂=1.0029 bulk=2108 tail=2215 div=0 -> GECTI
+[stan_010 | I=15 yuksek | d=1] duvar=2553s cek=9979s R̂=1.0044 bulk=975 tail=1387 div=0 -> GECTI
+[stan_006 | I=15 yuksek | d=1] duvar=2558s cek=9563s R̂=1.0026 bulk=1443 tail=2973 div=0 -> GECTI
+[stan_008 | I=15 yuksek | d=1] duvar=2574s cek=9450s R̂=1.0028 bulk=897 tail=1342 div=0 -> GECTI
+Warning: 4 of 16000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[stan_101 | I=30 yuksek | d=1] duvar=4048s cek=15872s R̂=1.0042 bulk=816 tail=2279 div=0 -> GECTI
+[stan_004 | I=15 yuksek | d=2] duvar=1543s cek=5997s R̂=1.0040 bulk=1288 tail=2179 div=4 -> GECMEDI
+
+=== BATCH ÖZETİ ===
+    stan_id       durum deneme duvar_sn cekirdek_sn max_rhat min_bulk min_tail
+      <int>      <char>  <int>    <num>       <num>    <num>    <num>    <num>
+ 1:       1          OK      1   2492.9      8487.5   1.0038   1742.7   1794.5
+ 2:       2          OK      1   2535.5      9011.2   1.0050    783.7   1470.9
+ 3:       3          OK      1   2470.4      9003.5   1.0081    486.8    706.4
+ 4:       4 YAKINSAMADI      2   1542.5      5996.7   1.0040   1288.0   2179.5
+ 5:       5          OK      1   2364.0      7856.6   1.0070   1457.5   1883.4
+ 6:       6          OK      1   2557.9      9563.0   1.0026   1442.9   2973.3
+ 7:       7          OK      1   2429.4      8523.9   1.0027   1068.7   2611.2
+ 8:       8          OK      1   2574.0      9449.6   1.0028    897.2   1342.2
+ 9:       9          OK      1   2546.3      8495.0   1.0029   2108.0   2215.4
+10:      10          OK      1   2552.7      9979.4   1.0044    975.2   1386.7
+11:     101          OK      1   4048.3     15872.3   1.0042    815.8   2279.0
+    iraksama  gecti
+       <int> <lgcl>
+ 1:        0   TRUE
+ 2:        0   TRUE
+ 3:        0   TRUE
+ 4:        4  FALSE
+ 5:        0   TRUE
+ 6:        0   TRUE
+ 7:        0   TRUE
+ 8:        0   TRUE
+ 9:        0   TRUE
+10:        0   TRUE
+11:        0   TRUE
+İlk deneme yakınsamama oranı: 1 / 11 (%9.1) | Kesin başarısız: 1
+=== RUN 1 TAMAMLANDI: 2026-12-12T23:18:41Z ===
+=== RUN 1 CIKIS (rc=0): 2026-12-12T23:18:41Z ===
