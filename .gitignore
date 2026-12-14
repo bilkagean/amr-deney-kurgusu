@@ -43,3 +43,6 @@ output/**/stan_csv/
 # Python önbellek
 __pycache__/
 *.pyc
+
+# Paylaşım / inceleme arşivi
+amr_inceleme_paketi_*.zip
