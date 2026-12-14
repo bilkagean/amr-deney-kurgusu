@@ -26,7 +26,8 @@ meta() {
 }
 
 BATCH_NAME="$(meta BATCH_NAME)"
-STAN_IDS="$(meta STAN_IDS)"
+STAN_IDS_RAW="$(meta STAN_IDS)"
+STAN_IDS="${STAN_IDS_RAW//_/,}"
 N_PAR="$(meta N_PAR)"
 KOD_PREFIX="$(meta KOD_PREFIX)"
 GCS_BASE="gs://teori1453-amr-benzetim"

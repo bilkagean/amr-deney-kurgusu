@@ -38,16 +38,20 @@ kalan[, agirlik_dk := fifelse(I_ulke == 30L, 67.5, 41.5)]
 # LPT sırası: 30-ülke önce (uzun kuyruk sıfırlanır), sonra 15-ülke
 setorder(kalan, -I_ulke, stan_id)
 
-# 4 VM filosu (us-central1: C2D 88/100, N2 192/200, toplam 280/384 vCPU = 70 paralel Stan)
+# 6 VM filosu (2 bölge: us-central1 184 vCPU + us-east1 184 vCPU = 368/384 vCPU = 92 paralel Stan!)
 vms <- data.table(
-  batch_name = c("vm1_c2d56", "vm2_c2d32", "vm3_n2_96a", "vm4_n2_96b"),
-  vm_name    = c("amr-run3-vm1", "amr-run3-vm2", "amr-run3-vm3", "amr-run3-vm4"),
-  zone       = c("us-central1-a", "us-central1-b", "us-central1-c", "us-central1-f"),
-  mtype      = c("c2d-highcpu-56", "c2d-highcpu-32", "n2-highcpu-96", "n2-highcpu-96"),
-  vcpu       = c(56L, 32L, 96L, 96L),
-  n_par      = c(14L, 8L, 24L, 24L),
-  hiz_kats   = c(1.00, 1.00, 0.90, 0.90),  # N2 için muhafazakâr %10 pay
-  saat_usd   = c(2.10, 1.20, 3.44, 3.44)   # us-central1 isteğe bağlı tahmini saatlik
+  batch_name = c("vm1_usc_c2d56", "vm2_usc_c2d32", "vm3_usc_n2_96",
+                 "vm4_use_c2d56", "vm5_use_c2d32", "vm6_use_n2_96"),
+  vm_name    = c("amr-run3-vm1", "amr-run3-vm2", "amr-run3-vm3",
+                 "amr-run3-vm4", "amr-run3-vm5", "amr-run3-vm6"),
+  zone       = c("us-central1-a", "us-central1-b", "us-central1-c",
+                 "us-east1-b",    "us-east1-c",    "us-east1-d"),
+  mtype      = c("c2d-highcpu-56", "c2d-highcpu-32", "n2-highcpu-96",
+                 "c2d-highcpu-56", "c2d-highcpu-32", "n2-highcpu-96"),
+  vcpu       = c(56L, 32L, 96L, 56L, 32L, 96L),
+  n_par      = c(14L, 8L, 24L, 14L, 8L, 24L),
+  hiz_kats   = c(1.00, 1.00, 0.90, 1.00, 1.00, 0.90),  # N2 için muhafazakâr %10 pay
+  saat_usd   = c(2.10, 1.20, 3.44, 2.10, 1.20, 3.44)   # isteğe bağlı saatlik tahmini
 )
 
 yuk_dk <- numeric(nrow(vms))
@@ -65,12 +69,12 @@ vms[, n_15     := sapply(atanan, function(ids) sum(kalan[stan_id %in% ids, I_ulk
 vms[, tah_dk   := round(yuk_dk / (n_par * hiz_kats), 1)]
 vms[, tah_dk_u04 := round(tah_dk * 1.12, 1)] # %12 U-04 adapt_delta=0.99 tekrar payı
 vms[, tah_usd  := round((tah_dk_u04 / 60) * saat_usd, 2)]
-vms[, stan_ids := sapply(atanan, function(ids) paste(ids, collapse = ","))]
+vms[, stan_ids := sapply(atanan, function(ids) paste(ids, collapse = "_"))]
 
 plan_yol <- file.path(haz_dir, "run3_vm_plani.csv")
 fwrite(vms, plan_yol)
 
-cat("\n=== RUN 3 4-VM YÜK DENGELİ PLAN (280 vCPU = 70 STAN PARALEL) ===\n")
+cat("\n=== RUN 3 6-VM YÜK DENGELİ PLAN (368 vCPU = 92 STAN PARALEL) ===\n")
 print(vms[, .(vm_name, zone, mtype, n_par, n_gorev, n_30, n_15, tah_dk, tah_dk_u04, tah_usd)])
 cat(sprintf("\nToplam atanan görev: %d | Tahmini duvar süresi: %.1f–%.1f dk (%.2f–%.2f saat) | Tahmini GCP kredi: $%.2f\n",
             sum(vms$n_gorev), max(vms$tah_dk), max(vms$tah_dk_u04),
