@@ -111,3 +111,13 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
 - **Run 2 pilotu:** Run 1'de yakınsayan hazır `9` adet 15-ülke Stan (`stan_001..003, 005..010` → `9 × 20 = 180` dal + `50` vs `200` eşleştirilmiş kontrol) ile hemen koşulur; `stan_004` Run 3'te yeni `0,99` merdiveniyle üretilir.
 - **Görülen veri:** Yalnız sentetik eğitim verisi (`K1` körlüğü tam).
 - **Onay:** kullanıcı, 13.12.2026 (`1 SİL 2 B`).
+
+### U-05 · Sabit etkili modellerde kesin CR2 + Satterthwaite hesaplayıcısı (`R/cr2_yardimci.R`) (14.12.2026)
+- **Ne yapıldı:** İlk Run 2 Modal pilotu (`output/08_benzetim/pilot_ozet/`) iki yazılım hatasını yakaladı: (1) `clubSandwich 0.7.1` içinde `vcovCR.fixest` metodu olmadığı için `feols(...)` nesneleri sessizce `vcovCR.default`'a düşüp ham `X` ile sabit etkili `bread`'i karıştırıyor ve Satterthwaite `df`'sini `~1,01`'e çökertiyordu; (2) tek gözlemli sabit etki satırları (`singleton FE`) düşürüldüğünde `cluster` vektörü uzunluk uyuşmazlığıyla `H2`/`H_A`'da `%28,3`, `H1`'de `%4,4` `NA` üretiyordu.
+- **Yeni hesaplanış (model ve test kuralları hiç değişmez):** Tüm sabit etkili CR2 hesapları ortak `R/cr2_yardimci.R` modülüne alındı (hem 8. adım benzetiminde hem 10.–13. adım gerçek doğrulamada kullanılır):
+  1. Regresyon öncesi tekil sabit etki satırları (`gözlem < 2`, katsayı/artık katkısı tam `0`) yinelemeli çıkarılır ve `cluster = iso3` aynı satırlara hizalanır (`NA = %0,0`).
+  2. Küme-içi (`iso3` içi) sabit etkiler (`H1`: `seri_id + ulke_yil`, `H_A`: `seri_id`, `H2`: `seri_id`) `tol = 1e-13` ile merkezlenir; `H2`'deki küme-dışı `factor(yil)` (10 sütun) açık kukla olarak `lm()`'de tutulur.
+  3. Kesinlik ağırlıklı logit modellerinde ($w_i = 1/\mathrm{Var}(y_i)$) Pustejovsky & Tipton (2018, *JBES* Denk. 7) kanonik GLS dönüşümü ($\sqrt{w_i}$ ön-çarpımı, $\mathrm{Var}(\varepsilon^*)=I$) uygulanır; yerel destekli `lm()` + `clubSandwich::vcovCR(..., type = "CR2", inverse_var = TRUE)` kullanılır.
+- **Doğrulama:** `scripts/08c_cr2_denklik_testi.R` (`output/08_benzetim/hazirlik/02_cr2_denklik_dogrulama.csv`) ile 7 modelin tamamında (`H1-z²` ve `H1-logit` ortak/kademeli, `H2-z²`, `H2-logit`, `H_A`) tam açık kuklalı `lm()` ile makine hassasiyetinde denklik kanıtlandı: maks $|\Delta\hat\beta| = 2{,}43 \times 10^{-13}$, maks $|\Delta\mathrm{SE}| = 4{,}67 \times 10^{-11}$, maks $|\Delta\mathrm{df}| = 2{,}51 \times 10^{-11}$; önceki Run 2'de `NA` çöken `stan_001, dal_idx = 4` dahil `0` NA.
+- **Görülen veri:** Yalnız sentetik veri (`K1` körlüğü tam).
+- **Onay:** kullanıcı, 14.12.2026 (`1A + 2A + 3A`).

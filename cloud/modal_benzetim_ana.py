@@ -46,6 +46,7 @@ image = (
     )
     .add_local_file(str(REPO / "R" / "suzgec_yola.cpp"), "/app/suzgec_yola.cpp")
     .add_local_file(str(REPO / "R" / "benzetim_veri_uret.R"), "/app/benzetim_veri_uret.R")
+    .add_local_file(str(REPO / "R" / "cr2_yardimci.R"), "/app/cr2_yardimci.R")
     .add_local_file(str(REPO / "cloud" / "modal_benzetim_isci.R"), "/app/modal_benzetim_isci.R")
     .add_local_file(str(PAKET_YOL), "/app/benzetim_parametre_paketi.rds")
 )

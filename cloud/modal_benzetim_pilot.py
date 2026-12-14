@@ -42,6 +42,7 @@ image = (
     )
     .add_local_file(str(REPO / "R" / "suzgec_yola.cpp"), "/app/suzgec_yola.cpp")
     .add_local_file(str(REPO / "R" / "benzetim_veri_uret.R"), "/app/benzetim_veri_uret.R")
+    .add_local_file(str(REPO / "R" / "cr2_yardimci.R"), "/app/cr2_yardimci.R")
     .add_local_file(str(REPO / "cloud" / "modal_benzetim_isci.R"), "/app/modal_benzetim_isci.R")
     .add_local_file(str(PAKET_YOL), "/app/benzetim_parametre_paketi.rds")
 )
@@ -110,7 +111,7 @@ def main():
     if eksik:
         print(f"Not: Run 1'de yakınsamayan {eksik} atlanıyor; hazır {len(pilot_ids)} Stan ile pilot koşuluyor (Seçenek B).")
 
-    out_dir = REPO / "output" / "08_benzetim" / "pilot_run2_raw"
+    out_dir = REPO / "output" / "08_benzetim" / "pilot_run2_v2_raw"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     stan_cache = {sid: (STAN_PILOT_DIR / f"stan_{sid:03d}.rds").read_bytes() for sid in pilot_ids}

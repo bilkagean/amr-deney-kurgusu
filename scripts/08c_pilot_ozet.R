@@ -9,8 +9,8 @@ suppressMessages(library(data.table))
 kok <- normalizePath(".")
 stopifnot(file.exists(file.path(kok, "CLAUDE.md")))
 
-raw_dir <- file.path(kok, "output", "08_benzetim", "pilot_run2_raw")
-cik     <- file.path(kok, "output", "08_benzetim", "pilot_ozet")
+raw_dir <- file.path(kok, "output", "08_benzetim", "pilot_run2_v2_raw")
+cik     <- file.path(kok, "output", "08_benzetim", "pilot_ozet_v2")
 dir.create(cik, showWarnings = FALSE, recursive = TRUE)
 
 dosyalar <- sort(list.files(raw_dir, pattern = "^dal_.*\\.rds$", full.names = TRUE))

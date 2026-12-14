@@ -7,8 +7,8 @@
 #   2) Eğitim ülkelerinden TAMAMEN BAĞIMSIZ 21 yıllık doğrulama dünyası üretir (S-08 Kural 4).
 #   3) Yol A kesin dilim süzgeciyle (suzgec_yola.cpp, bit-birebir eşit) 20 benzersiz senaryonun
 #      z^2 ve karışım %95 kapsama (f_obs) matrislerini hesaplar (Standart=yok kademeli eşlenir -> 24 hücre).
-#   4) Her benzersiz senaryoda kesin feols + clubSandwich CR2 + Satterthwaite (H1-z2, H1-logit,
-#      H1 TWFE + did::att_gt, H2-z2, H2-logit, H_A T=2019 & T=2020) çalıştırır (H3-B hariç).
+#   4) Her benzersiz senaryoda kesin Pustejovsky-Tipton (2018) CR2 + Satterthwaite (R/cr2_yardimci.R:
+#      H1-z2, H1-logit, H1 TWFE + did::att_gt, H2-z2, H2-logit, H_A T=2019 & T=2020) çalıştırır (H3-B hariç).
 #   5) pilot_50_200=1 ise ayrıca 2 kritik boş hücrede (Standart=yok, COVID=yok, Komp in {yok, var})
 #      D=200 çekilişle aynı verileri koşup 50 vs 200 eşleştirilmiş test farklarını döndürür.
 
@@ -23,61 +23,7 @@ suppressMessages({
 setDTthreads(1L)
 setFixest_nthreads(1L)
 
-# Açık Sun-Abraham tasarım matrisi + kohort-payı ağırlıklı kontrastlar (ön kayıt Bölüm 7.2-7.3)
-sunab_acik_hazirla <- function(d, w_col = NULL) {
-  d <- copy(d)
-  kohs <- sort(unique(d[kohort < 10000L, kohort]))
-  sutunlar <- character()
-  meta <- list()
-  for (c_yr in kohs) {
-    rel_yillar <- sort(unique(d[kohort == c_yr, yil - kohort]))
-    rel_yillar <- setdiff(rel_yillar, -1L)
-    for (k in rel_yillar) {
-      nm <- sprintf("sa_c%d_k%s%d", c_yr, ifelse(k < 0, "m", "p"), abs(k))
-      d[, (nm) := as.numeric(kohort == c_yr & (yil - kohort) == k)]
-      sutunlar <- c(sutunlar, nm)
-      wt <- if (is.null(w_col)) d[kohort == c_yr & (yil - kohort) == k, .N]
-            else                d[kohort == c_yr & (yil - kohort) == k, sum(get(w_col))]
-      meta[[length(meta) + 1L]] <- data.table(nm = nm, kohort = c_yr, k = k, w = as.numeric(wt))
-    }
-  }
-  meta <- rbindlist(meta)
-  tumu <- c(sutunlar, "h_cov", "logN")
-  list(d = d, sutunlar = tumu, meta = meta)
-}
-
-sunab_cr2_calistir <- function(d, y_col, w_col = NULL) {
-  sa <- sunab_acik_hazirla(d, w_col = w_col)
-  fml <- as.formula(paste0(y_col, " ~ ", paste(sa$sutunlar, collapse = " + "), " | seri_id + ulke_yil"))
-  f <- if (is.null(w_col)) feols(fml, data = sa$d, notes = FALSE)
-       else                feols(fml, data = sa$d, weights = sa$d[[w_col]], notes = FALSE)
-
-  b <- coef(f)
-  keep <- names(b)[!is.na(b)]
-  meta_k <- sa$meta[nm %in% keep]
-  yap_w <- function(sec) {
-    v <- setNames(numeric(length(keep)), keep)
-    alt <- meta_k[sec]
-    if (nrow(alt) > 0L && sum(alt$w) > 0) v[alt$nm] <- alt$w / sum(alt$w)
-    v
-  }
-  K_list <- list(att = yap_w(meta_k$k >= 0L))
-  for (kk in c(-4L, -3L, -2L)) {
-    wk <- yap_w(meta_k$k == kk)
-    if (sum(abs(wk)) > 0) K_list[[paste0("k_m", abs(kk))]] <- wk
-  }
-  K_mat <- do.call(rbind, K_list)
-  V <- vcovCR(f, cluster = sa$d$iso3, type = "CR2")
-  lc <- linear_contrast(f, vcov = V, contrasts = K_mat, level = 0.90, test = "Satterthwaite", p_values = TRUE)
-
-  att_r <- lc[lc$Coef == "att", ]
-  t_att <- att_r$Est / att_r$SE
-  p_tek <- pt(t_att, df = att_r$df, lower.tail = FALSE)
-  pre_r <- lc[lc$Coef != "att", ]
-  max_pre_ci90 <- if (nrow(pre_r) > 0L) max(abs(c(pre_r$CI_L, pre_r$CI_U)), na.rm = TRUE) else NA_real_
-
-  list(est = att_r$Est, se = att_r$SE, df = att_r$df, t = t_att, p_tek = p_tek, max_pre_ci90 = max_pre_ci90)
-}
+# Kesin CR2 yardımcıları R/cr2_yardimci.R'den yüklenir (sunab_cr2_kesin, h2_cr2_kesin, ha_cr2_kesin)
 
 # Tek bir benzersiz veri dünyasında tüm H1 / H2 / H_A testlerini koş
 testleri_kos <- function(w, Nm, Rm, z2_mat, fobs_mat, zamanlama, sadece_z2 = FALSE) {
@@ -128,7 +74,7 @@ testleri_kos <- function(w, Nm, Rm, z2_mat, fobs_mat, zamanlama, sadece_z2 = FAL
   na_sa <- list(est = NA_real_, se = NA_real_, df = NA_real_, t = NA_real_, p_tek = NA_real_, max_pre_ci90 = NA_real_)
   na_h2 <- list(est = NA_real_, se = NA_real_, df = NA_real_, t = NA_real_, p_tek = NA_real_)
 
-  r_h1z <- guvenli(sunab_cr2_calistir(h1z, "z2", NULL), na_sa)
+  r_h1z <- guvenli(sunab_cr2_kesin(h1z, "z2", NULL), na_sa)
   tw_z2 <- guvenli(unname(coef(feols(z2 ~ mud + h_cov + logN | seri_id + ulke_yil, data = h1z, notes = FALSE))["mud"]), NA_real_)
   cs_z2 <- guvenli({
     cs <- suppressWarnings(att_gt(yname = "z2", tname = "yil", idname = "id_num", gname = "g_cs",
@@ -141,31 +87,14 @@ testleri_kos <- function(w, Nm, Rm, z2_mat, fobs_mat, zamanlama, sadece_z2 = FAL
   h2z <- copy(dt)
   h2z[, yog := fifelse(yil == 2020L, e20, fifelse(yil == 2021L, e21, 0))]
   h2z[, yog22 := fifelse(yil == 2022L, e22, 0)]
-  r_h2z <- guvenli({
-    f2 <- feols(z2 ~ yog + yog22 + logN | seri_id + yil, data = h2z, notes = FALSE)
-    V2 <- vcovCR(f2, cluster = h2z$iso3, type = "CR2")
-    ct <- coef_test(f2, vcov = V2, test = "Satterthwaite", coefs = "yog")
-    t2 <- ct$beta[1] / ct$SE[1]
-    list(est = ct$beta[1], se = ct$SE[1], df = ct$df_Satt[1], t = t2,
-         p_tek = pt(t2, df = ct$df_Satt[1], lower.tail = FALSE))
-  }, na_h2)
+  r_h2z <- guvenli(h2_cr2_kesin(h2z, "z2", NULL), na_h2)
 
   # --- H_A (Acinetobacter hariç, T = 2019 ve T = 2020; Bölüm 3.4 & 6) ---
   ha <- dt[bagli == FALSE]
   ha[, post19 := as.integer(yil >= 2019L)]
   ha[, post20 := as.integer(yil >= 2020L)]
-  r_ha19 <- guvenli({
-    f <- feols(z2 ~ post19 | seri_id, data = ha, notes = FALSE)
-    ct <- coef_test(f, vcov = vcovCR(f, cluster = ha$iso3, type = "CR2"), test = "Satterthwaite")
-    tt <- ct$beta[1] / ct$SE[1]
-    list(est = ct$beta[1], se = ct$SE[1], df = ct$df_Satt[1], t = tt, p_tek = pt(tt, df = ct$df_Satt[1], lower.tail = FALSE))
-  }, na_h2)
-  r_ha20 <- guvenli({
-    f <- feols(z2 ~ post20 | seri_id, data = ha, notes = FALSE)
-    ct <- coef_test(f, vcov = vcovCR(f, cluster = ha$iso3, type = "CR2"), test = "Satterthwaite")
-    tt <- ct$beta[1] / ct$SE[1]
-    list(est = ct$beta[1], se = ct$SE[1], df = ct$df_Satt[1], t = tt, p_tek = pt(tt, df = ct$df_Satt[1], lower.tail = FALSE))
-  }, na_h2)
+  r_ha19 <- guvenli(ha_cr2_kesin(ha, "post19"), na_h2)
+  r_ha20 <- guvenli(ha_cr2_kesin(ha, "post20"), na_h2)
 
   kaps19 <- mean(ha[yil >= 2019L, kapsar95], na.rm = TRUE)
   kaps20 <- mean(ha[yil >= 2020L, kapsar95], na.rm = TRUE)
@@ -175,7 +104,7 @@ testleri_kos <- function(w, Nm, Rm, z2_mat, fobs_mat, zamanlama, sadece_z2 = FAL
   r_h1l <- na_sa; tw_l <- NA_real_; cs_l <- NA_real_; r_h2l <- na_h2
   if (!sadece_z2) {
     h1l <- h1z[nadir_logit_haric == FALSE]
-    r_h1l <- guvenli(sunab_cr2_calistir(h1l, "y_logit", "w_logit"), na_sa)
+    r_h1l <- guvenli(sunab_cr2_kesin(h1l, "y_logit", "w_logit"), na_sa)
     tw_l  <- guvenli(unname(coef(feols(y_logit ~ mud + h_cov + logN | seri_id + ulke_yil,
                                        data = h1l, weights = h1l$w_logit, notes = FALSE))["mud"]), NA_real_)
     cs_l  <- guvenli({
@@ -186,14 +115,7 @@ testleri_kos <- function(w, Nm, Rm, z2_mat, fobs_mat, zamanlama, sadece_z2 = FAL
     }, NA_real_)
 
     h2l <- h2z[nadir_logit_haric == FALSE]
-    r_h2l <- guvenli({
-      f2l <- feols(y_logit ~ yog + yog22 + logN | seri_id + yil, data = h2l, weights = h2l$w_logit, notes = FALSE)
-      V2l <- vcovCR(f2l, cluster = h2l$iso3, type = "CR2")
-      ct <- coef_test(f2l, vcov = V2l, test = "Satterthwaite", coefs = "yog")
-      t2l <- ct$beta[1] / ct$SE[1]
-      list(est = ct$beta[1], se = ct$SE[1], df = ct$df_Satt[1], t = t2l,
-           p_tek = pt(t2l, df = ct$df_Satt[1], lower.tail = FALSE))
-    }, na_h2)
+    r_h2l <- guvenli(h2_cr2_kesin(h2l, "y_logit", "w_logit"), na_h2)
   }
 
   data.table(
@@ -408,6 +330,10 @@ if (!interactive()) {
 
     sourceCpp(cpp_yol)
     source(uret_yol)
+    cr2_aday <- c(file.path(dirname(uret_yol), "cr2_yardimci.R"), "/app/cr2_yardimci.R", "R/cr2_yardimci.R")
+    cr2_yol  <- cr2_aday[file.exists(cr2_aday)][1]
+    if (is.na(cr2_yol)) stop("cr2_yardimci.R bulunamadı!")
+    source(cr2_yol)
     paket <- readRDS(paket_yol)
     stan_obj <- readRDS(stan_yol)
 
