@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makale birleşim kontrol listesi — EARSDEG planı ve Bölüm B</title>
+<style>
+  :root {
+    --bg: #f7f6f2; --kart: #ffffff; --metin: #1f2328; --soluk: #5b6470; --cizgi: #e3e0d8;
+    --vurgu: #1f5f8b; --vurgu-acik: #e6f0f7;
+    --yesil: #1e7a46; --yesil-acik: #e4f4ea; --sari: #8a6100; --sari-acik: #fbf1d9;
+    --kirmizi: #a3271f; --kirmizi-acik: #f9e3e1; --mor: #5b3f99; --mor-acik: #eee8f8;
+    --gri: #4d5560; --gri-acik: #eceef0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c; --kart: #1e2127; --metin: #e6e8eb; --soluk: #9aa3ad; --cizgi: #2f343c;
+      --vurgu: #6fb0e0; --vurgu-acik: #1d2c38;
+      --yesil: #5cc489; --yesil-acik: #183024; --sari: #e0b85a; --sari-acik: #33291a;
+      --kirmizi: #f08a80; --kirmizi-acik: #3a1f1d; --mor: #b39ae8; --mor-acik: #2a2338;
+      --gri: #b7bec6; --gri-acik: #2a2e34;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--metin);
+         font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  header { background: var(--kart); border-bottom: 1px solid var(--cizgi); padding: 28px 32px 20px; }
+  header h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: -0.01em; }
+  header p { margin: 4px 0; color: var(--soluk); }
+  nav { position: sticky; top: 0; z-index: 5; background: var(--kart); border-bottom: 1px solid var(--cizgi);
+        padding: 8px 32px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; }
+  nav a { color: var(--vurgu); text-decoration: none; padding: 4px 0; }
+  nav a:hover { text-decoration: underline; }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px 32px 80px; }
+  section { margin: 34px 0; }
+  h2 { font-size: 20px; margin: 0 0 6px; padding-top: 6px; }
+  h3 { font-size: 16px; margin: 18px 0 6px; }
+  .alt { color: var(--soluk); margin: 0 0 14px; }
+  .kartlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .kart { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 10px; padding: 14px 16px; }
+  .kart .sayi { font-size: 30px; font-weight: 650; line-height: 1.1; }
+  .kart .etiket { color: var(--soluk); font-size: 13.5px; }
+  .kutu { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 10px; padding: 16px 18px; }
+  .uyari { border-left: 4px solid var(--sari); background: var(--sari-acik); padding: 12px 16px; border-radius: 6px; margin: 12px 0; }
+  .bilgi { border-left: 4px solid var(--vurgu); background: var(--vurgu-acik); padding: 12px 16px; border-radius: 6px; margin: 12px 0; }
+  .tehlike { border-left: 4px solid var(--kirmizi); background: var(--kirmizi-acik); padding: 12px 16px; border-radius: 6px; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 10px; overflow: hidden; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--cizgi); }
+  th { background: var(--gri-acik); font-weight: 600; font-size: 13px; position: sticky; top: 41px; }
+  tr:last-child td { border-bottom: none; }
+  td code, p code, li code { font-size: 12.5px; background: var(--gri-acik); padding: 1px 4px; border-radius: 4px; }
+  .rozet { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .r-hazir { background: var(--yesil-acik); color: var(--yesil); }
+  .r-yapilir { background: var(--vurgu-acik); color: var(--vurgu); }
+  .r-karar { background: var(--sari-acik); color: var(--sari); }
+  .r-dis { background: var(--mor-acik); color: var(--mor); }
+  .r-kural { background: var(--kirmizi-acik); color: var(--kirmizi); }
+  .r-sonra { background: var(--gri-acik); color: var(--gri); }
+  .filtre { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+  .filtre button { border: 1px solid var(--cizgi); background: var(--kart); color: var(--metin); border-radius: 999px; padding: 5px 12px; font-size: 13px; cursor: pointer; }
+  .filtre button.secili { background: var(--vurgu); color: #fff; border-color: var(--vurgu); }
+  .karar { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px; padding: 16px 18px; margin: 14px 0; }
+  .karar h3 { margin: 0 0 4px; }
+  .karar .ust { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .karar .baglam { color: var(--soluk); margin: 6px 0 10px; font-size: 14px; }
+  .secenek { display: grid; grid-template-columns: 26px 1fr; gap: 6px; padding: 9px 10px; border: 1px solid var(--cizgi); border-radius: 8px; margin: 7px 0; cursor: pointer; }
+  .secenek:hover { border-color: var(--vurgu); }
+  .secenek input { margin-top: 4px; }
+  .secenek .bas { font-weight: 600; }
+  .secenek .sonuc { color: var(--soluk); font-size: 13.5px; }
+  .secenek.oneri { border-color: var(--yesil); background: var(--yesil-acik); }
+  .secenek.oneri .bas::after { content: "  · önerim"; color: var(--yesil); font-weight: 600; font-size: 12.5px; }
+  .secenek.secildi { outline: 2px solid var(--vurgu); }
+  textarea { width: 100%; min-height: 54px; border: 1px solid var(--cizgi); border-radius: 8px; padding: 8px; font: inherit; background: var(--bg); color: var(--metin); }
+  .cikti { min-height: 220px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+  .dugme { display: inline-block; background: var(--vurgu); color: #fff; border: none; border-radius: 8px; padding: 9px 16px; font-size: 14px; cursor: pointer; margin: 6px 6px 6px 0; }
+  .dugme.ikincil { background: var(--gri-acik); color: var(--metin); }
+  .ilerleme { height: 8px; background: var(--gri-acik); border-radius: 999px; overflow: hidden; margin: 6px 0 2px; }
+  .ilerleme > div { height: 100%; background: var(--yesil); width: 0; transition: width .2s; }
+  .kapi { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px; margin: 12px 0; }
+  .kapi summary { cursor: pointer; padding: 12px 16px; font-weight: 600; display: flex; justify-content: space-between; gap: 10px; }
+  .kapi summary span.kucuk { color: var(--soluk); font-weight: 500; font-size: 13px; }
+  .kapi ul { list-style: none; margin: 0; padding: 0 16px 12px; }
+  .kapi li { display: grid; grid-template-columns: 24px 1fr; gap: 6px; padding: 7px 0; border-top: 1px solid var(--cizgi); }
+  .kapi li label { cursor: pointer; }
+  .kapi li .not { color: var(--soluk); font-size: 13px; display: block; }
+  .kapi li.tamam label { text-decoration: line-through; color: var(--soluk); }
+  .iki { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 860px) { .iki { grid-template-columns: 1fr; } main, header, nav { padding-left: 16px; padding-right: 16px; } th { position: static; } }
+  .dipnot { color: var(--soluk); font-size: 13px; }
+  @media print { nav, .filtre, .dugme { display: none; } th { position: static; } .kapi[open] summary ~ * { display: block; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Makale birleşim kontrol listesi</h1>
+  <p>EARSDEG revizyon planı (v1, 14.12.2026) ile bizim ön kayıtlı çalışmamızın (Bölüm B) birleştirilmesi · hazırlanış: 14.12.2026</p>
+  <p>Kaynaklar: <code>EARSDEG_Paket_BilgeKaan_v1.zip</code> içindeki <code>01_Revizyon_Plani_v1.md</code> ve <code>02_Benzetim_Incelemesi_v1.md</code>; depo: <code>on-kayit/on_kayit.md</code> (kilitli, <code>onkayit-v1.0</code>), <code>output/sapmalar.md</code> (S-01…S-09, U-01…U-05), <code>output/07_temel_model/</code>, <code>output/07b_iyi_model/</code>.</p>
+</header>
+<nav>
+  <a href="#ozet">Özet</a>
+  <a href="#kararlar">Bütün kararlar (tek form)</a>
+  <a href="#sonra">Şu an verilemeyen kararlar</a>
+  <a href="#ciktilar">İstenen 29 çıktı</a>
+  <a href="#katki">Katkı yerlerimiz</a>
+  <a href="#ip0">Benzetim düzeltmeleri</a>
+  <a href="#checklist">Birleşim kontrol listesi</a>
+  <a href="#kurallar">Kurallar ve sınırlar</a>
+</nav>
+<main>
+
+<section id="ozet">
+  <h2>Özet</h2>
+  <p class="alt">Plan, makaleyi iki bölüme ayırıyor: <b>Bölüm A</b> mevcut keşifsel makale, <b>Bölüm B</b> bizim ön kayıtlı, analistin kör olduğu doğrulama çalışmamız. Bizden 29 çıktı (Ç-00…Ç-28) ve benzetim kodunda 15 düzeltme (A1–A7, B1–B8) isteniyor.</p>
+  <div class="kartlar">
+    <div class="kart"><div class="sayi" style="color:var(--yesil)">19</div><div class="etiket">çıktıyı doğrudan yapabiliyoruz (ön kayıt kapsamında ya da biçim işi)</div></div>
+    <div class="kart"><div class="sayi" style="color:var(--sari)">5</div><div class="etiket">çıktı yeni analiz; kararını ve Bölüm 15 kaydını ister</div></div>
+    <div class="kart"><div class="sayi" style="color:var(--mor)">2</div><div class="etiket">çıktı dış girdi bekliyor (A tarafı, açık kayıt hesabı)</div></div>
+    <div class="kart"><div class="sayi" style="color:var(--kirmizi)">3</div><div class="etiket">çıktı CLAUDE.md'nin 2. kuralıyla çelişiyor; kural değişmeden yapılamaz</div></div>
+    <div class="kart"><div class="sayi">17</div><div class="etiket">karar şimdi verilebilir (aşağıda tek formda, her biri 4 seçenekli)</div></div>
+    <div class="kart"><div class="sayi">9</div><div class="etiket">karar şimdi verilemez (tetikleyicisi ve hazır seçenekleriyle listede)</div></div>
+  </div>
+  <div class="bilgi"><b>Düzeltme:</b> Önceki mesajda "20 doğrudan, 4 kararla" demiştim. Ç-06 (düzeye göre kalibrasyon) ön kayıtta olmayan yeni bir analiz; onu "karar gerekli" grubuna aldım. Doğru sayım <b>19 / 5 / 2 / 3</b>.</div>
+  <div class="uyari"><b>Şu anki durum:</b> 8. adımın (benzetim) içindeyiz. Run 3 (200 Stan uyumu) Google Cloud'da çalışıyor. Doğrulama ülkeleri ve 2017–2025 verisi <b>kapalı</b> (K1). Planın kendisi de körlüğün açılmasını "geri dönüşü olmayan tek an" olarak işaretliyor: ondan önce eklenmeyen her analiz keşifsel sayılır.</div>
+  <div class="tehlike"><b>Makaleyle çelişki sorusu:</b> Doğrulayıcı sonuçlar henüz yok, bu yüzden "verilerimiz makaleyle çelişiyor mu" sorusu şimdi yanıtlanamaz. Ayrıca makalenin sayılarıyla karşılaştırma CLAUDE.md'nin 2. kuralına aykırı (karar D-01). Şu an görülebilen tek <b>gerilim</b> bizim kendi modelimizde: E1 logit ölçeğinde sabit varyans varsayıyor. Keşif verisinde (2015–2016) orta direnç düzeylerinde aralıkları gereğinden geniş, uçlarda dar veriyor; eğimin güven aralığı sıfırı içeriyor. Bu, makalenin varyans biçimi bulgusuyla aynı yönde. Karar D-15 bunu ele alıyor.</div>
+</section>
+
+<section id="kararlar">
+  <h2>Bütün kararlar — tek form</h2>
+  <p class="alt">Her kararın dört seçeneği var; yeşil olan benim önerim. Seçimlerin bu tarayıcıda saklanır. En alttaki <b>"Seçimlerimi metne dök"</b> düğmesi kararlarını tek bir metne çevirir; o metni bana yapıştırman yeterli.</p>
+  <div class="ilerleme"><div id="kararIlerleme"></div></div>
+  <p class="dipnot" id="kararSayac">0 / 17 karar seçildi</p>
+  <div id="kararKutusu"></div>
+  <div class="kutu">
+    <button class="dugme" id="metneDok">Seçimlerimi metne dök</button>
+    <button class="dugme ikincil" id="onerileriSec">Önerilerin hepsini seç</button>
+    <button class="dugme ikincil" id="temizle">Seçimleri temizle</button>
+    <textarea id="kararMetni" class="cikti" placeholder="Seçimlerin burada metin olarak görünecek; kopyalayıp bana gönder."></textarea>
+  </div>
+</section>
+
+<section id="sonra">
+  <h2>Şu an verilemeyen kararlar</h2>
+  <p class="alt">Bunlar bir sonucu, bir koşuyu ya da başka birinin girdisini bekliyor. Tetikleyici gelince sana seçenekleriyle ayrıca sunulacak.</p>
+  <table>
+    <thead><tr><th style="width:56px">No</th><th>Karar</th><th>Ne zaman</th><th>Kim</th><th>Hazır seçenekler</th></tr></thead>
+    <tbody>
+      <tr><td>L-01</td><td><b>H1-z²'nin COVID varken yanlış alarmı.</b> Pilotta standart değişikliği yokken COVID varsa H1-z² ret oranı %24–33 (α = 0,05). Ön kayıt: "I. tip hatası %5'ten uzak olan yöntem kullanılmaz ya da düzeltilir."</td><td>Run 4 ve benzetim raporu (Ç-09) sonrası</td><td>Sen</td><td>A · H1-z² karar dışı, H1 yalnız logitle · B · H1-z² modeline COVID yoğunluğu × grup terimi (düzeltme) · C · 2020–2021 hariç pencere · D · benzetimden kalibre edilmiş kritik değer</td></tr>
+      <tr><td>L-02</td><td><b>Güç kararı</b> (ön kayıt 4.3): her hipotezde iki yanıttan en az biri orta etkiye karşı ≥ %80 mi?</td><td>Benzetim raporu sonrası</td><td>Kural önceden yazılı; sana bildirilir</td><td>Yeterli → doğrulama · Yetmez → önce eğitim 2000'den, sonra keşifsel etiket</td></tr>
+      <tr><td>L-03</td><td><b>Run 3 yakınsama teşhisi</b> (S-08, kural 4): en zor ayarlarda da geçemeyen ya da yeni tohum gereken uyumların oranı %5'i aşıyor mu?</td><td>Run 3 bitince (tahmini bu akşam)</td><td>Kural önceden yazılı</td><td>≤ %5 → devam · > %5 → dur, sana sorulur</td></tr>
+      <tr><td>L-04</td><td><b>Run 3'ün 6 sanal makinesinin silinmesi</b> (diskleriyle)</td><td>Run 3 bitince</td><td>Sen</td><td>Sil · Disk görüntüsünü saklayıp sil · Beklet</td></tr>
+      <tr><td>L-05</td><td><b>Körlüğün açılması</b> (G5; <code>09_suzgec_z.R</code>)</td><td>G1–G4 bitince: düzeltmeler, Ek-1, açık kayıt, benzetim raporu, ikinci göz</td><td>Sen (ikinci gözden sonra)</td><td>Aç · Ertele</td></tr>
+      <tr><td>L-06</td><td><b>Yazar kararları</b>: yazar sırası ve katkı beyanı (K-4), araç beyanı (K-5), başlık (K-6), hedef dergi (K-7), protokol 69–88'in raporlanması (K-9)</td><td>Plan: G0, dergi Bölüm B sonrası</td><td>Sen ve sorumlu yazar</td><td>Planın varsayılanları</td></tr>
+      <tr><td>L-07</td><td><b>Tanım mutabakatı</b> (Ç-00): A'daki 25 grup ile bizdeki 26 grup, yıllar ve ülke listesi eşlemesi</td><td>A tarafının grup ve ülke listesi gelince</td><td>Sorumlu yazar girdisi + biz</td><td>Fark tablosu; dahil etme kuralları; hangi grubun farklı olduğu</td></tr>
+      <tr><td>L-08</td><td><b>Körlük sonrası sapmalar</b> (Bölüm 15): gerçek veride beklenmedik durumlar (N &lt; 5, R = 0 ya da N, 2015 sonrası başlayan seriler, eksik kovaryat)</td><td>9. adımdan sonra</td><td>Sen</td><td>Kuralların çoğu Ç-14 öncesinde betiğe yazılır; kalanlar ortaya çıkınca sorulur</td></tr>
+      <tr><td>L-09</td><td><b>2026–2027 tahminlerinin puanlama kuralı</b> (İP-12)</td><td>D-01 ve D-02'den sonra, körlükten önce</td><td>Sen</td><td>Yalnız E1 · E1 + tek sabitli model · kapsama + aralık puanı · yalnız kapsama</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="ciktilar">
+  <h2>Bizden istenen 29 çıktı</h2>
+  <p class="alt">Her çıktı için: ne istendiği, makalede nereye gideceği, durumu, hangi karara bağlı olduğu ve bizdeki kaynak dosya.</p>
+  <div class="filtre" id="ciktiFiltre">
+    <button data-f="hepsi" class="secili">Hepsi (29)</button>
+    <button data-f="hazir">Doğrudan (19)</button>
+    <button data-f="karar">Karar gerekli (5)</button>
+    <button data-f="dis">Dış girdi (2)</button>
+    <button data-f="kural">Kural engeli (3)</button>
+    <button data-f="once">Körlükten önce</button>
+    <button data-f="sonra">Körlükten sonra</button>
+  </div>
+  <table id="ciktiTablo">
+    <thead><tr><th style="width:52px">No</th><th>Çıktı</th><th>Makalede yeri</th><th style="width:150px">Durum</th><th>Bağlı karar · bizdeki kaynak</th></tr></thead>
+    <tbody id="ciktiGovde"></tbody>
+  </table>
+  <p class="dipnot">Rozetler: <span class="rozet r-hazir">hazır</span> dosya var, yalnız biçim · <span class="rozet r-yapilir">yapılabilir</span> ön kayıt kapsamında · <span class="rozet r-karar">karar</span> yeni analiz · <span class="rozet r-dis">dış girdi</span> · <span class="rozet r-kural">kural engeli</span> · <span class="rozet r-sonra">körlük sonrası</span></p>
+</section>
+
+<section id="katki">
+  <h2>Makalede katkı yapabileceğimiz yerler</h2>
+  <p class="alt">Planın 7. bölümündeki tablo, bizim payımıza düşen işle eşlenmiş hâli.</p>
+  <table>
+    <thead><tr><th>Makale bölümü</th><th>Eklenecek</th><th>Bizim katkımız</th><th>Dayanak</th></tr></thead>
+    <tbody>
+      <tr><td>Yöntem · Tasarım</td><td>Çalışma akışı; "kim neyi gördü" tablosu; kayıt ve kilit bilgisi</td><td>Kilit bilgisi, görülenler listesi (ön kayıt Bölüm 2), sapma tablosu</td><td><code>on-kayit/KILIT.txt</code>, <code>output/sapmalar.md</code>; Ç-11, Ç-12</td></tr>
+      <tr><td>Yöntem · Veri</td><td>Ülke bölmesi; grup ve yıl eşlemesi; dış listeler</td><td>15/15 bölme, 26 grup, Liste 1–5, olay listesi</td><td><code>output/03_bolme/</code>, <code>data/external/turetilmis/</code>; Ç-00</td></tr>
+      <tr><td>Yöntem · Temel model (B)</td><td>E1 modeli, kestirim, dondurma, z ve aralık, "iyi model" sınavı</td><td><b>Tamamen bizden.</b> Model tanımı ve değişiklik günlüğü (S-06, U-01…U-05)</td><td><code>notlar/32</code>–<code>36</code>; Ç-01, Ç-02, Ç-07</td></tr>
+      <tr><td>Yöntem · Hipotezler</td><td>H_A, H1–H3, H_D; karar kuralları; aileler; (K1–K6)</td><td>Ön kayıt Bölüm 6–12 aynen; K testleri D-02'ye bağlı</td><td>Ç-11</td></tr>
+      <tr><td>Yöntem · Benzetim</td><td>96 hücre, M = 50, K = 20; I. tip hata ve güç</td><td><b>Tamamen bizden.</b></td><td>S-08; Ç-09</td></tr>
+      <tr><td>Yöntem · İstatistik</td><td>CR2 + Satterthwaite; bağımsız yeniden hesap</td><td>CR2 modülü (U-05); yeniden hesap D-01'e bağlı</td><td><code>R/cr2_yardimci.R</code>; Ç-23</td></tr>
+      <tr><td>Bulgular · Köprü</td><td>İma edilen N; 2015–2016 kapsama; düzeye göre kalibrasyon</td><td>Hesaplar bizden (D-03); yorum metni sorumlu yazardan</td><td>Ç-04, Ç-05, Ç-06</td></tr>
+      <tr><td>Bulgular · B</td><td>Model geçerliliği; K1–K6; H_A; H1; H2; H3; kompozisyon; çoklu evren; GLASS</td><td><b>Bütün sayılar bizden.</b></td><td>Ç-14…Ç-22</td></tr>
+      <tr><td>Tartışma</td><td>Hangi bulgu yinelendi; logit modelinin düzey sınırlılığı; körlüğün kapsamı; tahmin kaydı</td><td>Sınırlılık maddeleri; sonuç deseni → cümle tablosu (ön kayıt + planın 2.4'ü)</td><td>Ç-06, Ç-24</td></tr>
+      <tr><td>Ek dosya</td><td>Model ve günlük; yakınsama; sonsal; köprü; benzetim; Ek-1; sapma tablosu; yeniden hesap; RECORD</td><td>Ç-01…Ç-28'in çoğu</td><td>—</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="ip0">
+  <h2>Benzetim düzeltmeleri (İP-0)</h2>
+  <p class="alt">Planın benzetim incelemesindeki 15 madde. Ana koşu (Run 4) bunlar ele alınmadan yapılırsa sonuçları yeniden koşmak gerekebilir. Run 3 (eğitim dönemindeki Stan uyumları) bunlardan etkilenmiyor.</p>
+  <table>
+    <thead><tr><th style="width:44px">No</th><th>Sorun</th><th>Ne yapılmalı</th><th style="width:140px">Durum · karar</th></tr></thead>
+    <tbody>
+      <tr><td>A1</td><td>CR2 ağırlıklı modellerde koşullu doğruydu</td><td>U-05 ile çözüldü; eşdeğerlik tablosuna ATT ve öncül kontrastlar eklenmeli</td><td><span class="rozet r-hazir">büyük ölçüde yapıldı</span></td></tr>
+      <tr><td>A2</td><td>z² ölçeğinde gerçekleşen etkiler ön kayıttaki değil (küçük ≈ +0,45, orta ≈ +1,33)</td><td>Kalibrasyon ya da "gerçekleşen etkiye karşı güç"</td><td><span class="rozet r-karar">D-08</span></td></tr>
+      <tr><td>A3</td><td>COVID ve standart aynı şok matrisini kullanıyor; sahte etkileşim</td><td>Ayrı matris; bit eşitlik testi</td><td><span class="rozet r-karar">D-07 (hata)</span></td></tr>
+      <tr><td>A4</td><td>Kademeli senaryoda analiz ülkenin gerçek geçiş yılını kullanıyor</td><td>Nominal kohort (2019, 2020)</td><td><span class="rozet r-karar">D-09</span></td></tr>
+      <tr><td>A5</td><td>Kapsama tanımı 7b'den farklı</td><td>Tek tanım: F(y) ≥ 0,025 ve F(y−) &lt; 0,975</td><td><span class="rozet r-karar">D-07 (hata)</span></td></tr>
+      <tr><td>A6</td><td><code>08e</code>: tek yönlü bant; H_A'da Holm yerine Bonferroni; NA sessizce düşüyor</td><td>İki yönlü R_eff bandı; Holm; NA sayımı; FWER</td><td><span class="rozet r-karar">D-07 (hata)</span></td></tr>
+      <tr><td>A7</td><td>H3 küresel testi ve (q, k) ayarı benzetimsiz</td><td>H3 küçük benzetimi (Ç-10)</td><td><span class="rozet r-karar">D-14</span></td></tr>
+      <tr><td>B1</td><td>z² ağır kuyruklu (ν̂ bazı gruplarda 2,5–3,3); ±0,17 ön trend TOST'u pratikte geçilemiyor</td><td>Sağlam duyarlılık: kapsama göstergesi ve kırpılmış z²</td><td><span class="rozet r-yapilir">raporda ve çoklu evrende</span></td></tr>
+      <tr><td>B2</td><td>Doğrulama serilerinde u_i ve v_s önselden çekiliyor, öğrenilmiyor</td><td>Karar: uygulama notu ya da süzgece v_s ekleme</td><td><span class="rozet r-karar">D-10</span></td></tr>
+      <tr><td>B3</td><td>Kompozisyon senaryosu gözlenenden sert</td><td>Olay sıklığı metaveriden</td><td><span class="rozet r-karar">D-11</span></td></tr>
+      <tr><td>B4</td><td>Dallar arasında tohum tekrarı (%77'ye kadar)</td><td>Karma (splitmix64) tohum; bit eşitlik testi</td><td><span class="rozet r-karar">D-07 (hata)</span></td></tr>
+      <tr><td>B5</td><td>Callaway–Sant'Anna dengesiz panelde seri düşürüyor; <code>xformla</code> ön kayıttan sapma</td><td>Ayar ve düşen seri sayısı</td><td><span class="rozet r-karar">D-12</span></td></tr>
+      <tr><td>B6</td><td>S-07 metnindeki "önceden tanımlı karar sürümü" ifadesi</td><td>Düzeltilmiş ifade</td><td><span class="rozet r-karar">D-06</span></td></tr>
+      <tr><td>B7</td><td>Modal imajında paket sürümleri sabit değil</td><td>Tarihli depo ya da <code>renv::restore</code>; çıktıya <code>packageVersion</code></td><td><span class="rozet r-karar">D-07 (hata)</span></td></tr>
+      <tr><td>B8</td><td>ATT ağırlıkları z²'de hücre sayısı, logitte WLS</td><td>Tek tanım ya da ikisinin raporu</td><td><span class="rozet r-karar">D-13</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="checklist">
+  <h2>Birleşim kontrol listesi</h2>
+  <p class="alt">Planın kapılarına (G0–G8) göre sıralı. İşaretlerin bu tarayıcıda saklanır. Önceden yapılmış olanlar işaretli başlıyor.</p>
+  <div class="ilerleme"><div id="cIlerleme"></div></div>
+  <p class="dipnot" id="cSayac"></p>
+  <div id="checkKutusu"></div>
+</section>
+
+<section id="kurallar">
+  <h2>Kurallar ve sınırlar</h2>
+  <div class="iki">
+    <div class="kutu">
+      <h3>Değişmeyenler</h3>
+      <ul>
+        <li>Kullanıcıya sormadan hiçbir test, analiz, makine açma ya da silme yok.</li>
+        <li>Doğrulama ülkeleri ve 2017–2025 (K1), benzetim bitip ikinci göz ve senin onayın gelmeden açılmaz.</li>
+        <li>Hipotezler, α ve birincil Holm ailesi (5 test) değişmez; Ek-1 ayrı bir aile olur.</li>
+        <li>Körlükten sonra eklenen her analiz keşifsel sayılır.</li>
+        <li>"Kanıtlandı" denmez; "verilerle uyumlu ve rakip açıklamalar dışlandı" denir.</li>
+        <li>Her adım git'e kaydedilir; <code>data/raw/</code>, <code>00-onkayit/</code>, <code>kaynak-paket/</code> yazılmaz.</li>
+      </ul>
+    </div>
+    <div class="kutu">
+      <h3>Bu belgeyle ilgili notlar</h3>
+      <ul>
+        <li>Makale kopyaları (<code>03_makale/</code>) açılmadı; bu belgede makalenin bulgu sayıları yok.</li>
+        <li>EARSDEG paketi gönderilmemiş bir makale içeriyor; depoya girmemeli (D-17).</li>
+        <li>Planın puan tablosu (6,1 → 8,2) planı yazanın değerlendirmesi; bağımsız bir hakem puanı değil.</li>
+        <li>İP-2'nin taslak köprü sayıları sonsal medyanlarla hesaplanmış; makaleye girecek değerler tam sonsaldan üretilmeli.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+const KARARLAR = [
+  { id: "D-01", baslik: "CLAUDE.md'nin 2. kuralının kapsamı (makalenin sayıları)", rozet: "çelişki",
+    baglam: "Kural: önceki çalışmanın hesapları ve makale sayıları kullanılmaz, karşılaştırma için de alınmaz. Plan ise Ek-1 eşiklerini makalenin protokollerinden almayı (Ç-11, Ç-15), makale sayılarını bağımsız yeniden hesaplamayı (Ç-23) ve köprü karşılaştırmalarını (Ç-04, Ç-05) istiyor. Kuralı yalnız sen değiştirebilirsin.",
+    s: [
+      ["Kural aynen kalır", "Ç-11, Ç-15, Ç-23 yapılmaz. Köprüler yalnız bizim tarafta, karşılaştırmasız üretilir; karşılaştırmayı metin tarafı yapar."],
+      ["Kural daraltılır: yöntem ve kilitli eşikler serbest, sayısal sonuçlar körlükten sonra", "Makalenin yöntemi ve kilitli protokol eşikleri Ek-1'de kullanılabilir. Makalenin sayısal sonuçları ancak Bölüm B sonuçları üretildikten sonra, yalnız yeniden hesap hedefi olarak açılır. Körlük korunur, planın 29 çıktısının hepsi mümkün olur."],
+      ["Kural kaldırılır", "Her şey serbest. En hızlısı, ama Bölüm B'nin \"analisti kör\" iddiası zayıflar; hakem bunu sorar."],
+      ["İş bölümü: kural analist için kalır, karşılaştırmaları sorumlu yazar yapar", "Ek-1 eşiklerini ve yeniden hesap karşılaştırmasını sorumlu yazar yazar ve kilitler; analist yalnız kör hesapları üretir. Körlük en güçlü biçimde korunur, ama iş yükü onda."]
+    ], oneri: 1 },
+  { id: "D-02", baslik: "Ek-1: makalenin bulgularının doğrulama grubunda sınanması (K1–K6)", rozet: "ön kayıt eki",
+    baglam: "Plan, ön kayda körlükten önce Bölüm 15 usulüyle bir ek öneriyor: K1 (E1 kapsaması, doğrulama 2015–2016), K2 (binom aralığı kapsaması), K3 (tek sabitli aralık), K4a–c (düzeye bağımlılık), K5 (birlikte hareket), K6 (eğilim sonrası aynı yön). Birincil Holm ailesi değişmez. K2–K6 makalenin eşiklerine dayanıyor; D-01'e bağlı.",
+    s: [
+      ["K1–K6'nın hepsi, körlükten önce, ayrı aile olarak", "Planın tam hâli; makalenin bulguları kör analistle sınanmış olur. D-01 = B ya da D gerektirir."],
+      ["Yalnız makale sayısına dayanmayanlar: K1 ve K4c", "Kendi ön kayıt kuralımızın doğrulama karşılığı ve E1'in düzey etkileşimi. D-01 = A ile uyumlu; makalenin bulgularının tekrarı keşifsel kalır."],
+      ["Ek-1 yok; tekrar körlükten sonra keşifsel olarak raporlanır", "Ön kayıt değişmez; ama A bölümünün bulguları için doğrulayıcı bir sınama olmaz."],
+      ["Ek-1 var, ama eşikler makaleden değil, ön kayıt ve rehber mantığından yeniden yazılır", "Kural 2'ye uyar; ama eşikler sonuçları bilen ekipçe yeniden seçilmiş olur, bu da gerekçe ister."]
+    ], oneri: 0 },
+  { id: "D-03", baslik: "Köprü analizleri ve yeni analizler (Ç-04, Ç-05, Ç-06, Ç-13)", rozet: "yeni analiz",
+    baglam: "İma edilen N, 2015–2016 kapsama karşılaştırması, düzeye göre kalibrasyon ve makalenin yönteminin R'da yazılması. Hepsi keşif verisiyle (≤ 2016), körlükten bağımsız. Ön kayıtta yoklar; Bölüm 15'e göre eklenir.",
+    s: [
+      ["Dördü de, körlükten önce, keşif verisiyle", "Planın istediği; Bölüm A ile B arasındaki köprü sayıları hazır olur. Ç-05'in 'tek sabit' kısmı D-01'e bağlı."],
+      ["Yalnız bizim modelimizle ilgili olan: Ç-06 (düzeye göre kalibrasyon)", "Kural 2'den bağımsız. Makale ölçütü gerektiren köprüler metin tarafına kalır."],
+      ["Köprüler körlükten sonra, keşifsel olarak", "Ek iş şimdi yok; ama köprü bulgusu Ek-1'e ön kayıtlı test olarak giremez."],
+      ["Köprü yok", "Bölüm A ile B ayrı kalır; planın Bulgular · Köprü bölümü boş kalır."]
+    ], oneri: 0 },
+  { id: "D-04", baslik: "Makalenin kapsamı (plan K-1)", rozet: "kapsam",
+    baglam: "Plan varsayılanı: tek makale, A ve ön kaydın tamamı. Bölünecekse körlükten önce sapma olarak kaydedilmeli; sonradan bölünme seçici raporlama sayılır.",
+    s: [
+      ["Tek makale: A + B'nin tamamı (K1–K6, H_A, H1–H3, H_D)", "Planın varsayılanı; en bütünlüklü anlatı. Makale uzun olur, ayrıntılar eke gider."],
+      ["İki makale: A (+ köprü) ve B (H1–H3) ayrı", "Her biri daha odaklı. Bölünme körlükten önce kaydedilmeli."],
+      ["Tek makale: A + B'den yalnız model geçerliliği ve K testleri; H1–H3 ikinci makaleye", "A'nın doğrulaması öne çıkar; nedenler ayrı yayın olur. Körlükten önce kayıt gerekir."],
+      ["Önce B ayrı ön baskı (preprint), A revizyonu ona atıf yapar", "B'nin bağımsızlığı en net görünür; iki ayrı yayın süreci."]
+    ], oneri: 0 },
+  { id: "D-05", baslik: "Açık kayıt (İP-4, plan K-3, Ç-12)", rozet: "tasarım",
+    baglam: "Ön kayıt şu an yalnız git etiketi ve SHA-256 ile kayıtlı (OSF yok; notlar/13, 5A). Plan, tasarım puanı için körlükten önce zaman damgalı bir açık arşiv istiyor. Hesabı senin ya da sorumlu yazarın açması gerekir.",
+    s: [
+      ["OSF, körlükten önce, ambargolu", "Zaman damgası kamuya kanıtlanabilir; içerik yayına kadar gizli kalır."],
+      ["OSF, körlükten önce, hemen açık", "En güçlü şeffaflık; gönderilmemiş makalenin ayrıntıları erken açılır."],
+      ["Zenodo, ambargolu (DOI'li)", "Kalıcı DOI; ambargo seçeneği kayıt sırasında doğrulanmalı."],
+      ["Açık kayıt yok; git etiketi ve SHA-256 yeter", "Ek iş yok; plan bu durumda tasarım puanını vermiyor."]
+    ], oneri: 0 },
+  { id: "D-06", baslik: "S-07 kaydının ifadesi (B6)", rozet: "kayıt",
+    baglam: "S-07 (\"iyi model\" kararının \"hariç\" sürümle verilmesi) senin onayınla kaydedildi. Kayıtta \"önceden tanımlı karar sürümü\" anlamına gelen ifadeler var; oysa karar \"dahil\" sürümün kuralı sağlamadığı görüldükten sonra verildi. Plan da bu ifadenin kullanılmamasını istiyor.",
+    s: [
+      ["İfade düzeltilir: \"dahil sürümün kuralı sağlamadığı görüldükten sonra karar sürümü değiştirildi\"", "Kayıt dürüst ve hakeme hazır olur; karar değişmez."],
+      ["Aynen kalır", "Hakem S2 sorusunda bu ifadeye takılır."],
+      ["C1 geri alınır; başarısızlık kaydedilir, E1 senin kararınla kabul edilir (C3)", "Karar kuralı değişmemiş olur; iki sürüm yine yan yana raporlanır."],
+      ["C1 geri alınır; ön kayıt 5.4'teki sıra izlenir (yardımcı karma model denenir)", "En lafzi yol; ek iş ve belirsiz sonuç."]
+    ], oneri: 0 },
+  { id: "D-07", baslik: "Benzetim kodundaki hataların düzeltilmesi (A3, A5, A6, B4, B7)", rozet: "Run 4'ten önce",
+    baglam: "Bunlar tasarım seçimi değil, kod hatası: ortak şok matrisi, iki farklı kapsama tanımı, 08e'nin karar mantığı (Holm yerine Bonferroni, tek yönlü bant, sessizce düşen NA), dallar arasında tohum tekrarı, sabitlenmemiş paket sürümleri. Run 4 (96.000 dal) bunlarla koşarsa yeniden koşmak gerekebilir.",
+    s: [
+      ["Hepsi Run 4'ten önce düzeltilir ve küçük bir pilotla doğrulanır", "Run 4 bir kez ve doğru koşar; birkaç saat ek iş."],
+      ["Yalnız sonucu doğrudan etkileyenler (A3, A5, A6, B4); B7 rapora not", "Biraz daha hızlı; paket sürümü riski kalır."],
+      ["Run 4 olduğu gibi koşar; düzeltmeler rapor aşamasında", "En hızlı; ama A3 ve B4 ham çıktıyı etkiler, düzeltme için yeniden koşu gerekebilir."],
+      ["Run 4 ertelenir; önce bütün İP-0 maddeleri (karar gerektirenler dahil) tamamlanır", "En temiz; en uzun yol."]
+    ], oneri: 0 },
+  { id: "D-08", baslik: "Benzetimde gerçekleşen etki büyüklükleri (A2; S-10)", rozet: "benzetim",
+    baglam: "Ön kayıttaki etki büyüklükleri z² ölçeğinde 0,17 ve 0,42. Benzetimde gerçekleşen etkiler bunlardan büyük çıkıyor (küçük ≈ +0,45, orta ≈ +1,33). Güç bu yüzden iyimser görünebilir.",
+    s: [
+      ["Veri üretimi, gerçekleşen z² etkisi ön kayıttaki değerlere eşit olacak biçimde kalibre edilir", "Güç ön kayıttaki etki büyüklüğüne karşı ölçülür; kalibrasyon adımı ister."],
+      ["Veri üretimi aynı kalır; güç \"gerçekleşen Δz²'ye karşı\" raporlanır (S-10)", "Ek koşu yok; güç kararı yorum ister."],
+      ["Ayrı z²-yalnız ve logit-yalnız senaryolar eklenir", "İki yanıtın gücü ayrışır; hücre sayısı artar."],
+      ["İkisi birden: kalibre edilmiş ana koşu + gerçekleşen etki tablosu", "En eksiksiz; en çok iş."]
+    ], oneri: 0 },
+  { id: "D-09", baslik: "Kademeli zamanlamada kohort tanımı (A4)", rozet: "benzetim",
+    baglam: "Kademeli senaryoda analiz ülkenin gerçek geçiş yılını kullanıyor; gerçek analizde bu yıl bilinemiyor, ön kayıt 7.2'de kohort grup düzeyinde (2019, 2020).",
+    s: [
+      ["Analiz her senaryoda nominal kohortla (2019, 2020) yapılır", "Ön kayıtla birebir; kademeli geçişin yarattığı yanlılık doğru ölçülür."],
+      ["Hem nominal hem gerçek kohort raporlanır", "Yanlılığın büyüklüğü görünür; karar nominal kohortla."],
+      ["Kademeli faktör çıkarılır (96 → 48 hücre)", "Basitleşir; S-08'deki 96 hücre sözünden sapma olur."],
+      ["Aynen kalır, sınırlılık olarak yazılır", "Ek iş yok; güç iyimser kalabilir."]
+    ], oneri: 0 },
+  { id: "D-10", baslik: "Doğrulama serilerinde eğilim sapmaları (B2)", rozet: "süzgeç",
+    baglam: "Süzgeç doğrulama serilerinin ülke ve seri eğilim sapmalarını (u_i, v_s) önselden çekiyor, gözlemlerden öğrenmiyor. Marjinal kalibrasyon korunuyor, ama 7b keşif serilerinde öğrenilmiş sapmalarla sınanmıştı. Aynı kod 9. adımda gerçek analizde de kullanılacak.",
+    s: [
+      ["Süzgecin durumuna v_s (ve u_i) eklenir; doğrulama serilerinde öğrenilir", "Ön kayıt 5.2'nin \"her seri kendi gözlemleriyle süzülür\" ruhuna en yakın; süzgeç değişir, denklik testi gerekir."],
+      ["Önselden çekme sürer; uygulama notu (U-06) olarak yazılır", "Ek iş yok; tahminler biraz daha geniş olur."],
+      ["Yalnız u_i (ülke) öğrenilir; v_s önselden", "Ara yol; ülke eğilimleri yakalanır."],
+      ["v_s = 0 (yalnız grup + ülke eğilimi)", "En basit; seri eğilimi yok sayılır, yanlılık riski var."]
+    ], oneri: 0 },
+  { id: "D-11", baslik: "Kompozisyon senaryosunun sertliği (B3)", rozet: "benzetim",
+    baglam: "Pilotta kompozisyon olayı olan hücrelerde ortalama z² 2,51, kapsama 0,858. Gerçek keşif verisinde olaylı hücrelerin kapsaması 0,977. Olay sıklığı (%12) ve tek yıllık nabız ön kayıtta yazılı değil.",
+    s: [
+      ["Olay sıklığı ve büyüklüğü metaveriden (Ek C) alınır; tek yıllık nabız ana senaryo", "Gerçekçi; I. tip hata tahmini gerçek veriyi daha iyi yansıtır."],
+      ["Aynen kalır", "İhtiyatlı (sert) senaryo; gücü ve I. tip hatayı karamsar gösterebilir."],
+      ["İkisi: gerçekçi ana senaryo, sert senaryo duyarlılık", "En bilgilendirici; hücre sayısı artar."],
+      ["Kalıcı basamak ana senaryo", "Kompozisyon kalıcı etkiliyse daha uygun; ön kayıt metnine en uzak."]
+    ], oneri: 0 },
+  { id: "D-12", baslik: "Callaway–Sant'Anna ayarları (B5)", rozet: "benzetim",
+    baglam: "Ayarsız kullanımda dengesiz panelde serilerin büyük kısmı düşüyor (uyarı gizleniyor). xformla = ~logN, ön kayıttaki \"ek terimsiz\" tanımından sapma.",
+    s: [
+      ["Dengesiz panel izinli, ek terimsiz (ön kayıttaki gibi); düşen seri sayısı raporlanır", "Ön kayıtla uyumlu; düşen seri görünür."],
+      ["Aynen kalır, yalnız düşen seri sayısı raporlanır", "Ek iş az; ön kayıttan sapma sürer."],
+      ["Callaway–Sant'Anna yalnız dengeli alt panelde", "Temiz ama küçük örneklem."],
+      ["Callaway–Sant'Anna çıkarılır (Sun–Abraham ve TWFE kalır)", "Ön kayıttaki duyarlılık analizi kaybolur."]
+    ], oneri: 0 },
+  { id: "D-13", baslik: "ATT ağırlıkları (B8)", rozet: "benzetim",
+    baglam: "z² yanıtında ATT hücre sayısıyla, logit yanıtında WLS ağırlıklarıyla ağırlıklandırılıyor. İki yanıtın tahmin hedefi farklı. Ön kayıt logit için kesinlik ağırlığını öngörüyor (A4 kararı).",
+    s: [
+      ["İkisi de kendi ön kayıtlı ağırlığıyla; fark raporda açıkça yazılır", "Ön kayıtla uyumlu; hedef farkı şeffaf."],
+      ["İkisi de hücre sayısıyla", "Hedefler eşleşir; logitte ön kayıttan sapma."],
+      ["İkisi de WLS ağırlığıyla", "Hedefler eşleşir; z²'de ön kayıttan sapma."],
+      ["Ülkeler eşit ağırlıklı (her ikisi)", "Ön kayıttaki duyarlılık analiziyle aynı; birincilden sapma."]
+    ], oneri: 0 },
+  { id: "D-14", baslik: "H3 küçük benzetimi (A7, Ç-10)", rozet: "benzetim",
+    baglam: "H3'ün küresel testi ve işaretleme kuralının (q, k) ayarı benzetimle sınanmadı. Ön kayıt (q, k) ayarının yanlış alarm benzetimiyle yapılmasını zaten istiyor (Karar 4.11).",
+    s: [
+      ["Boş hücrelerde H3 küçük benzetimi (küresel test + q, k ayarı) körlükten önce", "Ön kayıtla uyumlu; H3 sonucu güvenle yorumlanır."],
+      ["Yalnız (q, k) ayarı benzetimi (ön kayıttaki)", "Daha az iş; küresel testin I. tip hatası bilinmez."],
+      ["Benzetim yok; sınırlılık olarak yazılır", "Ek iş yok; H3'ün yorumu zayıflar."],
+      ["H3 keşifsel etiketlenir", "Birincil aileden çıkar; Holm ailesi değişir (sapma)."]
+    ], oneri: 0 },
+  { id: "D-15", baslik: "Düzeye göre kalibrasyon ve H_A (İP-2c, K4c)", rozet: "yorum riski",
+    baglam: "E1 logit ölçeğinde sabit varyans varsayıyor. Keşif verisinde orta direnç düzeylerinde aralıkları geniş, uçlarda dar. 2017'den sonra varyans biçimi değiştiyse H_A, toplam oynaklık artmadan \"bozulma\" bulabilir.",
+    s: [
+      ["İkisi: K4c Ek-1'de ön kayıtlı test + H_A düzey bandına göre betimsel tablo", "Riski hem sınar hem gösterir; D-02'ye bağlı."],
+      ["Yalnız H_A sonuçları düzey bandına göre betimsel olarak verilir", "Ön kayıt değişmez; yorum metinde yapılır."],
+      ["Yalnız K4c Ek-1'e eklenir", "Sınanır, ama H_A'nın band dökümü yok."],
+      ["Hiçbiri; sınırlılık cümlesi yeter", "Hakemin S3 sorusuna zayıf yanıt."]
+    ], oneri: 0 },
+  { id: "D-16", baslik: "Çalışma ağacındaki bana ait olmayan değişiklikler", rozet: "depo",
+    baglam: "git status: .gitignore değişmiş; notlar/37, scripts/06n_…, stan/temel_model_e1_hizli.stan silinmiş; amr_inceleme_paketi_2026-12-14.zip eklenmiş; pilot ham çıktıları (pilot_run2_raw, pilot_run2_v2_raw, pilot_ozet) commit edilmemiş.",
+    s: [
+      ["Silinenler geri getirilir; pilot özetleri commit edilir, ham pilot çıktıları ve zip git dışında tutulur", "Kayıt tam kalır; büyük ve ara dosyalar depoya girmez."],
+      ["Hepsi olduğu gibi commit edilir", "Tam ama büyük; zip gönderilmemiş makale içeriyorsa sakıncalı."],
+      ["Silmeler onaylanır (dosyalar gereksizse); zip ve ham çıktılar git dışı", "Depo sade kalır; silinenlerin gerekçesi yazılmalı."],
+      ["Hiçbirine dokunulmaz", "Belirsizlik sürer; sonraki commit'lerde karışıklık riski."]
+    ], oneri: 0 },
+  { id: "D-17", baslik: "EARSDEG paketinin saklanması", rozet: "gizlilik",
+    baglam: "Paket gönderilmemiş makalenin kopyalarını içeriyor. CLAUDE.md: gönderilmemiş makale git'e eklenmez. Şu an yalnız İndirilenler'de duruyor.",
+    s: [
+      ["kaynak-paket/earsdeg/ altına konur (git dışında); depoda yalnız bu kontrol listesi", "Proje içinde bulunur, git'e girmez."],
+      ["İndirilenler'de kalır", "Dağınık; yolu değişirse kaybolabilir."],
+      ["Yalnız plan ve benzetim incelemesi (01, 02) depoya, makale kopyaları dışarıda", "Plan izlenebilir olur; ama planda makale sayıları var, kural 2 açısından tartışmalı."],
+      ["Tamamı git dışı ayrı bir klasöre (ör. makale-birlesim/)", "A ile aynı etki, ayrı yer."]
+    ], oneri: 0 }
+];
+
+const CIKTILAR = [
+  ["Ç-00","Tanım ve veri mutabakatı: A ↔ B grup, ülke, yıl eşlemesi; veri sürümü ve SHA-256","Yöntem · Veri; Ek Tablo","dis","once","L-07 · bizim taraf hazır: data/raw/SHA256SUMS.txt, output/03_bolme/k1_bolme.csv"],
+  ["Ç-01","Model tanımı (EN ve TR): denklemler, önseller, E1, kestirim, dondurma, z, değişiklik günlüğü","Yöntem; Ek Metin","hazir","once","notlar/32–36, sapmalar.md (S-06, U-01…U-05); yazılması gerekiyor"],
+  ["Ç-02","Yakınsama tablosu (aile başına R̂, bulk/tail-ESS, ıraksama, deneme)","Ek Tablo","hazir","once","output/07_temel_model/02_yakinsama.csv, 03_aile_teshisi.csv"],
+  ["Ç-03","Grup sonsalları (σ_η, σ_ε, ν, S_g, ρ_g, δ_g; medyan ve %95)","Ek Tablo","hazir","once","output/07_temel_model/04_ust_parametreler.csv (biçim)"],
+  ["Ç-04","İma edilen N (grup, organizma, tümü; h = 1, 2, 3, 5)","Bulgular (köprü); Ek Tablo","karar","once","D-03 (+ D-01); dondurulmus_sonsal.rds"],
+  ["Ç-05","İç doğrulama kapsaması: binom, E1, tek sabit","Bulgular; Ek Tablo","karar","once","D-03; 'tek sabit' D-01'e bağlı; output/07b_iyi_model/"],
+  ["Ç-06","Düzeye göre kalibrasyon (7 bant; eğitim ve 2015–2016) + grup içi eğim","Bulgular; Şekil; Sınırlılıklar","karar","once","D-03, D-15; output/07b_iyi_model/01_hucre_tahminleri.csv"],
+  ["Ç-07","\"İyi model\" sınavı (dahil ve hariç)","Yöntem; Ek Tablo","hazir","once","output/07b_iyi_model/02_iyi_model_kurali.csv"],
+  ["Ç-08","Önsel duyarlılığı (×0,5, ×2)","Ek Tablo","hazir","once","output/07_temel_model/05_onsel_duyarliligi.csv"],
+  ["Ç-09","Benzetim raporu (I. tip hata, güç, yanlılık, sd dağılımı, yakınsama, güç kararı)","Yöntem; Ek Metin","hazir","once","Run 3 → Run 4 → 08e; D-07…D-13 önce"],
+  ["Ç-10","H3 küçük benzetimi (yanlış alarm, q, k)","Ek Metin","karar","once","D-14"],
+  ["Ç-11","Ek-1 metni, kilidi ve güncel sapmalar","Yöntem; Ek","kural","once","D-01, D-02"],
+  ["Ç-12","Açık kayıt (kalıcı adres, zaman, dosya özetleri)","Yöntem; Veri erişimi","dis","once","D-05; hesabı sen ya da sorumlu yazar açar"],
+  ["Ç-13","Makalenin yönteminin R betiği ve keşif ≤ 2016 sınaması","Ek","karar","once","D-03 (yöntem kullanımı; ön kayıtta çoklu evren düzeyi olarak zaten var)"],
+  ["Ç-14","Hücre düzeyinde z (doğrulama ve keşif)","Bütün B analizlerinin girdisi","hazir","sonra","09_suzgec_z.R; D-10'a bağlı; ön kayıt 14 adım 4"],
+  ["Ç-15","K testleri (K1–K6)","Tablo; Bulgular","kural","sonra","D-02 (+ D-01)"],
+  ["Ç-16","H_A (T, β_T, SH, sd, p, Holm, kapsama)","Bulgular; Şekil","hazir","sonra","ön kayıt Bölüm 6; 11_bozulma.R"],
+  ["Ç-17","H1 ve olay çalışması (z² ve logit)","Bulgular; Şekil","hazir","sonra","ön kayıt Bölüm 7; L-01'e dikkat"],
+  ["Ç-18","H2 ve olay çalışması (z² ve logit)","Bulgular; Şekil","hazir","sonra","ön kayıt Bölüm 8"],
+  ["Ç-19","H3 ve işaretlenen seriler","Bulgular; Ek","hazir","sonra","ön kayıt Bölüm 9; D-14"],
+  ["Ç-20","H_D: hipotez × kompozisyon denetimi","Bulgular; Ek","hazir","sonra","ön kayıt Bölüm 10"],
+  ["Ç-21","Çoklu evren (179 birleşim, sağlamlık etiketi)","Şekil; Ek","hazir","sonra","ön kayıt Bölüm 12, Ek D"],
+  ["Ç-22","GLASS tekrarı (H2, H3)","Bulgular; Ek","hazir","sonra","ön kayıt Bölüm 13.2"],
+  ["Ç-23","Makale sayılarının bağımsız yeniden hesabı","Yöntem; Ek Tablo","kural","sonra","D-01"],
+  ["Ç-24","2026–2027 tahminleri (E1; tek sabitli model)","Tartışma; Veri erişimi","hazir","sonra","ön kayıt Bölüm 16 (E1 kısmı); tek sabitli model D-01; L-09"],
+  ["Ç-25","Sayı sözlüğü (metindeki her B sayısı)","Sayı zinciri","hazir","sonra","biçim işi"],
+  ["Ç-26","Şekil veri dosyaları","Şekiller","hazir","sonra","biçim işi"],
+  ["Ç-27","sapmalar.md son hâli","Ek Tablo","hazir","sonra","output/sapmalar.md (sürüyor)"],
+  ["Ç-28","Tekrar üretilebilirlik paketi","Veri erişimi","hazir","sonra","renv.lock, SHA-256 listeleri, sessionInfo; boş klasörde baştan çalıştırma"]
+];
+const ROZET = { hazir: ["r-hazir","doğrudan"], karar: ["r-karar","karar gerekli"], dis: ["r-dis","dış girdi"], kural: ["r-kural","kural engeli"] };
+
+const KAPILAR = [
+  { ad: "G0 · Yazar kararları", kucuk: "körlükten önce", maddeler: [
+    ["Bu belgedeki 17 kararı ver (D-01…D-17)", "Seçimlerini metne döküp gönder", false],
+    ["Yazar kararlarını sorumlu yazarla konuş (K-4, K-5, K-6; K-9)", "L-06", false],
+    ["EARSDEG paketini D-17'ye göre yerleştir", "", false]
+  ]},
+  { ad: "G1 · Benzetim ve kod düzeltmeleri (İP-0), tanım mutabakatı (İP-5)", kucuk: "körlükten önce · Run 4'ten önce", maddeler: [
+    ["CR2 modülü (U-05) yazıldı ve doğrulandı", "A1; R/cr2_yardimci.R", true],
+    ["A3: COVID ve standart için ayrı şok matrisi + bit eşitlik testi", "D-07", false],
+    ["A5: tek kapsama tanımı (F(y) ≥ 0,025, F(y−) < 0,975)", "D-07", false],
+    ["A6: 08e karar mantığı (iki yönlü R_eff bandı, H_A'da Holm, NA sayımı, FWER)", "D-07", false],
+    ["B4: karma tohum (splitmix64) + bit eşitlik testi", "D-07", false],
+    ["B7: paket sürümlerini sabitle; her çıktıya packageVersion", "D-07", false],
+    ["A2 kararını uygula", "D-08", false],
+    ["A4 kararını uygula (nominal kohort)", "D-09", false],
+    ["B2 kararını uygula (süzgeç; 09 aynı kod)", "D-10", false],
+    ["B3 kararını uygula (kompozisyon senaryosu)", "D-11", false],
+    ["B5 kararını uygula (Callaway–Sant'Anna)", "D-12", false],
+    ["B8 kararını uygula (ATT ağırlıkları)", "D-13", false],
+    ["Düzeltmelerden sonra küçük pilot: hepsinin birlikte doğru çalıştığını göster", "", false],
+    ["Tanım mutabakatı (Ç-00)", "L-07", false]
+  ]},
+  { ad: "G2 · Model sunumu (İP-1) ve köprü analizleri (İP-2)", kucuk: "körlükten bağımsız", maddeler: [
+    ["Ç-01 model tanımı (EN ve TR)", "", false],
+    ["Ç-02 yakınsama tablosu", "", false],
+    ["Ç-03 grup sonsalları", "", false],
+    ["Ç-07 iyi model tablosu; Ç-08 önsel duyarlılığı", "", false],
+    ["Ç-04, Ç-05, Ç-06, Ç-13 (karara göre)", "D-03", false]
+  ]},
+  { ad: "G3 · Ek-1 kilidi (İP-3) ve açık kayıt (İP-4)", kucuk: "körlükten önce", maddeler: [
+    ["Kural 2 kararı (D-01) CLAUDE.md'ye işlenir", "", false],
+    ["Ek-1 metni, betiği keşif ≤ 2016'da sınanır, SHA-256 ile kilitlenir (Ç-11)", "D-02, D-15", false],
+    ["sapmalar.md: S-10, S-11 ve diğer yeni kayıtlar", "", false],
+    ["S-07 ifadesi düzeltilir", "D-06", false],
+    ["Açık kayıt (Ç-12)", "D-05", false],
+    ["2026–2027 tahmin puanlama kuralı yazılır", "L-09", false]
+  ]},
+  { ad: "G4 · Benzetim koşuları, rapor ve ikinci göz (İP-6)", kucuk: "körlükten önce", maddeler: [
+    ["Run 1 (pilot) ve Run 2 v2", "tamamlandı", true],
+    ["Run 3: 200 Stan uyumu bitti; yakınsama teşhisi (%5 kuralı)", "L-03", false],
+    ["Run 3 çıktıları indirildi ve commit edildi; makineler silindi", "L-04", false],
+    ["H3 küçük benzetimi (Ç-10)", "D-14", false],
+    ["Run 4a (15 ülke) ve Run 4b (30 ülke)", "G1 sonrası", false],
+    ["08e benzetim raporu (Ç-09)", "", false],
+    ["COVID yanlış alarm kararı", "L-01", false],
+    ["Güç kararı (4.3)", "L-02", false],
+    ["İkinci göz: S-07, S-08, S-09, S-10, S-11 ve benzetim raporu birlikte", "", false]
+  ]},
+  { ad: "G5 · Körlüğün açılması", kucuk: "geri dönüşü yok", maddeler: [
+    ["G1–G4'ün tamamı bitti", "", false],
+    ["Gerçek veri durumları için kurallar betiğe yazıldı (N < 5, R = 0 ya da N, geç başlayan seriler, NL/DE dışlamaları, eksik kovaryat)", "İP-7", false],
+    ["Senin açık onayın", "L-05", false],
+    ["09_suzgec_z.R (D = 200, 1.000 parçacık); Ç-14", "", false]
+  ]},
+  { ad: "G6 · Analizler (İP-7…İP-12)", kucuk: "körlükten sonra", maddeler: [
+    ["Ölçüm denetimleri (uyum, revizyon)", "ön kayıt 13.3–13.4", false],
+    ["K testleri (Ç-15)", "D-02", false],
+    ["H_A, H1, H2, H3, H_D (Ç-16…Ç-20); Holm ailesi", "", false],
+    ["Çoklu evren (Ç-21) ve GLASS tekrarı (Ç-22)", "", false],
+    ["Makale sayılarının yeniden hesabı (Ç-23)", "D-01", false],
+    ["2026–2027 tahminleri kayda geçirilir (Ç-24)", "", false]
+  ]},
+  { ad: "G7 · Makalenin yazımı", kucuk: "sorumlu yazarla", maddeler: [
+    ["Sayı sözlüğü (Ç-25) ve şekil verileri (Ç-26)", "", false],
+    ["Yöntem'in B paragrafları (taslak)", "", false],
+    ["Bulgular · B ve köprü tabloları", "", false],
+    ["Sonuç deseni → cümle tablosuna (planın 2.4'ü ve ön kayıt) uygun metin", "", false]
+  ]},
+  { ad: "G8 · Son denetim", kucuk: "bütün yazarlar", maddeler: [
+    ["Her sayının betik ve dosyadan geldiği denetlenir", "CLAUDE.md, R kılavuzu kural 5", false],
+    ["Sapma tablosu son hâli (Ç-27)", "", false],
+    ["Tekrar üretilebilirlik paketi (Ç-28), boş klasörde baştan çalıştırılır", "", false],
+    ["Bütün yazarların onayı", "", false]
+  ]}
+];
+
+const SAKLA = "makaleBirlesim_v1";
+let depo = null;
+try { depo = window.localStorage; depo.getItem(SAKLA); } catch (e) { depo = null; }   // dosya önizlemelerinde depolama kapalı olabilir
+let durum = {};
+try { durum = JSON.parse((depo && depo.getItem(SAKLA)) || "{}"); } catch (e) { durum = {}; }
+durum.k = durum.k || {}; durum.n = durum.n || {}; durum.c = durum.c || {};
+const kaydet = () => { try { if (depo) depo.setItem(SAKLA, JSON.stringify(durum)); } catch (e) {} };
+const harf = i => "ABCD"[i];
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+function kararCiz() {
+  const kutu = document.getElementById("kararKutusu"); kutu.innerHTML = "";
+  KARARLAR.forEach(k => {
+    const d = document.createElement("div"); d.className = "karar"; d.id = k.id;
+    d.innerHTML = `<div class="ust"><h3>${k.id} · ${esc(k.baslik)}</h3><span class="rozet r-karar">${esc(k.rozet)}</span></div>
+      <p class="baglam">${esc(k.baglam)}</p>` +
+      k.s.map((s, i) => `<label class="secenek ${i === k.oneri ? "oneri" : ""} ${durum.k[k.id] === i ? "secildi" : ""}">
+        <input type="radio" name="${k.id}" value="${i}" ${durum.k[k.id] === i ? "checked" : ""}>
+        <span><span class="bas">${harf(i)} · ${esc(s[0])}</span><br><span class="sonuc">${esc(s[1])}</span></span></label>`).join("") +
+      `<textarea placeholder="Notun (isteğe bağlı)" data-id="${k.id}">${esc(durum.n[k.id] || "")}</textarea>`;
+    kutu.appendChild(d);
+  });
+  kutu.querySelectorAll("input[type=radio]").forEach(r => r.addEventListener("change", e => {
+    durum.k[e.target.name] = +e.target.value; kaydet(); kararCiz();
+  }));
+  kutu.querySelectorAll("textarea").forEach(t => t.addEventListener("input", e => { durum.n[e.target.dataset.id] = e.target.value; kaydet(); }));
+  const n = Object.keys(durum.k).length;
+  document.getElementById("kararSayac").textContent = `${n} / ${KARARLAR.length} karar seçildi`;
+  document.getElementById("kararIlerleme").style.width = (100 * n / KARARLAR.length) + "%";
+}
+document.getElementById("metneDok").onclick = () => {
+  const satirlar = KARARLAR.map(k => {
+    const s = durum.k[k.id];
+    const sec = s === undefined ? "SEÇİLMEDİ" : `${harf(s)} (${k.s[s][0]})`;
+    const not = durum.n[k.id] ? ` — not: ${durum.n[k.id]}` : "";
+    return `${k.id} ${k.baslik}: ${sec}${not}`;
+  });
+  document.getElementById("kararMetni").value = "Kararlarım (makale birleşim kontrol listesi):\n" + satirlar.join("\n");
+};
+document.getElementById("onerileriSec").onclick = () => { KARARLAR.forEach(k => durum.k[k.id] = k.oneri); kaydet(); kararCiz(); };
+document.getElementById("temizle").onclick = () => { durum.k = {}; durum.n = {}; kaydet(); kararCiz(); document.getElementById("kararMetni").value = ""; };
+
+function ciktiCiz(f) {
+  const g = document.getElementById("ciktiGovde"); g.innerHTML = "";
+  CIKTILAR.filter(c => f === "hepsi" || c[3] === f || c[4] === f).forEach(c => {
+    const [cls, ad] = ROZET[c[3]];
+    const zaman = c[4] === "once" ? "" : ` <span class="rozet r-sonra">körlük sonrası</span>`;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><b>${c[0]}</b></td><td>${esc(c[1])}</td><td>${esc(c[2])}</td><td><span class="rozet ${cls}">${ad}</span>${zaman}</td><td>${esc(c[5])}</td>`;
+    g.appendChild(tr);
+  });
+}
+document.querySelectorAll("#ciktiFiltre button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#ciktiFiltre button").forEach(x => x.classList.remove("secili"));
+  b.classList.add("secili"); ciktiCiz(b.dataset.f);
+});
+
+function checkCiz() {
+  const kutu = document.getElementById("checkKutusu"); kutu.innerHTML = "";
+  let top = 0, tam = 0;
+  KAPILAR.forEach((kp, ki) => {
+    let kTam = 0;
+    const lis = kp.maddeler.map((m, mi) => {
+      const anahtar = `${ki}-${mi}`; const v = durum.c[anahtar] !== undefined ? durum.c[anahtar] : m[2];
+      top++; if (v) { tam++; kTam++; }
+      return `<li class="${v ? "tamam" : ""}"><input type="checkbox" id="c${anahtar}" data-a="${anahtar}" ${v ? "checked" : ""}>
+        <label for="c${anahtar}">${esc(m[0])}${m[1] ? `<span class="not">${esc(m[1])}</span>` : ""}</label></li>`;
+    }).join("");
+    const d = document.createElement("details"); d.className = "kapi"; d.open = ki < 5;
+    d.innerHTML = `<summary>${esc(kp.ad)} <span class="kucuk">${kTam}/${kp.maddeler.length} · ${esc(kp.kucuk)}</span></summary><ul>${lis}</ul>`;
+    kutu.appendChild(d);
+  });
+  kutu.querySelectorAll("input[type=checkbox]").forEach(c => c.addEventListener("change", e => {
+    durum.c[e.target.dataset.a] = e.target.checked; kaydet(); checkCiz();
+  }));
+  document.getElementById("cSayac").textContent = `${tam} / ${top} madde tamam`;
+  document.getElementById("cIlerleme").style.width = (100 * tam / top) + "%";
+}
+
+kararCiz(); ciktiCiz("hepsi"); checkCiz();
+</script>
+</body>
+</html>
