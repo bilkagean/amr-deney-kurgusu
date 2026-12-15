@@ -68,7 +68,19 @@ def get_local_done_ids() -> set[int]:
     return done
 
 
-def launch_one(sid: int) -> tuple[bool, str]:
+def get_start_deneme(sid: int) -> int:
+    tes_path = STAN_DIR / f"stan_{sid:03d}_teshis.csv"
+    if not tes_path.exists():
+        return 1
+    try:
+        with tes_path.open() as f:
+            dens = [int(r["deneme"]) for r in csv.DictReader(f) if r.get("deneme")]
+        return (max(dens) + 1) if dens else 1
+    except Exception:
+        return 1
+
+
+def launch_one(sid: int, start_deneme: int = 1, max_deneme: int = 3) -> tuple[bool, str]:
     body = {
         "containers": [
             {
@@ -81,6 +93,8 @@ def launch_one(sid: int) -> tuple[bool, str]:
                 ],
                 "env": [
                     {"name": "STAN_ID", "value": str(sid)},
+                    {"name": "START_DENEME", "value": str(start_deneme)},
+                    {"name": "MAX_DENEME", "value": str(max_deneme)},
                     {"name": "BLOB_BASE_URL", "value": f"https://{STG}.blob.core.windows.net/{CONTAINER}"},
                     {"name": "BLOB_SAS_TOKEN", "secretRef": "blob-sas-token"},
                     {"name": "AMR_ORTAM", "value": "azure_container_apps"},
@@ -112,9 +126,10 @@ def launch_one(sid: int) -> tuple[bool, str]:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mod", default="30d", choices=["30d", "30y", "30_tumu", "30_ve_4"])
+    ap.add_argument("--mod", default="30d", choices=["30d", "30y", "30_tumu", "30_ve_4", "15_tumu"])
     ap.add_argument("--ids", default="")
     ap.add_argument("--limit", type=int, default=0, help="0 = tümü")
+    ap.add_argument("--max-deneme", type=int, default=3, help="Azami deneme sayısı (15-ülke U-07 için 5)")
     ap.add_argument("--ignore-log", action="store_true", help="Eski execution logunu yoksay")
     args = ap.parse_args()
 
@@ -129,6 +144,8 @@ def main():
         hedef = [int(r["stan_id"]) for r in rows if int(r["I_ulke"]) == 30 and r["asiri_duzey"] == "yuksek"]
     elif args.mod == "30_ve_4":
         hedef = [4] + [int(r["stan_id"]) for r in rows if int(r["I_ulke"]) == 30]
+    elif args.mod == "15_tumu":
+        hedef = [int(r["stan_id"]) for r in rows if int(r["I_ulke"]) == 15]
     else:
         hedef = [int(r["stan_id"]) for r in rows if int(r["I_ulke"]) == 30]
 
@@ -160,12 +177,15 @@ def main():
         if not file_exists:
             w.writerow(["timestamp_utc", "stan_id", "execution_name", "status", "note"])
         for i, sid in enumerate(to_launch, 1):
-            ok, msg = launch_one(sid)
+            sd = get_start_deneme(sid)
+            md = max(args.max_deneme, sd + 1)
+            ok, msg = launch_one(sid, start_deneme=sd, max_deneme=md)
             ts = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            note = f"d={sd}..{md}" if sd > 1 or md > 3 else ""
             if ok:
                 started.append((sid, msg))
-                w.writerow([ts, sid, msg, "STARTED", ""])
-                print(f"  [{i:2d}/{len(to_launch)}] stan_{sid:03d} -> {msg} (OK)", flush=True)
+                w.writerow([ts, sid, msg, "STARTED", note])
+                print(f"  [{i:2d}/{len(to_launch)}] stan_{sid:03d} (d={sd}..{md}) -> {msg} (OK)", flush=True)
             else:
                 failed.append((sid, msg))
                 w.writerow([ts, sid, "", "ERROR", msg])

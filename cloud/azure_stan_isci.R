@@ -4,7 +4,7 @@
 #   - Model: stan/temel_model_e1_egitim.stan (temel_model_e1.stan ile birebir aynı model/sonsal)
 #   - Deneme 1: adapt_delta = 0.95, max_treedepth = 10 (orijinal tohum_egitim)
 #   - Deneme 2: adapt_delta = 0.99, max_treedepth = 12 (AYNI sentetik veri — Ö-7A merdiveni, seçim yanlılığı 0)
-#   - Deneme 3: adapt_delta = 0.99, max_treedepth = 12 (yeni sentetik veri — S-08 Kural 4)
+#   - Deneme 3..MAX_DENEME: adapt_delta = 0.99, max_treedepth = 12 (yeni sentetik veri — S-08 Kural 4 / U-07)
 #   - Yakınsama kuralı: R̂ < 1.01, bulk-ESS > 400, tail-ESS > 400, ıraksama = 0
 #   - Çıktı: 200 inceltilmiş çekiliş (.rds, ~215 KB) + teşhis CSV; isteğe bağlı Azure Blob SAS URL'ye PUT.
 #
@@ -14,6 +14,8 @@
 #     BLOB_BASE_URL  : https://<hesap>.blob.core.windows.net/stan-uyumlar
 #     BLOB_SAS_TOKEN : sv=... (başında ? olmadan)
 #     AMR_APP_DIR    : /app (varsayılan)
+#     START_DENEME   : başlangıç deneme no (varsayılan 1; Modal'da d=1..3 bitenler için 4)
+#     MAX_DENEME     : azami deneme no (varsayılan 3; 15-ülke U-07 devamı için 5)
 
 suppressMessages({
   library(data.table)
@@ -80,8 +82,13 @@ blob_yukle <- function(yerel_yol, ad) {
   stop("Blob yükleme hatası (", ad, "): ", son_hata)
 }
 
+start_den <- suppressWarnings(as.integer(Sys.getenv("START_DENEME", unset = "1")))
+if (is.na(start_den) || start_den < 1L) start_den <- 1L
+max_den <- suppressWarnings(as.integer(Sys.getenv("MAX_DENEME", unset = "3")))
+if (is.na(max_den) || max_den < start_den) max_den <- max(3L, start_den)
+
 rds_ad  <- sprintf("stan_%03d.rds", sid)
-tes_ad  <- sprintf("stan_%03d_teshis.csv", sid)
+tes_ad  <- if (start_den > 1L) sprintf("stan_%03d_teshis_d%d.csv", sid, start_den) else sprintf("stan_%03d_teshis.csv", sid)
 rds_yol <- file.path(cikti_dir, rds_ad)
 tes_yol <- file.path(cikti_dir, tes_ad)
 
@@ -90,17 +97,17 @@ if (file.exists(rds_yol) || blob_var_mi(rds_ad)) {
   quit(save = "no", status = 0L)
 }
 
-cat(sprintf("=== Azure Stan İşçisi | stan_%03d (I=%d, %s) | CmdStan %s | R %s ===\n",
-            sid, row$I_ulke, row$asiri_duzey, cmdstan_version(), getRversion()))
+cat(sprintf("=== Azure Stan İşçisi | stan_%03d (I=%d, %s) | deneme=%d..%d | CmdStan %s | R %s ===\n",
+            sid, row$I_ulke, row$asiri_duzey, start_den, max_den, cmdstan_version(), getRversion()))
 
 ust_kayit <- c("m_g", "tau_g", "delta_g", "s_u", "s_v", "sigma_eta", "sigma_eps", "nu")
 tes_satirlar <- list()
 secilen_fit <- NULL
 
-for (den in 1:3) {
+for (den in seq.int(start_den, max_den)) {
   ad_val <- if (den == 1L) 0.95 else 0.99
   td_val <- if (den == 1L) 10L  else 12L
-  t_eg   <- if (den <= 2L) row$tohum_egitim else row$tohum_egitim + 100000L
+  t_eg   <- if (den <= 2L) row$tohum_egitim else row$tohum_egitim + (den - 2L) * 100000L
   t_st   <- row$tohum_stan + (den - 1L) * 100000L
   eg <- uret_egitim_verisi(paket, I_ulke = row$I_ulke, asiri_duzey = row$asiri_duzey, tohum = t_eg)
 
@@ -122,7 +129,7 @@ for (den in 1:3) {
   wall <- as.numeric(difftime(Sys.time(), t0, units = "secs"))
 
   if (inherits(fit, "error")) {
-    tes_satirlar[[den]] <- data.table(
+    tes_satirlar[[length(tes_satirlar) + 1L]] <- data.table(
       stan_id = sid, I_ulke = row$I_ulke, asiri_duzey = row$asiri_duzey, m_idx = row$m_idx,
       deneme = den, adapt_delta = ad_val, max_treedepth = td_val,
       tohum_egitim = t_eg, tohum_stan = t_st,
@@ -144,7 +151,7 @@ for (den in 1:3) {
   irak   <- sum(dg$num_divergent)
   gecti  <- is.finite(rhat) && (rhat < 1.01) && (bulk > 400) && (tail_e > 400) && (irak == 0L)
 
-  tes_satirlar[[den]] <- data.table(
+  tes_satirlar[[length(tes_satirlar) + 1L]] <- data.table(
     stan_id = sid, I_ulke = row$I_ulke, asiri_duzey = row$asiri_duzey, m_idx = row$m_idx,
     deneme = den, adapt_delta = ad_val, max_treedepth = td_val,
     tohum_egitim = t_eg, tohum_stan = t_st,
@@ -189,5 +196,5 @@ if (!is.null(secilen_fit)) {
   blob_yukle(rds_yol, rds_ad)
   cat(sprintf("=== TAMAMLANDI: %s yüklendi ===\n", rds_ad))
 } else {
-  cat(sprintf("=== UYARI: stan_%03d 3 denemede yakınsamadı, teşhis yüklendi ===\n", sid))
+  cat(sprintf("=== UYARI: stan_%03d %d..%d denemede yakınsamadı, teşhis yüklendi ===\n", sid, start_den, max_den))
 }

@@ -130,3 +130,13 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
   - **Veri gizliliği ve K1 körlüğü (`S-08` Kural 6):** Hem Azure imajına hem Modal işçisine **0 bayt ham ATLAS/GLASS verisi ve 0 bayt doğrulama/`2017–2025` verisi** gider; yalnız 11 KB keşif `2005–2014` parametre özeti (`benzetim_parametre_paketi.rds`) ve sentetik eğitim üreteci yüklenir.
 - **Görülen veri:** Yalnız sentetik eğitim verisi (`K1` körlüğü tam).
 - **Onay:** kullanıcı, 15.12.2026 (`başlat`, `3b m başla`).
+
+### U-07 · Run 3b: `S-08` Kural 4 (`%5` durma kuralı) denetimi ve kalan `43` adet 15-ülke uyumunun Azure'da mevcut ayarla tamamlanması (15.12.2026)
+- **Tetiklenen kural:** `S-08` Kural 4 (*"yakınsamayan oran `%5`'i aşarsa durulur ve kullanıcıya sorulur"*). Modal.com harcama üst sınırına (`$12`) ulaşıp durduğunda (`36 / 79` yeni 15-ülke uyumu tamamlandı), mevcut `114` teşhisin (`111` `.rds` + `3` üç denemede geçemeyen `stan_041, 051, 056`) denetiminde:
+  - `30`-ülke (`54` uyum): `0 / 54 = %0,0` (tamamı `d=1` veya `d=2` ile aynı sentetik veride geçti);
+  - `15`-ülke (`60` uyum): `10 / 60 = %16,7` (genel `10 / 114 = %8,8 > %5`) `d=2` (`adapt_delta = 0,99`, `4000` çekiliş) aşamasını kıl payı kaçırarak yeni sentetik tohum (`d=3`) gerektirdi (`9 / 10`'unda `ıraksama = 0`; yalnız `bulk-ESS = 314–377` veya `R̂ = 1,0101–1,0196`).
+- **Karar (kullanıcı Seçenek 1):** Model, önseller, `4 × (2000 + 4000)` çekim uzunluğu, `U-04` yakınsama merdiveni (`0,95 -> aynı veri 0,99 td=12 -> yeni tohum 0,99 td=12`) ve yakınsama eşikleri (`R̂ < 1,01`, `bulk-ESS > 400`, `tail-ESS > 400`, `ıraksama = 0`) değiştirilmeden kalan `43` adet `15`-ülke uyumu Modal'dan **Azure Container Apps (`spaincentral`, ücretsiz kredi)** kuyruğuna aktarılır.
+- **Devam kuralı (`stan_041, 051, 056` ve yeni tohum takibi):** Modal'da `d=1..3` aşamalarını zaten tamamlamış olan `stan_041, 051, 056` doğrudan `d=4` (`tohum_egitim + 200000L`, `adapt_delta = 0,99`, `max_treedepth = 12`) ile devam eder; 15-ülke işleri için üst sınır `MAX_DENEME = 5` olarak tanımlanır (`tohum_egitim + (den - 2) * 100000L`, çakışmasız tohum blokları). Önceki Modal `d=1..3` teşhis satırları silinmez, yeni deneme satırları şeffaf biçimde birleştirilir.
+- **Raporlama:** 8. adım nihai raporunda (`scripts/08e_benzetim_raporu.R`) `15`-ülke ve `30`-ülke gruplarında yeni sentetik tohum gerektiren uyum sayıları/oranları (`d >= 3`) ayrı ayrı ve sınırlılık notuyla raporlanır.
+- **Görülen veri:** Yalnız sentetik eğitim verisi (`K1` körlüğü tam).
+- **Onay:** kullanıcı, 15.12.2026 (`1`).
