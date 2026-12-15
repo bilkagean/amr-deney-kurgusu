@@ -49,7 +49,7 @@ for sid in "${IDS[@]}"; do
     md=5
   fi
   echo "[$(date -u +%FT%TZ)] START stan_${pad} (max_deneme=${md})"
-  docker run --rm \
+  docker run --rm --entrypoint Rscript \
     -e AMR_ORTAM="aws_ec2_m7i_flex" \
     -e START_DENEME=1 \
     -e MAX_DENEME="$md" \
@@ -60,7 +60,7 @@ for sid in "${IDS[@]}"; do
     -v /work/azure_stan_isci.R:/tmp/azure_stan_isci.R:ro \
     -v /work/out:/tmp/stan_out \
     acramrbenzetim1453.azurecr.io/amr-stan:v1 \
-    Rscript /tmp/azure_stan_isci.R "$sid" /tmp/stan_out || true
+    /tmp/azure_stan_isci.R "$sid" /tmp/stan_out || true
 
   for f in "/work/out/stan_${pad}.rds" "/work/out/stan_${pad}_teshis.csv"; do
     if [ -f "$f" ]; then
