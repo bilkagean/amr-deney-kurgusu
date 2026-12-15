@@ -1,0 +1,2 @@
+stan_id,I_ulke,asiri_duzey,m_idx,deneme,adapt_delta,max_treedepth,tohum_egitim,tohum_stan,duvar_sn,cekirdek_sn,max_rhat,min_bulk,min_tail,iraksama,gecti,not
+50,15,yuksek,50,1,0.95,10,3105000,3205000,2278.7,8732.6,1.0072,987.6,721.2,0,TRUE,OK
