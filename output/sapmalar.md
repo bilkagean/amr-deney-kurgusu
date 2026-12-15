@@ -121,3 +121,12 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
 - **Doğrulama:** `scripts/08c_cr2_denklik_testi.R` (`output/08_benzetim/hazirlik/02_cr2_denklik_dogrulama.csv`) ile 7 modelin tamamında (`H1-z²` ve `H1-logit` ortak/kademeli, `H2-z²`, `H2-logit`, `H_A`) tam açık kuklalı `lm()` ile makine hassasiyetinde denklik kanıtlandı: maks $|\Delta\hat\beta| = 2{,}43 \times 10^{-13}$, maks $|\Delta\mathrm{SE}| = 4{,}67 \times 10^{-11}$, maks $|\Delta\mathrm{df}| = 2{,}51 \times 10^{-11}$; önceki Run 2'de `NA` çöken `stan_001, dal_idx = 4` dahil `0` NA.
 - **Görülen veri:** Yalnız sentetik veri (`K1` körlüğü tam).
 - **Onay:** kullanıcı, 14.12.2026 (`1A + 2A + 3A`).
+
+### U-06 · 8. adım Run 3b hesaplama ortamının GCP'den Azure Container Apps + Modal.com hibritine taşınması (`S-08` Kural 6) (15.12.2026)
+- **Ne yapıldı:** Google Cloud ücretsiz kredisi Run 1 + Run 3a (`53 / 200` doğrulanmış Stan uyumu) sonunda tükendiği için GCP (`teori1453`) tamamen kapatıldı (`0` kaynak) ve kalan `147` sentetik `E1` Stan uyumu (`Run 3b`) **Azure for Students (`Azure Container Apps Jobs`, `spaincentral`) + Modal.com** hibrit ortamına taşındı (`cloud/azure_stan_isci.R`, `cloud/Dockerfile.azure_stan`, `cloud/modal_stan_ana.py`).
+- **Değişmeyenler (model, veri, tohum ve yakınsama kuralları birebir aynı):**
+  - Aynı `R 4.5.1`, sabit tarihli Posit CRAN (`2025-12-01`), `CmdStan 2.40.0`, `stan/temel_model_e1_egitim.stan` (`stanc --O1`), `R/benzetim_veri_uret.R`, `stan_gorev_listesi.csv` tohumları ve `U-04` yakınsama merdiveni (`0,95 → aynı veri 0,99 td=12 → yeni tohum 0,99 td=12`).
+  - **Çapraz-bulut sayısal doğrulama:** `stan_004` (`d=1`, `adapt_delta = 0,95`) Azure Container Apps'te (`job-amr-stan-fk47942`) GCP Run 1 ile 4 ondalığa kadar birebir aynı teşhisi üretti (`R̂ = 1,0036`, `bulk-ESS = 1115`, `tail-ESS = 2326`, `ıraksama = 2`).
+  - **Veri gizliliği ve K1 körlüğü (`S-08` Kural 6):** Hem Azure imajına hem Modal işçisine **0 bayt ham ATLAS/GLASS verisi ve 0 bayt doğrulama/`2017–2025` verisi** gider; yalnız 11 KB keşif `2005–2014` parametre özeti (`benzetim_parametre_paketi.rds`) ve sentetik eğitim üreteci yüklenir.
+- **Görülen veri:** Yalnız sentetik eğitim verisi (`K1` körlüğü tam).
+- **Onay:** kullanıcı, 15.12.2026 (`başlat`, `3b m başla`).

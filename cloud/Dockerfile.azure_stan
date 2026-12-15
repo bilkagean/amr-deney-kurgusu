@@ -1,0 +1,40 @@
+# cloud/Dockerfile.azure_stan
+# R 4.5.1 + CmdStan 2.40.0 + önceden derlenmiş temel_model_e1_egitim (0 sn başlangıç derleme)
+# K1 körlüğü: imaja 0 bayt ham ATLAS/GLASS veya doğrulama verisi girmez; yalnız 11 KB keşif parametre paketi ve yapay üreteç girer.
+
+FROM rocker/r-ver:4.5.1
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    CMDSTAN=/opt/cmdstan/cmdstan-2.40.0 \
+    AMR_APP_DIR=/app \
+    OMP_NUM_THREADS=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1 \
+    R_DATATABLE_NUM_THREADS=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential g++ make curl ca-certificates libcurl4-openssl-dev libssl-dev libxml2-dev zlib1g-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Sabit tarihli Posit CRAN deposu (tekrar üretilebilirlik, B7) + cmdstanr
+RUN Rscript -e "options(repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/noble/2025-12-01')); \
+    install.packages(c('data.table', 'posterior', 'jsonlite', 'processx', 'checkmate', 'R6'), Ncpus = 4); \
+    install.packages('cmdstanr', repos = c('https://stan-dev.r-universe.dev', getOption('repos')))"
+
+# CmdStan 2.40.0 (7. adım ve Run 1/Run 3 ile birebir aynı sürüm)
+RUN mkdir -p /opt/cmdstan && \
+    Rscript -e "cmdstanr::install_cmdstan(dir = '/opt/cmdstan', version = '2.40.0', cores = 4, quiet = FALSE)"
+
+WORKDIR /app
+COPY temel_model_e1_egitim.stan /app/temel_model_e1_egitim.stan
+COPY benzetim_veri_uret.R       /app/benzetim_veri_uret.R
+COPY stan_gorev_listesi.csv     /app/stan_gorev_listesi.csv
+COPY benzetim_parametre_paketi.rds /app/benzetim_parametre_paketi.rds
+COPY azure_stan_isci.R          /app/azure_stan_isci.R
+
+# Stan modelini stanc --O1 ile imaj içinde önceden derle (çalışma anında 0 sn derleme)
+RUN Rscript -e "cmdstanr::set_cmdstan_path('/opt/cmdstan/cmdstan-2.40.0'); \
+    m <- cmdstanr::cmdstan_model('/app/temel_model_e1_egitim.stan', stanc_options = list('O1')); \
+    cat('Derlendi:', m\$exe_file(), '\n')"
+
+ENTRYPOINT ["sh", "-c", "exec Rscript /app/azure_stan_isci.R ${STAN_ID:?STAN_ID gerekli}"]
