@@ -1,0 +1,31 @@
+=== RUN 3 [vm4_use_c2d56] BASLADI: 2026-12-14T16:20:01Z ===
+Hostname: amr-run3-vm4.us-east1-b.c.teori1453.internal | vCPU: 56 | RAM: 110Gi | N_PAR: 14
+STAN_IDS: 105,113,117,125,129,137,142,149,155,161,167,173,181,186,193,199,14,21,26,33,40,45,52,57,65,69,77,84,89,96
+=== Stan derleniyor (stanc --O1) ===
+CmdStan path set to: /opt/amr/cmdstan/cmdstan-2.40.0
+Derlendi: /tmp/amr_run3_vm4_use_c2d56/temel_model_e1_egitim 
+=== Stan işçisi başlatılıyor (paralel=14) ===
+=== GCP Stan İşçisi Başladı | 30 görev | paralel=14 | GCS=gs://teori1453-amr-benzetim/stan_uyumlar ===
+[stan_137 | I=30 yuksek | d=1 ad=0.95] duvar=13293s cek=49100s R̂=1.0042 bulk=756 tail=2035 div=0 -> GECTI
+[stan_129 | I=30 yuksek | d=1 ad=0.95] duvar=13362s cek=50081s R̂=1.0103 bulk=671 tail=1450 div=0 -> GECMEDI
+[stan_113 | I=30 yuksek | d=1 ad=0.95] duvar=13414s cek=50021s R̂=1.0075 bulk=1123 tail=1922 div=0 -> GECTI
+[stan_125 | I=30 yuksek | d=1 ad=0.95] duvar=13551s cek=50274s R̂=1.0064 bulk=517 tail=739 div=0 -> GECTI
+[stan_149 | I=30 yuksek | d=1 ad=0.95] duvar=13592s cek=53702s R̂=1.0043 bulk=984 tail=1435 div=0 -> GECTI
+[stan_117 | I=30 yuksek | d=1 ad=0.95] duvar=13611s cek=53090s R̂=1.0052 bulk=1334 tail=1137 div=0 -> GECTI
+[stan_181 | I=30 dusuk | d=1 ad=0.95] duvar=13619s cek=53835s R̂=1.0082 bulk=669 tail=1594 div=0 -> GECTI
+[stan_186 | I=30 dusuk | d=1 ad=0.95] duvar=13675s cek=48359s R̂=1.0116 bulk=429 tail=722 div=0 -> GECMEDI
+[stan_142 | I=30 yuksek | d=1 ad=0.95] duvar=13649s cek=53418s R̂=1.0039 bulk=1191 tail=2489 div=0 -> GECTI
+[stan_155 | I=30 dusuk | d=1 ad=0.95] duvar=13706s cek=47936s R̂=1.0070 bulk=544 tail=977 div=0 -> GECTI
+[stan_173 | I=30 dusuk | d=1 ad=0.95] duvar=13747s cek=54430s R̂=1.0072 bulk=614 tail=1183 div=0 -> GECTI
+[stan_105 | I=30 yuksek | d=1 ad=0.95] duvar=13738s cek=54007s R̂=1.0088 bulk=563 tail=1131 div=0 -> GECTI
+Warning: 1 of 16000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[stan_033 | I=15 yuksek | d=1 ad=0.95] duvar=4247s cek=14859s R̂=1.0043 bulk=1733 tail=2367 div=0 -> GECTI
+[stan_026 | I=15 yuksek | d=1 ad=0.95] duvar=4322s cek=15718s R̂=1.0067 bulk=357 tail=402 div=1 -> GECMEDI
+[stan_014 | I=15 yuksek | d=1 ad=0.95] duvar=4623s cek=16919s R̂=1.0129 bulk=332 tail=533 div=0 -> GECMEDI
+[stan_045 | I=15 yuksek | d=1 ad=0.95] duvar=4417s cek=15909s R̂=1.0068 bulk=586 tail=1014 div=0 -> GECTI
+[stan_040 | I=15 yuksek | d=1 ad=0.95] duvar=4903s cek=16629s R̂=1.0240 bulk=286 tail=191 div=0 -> GECMEDI
+[stan_167 | I=30 dusuk | d=1 ad=0.95] duvar=18641s cek=59569s R̂=1.0091 bulk=665 tail=1344 div=0 -> GECTI
+[stan_057 | I=15 dusuk | d=1 ad=0.95] duvar=6422s cek=17564s R̂=1.0161 bulk=144 tail=412 div=0 -> GECMEDI
+[stan_052 | I=15 dusuk | d=1 ad=0.95] duvar=6927s cek=24459s R̂=1.0284 bulk=198 tail=286 div=0 -> GECMEDI

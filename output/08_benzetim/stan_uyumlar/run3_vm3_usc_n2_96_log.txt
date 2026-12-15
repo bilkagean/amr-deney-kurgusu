@@ -1,0 +1,93 @@
+=== RUN 3 [vm3_usc_n2_96] BASLADI: 2026-12-14T16:19:23Z ===
+Hostname: amr-run3-vm3.us-central1-c.c.teori1453.internal | vCPU: 96 | RAM: 94Gi | N_PAR: 24
+STAN_IDS: 102,106,110,114,118,122,126,130,134,138,144,146,150,156,158,162,168,170,176,178,182,188,190,194,200,12,18,22,24,30,34,38,42,46,50,54,58,62,66,70,74,78,82,86,90,94,98
+=== Stan derleniyor (stanc --O1) ===
+CmdStan path set to: /opt/amr/cmdstan/cmdstan-2.40.0
+Derlendi: /tmp/amr_run3_vm3_usc_n2_96/temel_model_e1_egitim 
+=== Stan işçisi başlatılıyor (paralel=24) ===
+=== GCP Stan İşçisi Başladı | 47 görev | paralel=24 | GCS=gs://teori1453-amr-benzetim/stan_uyumlar ===
+Chain 2 basic_ios::clear: iostream error
+Chain 2 basic_ios::clear: iostream error
+Chain 1 basic_ios::clear: iostream error
+Chain 1 basic_ios::clear: iostream error
+Chain 2 basic_ios::clear: iostream error
+Chain 2 basic_ios::clear: iostream error
+Chain 1 basic_ios::clear: iostream error
+Chain 1 basic_ios::clear: iostream error
+Chain 2 basic_ios::clear: iostream error
+Chain 3 basic_ios::clear: iostream error
+Chain 4 basic_ios::clear: iostream error
+Chain 3 basic_ios::clear: iostream error
+Chain 3 basic_ios::clear: iostream error
+Chain 4 basic_ios::clear: iostream error
+Chain 1 basic_ios::clear: iostream error
+Chain 4 basic_ios::clear: iostream error
+Chain 2 basic_ios::clear: iostream error
+Chain 1 basic_ios::clear: iostream error
+Chain 1 basic_ios::clear: iostream error
+Chain 3 basic_ios::clear: iostream error
+Chain 4 basic_ios::clear: iostream error
+Chain 4 basic_ios::clear: iostream error
+Chain 3 basic_ios::clear: iostream error
+Chain 3 basic_ios::clear: iostream error
+Chain 2 basic_ios::clear: iostream error
+Chain 3 basic_ios::clear: iostream error
+Chain 1 basic_ios::clear: iostream error
+Chain 2 basic_ios::clear: iostream error
+Chain 3 basic_ios::clear: iostream error
+Chain 2 basic_ios::clear: iostream error
+Chain 4 basic_ios::clear: iostream error
+Chain 3 basic_ios::clear: iostream error
+Chain 2 basic_ios::clear: iostream error
+Chain 1 basic_ios::clear: iostream error
+Chain 3 basic_ios::clear: iostream error
+Chain 3 basic_ios::clear: iostream error
+Chain 1 basic_ios::clear: iostream error
+Chain 2 basic_ios::clear: iostream error
+Chain 4 basic_ios::clear: iostream error
+Chain 1 basic_ios::clear: iostream error
+Chain 4 basic_ios::clear: iostream error
+Chain 4 basic_ios::clear: iostream error
+Chain 3 basic_ios::clear: iostream error
+Chain 2 basic_ios::clear: iostream error
+Chain 3 basic_ios::clear: iostream error
+Chain 3 basic_ios::clear: iostream error
+Chain 4 basic_ios::clear: iostream error
+Chain 1 basic_ios::clear: iostream error
+Chain 4 basic_ios::clear: iostream error
+Chain 1 basic_ios::clear: iostream error
+Chain 2 basic_ios::clear: iostream error
+Chain 3 basic_ios::clear: iostream error
+Chain 3 basic_ios::clear: iostream error
+Chain 2 basic_ios::clear: iostream error
+Chain 4 basic_ios::clear: iostream error
+Chain 1 basic_ios::clear: iostream error
+Chain 2 basic_ios::clear: iostream error
+Chain 1 basic_ios::clear: iostream error
+Chain 3 basic_ios::clear: iostream error
+Chain 4 basic_ios::clear: iostream error
+Chain 4 basic_ios::clear: iostream error
+Chain 4 basic_ios::clear: iostream error
+Chain 2 basic_ios::clear: iostream error
+Chain 3 basic_ios::clear: iostream error
+Chain 3 basic_ios::clear: iostream error
+Chain 4 basic_ios::clear: iostream error
+Chain 1 basic_ios::clear: iostream error
+Chain 2 basic_ios::clear: iostream error
+Chain 1 basic_ios::clear: iostream error
+Chain 4 basic_ios::clear: iostream error
+Chain 1 basic_ios::clear: iostream error
+Chain 1 basic_ios::clear: iostream error
+Chain 3 basic_ios::clear: iostream error
+Chain 2 basic_ios::clear: iostream error
+Chain 4 basic_ios::clear: iostream error
+Chain 2 basic_ios::clear: iostream error
+Chain 4 basic_ios::clear: iostream error
+Chain 3 basic_ios::clear: iostream error
+Chain 1 basic_ios::clear: iostream error
+Chain 1 basic_ios::clear: iostream error
+Chain 4 basic_ios::clear: iostream error
+Chain 2 basic_ios::clear: iostream error
+Chain 4 basic_ios::clear: iostream error
+Chain 2 basic_ios::clear: iostream error
+Chain 1 basi

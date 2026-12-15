@@ -1,0 +1,36 @@
+=== RUN 3 [vm5_use_c2d32] BASLADI: 2026-12-14T16:19:58Z ===
+Hostname: amr-run3-vm5.us-east1-c.c.teori1453.internal | vCPU: 32 | RAM: 62Gi | N_PAR: 8
+STAN_IDS: 109,121,133,143,153,165,175,187,197,17,28,37,49,60,72,81,93
+=== Stan derleniyor (stanc --O1) ===
+CmdStan path set to: /opt/amr/cmdstan/cmdstan-2.40.0
+Derlendi: /tmp/amr_run3_vm5_use_c2d32/temel_model_e1_egitim 
+=== Stan işçisi başlatılıyor (paralel=8) ===
+=== GCP Stan İşçisi Başladı | 17 görev | paralel=8 | GCS=gs://teori1453-amr-benzetim/stan_uyumlar ===
+[stan_143 | I=30 yuksek | d=1 ad=0.95] duvar=8433s cek=33424s R̂=1.0046 bulk=1227 tail=2544 div=0 -> GECTI
+[stan_133 | I=30 yuksek | d=1 ad=0.95] duvar=8530s cek=33686s R̂=1.0022 bulk=1141 tail=1707 div=0 -> GECTI
+[stan_121 | I=30 yuksek | d=1 ad=0.95] duvar=8537s cek=33813s R̂=1.0049 bulk=1120 tail=1086 div=0 -> GECTI
+[stan_109 | I=30 yuksek | d=1 ad=0.95] duvar=8537s cek=33922s R̂=1.0028 bulk=1389 tail=2989 div=0 -> GECTI
+Warning: 2 of 16000 (0.0%) transitions hit the maximum treedepth limit of 10.
+See https://mc-stan.org/misc/warnings for details.
+
+[stan_017 | I=15 yuksek | d=1 ad=0.95] duvar=2730s cek=10304s R̂=1.0033 bulk=1177 tail=1689 div=0 -> GECTI
+[stan_028 | I=15 yuksek | d=1 ad=0.95] duvar=2708s cek=9524s R̂=1.0034 bulk=1218 tail=1267 div=0 -> GECTI
+Warning: 6 of 16000 (0.0%) transitions hit the maximum treedepth limit of 10.
+See https://mc-stan.org/misc/warnings for details.
+
+[stan_187 | I=30 dusuk | d=1 ad=0.95] duvar=12318s cek=42404s R̂=1.0298 bulk=130 tail=238 div=0 -> GECMEDI
+[stan_165 | I=30 dusuk | d=1 ad=0.95] duvar=12345s cek=41849s R̂=1.0048 bulk=523 tail=1127 div=0 -> GECTI
+[stan_175 | I=30 dusuk | d=1 ad=0.95] duvar=12262s cek=42627s R̂=1.0124 bulk=301 tail=561 div=0 -> GECMEDI
+[stan_037 | I=15 yuksek | d=1 ad=0.95] duvar=3564s cek=10636s R̂=1.0192 bulk=238 tail=415 div=0 -> GECMEDI
+[stan_153 | I=30 dusuk | d=1 ad=0.95] duvar=13341s cek=52817s R̂=1.0199 bulk=239 tail=400 div=0 -> GECMEDI
+[stan_197 | I=30 dusuk | d=1 ad=0.95] duvar=5923s cek=22608s R̂=1.0104 bulk=523 tail=910 div=0 -> GECMEDI
+[stan_072 | I=15 dusuk | d=1 ad=0.95] duvar=2825s cek=10828s R̂=1.0048 bulk=954 tail=1639 div=0 -> GECTI
+[stan_049 | I=15 yuksek | d=1 ad=0.95] duvar=3935s cek=10562s R̂=1.0045 bulk=271 tail=325 div=0 -> GECMEDI
+Warning: 1 of 16000 (0.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
+[stan_060 | I=15 dusuk | d=1 ad=0.95] duvar=4354s cek=13925s R̂=1.0270 bulk=123 tail=255 div=1 -> GECMEDI
+[stan_037 | I=15 yuksek | d=2 ad=0.99] duvar=6632s cek=25079s R̂=1.0077 bulk=307 tail=287 div=0 -> GECMEDI
+Warning: 213 of 16000 (1.0%) transitions ended with a divergence.
+See https://mc-stan.org/misc/warnings for details.
+
