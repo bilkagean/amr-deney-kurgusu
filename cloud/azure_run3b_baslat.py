@@ -74,8 +74,11 @@ def launch_one(sid: int) -> tuple[bool, str]:
             {
                 "name": JOB,
                 "image": IMAGE,
-                "command": ["Rscript"],
-                "args": ["/app/azure_stan_isci.R", str(sid)],
+                "command": ["sh", "-c"],
+                "args": [
+                    'curl -sS -f "${BLOB_BASE_URL}/_scripts/azure_stan_isci.R?${BLOB_SAS_TOKEN}" -o /tmp/azure_stan_isci.R '
+                    '&& exec Rscript /tmp/azure_stan_isci.R "${STAN_ID}"'
+                ],
                 "env": [
                     {"name": "STAN_ID", "value": str(sid)},
                     {"name": "BLOB_BASE_URL", "value": f"https://{STG}.blob.core.windows.net/{CONTAINER}"},
@@ -109,9 +112,10 @@ def launch_one(sid: int) -> tuple[bool, str]:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mod", default="30d", choices=["30d", "30y", "30_tumu"])
+    ap.add_argument("--mod", default="30d", choices=["30d", "30y", "30_tumu", "30_ve_4"])
     ap.add_argument("--ids", default="")
     ap.add_argument("--limit", type=int, default=0, help="0 = tümü")
+    ap.add_argument("--ignore-log", action="store_true", help="Eski execution logunu yoksay")
     args = ap.parse_args()
 
     with GOREV_CSV.open() as f:
@@ -123,6 +127,8 @@ def main():
         hedef = [int(r["stan_id"]) for r in rows if int(r["I_ulke"]) == 30 and r["asiri_duzey"] == "dusuk"]
     elif args.mod == "30y":
         hedef = [int(r["stan_id"]) for r in rows if int(r["I_ulke"]) == 30 and r["asiri_duzey"] == "yuksek"]
+    elif args.mod == "30_ve_4":
+        hedef = [4] + [int(r["stan_id"]) for r in rows if int(r["I_ulke"]) == 30]
     else:
         hedef = [int(r["stan_id"]) for r in rows if int(r["I_ulke"]) == 30]
 
@@ -130,7 +136,7 @@ def main():
 
     # Daha önce başlatılan ve hâlâ çalışanları tekrar başlatma
     active_sids = set()
-    if EXEC_LOG.exists():
+    if EXEC_LOG.exists() and not args.ignore_log:
         with EXEC_LOG.open() as f:
             for r in csv.DictReader(f):
                 if r.get("status") == "STARTED":

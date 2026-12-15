@@ -54,20 +54,30 @@ blob_sas  <- Sys.getenv("BLOB_SAS_TOKEN", unset = "")
 blob_var_mi <- function(ad) {
   if (!nzchar(blob_base) || !nzchar(blob_sas)) return(FALSE)
   url <- sprintf("%s/%s?%s", sub("/$", "", blob_base), ad, sub("^\\?", "", blob_sas))
-  code <- system2("curl", c("-s", "-o", "/dev/null", "-I", "-w", "%{http_code}", url), stdout = TRUE)
-  identical(trimws(code), "200")
+  res <- processx::run(
+    "curl",
+    c("-s", "-o", "/dev/null", "-I", "-w", "%{http_code}", url),
+    error_on_status = FALSE
+  )
+  identical(res$status, 0L) && identical(trimws(res$stdout), "200")
 }
 
 blob_yukle <- function(yerel_yol, ad) {
   if (!nzchar(blob_base) || !nzchar(blob_sas)) return(invisible(TRUE))
   url <- sprintf("%s/%s?%s", sub("/$", "", blob_base), ad, sub("^\\?", "", blob_sas))
-  rc <- system2("curl", c("-sS", "-f", "-X", "PUT", "-H", "x-ms-blob-type: BlockBlob",
-                          "--data-binary", paste0("@", yerel_yol), url),
-                stdout = FALSE, stderr = TRUE)
-  if (!is.null(attr(rc, "status")) && attr(rc, "status") != 0L) {
-    stop("Blob yükleme hatası (", ad, "): ", paste(rc, collapse = "\n"))
+  son_hata <- ""
+  for (den in 1:3) {
+    res <- processx::run(
+      "curl",
+      c("-sS", "-f", "-X", "PUT", "-H", "x-ms-blob-type: BlockBlob",
+        "--data-binary", paste0("@", yerel_yol), url),
+      error_on_status = FALSE
+    )
+    if (identical(res$status, 0L)) return(invisible(TRUE))
+    son_hata <- sprintf("status=%d stderr=%s", res$status, trimws(res$stderr))
+    Sys.sleep(2 * den)
   }
-  invisible(TRUE)
+  stop("Blob yükleme hatası (", ad, "): ", son_hata)
 }
 
 rds_ad  <- sprintf("stan_%03d.rds", sid)
