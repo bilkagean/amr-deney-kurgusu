@@ -140,3 +140,12 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
 - **Raporlama:** 8. adım nihai raporunda (`scripts/08e_benzetim_raporu.R`) `15`-ülke ve `30`-ülke gruplarında yeni sentetik tohum gerektiren uyum sayıları/oranları (`d >= 3`) ayrı ayrı ve sınırlılık notuyla raporlanır.
 - **Görülen veri:** Yalnız sentetik eğitim verisi (`K1` körlüğü tam).
 - **Onay:** kullanıcı, 15.12.2026 (`1`).
+
+### U-08 · Run 3b kalan `38` uyumun AWS (`eu-north-1`) ve Kaggle Notebooks (CPU) ücretsiz kaynaklarına dağıtılması (`S-08` Kural 6) (16.12.2026)
+- **Ne yapıldı:** `137 / 200` doğrulanmış uyum sonrasında Azure'da hâlihazırda aktif çalışan `25` konteynere hiç dokunulmadan, henüz başlamamış `25` Azure kuyruk işi iptal edilip eski 5-saatlik sınıra takılan `13` adet 15-ülke işiyle birlikte toplam kalan **`38` sentetik Stan uyumu** iki ücretsiz hesaplama ortamına bölüştürüldü:
+  - **AWS `eu-north-1` (`FREE` plan `$100` kredi · `4 × m7i-flex.large`, `8 vCPU`, `32 GiB RAM` · `18` uyum):** `14×15-ülke` (`26, 53, 58, 60, 64, 69, 70, 77, 78, 84, 88, 91, 97, 99`, `MAX_DENEME = 5`) + `4×30-ülke` (`190, 193, 194, 198`, `MAX_DENEME = 3`). Azure'daki birebir aynı `amr-stan:v1` Docker imajı (`R 4.5.1`, Posit `2025-12-01`, `CmdStan 2.40.0`, `temel_model_e1_egitim`) ve `cloud/azure_stan_isci.R` çalıştırılır (`cloud/aws_stan_runner.sh`); çıktılar şifreli özel `s3://amr-benzetim-stan-971244029703` kovasına yazılır ve iş bitince sunucular otomatik kapanıp silinir (`auto-terminate`).
+  - **Kaggle Notebooks CPU (`5` paralel özel oturum × `4 CPU / 30 GB RAM = 20 vCPU`, `₺0` · `20` uyum):** `20×30-ülke` (`amr-stan-k1..k5`, her biri `4` uyum: `115, 151..189`, `MAX_DENEME = 3`). Birebir aynı `CmdStan 2.40.0`, `temel_model_e1_egitim.stan` (`O1`), `R/benzetim_veri_uret.R`, `stan_gorev_listesi.csv` tohumları ve `U-04`/`U-07` yakınsama merdiveni kullanılır (`cloud/kaggle_stan_isci.R`).
+- **Veri gizliliği ve K1 körlüğü (`S-08` Kural 6):** Hem AWS'ye hem özel Kaggle veri setine (`bilgekaankaplan/amr-stan-inputs`, `44 KB`) **0 bayt ham ATLAS/GLASS verisi ve 0 bayt doğrulama/`2017–2025` verisi** gider.
+- **Tam kapsama doğrulaması:** `137` (tamamlanan) + `25` (Azure aktif) + `18` (AWS `eu-north-1`) + `20` (Kaggle) = **`200 / 200`** (`0` çakışma, `0` eksik).
+- **Görülen veri:** Yalnız sentetik eğitim verisi (`K1` körlüğü tam).
+- **Onay:** kullanıcı, 16.12.2026 (`azure aktif 25 iş kalsın. aws ve kaggle arasında bölüştür. kalanları hızlıca bitsin`).
