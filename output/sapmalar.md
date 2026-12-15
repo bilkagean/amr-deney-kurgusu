@@ -149,3 +149,11 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
 - **Tam kapsama doğrulaması:** `137` (tamamlanan) + `25` (Azure aktif) + `18` (AWS `eu-north-1`) + `20` (Kaggle) = **`200 / 200`** (`0` çakışma, `0` eksik).
 - **Görülen veri:** Yalnız sentetik eğitim verisi (`K1` körlüğü tam).
 - **Onay:** kullanıcı, 16.12.2026 (`azure aktif 25 iş kalsın. aws ve kaggle arasında bölüştür. kalanları hızlıca bitsin`).
+
+### U-09 · Azure `$100` harcama sınırı sonrası kalan `25` uyumun Akamai/Linode (`eu-central`, `6 × g6-dedicated-4`) ücretsiz promosyon kredisine aktarılması (16.12.2026)
+- **Ne oldu:** `Azure for Students` aboneliği `16.12.2026 ~01:18` itibarıyla `$100` harcama sınırına ulaşarak salt-okunur kapandı (`ReadOnlyDisabledSubscription`; `0` ek ücret). Azure'da biten `48` uyumun tamamı (`137 / 200`) kapanmadan önce yerel diske ve GitHub'a yedeklenmişti (`0` kayıp); yarıda kalan **`25` uyum** (`17×15-ülke`: `40, 41, 49, 51, 54, 55, 56, 57, 61, 62, 65, 66, 73, 81, 92, 95, 96` + `8×30-ülke`: `129, 166, 177, 185, 188, 195, 196, 197`) **Akamai/Linode (`eu-central`, `$100` `SUPPORT10060` ücretsiz promosyon kredisi)** üzerinde **`6 × g6-dedicated-4`** (`24` Dedicated CPU, `48 GiB RAM`, `$0,108/saat × 6 = $0,648/saat`) düğümlerine aktarıldı (`cloud/linode_stan_runner.sh`).
+- **Değişmeyenler:** Birebir aynı `cloud/Dockerfile.azure_stan` (`R 4.5.1`, Posit `2025-12-01`, `CmdStan 2.40.0`, `temel_model_e1_egitim.stan` `O1`), `cloud/azure_stan_isci.R`, `stan_gorev_listesi.csv` tohumları ve `U-04`/`U-07` yakınsama merdiveni (`stan_041, 051, 056` için `d=4..5`; diğer `15`-ülke `d=1..5`; `30`-ülke `d=1..3`).
+- **Veri gizliliği ve K1 körlüğü (`S-08` Kural 6):** Linode düğümlerine **0 bayt ham ATLAS/GLASS verisi ve 0 bayt doğrulama/`2017–2025` verisi** gider (yalnız `44 KB` sentetik özet paketi).
+- **Tam kapsama doğrulaması:** `137` (tamamlanan) + `18` (AWS `eu-north-1`) + `20` (Kaggle CPU) + `25` (Linode `eu-central`) = **`200 / 200`** (`0` çakışma, `0` eksik).
+- **Görülen veri:** Yalnız sentetik eğitim verisi (`K1` körlüğü tam).
+- **Onay:** kullanıcı, 16.12.2026 (`promosyon kredilerimi aldım. hadi bitirelim`).
