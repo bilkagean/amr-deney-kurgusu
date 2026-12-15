@@ -6,22 +6,11 @@ REG="${2:-eu-north-1}"
 WORKER_NAME="${3:-w1}"
 IDS_STR="${4:-}"
 
-mkdir -p /work/out /work/logs
-LOGF="/work/logs/${WORKER_NAME}.log"
+mkdir -p /work/out /work/logs /work/build/cloud /work/build/R /work/build/stan /work/build/output/08_benzetim/hazirlik
+LOGF="/work/logs/${WORKER_NAME}_v2.log"
 exec > >(tee -a "$LOGF") 2>&1
 
-echo "=== [$(date -u +%FT%TZ)] AWS m7i-flex.large (${WORKER_NAME}) starting | IDs: ${IDS_STR} ==="
-lscpu | head -n 12 || true
-
-# Pull R worker script and Docker image from ACR
-aws s3 cp "s3://${BUCKET}/_scripts/azure_stan_isci.R" /work/azure_stan_isci.R --region "$REG"
-aws s3 cp "s3://${BUCKET}/_scripts/.acr_pass" /tmp/.acr_pass --region "$REG"
-chmod 600 /tmp/.acr_pass
-docker login acramrbenzetim1453.azurecr.io -u acramrbenzetim1453 --password-stdin < /tmp/.acr_pass
-rm -f /tmp/.acr_pass
-docker pull acramrbenzetim1453.azurecr.io/amr-stan:v1
-docker logout acramrbenzetim1453.azurecr.io || true
-echo "=== [$(date -u +%FT%TZ)] Docker image ready (${WORKER_NAME}) ==="
+echo "=== [$(date -u +%FT%TZ)] AWS m7i-flex.large (${WORKER_NAME}) v2 (Azure-free Docker build) | IDs: ${IDS_STR} ==="
 
 # Periodic heartbeat uploader (every 60s)
 (
@@ -36,6 +25,21 @@ echo "=== [$(date -u +%FT%TZ)] Docker image ready (${WORKER_NAME}) ==="
   done
 ) &
 HB_PID=$!
+
+# Download 44 KB synthetic build context from private S3 (0 bytes raw/validation data)
+aws s3 cp "s3://${BUCKET}/_build/Dockerfile.azure_stan" /work/build/cloud/Dockerfile.azure_stan --region "$REG"
+aws s3 cp "s3://${BUCKET}/_build/azure_stan_isci.R" /work/build/cloud/azure_stan_isci.R --region "$REG"
+aws s3 cp "s3://${BUCKET}/_build/benzetim_veri_uret.R" /work/build/R/benzetim_veri_uret.R --region "$REG"
+aws s3 cp "s3://${BUCKET}/_build/temel_model_e1_egitim.stan" /work/build/stan/temel_model_e1_egitim.stan --region "$REG"
+aws s3 cp "s3://${BUCKET}/_build/stan_gorev_listesi.csv" /work/build/output/08_benzetim/hazirlik/stan_gorev_listesi.csv --region "$REG"
+aws s3 cp "s3://${BUCKET}/_build/benzetim_parametre_paketi.rds" /work/build/output/08_benzetim/hazirlik/benzetim_parametre_paketi.rds --region "$REG"
+cp /work/build/cloud/azure_stan_isci.R /work/azure_stan_isci.R
+
+if ! docker image inspect amr-stan:local >/dev/null 2>&1; then
+  echo "=== [$(date -u +%FT%TZ)] Building amr-stan:local natively on AWS (rocker/r-ver:4.5.1 + CmdStan 2.40.0) ==="
+  docker build -f /work/build/cloud/Dockerfile.azure_stan -t amr-stan:local /work/build
+fi
+echo "=== [$(date -u +%FT%TZ)] Docker image amr-stan:local READY (${WORKER_NAME}) ==="
 
 read -ra IDS <<< "$IDS_STR"
 for sid in "${IDS[@]}"; do
@@ -59,7 +63,7 @@ for sid in "${IDS[@]}"; do
     -e R_DATATABLE_NUM_THREADS=1 \
     -v /work/azure_stan_isci.R:/tmp/azure_stan_isci.R:ro \
     -v /work/out:/tmp/stan_out \
-    acramrbenzetim1453.azurecr.io/amr-stan:v1 \
+    amr-stan:local \
     /tmp/azure_stan_isci.R "$sid" /tmp/stan_out || true
 
   for f in "/work/out/stan_${pad}.rds" "/work/out/stan_${pad}_teshis.csv"; do
@@ -73,6 +77,6 @@ done
 kill "$HB_PID" 2>/dev/null || true
 echo "DONE ${WORKER_NAME} $(date -u +%FT%TZ)" > "/work/logs/DONE_${WORKER_NAME}.txt"
 aws s3 cp "/work/logs/DONE_${WORKER_NAME}.txt" "s3://${BUCKET}/_logs/DONE_${WORKER_NAME}.txt" --region "$REG" || true
-aws s3 cp "$LOGF" "s3://${BUCKET}/_logs/${WORKER_NAME}.log" --region "$REG" || true
+aws s3 cp "$LOGF" "s3://${BUCKET}/_logs/${WORKER_NAME}_v2.log" --region "$REG" || true
 echo "=== [$(date -u +%FT%TZ)] ${WORKER_NAME} ALL FINISHED — shutting down (auto-terminate) ==="
 shutdown -h now
