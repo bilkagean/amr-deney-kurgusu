@@ -140,7 +140,8 @@ uret_dogrulama_dunyasi <- function(paket, I_ulke, asiri_duzey = c("dusuk", "yuks
   asiri_duzey <- match.arg(asiri_duzey)
   set.seed(as.integer(tohum))
   if (is.null(p_komp)) {
-    p_komp <- if (!is.null(paket$p_komp) && is.finite(paket$p_komp)) as.numeric(paket$p_komp) else 0.12
+    # D-11 A (16.12.2026): Keşif 2005–2014 O7 (ülke × patojen × yıl toplam N) oranı = 68 / 868
+    p_komp <- if (!is.null(paket$p_komp) && is.finite(paket$p_komp)) as.numeric(paket$p_komp) else (68 / 868)
   }
 
   gr <- paket$gruplar

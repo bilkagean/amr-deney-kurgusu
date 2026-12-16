@@ -514,6 +514,240 @@ def cmd_ana_durum(args: argparse.Namespace) -> None:
     print(f"OZET | Yerel toplam: {n_yerel}/4000 ({100*n_yerel/4000:.1f}%) | Aktif VM: {aktif}/{len(st['vms'])}")
 
 
+def cmd_pilot6_baslat(args: argparse.Namespace) -> None:
+    """6 Vultr VM (72 vCPU) üzerinde paralel 72-dal pilotu (1 dal/vCPU, ~10-15 dk).
+    VMs pilot sonrası kapatılmaz; 7/7 geçerse ana-ekle komutuyla doğrudan Run 4'e devam edilir."""
+    STATE_DIR.mkdir(parents=True, exist_ok=True)
+    tar_path = STATE_DIR / "run4_girdi.tar.gz"
+    subprocess.run(["bash", str(REPO / "cloud" / "run4_paketle.sh"), str(tar_path)], check=True)
+
+    # 72 pilot dalı: 48 x 15-yuksek (12 Stan x 4) + 24 x 30-yuksek (6 Stan x 4)
+    # Her VM'ye tam 8 x 15-ulke + 4 x 30-ulke = 12 dal (1 dal/vCPU) dengeli dağılır!
+    with open(MANIFEST, newline="") as f:
+        rows = list(csv.DictReader(f))
+    s15 = [int(r["stan_id"]) for r in rows if r["kosul_ad"] == "15-yuksek"][:12]
+    s30 = [int(r["stan_id"]) for r in rows if r["kosul_ad"] == "30-yuksek"][:6]
+    t15 = [(sid, dal) for sid in s15 for dal in range(1, 5)]
+    t30 = [(sid, dal) for sid in s30 for dal in range(1, 5)]
+    n_vms = args.n_vms
+    assert len(t15) == 48 and len(t30) == 24 and n_vms == 6
+
+    vtok = VULTR_TOKEN_PATH.read_text().strip()
+    ssh_id = vultr_ssh_key_id(vtok)
+    vms = []
+    v_ids = []
+    for i in range(n_vms):
+        lbl = f"amr-run4-v{i+1:02d}"
+        vm = vultr_create_vm(vtok, lbl, ssh_id, plan="vhp-12c-24gb-amd")
+        v_ids.append((vm["id"], lbl))
+        print(f"  Vultr açılıyor: {lbl} ({vm['id']})")
+    for vid, lbl in v_ids:
+        ip = vultr_wait_ip(vtok, vid)
+        vms.append({"provider": "vultr", "id": vid, "ip": ip, "user": "root", "cores": 12, "label": lbl})
+        print(f"  Vultr aktif: {lbl} ({ip}, 12 vCPU)")
+
+    shards_dir = STATE_DIR / "pilot6_shards"
+    shards_dir.mkdir(parents=True, exist_ok=True)
+    for i, vm in enumerate(vms):
+        sub_rows = t15[i*8:(i+1)*8] + t30[i*4:(i+1)*4]
+        scsv = shards_dir / f"{vm['label']}_pilot.csv"
+        with open(scsv, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=["stan_id", "dal_idx"])
+            w.writeheader()
+            for sid, dal in sub_rows:
+                w.writerow({"stan_id": sid, "dal_idx": dal})
+        vm["pilot_csv"] = str(scsv)
+        vm["n_pilot"] = len(sub_rows)
+
+    state_file = STATE_DIR / "pilot6_vms.json"
+    state_file.write_text(json.dumps({"p_komp": args.p_komp, "vms": vms}, indent=2))
+
+    from concurrent.futures import ThreadPoolExecutor
+    def baslat_bir(vm: dict) -> str:
+        ip = vm["ip"]
+        wait_ssh("root", ip)
+        scp_to(tar_path, "root", ip, "/root/run4_girdi.tar.gz")
+        scp_to(Path(vm["pilot_csv"]), "root", ip, "/root/pilot_gorevler.csv")
+        scp_to(REPO / "cloud" / "run4_bulut_pilot.sh", "root", ip, "/root/run4_bulut_pilot.sh")
+        ssh_cmd(
+            "root", ip,
+            f"chmod +x /root/run4_bulut_pilot.sh && "
+            f"nohup bash /root/run4_bulut_pilot.sh /root/run4_girdi.tar.gz /root/pilot_gorevler.csv {args.p_komp} 12 "
+            f"> /root/pilot_master.log 2>&1 < /dev/null &"
+        )
+        return f"OK {vm['label']} ({ip}, 12 dal: 8x15u + 4x30u)"
+
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for msg in ex.map(baslat_bir, vms):
+            print(" ", msg)
+    print(f"PILOT6_BASLADI | 6 Vultr VM (72 vCPU) | 72 dal (woodbury + clubSandwich) | p_komp={args.p_komp}")
+
+
+def cmd_pilot6_cek(args: argparse.Namespace) -> None:
+    state_file = STATE_DIR / "pilot6_vms.json"
+    st = json.loads(state_file.read_text())
+    out_wb = REPO / "output" / "08_benzetim" / "pilot_run4_wb"
+    out_cs = REPO / "output" / "08_benzetim" / "pilot_run4_cs"
+    out_wb.mkdir(parents=True, exist_ok=True)
+    out_cs.mkdir(parents=True, exist_ok=True)
+
+    hepsi_bitti = True
+    for vm in st["vms"]:
+        ip = vm["ip"]
+        r = ssh_cmd("root", ip,
+                    "echo WB=$(ls /root/run4_work/out_wb/dal_*.rds 2>/dev/null | wc -l) "
+                    "CS=$(ls /root/run4_work/out_cs/dal_*.rds 2>/dev/null | wc -l); "
+                    "tail -n 2 /root/pilot_master.log 2>/dev/null", check=False)
+        out_txt = " | ".join(ln.strip() for ln in r.stdout.splitlines() if ln.strip())
+        bitti = "PILOT_BITTI" in out_txt
+        if not bitti:
+            hepsi_bitti = False
+        print(f"  {vm['label']} ({ip}): {out_txt}")
+        # Mevcut dosyaları çek
+        subprocess.run(["rsync", "-az", "--include=dal_*.rds", "--exclude=*",
+                        "-e", f"ssh {' '.join(SSH_OPTS)}", f"root@{ip}:/root/run4_work/out_wb/", f"{out_wb}/"],
+                       capture_output=True, check=False)
+        subprocess.run(["rsync", "-az", "--include=dal_*.rds", "--exclude=*",
+                        "-e", f"ssh {' '.join(SSH_OPTS)}", f"root@{ip}:/root/run4_work/out_cs/", f"{out_cs}/"],
+                       capture_output=True, check=False)
+
+    n_wb = len(list(out_wb.glob("dal_*.rds")))
+    n_cs = len(list(out_cs.glob("dal_*.rds")))
+    print(f"PILOT6_DURUM | wb={n_wb}/72 | cs={n_cs}/72 | hepsi_bitti={hepsi_bitti}")
+
+
+def cmd_ana_ekle(args: argparse.Namespace) -> None:
+    """Hazır 6 pilot Vultr VM'sini KAPATMADAN korur (Docker önbelleği sıcak!), üstüne kalan
+    Vultr (+4 -> 10), AWS eu-north-1 (4 x 16c = 64 vCPU) ve Linode (10 x 4c = 40 CPU) ekleyip
+    kalan Run 4a+4b dallarını tüm 224 vCPU'ya dağıtır."""
+    STATE_DIR.mkdir(parents=True, exist_ok=True)
+    out_dir = REPO / "output" / "08_benzetim" / "ana_run4_raw"
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    # Doğrulanmış woodbury pilot çıktıları varsa ana_run4_raw'a kopyala (aynı imaj, aynı p_komp, aynı tohum!)
+    if args.pilotu_kullan:
+        wb_dir = REPO / "output" / "08_benzetim" / "pilot_run4_wb"
+        kopya = 0
+        for p in sorted(wb_dir.glob("dal_*.rds")):
+            hedef = out_dir / p.name
+            if not hedef.exists():
+                hedef.write_bytes(p.read_bytes())
+                kopya += 1
+        print(f"Doğrulanmış pilot woodbury çıktıları eklendi: {kopya} dal")
+
+    tasks = load_all_4000_tasks(out_dir)
+    if not tasks:
+        print("Tüm 4.000 dal zaten tamamlanmış!")
+        return
+
+    tar_path = STATE_DIR / "run4_girdi.tar.gz"
+    if not tar_path.exists():
+        subprocess.run(["bash", str(REPO / "cloud" / "run4_paketle.sh"), str(tar_path)], check=True)
+
+    t15 = [t for t in tasks if t[2] == 15]
+    t30 = [t for t in tasks if t[2] == 30]
+    interleaved = []
+    for i in range(max(len(t15), len(t30))):
+        if i < len(t30): interleaved.append(t30[i])
+        if i < len(t15): interleaved.append(t15[i])
+
+    # 0) Mevcut hazır 6 Vultr pilot VM'sini al (zaten Docker imajlı, 0 sn kurulum!)
+    pilot_st = json.loads((STATE_DIR / "pilot6_vms.json").read_text())
+    fleet: list[dict] = []
+    for vm in pilot_st["vms"]:
+        fleet.append({
+            "provider": "vultr", "id": vm["id"], "ip": vm["ip"],
+            "user": "root", "cores": 12, "label": vm["label"], "hazir": True,
+        })
+    print(f"Mevcut hazır Vultr VM'leri korundu: {len(fleet)} VM ({len(fleet)*12} vCPU, 0 sn kurulum)")
+
+    # 1) Ek Vultr VM'leri (v07..v10)
+    if args.ek_vultr > 0:
+        vtok = VULTR_TOKEN_PATH.read_text().strip()
+        ssh_id = vultr_ssh_key_id(vtok)
+        v_ids = []
+        for i in range(args.ek_vultr):
+            lbl = f"amr-run4-v{len(pilot_st['vms']) + i + 1:02d}"
+            vm = vultr_create_vm(vtok, lbl, ssh_id, plan="vhp-12c-24gb-amd")
+            v_ids.append((vm["id"], lbl))
+        for vid, lbl in v_ids:
+            ip = vultr_wait_ip(vtok, vid)
+            fleet.append({"provider": "vultr", "id": vid, "ip": ip, "user": "root", "cores": 12, "label": lbl, "hazir": False})
+            print(f"  Ek Vultr hazır: {lbl} ({ip}, 12 vCPU)")
+
+    # 2) AWS eu-north-1 (4 x c7i.4xlarge = 64 vCPU)
+    if args.aws > 0:
+        aws_vms = aws_launch_vms(args.aws, inst_type=args.aws_type)
+        for vm in aws_vms:
+            vm["hazir"] = False
+            fleet.append(vm)
+            print(f"  AWS hazır: {vm['label']} ({vm['ip']}, {vm['cores']} vCPU)")
+
+    # 3) Linode eu-central (10 x g6-dedicated-4 = 40 CPU)
+    if args.linode > 0:
+        ltok = LINODE_TOKEN_PATH.read_text().strip()
+        l_ids = []
+        for i in range(args.linode):
+            lbl = f"amr-run4-l{i+1:02d}"
+            vm = linode_create_vm(ltok, lbl, plan="g6-dedicated-4")
+            l_ids.append((vm["id"], lbl))
+        for lid, lbl in l_ids:
+            ip = linode_wait_ip(ltok, lid)
+            fleet.append({"provider": "linode", "id": lid, "ip": ip, "user": "root", "cores": 4, "label": lbl, "hazir": False})
+            print(f"  Linode hazır: {lbl} ({ip}, 4 CPU)")
+
+    tot_cores = sum(vm["cores"] for vm in fleet)
+    vm_tasks = [[] for _ in fleet]
+    slots = []
+    for idx, vm in enumerate(fleet):
+        slots.extend([idx] * vm["cores"])
+    for k, t in enumerate(interleaved):
+        vm_tasks[slots[k % len(slots)]].append(t)
+
+    shards_dir = STATE_DIR / "vm_shards"
+    shards_dir.mkdir(parents=True, exist_ok=True)
+    for idx, vm in enumerate(fleet):
+        scsv = shards_dir / f"{vm['label']}.csv"
+        with open(scsv, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=["stan_id", "dal_idx"])
+            w.writeheader()
+            for sid, dal, _ in vm_tasks[idx]:
+                w.writerow({"stan_id": sid, "dal_idx": dal})
+        vm["shard_csv"] = str(scsv)
+        vm["n_hedef"] = len(vm_tasks[idx])
+        vm["silindi"] = False
+
+    fleet_file = STATE_DIR / "fleet.json"
+    fleet_file.write_text(json.dumps({"p_komp": args.p_komp, "tot_cores": tot_cores, "vms": fleet}, indent=2))
+
+    from concurrent.futures import ThreadPoolExecutor
+    def baslat_bir(vm: dict) -> str:
+        user, ip, cores = vm["user"], vm["ip"], vm["cores"]
+        wait_ssh(user, ip)
+        sudo = "sudo " if user != "root" else ""
+        r_home = "/root" if user == "root" else "/home/ubuntu"
+        if not vm.get("hazir"):
+            scp_to(tar_path, user, ip, f"{r_home}/run4_girdi.tar.gz")
+        else:
+            # Pilot out klasöründen ayrı temiz Run 4 out klasörü
+            ssh_cmd(user, ip, "rm -rf /root/run4_work/out && mkdir -p /root/run4_work/out")
+        scp_to(Path(vm["shard_csv"]), user, ip, f"{r_home}/vm_gorevler.csv")
+        scp_to(REPO / "cloud" / "run4_vm_runner.sh", user, ip, f"{r_home}/run4_vm_runner.sh")
+        ssh_cmd(
+            user, ip,
+            f"chmod +x {r_home}/run4_vm_runner.sh && "
+            f"nohup {sudo}bash {r_home}/run4_vm_runner.sh {r_home}/run4_girdi.tar.gz {r_home}/vm_gorevler.csv {args.p_komp} {cores} "
+            f"> {r_home}/vm_master.log 2>&1 < /dev/null &"
+        )
+        return f"OK {vm['label']} ({vm['provider']}, {cores}c, hazir={vm.get('hazir')}, {vm['n_hedef']} dal)"
+
+    with ThreadPoolExecutor(max_workers=min(24, len(fleet))) as ex:
+        for msg in ex.map(baslat_bir, fleet):
+            print(" ", msg)
+
+    print(f"RUN4_BASLADI | {len(fleet)} VM | {tot_cores} vCPU | kalan={len(tasks)} dal | p_komp={args.p_komp}")
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -524,6 +758,23 @@ def main() -> None:
     spc = sub.add_parser("pilot-cek")
     spc.add_argument("--sil", action="store_true")
     spc.set_defaults(func=cmd_pilot_cek)
+
+    sp6 = sub.add_parser("pilot6-baslat")
+    sp6.add_argument("--p-komp", type=float, required=True)
+    sp6.add_argument("--n-vms", type=int, default=6)
+    sp6.set_defaults(func=cmd_pilot6_baslat)
+
+    sp6c = sub.add_parser("pilot6-cek")
+    sp6c.set_defaults(func=cmd_pilot6_cek)
+
+    sae = sub.add_parser("ana-ekle")
+    sae.add_argument("--p-komp", type=float, required=True)
+    sae.add_argument("--ek-vultr", type=int, default=4)
+    sae.add_argument("--aws", type=int, default=4)
+    sae.add_argument("--aws-type", type=str, default="c7i.4xlarge")
+    sae.add_argument("--linode", type=int, default=10)
+    sae.add_argument("--pilotu-kullan", action="store_true")
+    sae.set_defaults(func=cmd_ana_ekle)
 
     sa = sub.add_parser("ana-dagit")
     sa.add_argument("--p-komp", type=float, required=True)

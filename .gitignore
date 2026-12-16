@@ -48,3 +48,5 @@ __pycache__/
 amr_inceleme_paketi_*.zip
 output/08_benzetim/pilot_run2_raw/
 output/08_benzetim/pilot_run2_v2_raw/
+output/08_benzetim/pilot_run4_wb/
+output/08_benzetim/pilot_run4_cs/

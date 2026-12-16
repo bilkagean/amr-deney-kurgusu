@@ -10,6 +10,7 @@ N_PROC="${4:-$(nproc)}"
 WORK="/root/run4_work"
 
 mkdir -p "$WORK" "$WORK/out" "$WORK/logs" "$WORK/shards"
+rm -f "$WORK"/shards/shard_*.csv
 cd "$WORK"
 
 if ! command -v docker >/dev/null 2>&1; then
@@ -19,11 +20,17 @@ if ! command -v docker >/dev/null 2>&1; then
   systemctl enable --now docker
 fi
 
-tar -xzf "$TAR_PATH" -C "$WORK"
+if [ ! -f "$WORK/cloud/Dockerfile.run4" ]; then
+  tar -xzf "$TAR_PATH" -C "$WORK"
+fi
 
-echo "[$(date +%H:%M:%S)] Docker imaji derleniyor (amr-run4:v1)..."
-docker build -f "$WORK/cloud/Dockerfile.run4" -t amr-run4:v1 "$WORK" > "$WORK/logs/docker_build.log" 2>&1
-echo "[$(date +%H:%M:%S)] Docker imaji hazir."
+if ! docker image inspect amr-run4:v1 >/dev/null 2>&1; then
+  echo "[$(date +%H:%M:%S)] Docker imaji derleniyor (amr-run4:v1)..."
+  docker build -f "$WORK/cloud/Dockerfile.run4" -t amr-run4:v1 "$WORK" > "$WORK/logs/docker_build.log" 2>&1
+  echo "[$(date +%H:%M:%S)] Docker imaji hazir."
+else
+  echo "[$(date +%H:%M:%S)] Docker imaji (amr-run4:v1) onbellekten hazir (0 sn)."
+fi
 
 # Görevleri N_PROC dilime böl (15 ve 30-ülke işleri dengeli dağıtılır)
 python3 - "$GOREV_CSV" "$WORK/shards" "$N_PROC" <<'PY'
