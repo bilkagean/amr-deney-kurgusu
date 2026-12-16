@@ -24,7 +24,7 @@ stan_id,I_ulke,asiri_duzey,m_idx,durum_sinifi,kayitli_deneme_sayisi,not
 23,15,yuksek,23,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
 24,15,yuksek,24,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
 25,15,yuksek,25,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
-26,15,yuksek,26,UST_BASAMAKTA_IDARI_KESILDI_DIV_POZITIF,2,"Son tamamlanan d=2 (Rhat=1.0049, bulk=368, div=0); sonraki basamakta idari durduruldu"
+26,15,yuksek,26,UST_BASAMAKTA_IDARI_KESILDI_DIV_POZITIF,2,"Son tamamlanan d=2 (Rhat=1.0049, bulk=368, div=0); sonraki basamakta idari/limit durduruldu"
 27,15,yuksek,27,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
 28,15,yuksek,28,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
 29,15,yuksek,29,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
@@ -49,17 +49,17 @@ stan_id,I_ulke,asiri_duzey,m_idx,durum_sinifi,kayitli_deneme_sayisi,not
 48,15,yuksek,48,TAMAMLANDI,2,d=2 4/4 olcut gecti (div=0)
 49,15,yuksek,49,IDARI_SANSURLU_BASLAMADI_VEYA_D1_YARIM,0,Bulut kredi/zaman kesintisiyle d=1 tamamlanmadan idari olarak durduruldu (basarisizlik degil)
 50,15,yuksek,50,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
-51,15,dusuk,1,UST_BASAMAKTA_IDARI_KESILDI_DIV_POZITIF,3,"Son tamamlanan d=3 (Rhat=1.0145, bulk=350.6, div=0); sonraki basamakta idari durduruldu"
+51,15,dusuk,1,UST_BASAMAKTA_IDARI_KESILDI_DIV_POZITIF,3,"Son tamamlanan d=3 (Rhat=1.0145, bulk=350.6, div=0); sonraki basamakta idari/limit durduruldu"
 52,15,dusuk,2,TAMAMLANDI,3,d=3 4/4 olcut gecti (div=0)
-53,15,dusuk,3,UST_BASAMAKTA_IDARI_KESILDI_DIV_POZITIF,1,"Son tamamlanan d=1 (Rhat=, bulk=, div=3); sonraki basamakta idari durduruldu"
+53,15,dusuk,3,UST_BASAMAKTA_IDARI_KESILDI_DIV_POZITIF,1,"Son tamamlanan d=1 (Rhat=, bulk=, div=3); sonraki basamakta idari/limit durduruldu"
 54,15,dusuk,4,IDARI_SANSURLU_BASLAMADI_VEYA_D1_YARIM,0,Bulut kredi/zaman kesintisiyle d=1 tamamlanmadan idari olarak durduruldu (basarisizlik degil)
 55,15,dusuk,5,IDARI_SANSURLU_BASLAMADI_VEYA_D1_YARIM,0,Bulut kredi/zaman kesintisiyle d=1 tamamlanmadan idari olarak durduruldu (basarisizlik degil)
-56,15,dusuk,6,UST_BASAMAKTA_IDARI_KESILDI_DIV_POZITIF,4,"Son tamamlanan d=4 (Rhat=1.0263, bulk=144, div=1); sonraki basamakta idari durduruldu"
+56,15,dusuk,6,UST_BASAMAKTA_IDARI_KESILDI_DIV_POZITIF,4,"Son tamamlanan d=4 (Rhat=1.0263, bulk=144, div=1); sonraki basamakta idari/limit durduruldu"
 57,15,dusuk,7,IDARI_SANSURLU_BASLAMADI_VEYA_D1_YARIM,0,Bulut kredi/zaman kesintisiyle d=1 tamamlanmadan idari olarak durduruldu (basarisizlik degil)
-58,15,dusuk,8,UST_BASAMAKTA_IDARI_KESILDI_DIV0,1,"Son tamamlanan d=1 (Rhat=1.0047, bulk=315, div=0); sonraki basamakta idari durduruldu"
+58,15,dusuk,8,UST_BASAMAKTA_IDARI_KESILDI_DIV0,1,"Son tamamlanan d=1 (Rhat=1.0047, bulk=315, div=0); sonraki basamakta idari/limit durduruldu"
 59,15,dusuk,9,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
-60,15,dusuk,10,UST_BASAMAKTA_IDARI_KESILDI_DIV_POZITIF,1,"Son tamamlanan d=1 (Rhat=, bulk=, div=1); sonraki basamakta idari durduruldu"
-61,15,dusuk,11,UST_BASAMAKTA_IDARI_KESILDI_DIV0,1,"Son tamamlanan d=1 (Rhat=1.0125, bulk=418, div=0); sonraki basamakta idari durduruldu"
+60,15,dusuk,10,UST_BASAMAKTA_IDARI_KESILDI_DIV_POZITIF,1,"Son tamamlanan d=1 (Rhat=, bulk=, div=1); sonraki basamakta idari/limit durduruldu"
+61,15,dusuk,11,UST_BASAMAKTA_IDARI_KESILDI_DIV0,1,"Son tamamlanan d=1 (Rhat=1.0125, bulk=418, div=0); sonraki basamakta idari/limit durduruldu"
 62,15,dusuk,12,IDARI_SANSURLU_BASLAMADI_VEYA_D1_YARIM,0,Bulut kredi/zaman kesintisiyle d=1 tamamlanmadan idari olarak durduruldu (basarisizlik degil)
 63,15,dusuk,13,TAMAMLANDI,2,d=2 4/4 olcut gecti (div=0)
 64,15,dusuk,14,IDARI_SANSURLU_BASLAMADI_VEYA_D1_YARIM,0,Bulut kredi/zaman kesintisiyle d=1 tamamlanmadan idari olarak durduruldu (basarisizlik degil)
@@ -76,20 +76,20 @@ stan_id,I_ulke,asiri_duzey,m_idx,durum_sinifi,kayitli_deneme_sayisi,not
 75,15,dusuk,25,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
 76,15,dusuk,26,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
 77,15,dusuk,27,IDARI_SANSURLU_BASLAMADI_VEYA_D1_YARIM,0,Bulut kredi/zaman kesintisiyle d=1 tamamlanmadan idari olarak durduruldu (basarisizlik degil)
-78,15,dusuk,28,UST_BASAMAKTA_IDARI_KESILDI_DIV0,1,"Son tamamlanan d=1 (Rhat=1.0282, bulk=181, div=0); sonraki basamakta idari durduruldu"
+78,15,dusuk,28,UST_BASAMAKTA_IDARI_KESILDI_DIV0,1,"Son tamamlanan d=1 (Rhat=1.0282, bulk=181, div=0); sonraki basamakta idari/limit durduruldu"
 79,15,dusuk,29,TAMAMLANDI,3,d=3 4/4 olcut gecti (div=0)
 80,15,dusuk,30,TAMAMLANDI,3,d=3 4/4 olcut gecti (div=0)
 81,15,dusuk,31,IDARI_SANSURLU_BASLAMADI_VEYA_D1_YARIM,0,Bulut kredi/zaman kesintisiyle d=1 tamamlanmadan idari olarak durduruldu (basarisizlik degil)
 82,15,dusuk,32,TAMAMLANDI,2,d=2 4/4 olcut gecti (div=0)
 83,15,dusuk,33,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
-84,15,dusuk,34,UST_BASAMAKTA_IDARI_KESILDI_DIV0,1,"Son tamamlanan d=1 (Rhat=1.0333, bulk=156, div=0); sonraki basamakta idari durduruldu"
+84,15,dusuk,34,UST_BASAMAKTA_IDARI_KESILDI_DIV0,1,"Son tamamlanan d=1 (Rhat=1.0333, bulk=156, div=0); sonraki basamakta idari/limit durduruldu"
 85,15,dusuk,35,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
 86,15,dusuk,36,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
 87,15,dusuk,37,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
-88,15,dusuk,38,UST_BASAMAKTA_IDARI_KESILDI_DIV_POZITIF,1,"Son tamamlanan d=1 (Rhat=1.0095, bulk=260, div=5); sonraki basamakta idari durduruldu"
+88,15,dusuk,38,UST_BASAMAKTA_IDARI_KESILDI_DIV_POZITIF,1,"Son tamamlanan d=1 (Rhat=1.0095, bulk=260, div=5); sonraki basamakta idari/limit durduruldu"
 89,15,dusuk,39,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
 90,15,dusuk,40,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
-91,15,dusuk,41,UST_BASAMAKTA_IDARI_KESILDI_DIV0,1,"Son tamamlanan d=1 (Rhat=1.0102, bulk=233, div=0); sonraki basamakta idari durduruldu"
+91,15,dusuk,41,UST_BASAMAKTA_IDARI_KESILDI_DIV0,1,"Son tamamlanan d=1 (Rhat=1.0102, bulk=233, div=0); sonraki basamakta idari/limit durduruldu"
 92,15,dusuk,42,IDARI_SANSURLU_BASLAMADI_VEYA_D1_YARIM,0,Bulut kredi/zaman kesintisiyle d=1 tamamlanmadan idari olarak durduruldu (basarisizlik degil)
 93,15,dusuk,43,TAMAMLANDI,2,d=2 4/4 olcut gecti (div=0)
 94,15,dusuk,44,TAMAMLANDI,3,d=3 4/4 olcut gecti (div=0)
@@ -113,7 +113,7 @@ stan_id,I_ulke,asiri_duzey,m_idx,durum_sinifi,kayitli_deneme_sayisi,not
 112,30,yuksek,12,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
 113,30,yuksek,13,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
 114,30,yuksek,14,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
-115,30,yuksek,15,UST_BASAMAKTA_IDARI_KESILDI_DIV0,1,"Son tamamlanan d=1 (Rhat=1.0133, bulk=213, div=0); sonraki basamakta idari durduruldu"
+115,30,yuksek,15,UST_BASAMAKTA_IDARI_KESILDI_DIV0,2,"Son tamamlanan d=2 (Rhat=1.0322, bulk=152, div=0); sonraki basamakta idari/limit durduruldu"
 116,30,yuksek,16,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
 117,30,yuksek,17,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
 118,30,yuksek,18,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
@@ -158,7 +158,7 @@ stan_id,I_ulke,asiri_duzey,m_idx,durum_sinifi,kayitli_deneme_sayisi,not
 157,30,dusuk,7,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
 158,30,dusuk,8,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
 159,30,dusuk,9,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
-160,30,dusuk,10,IDARI_SANSURLU_BASLAMADI_VEYA_D1_YARIM,0,Bulut kredi/zaman kesintisiyle d=1 tamamlanmadan idari olarak durduruldu (basarisizlik degil)
+160,30,dusuk,10,UST_BASAMAKTA_IDARI_KESILDI_DIV0,1,"Son tamamlanan d=1 (Rhat=1.0405, bulk=116, div=0); sonraki basamakta idari/limit durduruldu"
 161,30,dusuk,11,IDARI_SANSURLU_BASLAMADI_VEYA_D1_YARIM,0,Bulut kredi/zaman kesintisiyle d=1 tamamlanmadan idari olarak durduruldu (basarisizlik degil)
 162,30,dusuk,12,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
 163,30,dusuk,13,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
@@ -167,13 +167,13 @@ stan_id,I_ulke,asiri_duzey,m_idx,durum_sinifi,kayitli_deneme_sayisi,not
 166,30,dusuk,16,IDARI_SANSURLU_BASLAMADI_VEYA_D1_YARIM,0,Bulut kredi/zaman kesintisiyle d=1 tamamlanmadan idari olarak durduruldu (basarisizlik degil)
 167,30,dusuk,17,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
 168,30,dusuk,18,IDARI_SANSURLU_BASLAMADI_VEYA_D1_YARIM,0,Bulut kredi/zaman kesintisiyle d=1 tamamlanmadan idari olarak durduruldu (basarisizlik degil)
-169,30,dusuk,19,IDARI_SANSURLU_KAGGLE_ICINDE_GECTI,1,"Kaggle k3 logunda d=1 GECTI (Rhat=1.0093, bulk=553, div=0), oturum devam ettiginden diske indirilmedi"
-170,30,dusuk,20,IDARI_SANSURLU_BASLAMADI_VEYA_D1_YARIM,0,Bulut kredi/zaman kesintisiyle d=1 tamamlanmadan idari olarak durduruldu (basarisizlik degil)
+169,30,dusuk,19,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
+170,30,dusuk,20,UST_BASAMAKTA_IDARI_KESILDI_DIV0,1,"Son tamamlanan d=1 (Rhat=1.0111, bulk=442, div=0); sonraki basamakta idari/limit durduruldu"
 171,30,dusuk,21,IDARI_SANSURLU_BASLAMADI_VEYA_D1_YARIM,0,Bulut kredi/zaman kesintisiyle d=1 tamamlanmadan idari olarak durduruldu (basarisizlik degil)
 172,30,dusuk,22,IDARI_SANSURLU_BASLAMADI_VEYA_D1_YARIM,0,Bulut kredi/zaman kesintisiyle d=1 tamamlanmadan idari olarak durduruldu (basarisizlik degil)
 173,30,dusuk,23,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
 174,30,dusuk,24,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
-175,30,dusuk,25,UST_BASAMAKTA_IDARI_KESILDI_DIV0,1,"Son tamamlanan d=1 (Rhat=1.0124, bulk=301, div=0); sonraki basamakta idari durduruldu"
+175,30,dusuk,25,UST_BASAMAKTA_IDARI_KESILDI_DIV0,1,"Son tamamlanan d=1 (Rhat=1.0124, bulk=301, div=0); sonraki basamakta idari/limit durduruldu"
 176,30,dusuk,26,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
 177,30,dusuk,27,IDARI_SANSURLU_BASLAMADI_VEYA_D1_YARIM,0,Bulut kredi/zaman kesintisiyle d=1 tamamlanmadan idari olarak durduruldu (basarisizlik degil)
 178,30,dusuk,28,IDARI_SANSURLU_BASLAMADI_VEYA_D1_YARIM,0,Bulut kredi/zaman kesintisiyle d=1 tamamlanmadan idari olarak durduruldu (basarisizlik degil)
@@ -181,12 +181,12 @@ stan_id,I_ulke,asiri_duzey,m_idx,durum_sinifi,kayitli_deneme_sayisi,not
 180,30,dusuk,30,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
 181,30,dusuk,31,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
 182,30,dusuk,32,IDARI_SANSURLU_BASLAMADI_VEYA_D1_YARIM,0,Bulut kredi/zaman kesintisiyle d=1 tamamlanmadan idari olarak durduruldu (basarisizlik degil)
-183,30,dusuk,33,UST_BASAMAKTA_IDARI_KESILDI_DIV0,1,"Son tamamlanan d=1 (Rhat=1.0099, bulk=349, div=0); sonraki basamakta idari durduruldu"
+183,30,dusuk,33,UST_BASAMAKTA_IDARI_KESILDI_DIV0,2,"Son tamamlanan d=2 (Rhat=1.0234, bulk=294, div=0); sonraki basamakta idari/limit durduruldu"
 184,30,dusuk,34,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)
-185,30,dusuk,35,UST_BASAMAKTA_IDARI_KESILDI_DIV0,1,"Son tamamlanan d=1 (Rhat=1.0128, bulk=382, div=0); sonraki basamakta idari durduruldu"
+185,30,dusuk,35,UST_BASAMAKTA_IDARI_KESILDI_DIV0,1,"Son tamamlanan d=1 (Rhat=1.0128, bulk=382, div=0); sonraki basamakta idari/limit durduruldu"
 186,30,dusuk,36,IDARI_SANSURLU_BASLAMADI_VEYA_D1_YARIM,0,Bulut kredi/zaman kesintisiyle d=1 tamamlanmadan idari olarak durduruldu (basarisizlik degil)
 187,30,dusuk,37,IDARI_SANSURLU_BASLAMADI_VEYA_D1_YARIM,0,Bulut kredi/zaman kesintisiyle d=1 tamamlanmadan idari olarak durduruldu (basarisizlik degil)
-188,30,dusuk,38,UST_BASAMAKTA_IDARI_KESILDI_DIV0,1,"Son tamamlanan d=1 (Rhat=1.0111, bulk=470, div=0); sonraki basamakta idari durduruldu"
+188,30,dusuk,38,UST_BASAMAKTA_IDARI_KESILDI_DIV0,1,"Son tamamlanan d=1 (Rhat=1.0111, bulk=470, div=0); sonraki basamakta idari/limit durduruldu"
 189,30,dusuk,39,IDARI_SANSURLU_BASLAMADI_VEYA_D1_YARIM,0,Bulut kredi/zaman kesintisiyle d=1 tamamlanmadan idari olarak durduruldu (basarisizlik degil)
 190,30,dusuk,40,IDARI_SANSURLU_BASLAMADI_VEYA_D1_YARIM,0,Bulut kredi/zaman kesintisiyle d=1 tamamlanmadan idari olarak durduruldu (basarisizlik degil)
 191,30,dusuk,41,TAMAMLANDI,1,d=1 4/4 olcut gecti (div=0)

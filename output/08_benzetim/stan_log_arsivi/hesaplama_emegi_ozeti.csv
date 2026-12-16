@@ -4,5 +4,5 @@ Modal.com (Run 3b-M),"4 vCPU konteyner (45 paralel)",180,3.2,36,94.64,~240,"Moda
 Azure for Students (Run 3b-A),"Container Apps (spaincentral, 25x4 vCPU)",100,10.5,48,271.14,~1150,"$100 Azure Student limiti","₺0","ReadOnly kapandı (48/48 yedekli, 0 kayıp)"
 Akamai/Linode (Run 3b-Linode),"eu-central, 6->10 x g6-dedicated-4 (4 Dedicated CPU)",40,4.3,2,16.51,~130,"$4,56 / $100 promosyon ($95,44 kaldı)","₺0","10/10 silindi (0 aktif makine)"
 AWS (Run 3b-AWS),"eu-north-1, 4 x m7i-flex.large (2 vCPU)",8,4.8,0,0.00,~38.5,"~$2 / $100 FREE plan (~$98 kaldı)","₺0","4/4 terminated (0 aktif EC2)"
-Kaggle Notebooks (Run 3b-K),"5 x 4 CPU / 30 GB (12 sa limit)",20,4.9,0,0.00,~98,"$0 (ücretsiz)","₺0","k3 içinde stan_169 geçti (oturum sürerse ücretsiz)"
-TOPLAM (6 Bulut Ortamı, 13-16.12.2026),"Çoklu bulut Stan (Run 1 + 3a + 3b)","384 tepe (son tur 68 eşzamanlı)","~3 takvim günü (~34,9 aktif koşu saati)",139,876.94,"~1776+ (toplam ~2650+ vCPU-saat)","~$420 ücretsiz kredi kullanıldı","~₺500 + $12","Tüm ücretli/kredili makineler 0"
+Kaggle Notebooks (Run 3b-K),"5 x 4 CPU / 30 GB (12 sa limit)",20,12.0,1,10.97,~229,"$0 (ücretsiz)","₺0","5/5 12 sa sınırında kapandı (stan_169 indi, 4/4 yeni GECMEDI div=0)"
+TOPLAM (6 Bulut Ortamı, 13-16.12.2026),"Çoklu bulut Stan (Run 1 + 3a + 3b)","384 tepe (son tur 68 eşzamanlı)","~3 takvim günü (~42,0 aktif koşu saati)",140,887.92,"~1907+ (toplam ~2800+ vCPU-saat)","~$420 ücretsiz kredi kullanıldı","~₺500 + $12","Tüm ücretli/kredili makineler 0"
