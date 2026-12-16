@@ -83,3 +83,26 @@ Bu dosya, kullanıcının sohbette "ekle" dediği maddeleri toplar. Her madde: n
 1. "Kısmi" vurgusu korunmalı: ek model benzetimde sınanmadı, I. tip hatası bilinmiyor; sonuçları keşifsel duyarlılık olarak sunulur, karar vermez.
 2. Ayrıştırma, COVID etkisinin aşırı ölümle doğrusal ölçeklendiği varsayımına dayanır; bu varsayım açıkça yazılır.
 3. Ana modelle yan yana tablo: iki kestirim benzerse "COVID düzeltmesi sonucu değiştirmiyor", farklıysa "çakışma sonucu belirleyici biçimde etkiliyor" yorumu yapılır; hangisinin çıkacağı önceden bilinmez.
+
+---
+
+## 5. Gözetim verisine kriz ve ölçüm koşullarının etiketlenmesi (öneri)
+
+**Eklenme:** 16.12.2026
+
+**Ana mesaj:** Krizler önceden bilinemez, ama etkileri ölçülebilir kılınabilir: gözetim verisi kriz ve ölçüm koşullarını kayıt anında kendi içinde taşımalı.
+
+**Nereye:** Tartışma bölümünün öneriler kısmı (madde 1'deki üç önerinin yanına dördüncü öneri olarak); Sonuç bölümünde tek cümle.
+
+**Tartışma için taslak paragraf:**
+"Bu çalışmada COVID döneminin etkisini, direnç verisinin kendisinde bulunmayan dış kaynaklardan (aşırı ölüm istatistikleri) sonradan kurmak zorunda kaldık. Gelecekteki salgın ve krizlerde bu durumun önüne geçmek için, direnç gözetim verisinin ülke ve dönem bazında üç tür bağlam bilgisini kayıt anında ve standart tanımlarla taşımasını öneriyoruz: (i) kriz döneminin başlangıç ve bitişi; (ii) krizin şiddetini gösteren sürekli bir ölçü; (iii) gözetim sürecindeki değişiklikler, yani test hacmi, raporlayan laboratuvar sayısı, hasta karışımı ve standart değişikliklerinin yürürlük tarihleri. Bu bilgiler, kriz etkisinin modele doğrudan girmesini, şiddete göre derecelendirilmesini ve direncin gerçek değişimiyle ölçüm sürecindeki değişimin birbirinden ayrılmasını sağlar. Ancak bağlam bilgisi tek başına yeterli değildir: kriz ile standart değişikliği aynı anda ve aynı gruplarda gerçekleşirse iki etki yine ayrıştırılamaz. Bu nedenle öneri, geçiş döneminde paralel raporlama ve kademeli uygulama önerilerinin yerine değil, yanına konmalıdır."
+
+**Sonuç için tek cümle:**
+"Gözetim sistemlerinin kriz ve ölçüm koşullarını veriyle birlikte kaydetmesi, gelecekteki krizlerin etkisini sonradan tahmin edilen değil, doğrudan ölçülen bir büyüklüğe dönüştürür."
+
+**Dayanak:** Bu çalışmada COVID şiddeti direnç verisinde yoktu; Eurostat aşırı ölümünden kuruldu (ön kayıt Bölüm 4 tablosu gösterge 4 ve Bölüm 8; S-11 Karar 2).
+
+**Dikkat edilecekler:**
+1. Kurum adı (ECDC, DSÖ) verilmez; öneri genel tutulur.
+2. Ayrıntılı alan listesi gerekirse ek tabloya konur; ana metinde üç başlık yeterli.
+3. "Sorunu çözer" iddiası kurulmaz; sınır cümlesi korunur (madde 1 ve madde 4 ile tutarlı).
