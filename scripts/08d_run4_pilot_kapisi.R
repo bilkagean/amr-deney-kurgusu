@@ -45,7 +45,7 @@ setorderv(cs_ana, key_cols)
 stopifnot(nrow(wb_ana) == nrow(cs_ana))
 
 # 08e raporunu pilot klasörüne çalıştır (Koşul 3 ve Koşul 4 için)
-rc_08e <- system2("Rscript", c(file.path(kok, "scripts", "08e_benzetim_raporu.R"), wb_dir, rap_dir))
+rc_08e <- system2("Rscript", shQuote(c(file.path(kok, "scripts", "08e_benzetim_raporu.R"), wb_dir, rap_dir)))
 stopifnot(rc_08e == 0L)
 
 # --- KOŞUL 1: Boş/NA birincil sonuç = 0 ---

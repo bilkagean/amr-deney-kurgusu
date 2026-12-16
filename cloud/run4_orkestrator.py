@@ -479,13 +479,15 @@ def cmd_ana_durum(args: argparse.Namespace) -> None:
             continue
         user, ip = vm["user"], vm["ip"]
         r_home = "/root" if user == "root" else "/home/ubuntu"
+        rsync_extra = ["--rsync-path=sudo rsync"] if user != "root" else []
         # Tamamlanan .rds'leri eşzamanla
         subprocess.run(
-            ["rsync", "-az", "--include=dal_*.rds", "--exclude=*",
+            ["rsync", "-az", *rsync_extra, "--include=dal_*.rds", "--exclude=*",
              "-e", f"ssh {' '.join(SSH_OPTS)}", f"{user}@{ip}:/root/run4_work/out/", f"{out_dir}/"],
             capture_output=True, check=False,
         )
-        r = ssh_cmd(user, ip, f"ls /root/run4_work/out/dal_*.rds 2>/dev/null | wc -l; tail -n 1 {r_home}/vm_master.log 2>/dev/null", check=False)
+        sudo = "sudo " if user != "root" else ""
+        r = ssh_cmd(user, ip, f"{sudo}bash -c 'ls /root/run4_work/out/dal_*.rds 2>/dev/null | wc -l; tail -n 1 {r_home}/vm_master.log 2>/dev/null'", check=False)
         lines = [ln.strip() for ln in r.stdout.splitlines() if ln.strip()]
         n_uzak = int(lines[0]) if lines and lines[0].isdigit() else -1
         son_satir = lines[-1] if len(lines) > 1 else ""
@@ -494,7 +496,7 @@ def cmd_ana_durum(args: argparse.Namespace) -> None:
         if bitti and args.auto_sil:
             # Son kez rsync ile tüm dosyaları al ve VM'yi hemen kapat!
             subprocess.run(
-                ["rsync", "-az", "--include=dal_*.rds", "--exclude=*",
+                ["rsync", "-az", *rsync_extra, "--include=dal_*.rds", "--exclude=*",
                  "-e", f"ssh {' '.join(SSH_OPTS)}", f"{user}@{ip}:/root/run4_work/out/", f"{out_dir}/"],
                 check=True,
             )

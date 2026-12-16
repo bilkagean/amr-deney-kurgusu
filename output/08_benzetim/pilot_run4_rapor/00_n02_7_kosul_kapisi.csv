@@ -1,0 +1,8 @@
+kosul,ad,gecti,detay
+1,Bos/NA birincil sonuc = 0,TRUE,NA=0
+2,A3 toplamsallik & B4 Yol A bit esitligi = 0,TRUE,"add_err=1.78e-15, bit_fark=0.0e+00"
+3,Temiz bos hucre I. tip hata iki yonlu N-20 A bandinda,TRUE,8/8 hucre bantta
+4,Gerceklesen Delta_z2 ve Delta_logit tablosu uretildi,TRUE,56 satir uretildi
+5,Bulutta olculen sure/maliyetle tam Run 4 <= N-04 tavan,TRUE,15u=319.5s 30u=570.0s | 494.2 cek-sa | brut=$13.34 | cepten=$0.00 (tavan=$60)
+6,"Woodbury vs clubSandwich <= 1e-9, %100 ret uyumu, ginv",TRUE,maks_rel=2.80e-12 | ret05=TRUE ret01=TRUE | ginv=1.68e-18
+7,Katman basina tam 1000 dal (4000) & 0 tohum cakismasi,TRUE,"140 Stan, 4000 dal, maks_K=46, cakisma=0"
