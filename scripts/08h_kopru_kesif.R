@@ -129,7 +129,7 @@ b13 <- rbind(
                       "studentt_nu", "birlikte_hareket_tur_ici", "birlikte_hareket_turler_arasi",
                       "egilim_2007_2011_sonraki_yon_2016_uyum", "egilim_taban_orani", "egilim_uyum_anlamsiz"),
              deger = c(binom_kapsama(xb6), bg$beta, bt$beta, bt$nu, bh$tur_ici, bh$turler_arasi, ey$uyum, ey$taban, ey$uyum_anlamsiz),
-             n = c(nrow(xb6), nrow(x13), nrow(x13), nrow(x13), nrow(bh$cift), nrow(bh$cift), ey$n_anlamli, ey$n_seri, ey$n_seri)))
+             n = c(nrow(xb6), nrow(x13), nrow(x13), nrow(x13), bh$n_tur_ici, bh$n_turler_arasi, ey$n_anlamli, ey$n_seri, ey$n_seri)))
 b13[, durum := fifelse(is.finite(deger), "hesaplandi", "HESAPLANAMADI")]
 fwrite(b13, file.path(cik, "B13_kopru_test.csv"))
 sha_betik <- digest(file = file.path(kok, "R", "kopru_makale_yontemi.R"), algo = "sha256")

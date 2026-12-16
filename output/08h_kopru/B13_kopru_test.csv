@@ -12,8 +12,8 @@ binom_kapsama_2011_2016_h1_6,0.731621187800963,3115,hesaplandi
 beta_gauss_2005_2016_h1_3,0.839741982953919,5246,hesaplandi
 beta_studentt_2005_2016_h1_3,1.00421425768117,5246,hesaplandi
 studentt_nu,7.98924375557811,5246,hesaplandi
-birlikte_hareket_tur_ici,,0,HESAPLANAMADI
-birlikte_hareket_turler_arasi,,0,HESAPLANAMADI
+birlikte_hareket_tur_ici,0.47515669351836,537,hesaplandi
+birlikte_hareket_turler_arasi,-0.0691450209659781,1160,hesaplandi
 egilim_2007_2011_sonraki_yon_2016_uyum,0.42156862745098,102,hesaplandi
 egilim_taban_orani,0.490475051809342,246,hesaplandi
 egilim_uyum_anlamsiz,0.4375,246,hesaplandi

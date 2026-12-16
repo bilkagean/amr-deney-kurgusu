@@ -14,7 +14,8 @@
 #     clubSandwich birlikte, N-22 A), tek yönlü. Doğrulama grubu, 2005–2025 (09 z'leri).
 #   - K1: kapsama ve TOST (%90 GA, ülke bootstrap); Kupiec ve Christoffersen (bootstrap p). Karar sürümü olaylı
 #     ülke–yıllar hariç (S-07); dahil sürümü yan yana.
-#   - K5: üç yıllık ölçünlenmiş değişim, iki uçta n ≥ 200, 0,03 ≤ p0 ≤ 0,97, iki ucu 2017–2025 ve başlangıç ≥ 2017.
+#   - K5: üç yıllık ölçünlenmiş değişim, iki uçta n ≥ 200, 0,03 ≤ p0 ≤ 0,97, iki ucu 2017–2025 ve başlangıç ≥ 2017;
+#     karar ölçüsü havuzlanmış korelasyon (15 ülkede çift başına ≥ 80 gözlem karşılanmıyor; S-12, kullanıcı kararı B).
 #   - K6: 2013–2017 ki-kare eğilim (beş yıl gözlenmiş), 2017 → 2022 yön.
 #   - Bootstrap: 2.000 yineleme, ülke kümesi, tohum 20261224; nokta kestirimi kurala göre karar, GA raporlanır
 #     (K1, K4a, K4b'de GA kuralın parçasıdır).
@@ -106,9 +107,9 @@ kural_hesapla <- function(yari_sec) {
   # K5 — birlikte hareket
   bh <- birlikte_hareket(d, 2017L, 2025L, t0_min = 2017L)
   b5 <- ulke_bootstrap(d, function(x) { r <- birlikte_hareket(x, 2017L, 2025L, t0_min = 2017L); c(r$tur_ici, r$turler_arasi) }, B, TOHUM)
-  ek("K5", "tur_ici_korelasyon", bh$tur_ici, ga(b5[, 1])[1], ga(b5[, 1])[2], nrow(bh$cift),
+  ek("K5", "tur_ici_korelasyon_havuz", bh$tur_ici, ga(b5[, 1])[1], ga(b5[, 1])[2], bh$n_tur_ici,
      bh$tur_ici >= 0.35 && bh$turler_arasi <= 0.15)
-  ek("K5", "turler_arasi_korelasyon", bh$turler_arasi, ga(b5[, 2])[1], ga(b5[, 2])[2], nrow(bh$cift))
+  ek("K5", "turler_arasi_korelasyon_havuz", bh$turler_arasi, ga(b5[, 2])[1], ga(b5[, 2])[2], bh$n_turler_arasi)
   # K6 — anlamlı eğilimden sonra aynı yön
   ey <- egilim_sonraki_yon(d, 2013:2017, 2022L)
   b6 <- ulke_bootstrap(d, function(x) egilim_sonraki_yon(x, 2013:2017, 2022L)$uyum, B, TOHUM)

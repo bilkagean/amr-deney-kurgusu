@@ -81,7 +81,7 @@ ga <- function(v, lv = 0.95) unname(quantile(v, c((1 - lv) / 2, 1 - (1 - lv) / 2
 # ---- Birlikte hareket: üç yıllık ölçünlenmiş değişim korelasyonu (Bölüm 9) ---------------------
 # x = (p1 - p0)/sqrt(p0q0); iki uçta n >= 200 ve 0,03 <= p0 <= 0,97; aynı grup ve başlangıç yılında
 # ülkeler ortalaması çıkarılır (>= 8 ülke); grup çifti başına ülke–yıllar boyunca Pearson (>= 80 ortak gözlem);
-# aynı tür farklı sınıflar ve farklı türler ayrı ortalanır.
+# aynı tür farklı sınıflar ve farklı türler; karar ölçüsü havuzlanmış korelasyon (S-12, K5 kararı B).
 birlikte_hareket <- function(dt, uc_bas, uc_son, t0_min = NULL) {
   x <- degisimler(dt, 3L, uc_bas, uc_son, t0_min = t0_min, n_min = 200, p0_min = 0.03, p0_max = 0.9700001)
   x[, xs := d / sqrt(pq0)]
@@ -98,8 +98,24 @@ birlikte_hareket <- function(dt, uc_bas, uc_son, t0_min = NULL) {
                                                         n = sum(ok), r = cor(w[[gr[i]]][ok], w[[gr[j]]][ok]))
   }
   r <- rbindlist(r)
-  list(cift = r, tur_ici = if (nrow(r)) mean(r[ayni_tur == TRUE, r]) else NA_real_,
-       turler_arasi = if (nrow(r)) mean(r[ayni_tur == FALSE, r]) else NA_real_)
+  # S-12 (K5, kullanıcı kararı B, 17.12.2026): 15 ülkede çift başına >= 80 ortak gözlem karşılanmadığından
+  # karar ölçüsü HAVUZLANMIŞ korelasyondur: aynı türün farklı sınıflarındaki bütün (x_a, x_b) çiftleri
+  # (iki yönlü, simetrik) tek bir Pearson korelasyonunda; farklı türlerdekiler ayrı birinde.
+  # Çift başına korelasyonlar (>= 80 ortak gözlem olanlar) betimsel olarak döndürülür.
+  havuz <- function(ayni) {
+    st <- list()
+    for (i in seq_along(gr)) for (j in seq_along(gr)) if (i != j && (tur[i] == tur[j]) == ayni) {
+      ok <- !is.na(w[[gr[i]]]) & !is.na(w[[gr[j]]])
+      if (any(ok)) st[[length(st) + 1L]] <- cbind(w[[gr[i]]][ok], w[[gr[j]]][ok])
+    }
+    if (!length(st)) return(c(r = NA_real_, n = 0))
+    m <- do.call(rbind, st); c(r = cor(m[, 1], m[, 2]), n = nrow(m) / 2)
+  }
+  hi <- havuz(TRUE); ha <- havuz(FALSE)
+  list(cift = r, tur_ici = unname(hi["r"]), turler_arasi = unname(ha["r"]),
+       n_tur_ici = unname(hi["n"]), n_turler_arasi = unname(ha["n"]),
+       cift_ort_tur_ici = if (nrow(r)) mean(r[ayni_tur == TRUE, r]) else NA_real_,
+       cift_ort_turler_arasi = if (nrow(r)) mean(r[ayni_tur == FALSE, r]) else NA_real_)
 }
 
 # ---- Ki-kare eğilim (Cochran-Armitage) ve sonraki yön (Bölüm 11) ------------------------------
