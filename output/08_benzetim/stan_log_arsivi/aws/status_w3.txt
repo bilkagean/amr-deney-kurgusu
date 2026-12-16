@@ -1,0 +1,17 @@
+=== HEARTBEAT w3 2026-12-16T03:06:07Z ===
+Completed RDS locally: 0
+Chain 4 Iteration: 1000 / 6000 [ 16%]  (Warmup) 
+Chain 2 Iteration: 1000 / 6000 [ 16%]  (Warmup) 
+Chain 3 Iteration: 1000 / 6000 [ 16%]  (Warmup) 
+Chain 1 Iteration: 1500 / 6000 [ 25%]  (Warmup) 
+Chain 2 Iteration: 1500 / 6000 [ 25%]  (Warmup) 
+Chain 3 Iteration: 1500 / 6000 [ 25%]  (Warmup) 
+Chain 4 Iteration: 1500 / 6000 [ 25%]  (Warmup) 
+Chain 2 Iteration: 2000 / 6000 [ 33%]  (Warmup) 
+Chain 2 Iteration: 2001 / 6000 [ 33%]  (Sampling) 
+Chain 1 Iteration: 2000 / 6000 [ 33%]  (Warmup) 
+Chain 1 Iteration: 2001 / 6000 [ 33%]  (Sampling) 
+Chain 3 Iteration: 2000 / 6000 [ 33%]  (Warmup) 
+Chain 3 Iteration: 2001 / 6000 [ 33%]  (Sampling) 
+Chain 4 Iteration: 2000 / 6000 [ 33%]  (Warmup) 
+Chain 4 Iteration: 2001 / 6000 [ 33%]  (Sampling) 

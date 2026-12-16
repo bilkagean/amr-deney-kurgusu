@@ -1,0 +1,18 @@
+{
+  "active_linodes_after_cleanup": 0,
+  "balance": 0.0,
+  "balance_uninvoiced": 4.56,
+  "active_promotions": [
+    {
+      "image_url": "",
+      "summary": "SUPPORT10060",
+      "description": "Credit from signing up with support for $100. The promotional value expires 60 days from redemption.",
+      "expire_dt": "2027-03-01T04:59:59",
+      "credit_monthly_cap": "0.00",
+      "credit_remaining": "100.00",
+      "this_month_credit_remaining": "100.00",
+      "service_type": "all",
+      "credit_amount": "100.00"
+    }
+  ]
+}

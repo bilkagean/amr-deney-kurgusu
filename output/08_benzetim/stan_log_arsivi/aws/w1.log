@@ -1,0 +1,94 @@
+=== [2026-12-15T22:14:41Z] AWS m7i-flex.large (w1) starting | IDs: 26 64 78 97 190 ===
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Vendor ID:                               GenuineIntel
+BIOS Vendor ID:                          Intel(R) Corporation
+Model name:                              Intel(R) Xeon(R) Platinum 8488C
+BIOS Model name:                         Intel(R) Xeon(R) Platinum 8488C  CPU @ 2.4GHz
+BIOS CPU family:                         179
+CPU family:                              6
+Completed 8.4 KiB/8.4 KiB (241.3 KiB/s) with 1 file(s) remainingdownload: s3://amr-benzetim-stan-971244029703/_scripts/azure_stan_isci.R to work/azure_stan_isci.R
+Completed 84 Bytes/84 Bytes (2.2 KiB/s) with 1 file(s) remainingdownload: s3://amr-benzetim-stan-971244029703/_scripts/.acr_pass to tmp/.acr_pass
+
+WARNING! Your credentials are stored unencrypted in '/root/.docker/config.json'.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/go/credential-store/
+
+Login Succeeded
+v1: Pulling from amr-stan
+4b3ffd8ccb52: Pulling fs layer
+800db262517a: Pulling fs layer
+7c362ac7786e: Pulling fs layer
+fef06865f879: Pulling fs layer
+7a969fad0950: Pulling fs layer
+c8f9ba38a652: Pulling fs layer
+43734f85ed6a: Pulling fs layer
+ef5d29da8f10: Pulling fs layer
+7095b265a261: Pulling fs layer
+8fe3e22408f0: Pulling fs layer
+45baa0321c02: Pulling fs layer
+6d8cb4647fa8: Pulling fs layer
+931e859b43f9: Pulling fs layer
+5cb672bbac07: Pulling fs layer
+2338a5981b69: Pulling fs layer
+1cfbf41ca027: Pulling fs layer
+84a001c6fcfb: Pulling fs layer
+7095b265a261: Download complete
+84a001c6fcfb: Download complete
+45baa0321c02: Download complete
+43734f85ed6a: Download complete
+6d8cb4647fa8: Download complete
+5cb672bbac07: Download complete
+c8f9ba38a652: Download complete
+ef5d29da8f10: Download complete
+931e859b43f9: Download complete
+fef06865f879: Download complete
+8fe3e22408f0: Download complete
+7c362ac7786e: Download complete
+4b3ffd8ccb52: Download complete
+2338a5981b69: Download complete
+fef06865f879: Pull complete
+4b3ffd8ccb52: Pull complete
+800db262517a: Download complete
+7a969fad0950: Download complete
+1cfbf41ca027: Download complete
+1cfbf41ca027: Pull complete
+ef5d29da8f10: Pull complete
+931e859b43f9: Pull complete
+84a001c6fcfb: Pull complete
+2338a5981b69: Pull complete
+800db262517a: Pull complete
+7c362ac7786e: Pull complete
+7a969fad0950: Pull complete
+43734f85ed6a: Pull complete
+c8f9ba38a652: Pull complete
+7095b265a261: Pull complete
+45baa0321c02: Pull complete
+6d8cb4647fa8: Pull complete
+5cb672bbac07: Pull complete
+8fe3e22408f0: Pull complete
+Digest: sha256:758ed193135da73e53e2af68a5ac694f9827e2d116818ab4503c42fbb8b0cbdc
+Status: Downloaded newer image for acramrbenzetim1453.azurecr.io/amr-stan:v1
+acramrbenzetim1453.azurecr.io/amr-stan:v1
+Removing login credentials for acramrbenzetim1453.azurecr.io
+=== [2026-12-15T22:15:20Z] Docker image ready (w1) ===
+[2026-12-15T22:15:21Z] START stan_026 (max_deneme=5)
+Rscript: 1: STAN_ID: STAN_ID gerekli
+[2026-12-15T22:15:29Z] DONE stan_026
+[2026-12-15T22:15:30Z] START stan_064 (max_deneme=5)
+Rscript: 1: STAN_ID: STAN_ID gerekli
+[2026-12-15T22:15:30Z] DONE stan_064
+[2026-12-15T22:15:31Z] START stan_078 (max_deneme=5)
+Rscript: 1: STAN_ID: STAN_ID gerekli
+[2026-12-15T22:15:31Z] DONE stan_078
+[2026-12-15T22:15:32Z] START stan_097 (max_deneme=5)
+Rscript: 1: STAN_ID: STAN_ID gerekli
+[2026-12-15T22:15:32Z] DONE stan_097
+[2026-12-15T22:15:33Z] START stan_190 (max_deneme=3)
+Rscript: 1: STAN_ID: STAN_ID gerekli
+[2026-12-15T22:15:33Z] DONE stan_190
+Completed 29 Bytes/29 Bytes (439 Bytes/s) with 1 file(s) remainingupload: work/logs/DONE_w1.txt to s3://amr-benzetim-stan-971244029703/_logs/DONE_w1.txt
