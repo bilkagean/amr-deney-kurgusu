@@ -1,0 +1,9 @@
+kosul,asiri,covid,kompozisyon,n_seri,n_hucre,sure_toplu,sure_isaret,LR,p,sd_egim,yak1,hess1
+1,dusuk,var,var,345,6780,68,1,1288.84,1.51e-282,0.11,0,TRUE
+2,dusuk,var,yok,345,6797,68.2,0.8,1534.61,0,0.113,0,TRUE
+3,dusuk,yok,var,345,6824,66.9,1.2,1269.39,2.54e-278,0.115,0,TRUE
+4,dusuk,yok,yok,345,6805,69.1,0.4,1978.42,0,0.11,1,TRUE
+5,yuksek,var,var,345,6791,63.8,2.4,1450.46,1.1125369298236e-308,0.141,0,TRUE
+6,yuksek,var,yok,345,6774,64.3,1.7,1755.45,0,0.144,0,TRUE
+7,yuksek,yok,var,345,6807,65.7,1,1255.74,2.35e-275,0.133,0,TRUE
+8,yuksek,yok,yok,345,6783,67.2,1.1,1906.52,0,0.13,0,TRUE

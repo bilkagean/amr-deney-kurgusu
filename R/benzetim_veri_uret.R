@@ -320,6 +320,9 @@ uret_dogrulama_dunyasi <- function(paket, I_ulke, asiri_duzey = c("dusuk", "yuks
     Nm_base = Nm_base, th_base = th_base, kur_senaryo = kur_senaryo,
     h1_s0 = which(seri$h1_rol %in% c("kohort_2019", "kohort_2020")) - 1L,
     non_h1_s0 = which(!(seri$h1_rol %in% c("kohort_2019", "kohort_2020"))) - 1L,
-    p_komp = p_komp
+    p_komp = p_komp,
+    # S-09 Ek 2 (U12, 16.12.2026): H3 metaveri elemesi için ülke x yıl kompozisyon olayı matrisi.
+    # Yalnız döndürülür; rastgele sayı sırası değişmez (Run 4 dünyaları bit-birebir aynı kalır).
+    komp_olay = komp_olay
   )
 }
