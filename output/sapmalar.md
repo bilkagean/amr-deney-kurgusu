@@ -190,7 +190,7 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
 - **Karar (kullanıcı, B):** Doğrulayıcı hipotezlerin (H_A, H2) ön kayıtlı ikincil ve duyarlılık analizleri yazılır; keşifsel ya da betimsel kısımlarınkiler uygulanmaz ve makalede belirtilir. Birincil testler, karar kuralları ve Holm ailesi (beş test) değişmez.
 - **Yazılanlar:**
   - H2 (`scripts/13_h2.R`): ortak nabız kesintili zaman serisi (yıl sabit etkisiz); sınıflama duyarlılıkları (yalnız doğrudan eşleşen 21 grup; ağırlıksız sınıf); GEE (logit düzey; binom, ülke kümesi, değiştirilebilir korelasyon). Sentetik kuru koşuda çalıştı.
-  - H_A (`scripts/11_bozulma.R`, yan sohbet): sup-Wald, Giacomini–Rossi, CUSUM grafiği, yıl düzeyi küme bootstrap'lı Christoffersen, varyans bileşeni LRT, yedek karma modelin z'leri.
+  - H_A (`scripts/11_bozulma.R`, yan sohbet; sentetikte çalıştı): sup-Wald (ülke kümesi bootstrap p, B = 999; sıfır: yıl ortalamaları çıkarılmış z²), Giacomini–Rossi (naif kayıp farkı, m = 3, GR 2010 kritik değerleri), CUSUM (tablo ve grafik), yıl düzeyi küme bootstrap'lı Christoffersen (B = 9.999), varyans bileşeni LRT (yıl rastgele etkisi, 50:50 χ²). Bu işlem ayrıntıları ön kayıtta tanımsızdı; betik başlığında yazılıdır. **Yedek karma modelin z'leri uygulanmaz:** temel model iyi model kuralını geçtiği için (7b) yedek model hiç kurulmadı.
 - **Uygulanmayanlar (makalede belirtilir):**
   - H1 (keşifsel, S-11): "henüz değişmemiş" kontrol, wild cluster bootstrap, GEE, I payı (multinom), kısmen etkilenen gruplar ve 2017 v7.0 florokinolon olay terimi, v10.0 sonrası ikincil olaylar.
   - H3 tek tek (keşifsel): tür içi tutarlılık işareti, I payı sıçraması (tanım adayının ikinci yolu), sentetik kontrol.
