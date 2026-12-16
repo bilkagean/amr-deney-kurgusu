@@ -1,0 +1,39 @@
+# cloud/Dockerfile.h3
+# S-09 Ek 2–3: H3 küçük benzetimi (8 koşul x 200 dünya) bulut imajı.
+#   - Run 4 imajıyla aynı taban: rocker/r-ver:4.5.1, Posit CRAN 2025-12-01, -O3 -ffp-contract=off, -march=native YOK
+#   - glmmTMB yığını yerel renv ile AYNI sürümlere sabitlenir (gerçek analiz 14_h3.R aynı sürümle koşar):
+#     TMB 1.9.27, RcppEigen 0.3.4.0.2, reformulas 0.4.4, lme4 1.1-37, RTMB 2.0, glmmTMB 1.1.15.2
+#   - Ağır bağımlılıklar (RTMB, pbkrtest ve zinciri) sabit tarihli Posit ikili deposundan; sabitlenen 5 paket kaynaktan.
+#   - K1 körlüğü: 0 bayt ham ATLAS/GLASS verisi ve 0 bayt doğrulama verisi (yalnız keşif parametre paketi).
+FROM rocker/r-ver:4.5.1
+
+ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8 LC_ALL=C.UTF-8 \
+    OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 R_DATATABLE_NUM_THREADS=1 \
+    PKG_CXXFLAGS="-O3 -ffp-contract=off"
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential gfortran libblas-dev liblapack-dev libcurl4-openssl-dev libssl-dev \
+    libxml2-dev zlib1g-dev pkg-config ca-certificates curl cmake \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN mkdir -p /root/.R && \
+    printf 'CXX17FLAGS = -O3 -ffp-contract=off -fPIC\nCXXFLAGS = -O3 -ffp-contract=off -fPIC\nCFLAGS = -O3 -ffp-contract=off -fPIC\n' > /root/.R/Makevars
+
+RUN Rscript -e "options(repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/noble/2025-12-01')); \
+    install.packages(c('data.table', 'Rcpp', 'remotes', 'numDeriv', 'nlme', 'mgcv', 'sandwich', 'minqa', 'nloptr', 'boot', \
+                       'rbibutils', 'Rdpack', 'MASS', 'lattice', 'Matrix', 'RTMB', 'pbkrtest'), Ncpus = 4)"
+
+RUN Rscript -e "options(repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/noble/2025-12-01')); \
+    for (p in list(c('RcppEigen','0.3.4.0.2'), c('TMB','1.9.27'), c('reformulas','0.4.4'), c('lme4','1.1-37'), c('RTMB','2.0'), c('glmmTMB','1.1.15.2'))) \
+      remotes::install_version(p[1], version = p[2], repos = 'https://cloud.r-project.org', upgrade = 'never', \
+                               dependencies = FALSE, type = 'source', quiet = TRUE, Ncpus = 2); \
+    v <- sapply(c('RcppEigen','TMB','reformulas','lme4','RTMB','glmmTMB'), function(x) as.character(packageVersion(x))); print(v); \
+    stopifnot(v[['TMB']] == '1.9.27', v[['glmmTMB']] == '1.1.15.2'); \
+    suppressWarnings(library(glmmTMB)); cat('GLMMTMB_OK\n')"
+
+WORKDIR /app
+COPY R/benzetim_veri_uret.R /app/R/benzetim_veri_uret.R
+COPY R/h3_yardimci.R /app/R/h3_yardimci.R
+COPY scripts/08g_h3_kucuk_benzetim.R /app/scripts/08g_h3_kucuk_benzetim.R
+COPY output/08_benzetim/hazirlik/benzetim_parametre_paketi.rds /app/output/08_benzetim/hazirlik/benzetim_parametre_paketi.rds
+ENV H3_KOK=/app

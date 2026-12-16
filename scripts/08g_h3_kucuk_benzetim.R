@@ -6,15 +6,19 @@
 # Kullanım:
 #   Rscript scripts/08g_h3_kucuk_benzetim.R deneme [cekirdek]   # 8 koşul x 1 dünya (süre ölçümü)
 #   Rscript scripts/08g_h3_kucuk_benzetim.R tam [cekirdek] [tekrar_bas] [tekrar_son]
+#   Rscript scripts/08g_h3_kucuk_benzetim.R liste <gorev.csv: kosul,tekrar> [cekirdek]   # bulut düğümü
+#   (bulutta H3_KOK=/app, H3_CIKIS=<çıktı klasörü>)
 set.seed(20261217L)
 suppressPackageStartupMessages({ library(data.table); library(parallel) })
-kok <- normalizePath(".")
-stopifnot(file.exists(file.path(kok, "CLAUDE.md")))
+kok <- Sys.getenv("H3_KOK", unset = "")
+if (!nzchar(kok)) { kok <- normalizePath("."); stopifnot(file.exists(file.path(kok, "CLAUDE.md"))) }
 source(file.path(kok, "R", "benzetim_veri_uret.R"))
 source(file.path(kok, "R", "h3_yardimci.R"))
 
 args  <- commandArgs(trailingOnly = TRUE)
 kip   <- if (length(args) >= 1L) args[1] else "deneme"
+liste_csv <- if (kip == "liste") args[2] else NA_character_
+if (kip == "liste") args <- args[-2]
 ncek  <- if (length(args) >= 2L) as.integer(args[2]) else max(1L, detectCores() - 1L)
 t_bas <- if (length(args) >= 3L) as.integer(args[3]) else 1L
 t_son <- if (length(args) >= 4L) as.integer(args[4]) else if (kip == "deneme") 1L else 200L
@@ -24,7 +28,7 @@ I_ULKE <- 15L
 P_KOMP <- 68 / 868   # D-11 A
 kosullar <- CJ(asiri = c("yuksek", "dusuk"), covid = c("yok", "var"), kompozisyon = c("yok", "var"))
 kosullar[, kosul := .I]
-cik <- file.path(kok, "output", "08_benzetim", if (kip == "deneme") "h3_kucuk_deneme" else "h3_kucuk_raw")
+cik <- Sys.getenv("H3_CIKIS", unset = file.path(kok, "output", "08_benzetim", if (kip == "deneme") "h3_kucuk_deneme" else "h3_kucuk_raw"))
 dir.create(cik, recursive = TRUE, showWarnings = FALSE)
 
 bir_dunya <- function(kosul_i, tekrar) {
@@ -66,7 +70,8 @@ bir_dunya <- function(kosul_i, tekrar) {
   invisible(NULL)
 }
 
-gorev <- CJ(kosul = kosullar$kosul, tekrar = t_bas:t_son)
+gorev <- if (kip == "liste") fread(liste_csv)[, .(kosul = as.integer(kosul), tekrar = as.integer(tekrar))] else
+  CJ(kosul = kosullar$kosul, tekrar = t_bas:t_son)
 cat(sprintf("[%s] kip=%s | %d görev | %d çekirdek | çıktı=%s\n",
             format(Sys.time(), "%H:%M:%S"), kip, nrow(gorev), ncek, cik))
 t_basla <- Sys.time()
