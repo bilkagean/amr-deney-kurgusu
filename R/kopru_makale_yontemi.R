@@ -64,11 +64,15 @@ beta_ml <- function(x, student_t = FALSE) {
 # f(veri) -> sayısal vektör. İki kez çekilen ülke iki kez sayılır (yeni ülke kimliğiyle).
 ulke_bootstrap <- function(x, f, B = 2000L, tohum) {
   set.seed(tohum)
-  ul <- unique(x$iso3)
+  parca <- split(x, by = "iso3", keep.by = TRUE); ul <- names(parca)
   t(replicate(B, {
     u <- sample(ul, length(ul), replace = TRUE)
-    xb <- rbindlist(lapply(seq_along(u), function(i) x[iso3 == u[i]][, iso3_b := paste0(iso3, "#", i)]))
-    xb[, `:=`(iso3 = iso3_b, seri = paste0(seri, "#", iso3_b))][, iso3_b := NULL]
+    xb <- rbindlist(lapply(seq_along(u), function(k) {
+      p <- copy(parca[[u[k]]])
+      set(p, j = "iso3", value = paste0(u[k], "#", k))
+      if ("seri" %in% names(p)) set(p, j = "seri", value = paste0(p$seri, "#", k))
+      p
+    }))
     f(xb)
   }))
 }

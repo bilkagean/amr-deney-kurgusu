@@ -163,6 +163,13 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
 - **Görülen veri:** Yalnız sentetik veri (`K1` körlüğü tam). Karar 2'nin tanımı doğrulama verisi açılmadan önce bu kayıtla kilitlenmiştir.
 - **Onay:** kullanıcı (16.12.2026). Körlük öncesi ikinci göz: kullanıcı (`N-07`).
 
+### S-12 · Köprü analizleri (Ç-04, Ç-05, Ç-06), makale kestiricileri (Ç-13) ve Ek-1 K1–K6 betikleri: uygulama seçimleri ve keşif sınaması (17.12.2026)
+- **Dayanak:** `D-02 A` (Ek-1 K1–K6, ayrı aile, Holm dışı), `D-03 A` (köprü analizleri körlükten önce), `D-15 A`; tanımlar revizyon planı İP-2, İP-3, Ek A–B ve makalenin yöntem rehberi (yalnız yöntem ve kilitli eşikler; makale sayıları kullanılmadı, CLAUDE.md kural 2).
+- **Kod:** `R/kopru_makale_yontemi.R` (makale kestiricileri; SHA-256 `?`), `scripts/08h_kopru_kesif.R` (SHA-256 `?`), `scripts/14b_ek1_k_testleri.R` (körlük açıldıktan sonra zincirde koşar).
+- **Uygulama seçimleri (kullanıcı onayı 17.12.2026):** Ç-05 tek sabit N tür başına keşif 2011–2014 (1–3 yıl) → 2015→2016'da sınama; Ç-04 dondurulmuş sonsaldan her 8. çekiliş (2.000), h = 1, 2, 3, 5; Ç-06 bantları p_öng = logit⁻¹(E), dönemler 2005–2014 ve 2015–2016; K3 sabitleri keşif 2011–2016 (ikincil 2005–2016); K4b iki dönem aynı bootstrap örneklemiyle; K4c CR2 iki yöntem; K1 karar sürümü olaylı ülke–yıllar hariç; K5 iki uçta n ≥ 200 ve %3 ≤ p0 ≤ %97; K6 2013–2017 beş yılın hepsi gözlenmiş; bootstrap 2.000, ülke kümesi. z'si sonlu olmayan hücreler (SD = 0 ya da p_öng uçta) Ç-06'dan çıkarılır, sayısı raporlanır.
+- **Keşif sınaması (08h, 17.12.2026; `output/08h_kopru/`, SHA256SUMS_08h.txt):** Bütün kestiriciler hesaplandı; **birlikte hareket (K5 tanımı) hesaplanamadı**: makale ölçütü "grup çifti başına ≥ 80 ortak ülke–yıl" 15 ülkelik keşif grubunda karşılanmıyor (en çok 67, ortanca 17). Doğrulama grubu da 15 ülke olduğundan K5'in aynı biçimde hesaplanamaması beklenir; karar kullanıcıya soruldu.
+- **Görülen veri:** Yalnız keşif grubu, ≤ 2016 (K1 körlüğü tam).
+
 ### S-13 · H1 karar kuralı koşul 3b: sekiz sahte müdahalenin her biri ayrı ayrı (17.12.2026)
 - **Ön kayıt metni (Bölüm 7.3, koşul 3):** "… **ve** 8 kontrol grubuna sırayla verilen sahte müdahalenin ortalama δ'sının %95 güven aralığı sıfırı içerir."
 - **Yeni uygulama:** 8 sahte müdahalenin **her birinin** δ'sının %95 güven aralığı sıfırı içerir (logit yanıtta R'si çoğu yıl 0 olan göstergeler, Bölüm 7.2 gereği, hariç). Yığılmış ortalama betimsel olarak raporlanmaya devam eder.

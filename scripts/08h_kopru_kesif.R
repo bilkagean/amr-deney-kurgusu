@@ -48,6 +48,8 @@ h <- rbindlist(lapply(seq_along(YIL), function(j) data.table(s = v$seri$s, yil =
 h <- merge(h, dt, by = c("s", "yil"))
 h <- merge(h, v$seri[, .(s, ilk_yil)], by = "s")[yil > ilk_yil]
 h[, `:=`(y = log((R + 0.5) / (N - R + 0.5)))][, `:=`(z = (y - E) / SD, p_ong = plogis(E))]
+n_sonsuz <- h[!is.finite(z) | !is.finite(log(p_ong * (1 - p_ong))), .N]   # SD = 0 ya da p_öng uçta: dışarıda, sayısı raporlanır
+h <- h[is.finite(z) & is.finite(log(p_ong * (1 - p_ong)))]
 h[, `:=`(z2 = z^2, kapsandi = Fle >= 0.025 & Flt < 0.975, donem = fifelse(yil <= 2014L, "2005-2014", "2015-2016"))]
 h[, bant := cut(100 * p_ong, c(-Inf, 5, 10, 20, 35, 50, 70, Inf), right = FALSE,
                 labels = c("<5", "5-10", "10-20", "20-35", "35-50", "50-70", ">=70"))]
@@ -59,13 +61,18 @@ bs06 <- ulke_bootstrap(h[, .(iso3, seri, donem, bant, kapsandi)], function(x)
 kom <- CJ(donem = c("2005-2014", "2015-2016"), bant = levels(h$bant))
 kom[, `:=`(ga_alt = apply(bs06, 2, function(v) ga(v)[1]), ga_ust = apply(bs06, 2, function(v) ga(v)[2]))]
 b06 <- merge(b06, kom, by = c("donem", "bant"), all.x = TRUE)
-egim <- function(x) unname(coef(lm(z2 ~ log(p_ong * (1 - p_ong)) + factor(g), data = x))[2])
+egim <- function(x) {                                       # grup içi eğim; tek grup kalırsa grup terimi düşer
+  if (nrow(x) < 3L) return(NA_real_)
+  f <- if (uniqueN(x$g) >= 2L) z2 ~ log(p_ong * (1 - p_ong)) + factor(g) else z2 ~ log(p_ong * (1 - p_ong))
+  unname(coef(lm(f, data = x))[2])
+}
 for (dn in c("2005-2014", "2015-2016")) {
   hd <- h[donem == dn]; e0 <- egim(hd)
   eb <- ulke_bootstrap(hd[, .(iso3, seri, g, z2, p_ong)], function(x) egim(x), B, TOHUM)
   b06 <- rbind(b06, data.table(donem = dn, bant = "grup_ici_egim_dz2_dlnpq", hucre = nrow(hd), ort_z2 = e0,
                                medyan_z2 = NA_real_, kapsama = NA_real_, ga_alt = ga(eb)[1], ga_ust = ga(eb)[2]))
 }
+b06 <- rbind(b06, data.table(donem = "tum", bant = "disarida_sonsuz_z_hucre", hucre = n_sonsuz), fill = TRUE)
 fwrite(b06, file.path(cik, "B06_duzeye_gore_kalibrasyon.csv"))
 
 # ---- Ç-05: 2015 → 2016 iç doğrulama ------------------------------------------------------------------

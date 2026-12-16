@@ -1,0 +1,2 @@
+R/kopru_makale_yontemi.R 9ae1e06212cbebea703c29fe3e775712d6dc3e35c2027030f23b69a18b65c731
+scripts/08h_kopru_kesif.R 18aafddd6a8d4ccf46c28a2e7f60aff0f7835dc1c099365e325bc496bf998210

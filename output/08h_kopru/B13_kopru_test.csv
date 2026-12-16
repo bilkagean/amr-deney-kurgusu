@@ -1,0 +1,19 @@
+olcu,deger,n,durum
+N_moment_tumu_2005_2016_h1_3,86.2140133484755,5246,hesaplandi
+N_moment_tur_2011_2016_h1_3: Escherichia coli,716.564571811098,673,hesaplandi
+N_moment_tur_2011_2016_h1_3: Pseudomonas aeruginosa,112.0594041868,633,hesaplandi
+N_moment_tur_2011_2016_h1_3: Staphylococcus aureus,151.405319978741,156,hesaplandi
+N_moment_tur_2011_2016_h1_3: Streptococcus pneumoniae,59.2197649991445,161,hesaplandi
+N_moment_tur_2011_2016_h1_3: Enterococcus faecalis,57.6550559543268,185,hesaplandi
+N_moment_tur_2011_2016_h1_3: Enterococcus faecium,55.1579663284952,160,hesaplandi
+N_moment_tur_2011_2016_h1_3: Klebsiella pneumoniae,117.163068165462,483,hesaplandi
+N_moment_tur_2011_2016_h1_3: Acinetobacter spp.,53.8941771090288,79,hesaplandi
+binom_kapsama_2011_2016_h1_6,0.731621187800963,3115,hesaplandi
+beta_gauss_2005_2016_h1_3,0.839741982953919,5246,hesaplandi
+beta_studentt_2005_2016_h1_3,1.00421425768117,5246,hesaplandi
+studentt_nu,7.98924375557811,5246,hesaplandi
+birlikte_hareket_tur_ici,,0,HESAPLANAMADI
+birlikte_hareket_turler_arasi,,0,HESAPLANAMADI
+egilim_2007_2011_sonraki_yon_2016_uyum,0.42156862745098,102,hesaplandi
+egilim_taban_orani,0.490475051809342,246,hesaplandi
+egilim_uyum_anlamsiz,0.4375,246,hesaplandi
