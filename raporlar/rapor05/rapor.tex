@@ -1,0 +1,252 @@
+% rapor.tex -- XeLaTeX ile derlenir:  latexmk -xelatex rapor.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[turkish,shorthands=:!]{babel}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+\setmainfont{Times New Roman}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\floatplacement{table}{H}
+\setlist[description]{style=nextline,leftmargin=1.2em,itemsep=0.2em}
+\setlist[itemize]{itemsep=0.15em,topsep=0.2em}
+\newcommand{\tnot}[1]{\par\vspace{-0.4em}{\footnotesize\textit{Tablonun okunuşu:} #1}\par\medskip}
+\newsavebox{\tabkutu}
+\newcommand{\sigdir}[1]{\sbox{\tabkutu}{#1}\ifdim\wd\tabkutu>\linewidth\resizebox{\linewidth}{!}{\usebox{\tabkutu}}\else\usebox{\tabkutu}\fi}
+\newcommand{\dosya}[1]{\texttt{\small #1}}
+
+\title{AMR deney kurgusu: model, dayanaklar,\\tanı kontrolleri ve açık işler\\[0.2em]
+\normalsize Rapor 6 --- \textcolor{red!70!black}{\textbf{taslak, eksik}}}
+\author{Bilgekaan Kaplan}
+\date{16 Aralık 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\fcolorbox{red!60!black}{red!5}{\begin{minipage}{0.96\linewidth}
+\textbf{Bu rapor eksiktir.} Bilerek eksik bırakılmış bir çalışma raporudur. \colorbox{yellow!45}{[DOLDURULACAK]} etiketli bölümler, dış hakem gözüyle yapılan değerlendirmede (Bölüm~\ref{sec:hakem}) belirlenen düzeltmelerle doldurulacaktır. Tamamlanınca bu rapor ve sonuçları makaleye \textbf{çevrimiçi ek} olarak girecektir (Bölüm~\ref{sec:ek}).\\[2pt]
+\textbf{Tamamlanan:} kurgu, formüller, dayanaklar, keyfi seçimler, hakem değerlendirmesi, $z$ dağılımı tanısı, Monte Carlo hatası.\\
+\textbf{Bekleyen:} eşik duyarlılığı, H3 eşiği, az kümede I.\ tip hata, kaynakça doğrulaması, körlük öncesi kayıt.
+\end{minipage}}
+
+\begin{abstract}
+Bu rapor, çalışmanın deney kurgusunu dış bir denetçinin tek okumada izleyebileceği biçimde bir araya getirir: (1) modelin ve testlerin bütün formülleri girdi--formül--çıktı tabloları olarak; (2) her seçimin dayanağı (türetme, adı bilinen yöntem, eğitim verisinden ölçüm ya da uzlaşım); (3) kanıtı olmayan keyfi seçimlerin dökümü; (4) dış hakem gözüyle puanlama; (5) iki yeni tanı kontrolü. Keşif grubunun iç doğrulama yıllarında (766 hücre) $\mathbb E z^2=1{,}043$ ve \%95 kapsama \%95{,}7 çıktı, ancak $z$'nin kuyrukları normalden kalındır (fazla basıklık 2{,}04). 200 parametre çekilişinde Monte Carlo hatası dallar arası değişkenliğin \%1--10'udur ve ret kararı 360 karşılaştırmanın 2'sinde değişmiştir. \textbf{K1 körlüğü tamdır:} doğrulama ülkelerine ve 2017--2025 verisine dokunulmadı; hiçbir hipotez testi yapılmadı.
+\end{abstract}
+
+\section*{Bu raporun yeri}
+\begin{itemize}
+  \item \textbf{Rapor 1--3} (\dosya{raporlar/rapor00--02/}): ham veri, betimseller, yöntem seçimi ve ön kayıt kilidi.
+  \item \textbf{Rapor 4} (\dosya{raporlar/rapor03/}): yapay veride model yazılışları ve hız ölçümleri.
+  \item \textbf{Rapor 5} (\dosya{raporlar/rapor04/}): temel modelin gerçek keşif verisinde kurulması, ``iyi model'' sınavı, benzetim hazırlıkları.
+  \item \textbf{Rapor 6} (\dosya{raporlar/rapor05/}, bu rapor): kurgunun tamamının denetçiye yönelik özeti, dayanaklar, tanılar ve makale eki planı.
+\end{itemize}
+
+\section*{Terimler}
+Rapor 1--5'teki terimler aynı anlamla kullanılır. Yeni terimler:
+\begin{description}
+  \item[Rastgeleleştirilmiş PIT] Gözlemin, modelin tahmin dağılımındaki birikimli olasılığı; kesikli veride $u=F(y^-)+U\,[F(y)-F(y^-)]$, $U\sim\mathrm{Tekdüze}(0,1)$. Model doğruysa $u$ tekdüze dağılır (Dawid 1984; Czado vd.\ 2009).
+  \item[Monte Carlo standart hatası (MCSE)] Sonlu sayıda rastgele çekilişle hesaplanan bir değerin, çekiliş sayısı sonsuz olsaydı alacağı değerden beklenen sapması.
+  \item[Uzlaşım eşiği] Matematiksel ya da ampirik bir kanıtı olmayan, alanda yaygın kabul gören ya da araştırmacının önceden belirlediği karar sınırı.
+\end{description}
+
+\section{Çalışmanın kurgusu}\label{sec:kurgu}
+Avrupa'da ülke $\times$ ilaç--bakteri grubu düzeyindeki yıllık direnç serileri için bir tahmin modeli kurulur; modelin ileri tahmin hataları ($z$) üzerinden şu sorular sınanır:
+\begin{itemize}
+\item \textbf{H1:} Ölçüm standardı değişikliği (2019--2020) yalnız etkilenen gruplarda tahmin hatasını artırdı mı?
+\item \textbf{H2:} COVID yükü tahmin hatasını yükle orantılı artırdı mı (doz--yanıt)?
+\item \textbf{H3:} Bazı ülke--seriler ortak Avrupa yörüngesinden kalıcı olarak ayrıştı mı?
+\item \textbf{H\textsubscript{D} (zorunlu rakip):} Etkiler raporlayan laboratuvar ve ülke kompozisyonundaki değişimle açıklanabilir mi?
+\end{itemize}
+\textbf{Tasarım ilkeleri.} (i) Doğrulayıcı tasarım: hipotezler, testler, $\alpha$ ve karar kuralları veri görülmeden yazıldı. (ii) Ülkeler keşif ve doğrulama yarılarına bölündü; model yalnız keşif yarısının 2005--2014 verisiyle kestirilip donduruldu. (iii) Her testin I.\ tip hatası ve gücü, gerçek veri açılmadan önce benzetimle ölçülür. (iv) Rapor dili: ``kanıtlandı'' değil, ``verilerle uyumlu ve rakip açıklamalar dışlandı''.
+
+\section{Temel model}\label{sec:model}
+Seri $s$: bir ülkede ($i$) bir ilaç--bakteri grubunun ($g$) yıllık serisi; $t$: yıl. Kestirim: keşif grubu, 2005--2014, Stan (4 zincir).
+{\small\begin{longtable}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{8.0cm}>{\raggedright\arraybackslash}p{3.8cm}}
+\toprule \textbf{Girdiler} & \textbf{Formül} & \textbf{Çıktılar}\\ \midrule\endhead
+
+$R_{st}$, $N_{st}$ & $R_{st}\sim\mathrm{Binom}\big(N_{st},\mathrm{logit}^{-1}(\theta_{st})\big)$ & olabilirlik\\
+$\mu_{st}$, $\nu_g$, $\sigma_{\varepsilon,g}$ & $\theta_{st}=\mu_{st}+\varepsilon_{st}$, \ $\varepsilon_{st}\sim t_{\nu_g}(0,\sigma_{\varepsilon,g})$ & gizli logit $\theta_{st}$\\
+$\mu_{s,t-1}$, $\delta_s$, $\sigma_{\eta,g}$ & $\mu_{st}=\mu_{s,t-1}+\delta_s+\eta_{st}$, \ $\eta_{st}\sim N(0,\sigma_{\eta,g})$ & kalıcı düzey $\mu_{st}$\\
+$\delta_g$, $s_u$, $s_v$ & $\delta_s=\delta_g+u_i+v_s$, \ $u_i\sim N(0,s_u)$, $v_s\sim N(0,s_v)$ & eğilim $\delta_s$\\
+$m_g$, $\tau_g$ & $\mu_{s,\mathrm{ilk}}\sim N(m_g,\tau_g)$ & başlangıç düzeyi\\
+$\bar S,\omega_S,\mu_\rho,\omega_\rho$ & $\log S_g\sim N(\log\bar S,\omega_S)$, \ $\mathrm{logit}\,\rho_g\sim N(\mu_\rho,\omega_\rho)$\newline $\sigma_{\eta,g}=S_g\sqrt{\rho_g}$, \ $\sigma_{\varepsilon,g}=S_g\sqrt{1-\rho_g}$ & grup varyansları: toplam oynaklık $S_g$, kalıcı pay $\rho_g$\\
+önseller & $m_g\sim N(0;2{,}5)$; $\tau_g\sim N^+(0;2{,}5)$; $\delta_g\sim N(0;0{,}5)$; $s_u,s_v\sim N^+(0;0{,}25)$; $\bar S\sim N^+(0;1)$; $\omega_S\sim N^+(0;0{,}5)$; $\mu_\rho\sim N(0;2{,}5)$; $\omega_\rho\sim N^+(0;1)$; $\nu_g\sim\Gamma(2;0{,}1)\,\mathbb 1[\nu_g>2]$ & sonsal\\
+sonsal & $\hat R<1{,}01$, ESS $>400$, ıraksama $=0$ & dondurulan parametreler\\
+\bottomrule\end{longtable}}
+
+\section{Tahmin dağılımı ve $z$}\label{sec:z}
+{\small\begin{longtable}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{8.0cm}>{\raggedright\arraybackslash}p{3.8cm}}
+\toprule \textbf{Girdiler} & \textbf{Formül} & \textbf{Çıktılar}\\ \midrule\endhead
+
+çekilişler $d=1..200$, $R_{s,1:t-1}$ & $p(\tilde R_{st}\mid R_{s,1:t-1})=\frac1{200}\sum_d p^{(d)}(\tilde R_{st}\mid R_{s,1:t-1})$; çekiliş başına 1000 parçacık & bir adım ileri tahmin dağılımı\\
+$R_{st}$, $N_{st}$ & $y_{st}=\mathrm{logit}\big((R_{st}+0{,}5)/(N_{st}+1)\big)$ & ampirik logit\\
+$\tilde R_{st}$ & $\tilde y_{st}=\mathrm{logit}\big((\tilde R_{st}+0{,}5)/(N_{st}+1)\big)$ & tahmin logiti\\
+$y$, $\tilde y$ & $z_{st}=\big(y_{st}-\mathbb E\tilde y_{st}\big)/\mathrm{SD}\,\tilde y_{st}$; model doğruysa $\mathbb E z^2=1$ & $z_{st}$, $z^2_{st}$\\
+$\tilde y$ & $\mathrm{PI}_{95}=[q_{0,025}(\tilde y),\,q_{0,975}(\tilde y)]$ & kapsama $\mathbb 1[y\in\mathrm{PI}_{95}]$\\
+\bottomrule\end{longtable}}
+
+\section{Hipotez testleri (doğrulama grubu, 2015--2025)}\label{sec:test}
+{\small\begin{longtable}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{8.0cm}>{\raggedright\arraybackslash}p{3.8cm}}
+\toprule \textbf{Girdiler} & \textbf{Formül} & \textbf{Çıktılar}\\ \midrule\endhead
+
+$z^2_{st}$, $T\in\{2019,2020\}$ & \textbf{H\textsubscript{A}:} $z^2_{st}=\alpha_s+\beta_T\mathbb 1[t\ge T]+e_{st}$ & $\hat\beta_T$; CR2 + Satterthwaite, tek yönlü, Holm; kapsama $<\%93$\\
+$z^2$ ya da $y$; $T_g,E_g,H_g$; $\log N$ & \textbf{H1:} $z^2_{igt}=\alpha_{ig}+\lambda_{it}+\sum_{k\ne-1}\delta_k\mathbb 1[t-T_g=k]E_g+\kappa H_g\mathbb 1[t\in\{2020,2021\}]+\gamma\log N_{igt}+e$ & $\delta_{z^2},\delta_{\mathrm{logit}}$ (Sun--Abraham); eşdeğerlik $\pm0{,}17$ / $\pm0{,}31$\\
+$z^2$ ya da $y$; aşırı ölüm \% & \textbf{H2:} $z^2_{igt}=\alpha_{ig}+\lambda_t+\beta\,\mathrm{yoğ}_{it}+\beta_{22}\mathrm{yoğ}_{i,2022}\mathbb 1[t=2022]+\gamma\log N_{igt}+e$ & $\hat\beta$ (10 puan aşırı ölüm başına)\\
+$R$, $N$ & \textbf{H3:} $\mathrm{logit}\,p_{st}=(\text{grup}\times\text{yıl})+a_{is}+b_{is}(t-2016)_++o_{st}$, $b_{is}\sim N(0,\sigma_b^2)$ & LRT ($\chi^2$ karışımı) $H_0:\sigma_b^2=0$; Holm ve $8\hat\sigma_b\ge0{,}1$\\
+kompozisyon kovaryatları & \textbf{H\textsubscript{D}:} aynı modeller dengeli panelde ve kompozisyon kovaryatları eklenerek & GA sıfırı dışlamazsa ``kompozisyonla karışık''\\
+\bottomrule\end{longtable}}
+H1 ve H2'de logit-düzey yanıtı $w=1/\big[1/(R+0{,}5)+1/(N-R+0{,}5)\big]$ ağırlığıyla kestirilir.
+
+\section{Her seçimin dayanağı}\label{sec:dayanak}
+\textbf{T} = matematiksel olarak türetilir; \textbf{Y} = adı bilinen yerleşik yöntem ya da teorem; \textbf{V} = eğitim verisinden ölçülür; \textbf{K} = uzlaşım ya da keyfi seçim.
+{\small\begin{longtable}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{0.9cm}>{\raggedright\arraybackslash}p{10.6cm}}
+\toprule \textbf{Seçim} & \textbf{Tür} & \textbf{Dayanak}\\ \midrule\endhead
+
+Binom olabilirlik & T & Her izolat dirençli ya da duyarlı (Bernoulli); $N$ izolatın dirençli sayısı binomdur. İzolatlar arası bağımlılık ve fazladan değişkenlik $\varepsilon$ ile modellenir (\emph{aşırı yayılım}).\\
+Logit bağı & Y & Binom GLM'in kanonik bağı; olasılığı tüm gerçel sayılara açar, toplamsal rastgele etkilere izin verir.\\
+$\mu_t=\mu_{t-1}+\delta+\eta_t$ & Y & \emph{Yerel doğrusal eğilim} durum-uzay modeli (Harvey 1989; Durbin \& Koopman 2012): kalıcı kayma (rastgele yürüyüş) + uzun dönem yönü (eğilim).\\
+Kalıcı ($\eta$) ve geçici ($\varepsilon$) hata ayrımı & Y & Durum-uzay modelinin standart ayrışımı; ayrılmazsa tek yıllık sıçrama kalıcı değişim sanılır.\\
+$\varepsilon$ Student-$t$ & V, Y & Eğitim verisinde normalin karşılayamadığı tek yıllık sıçramalar; $t$ kalın kuyruklu sağlam modeldir, $\nu\to\infty$'da normale iner.\\
+Varyans hiyerarşisi $(S_g,\rho_g)$ & V, Y & Önceden belirlenen bağımsız $\log\sigma_{\eta,g}$, $\log\sigma_{\varepsilon,g}$ hiyerarşisi eğitim verisinde yakınsamadı (iki-modlu sonsal; Rapor 5). Toplam oynaklık ve kalıcı pay olarak \emph{yeniden parametrelendirme} iki-modluluğu giderdi; olabilirlik ve diğer katmanlar aynı. Yalnız eğitim verisinde yapılan, kayıtlı \emph{keşifsel düzeltme}dir.\\
+Grupların hiyerarşik bağlanması & Y & \emph{Kısmi havuzlama / büzülme} (James--Stein; Gelman \& Hill 2007): az verili grup genel ortalamaya doğru çekilir; ortalama hata karesi azalır.\\
+Az verili bakteri grubunda varyans ödünç & \textbf{K} & Serisi az ve kısa olan grubun varyansı benzer Gram-negatif grupların geometrik ortalamasına bağlanır. Varsayımdır.\\
+Önsel ölçekleri & \textbf{K} & \emph{Zayıf bilgili önsel} ilkesi (Gelman 2006); sayıların kendisi seçimdir. Telafi: önsel öngörü kontrolü ve ölçekler $\times0{,}5$/$\times2$ ile yeniden kestirim yapıldı; çekirdek dinamikler kararlı çıktı (Rapor 5).\\
+$\nu>2$ ve $\Gamma(2;0{,}1)$ & Y, T & Juárez \& Steel (2010) önseli; $\nu>2$ türetilir: $t$'nin varyansı yalnız $\nu>2$'de sonlu, $z$'nin paydası buna muhtaç.\\
+$\hat R$, ESS, ıraksama & Y & MCMC yakınsama tanıları (Vehtari vd.\ 2021); ıraksama 0 Hamilton Monte Carlo'nun geçerlilik şartı.\\
+Parametrelerin dondurulması & Y & \emph{Örneklem dışı tahmin}: test verisi kestirime girmez; $z$ gerçek ileri tahmin hatasıdır.\\
+Parçacık süzgeci & Y & \emph{Sıralı Monte Carlo} (Gordon vd.\ 1993): normal olmayan durum-uzay modelinde tahmin dağılımını tutarlı kestirir.\\
+Çekilişlerin karışımı & Y & \emph{Sonsal öngörü dağılımı}: parametre belirsizliği tahmine katılır.\\
+200 çekiliş $\times$ 1000 parçacık & \textbf{K} & Hesap bütçesi; Monte Carlo hatası Bölüm~\ref{sec:mc}'de ölçüldü ve küçük bulundu.\\
+$+0{,}5$ / $N+1$ & Y & \emph{Haldane--Anscombe düzeltmesi} (Haldane 1940; Anscombe 1956): $R=0$ ya da $R=N$'de logit sonlu kalır, yanlılık $O(N^{-2})$.\\
+$z$ ve $\mathbb E z^2=1$ & T & Standartlaştırma tanımı. Dağılım şekli Bölüm~\ref{sec:pit}'de sınandı.\\
+Logit ağırlığı & T & \emph{Delta yöntemi} varyansının tersi; \emph{ağırlıklı en küçük kareler} (Gauss--Markov).\\
+H\textsubscript{A} kırılma testi & Y & \emph{Chow testi} (Chow 1960); $T$ dış olaylardan önceden sabit.\\
+CR2 + Satterthwaite & Y & Küme sağlam varyans (Liang \& Zeger 1986) az kümede I.\ tip hatayı şişirir; Bell \& McCaffrey (2002) CR2 ve Satterthwaite sd'si bunu giderir (Pustejovsky \& Tipton 2018).\\
+Holm & Y & Holm (1979): aile hata oranını varsayımsız korur.\\
+\%93 kapsama ve $\pm0{,}17$ & T + \textbf{K} & Türetilir: $z\sim N(0,s^2)$ iken $P(|z|<1{,}96)=0{,}93\Rightarrow s^2=1{,}17$; \%90 için $0{,}42$. Keyfi: ``\%93 bozulmadır'' yargısı; dönüşüm $z$'nin normalliğini varsayar (Bölüm~\ref{sec:pit}).\\
+Sun--Abraham & Y & Kademeli fark-içinde-farkta iki yönlü sabit etkiler yanlıdır (Goodman-Bacon 2021); Sun \& Abraham (2021); duyarlılık Callaway \& Sant'Anna (2021).\\
+Ülke $\times$ yıl sabit etkileri & Y & Ülkenin o yılki ortak şokları düşer; etki aynı ülke--yıl içindeki karşılaştırmadan kestirilir.\\
+Ön trend TOST & Y & \emph{İki tek yönlü test} (Schuirmann 1987); paralel eğilim varsayımının sınanması.\\
+$\pm0{,}31$ & V + \textbf{K} & Dört grubun eğitim dönemi yıllık logit değişimi SS'si ölçülür (0,298--0,335); ``küçük etki $=0{,}5\times$SS'' Cohen (1988) uzlaşımıdır.\\
+Plasebo testleri & Y & \emph{Sahte müdahale (falsifikasyon)}: gerçek olmayan yıl ve gruplarda etki çıkmamalı.\\
+Aşırı ölüm dozu & Y & Doz--yanıt (Bradford Hill); test ve raporlamadan bağımsız COVID yükü ölçüsü.\\
+H3 LRT karışımı & Y & Self \& Liang (1987); Stram \& Lee (1994): sınırdaki varyans için $\chi^2$ karışımı.\\
+$8\hat\sigma_b\ge0{,}1$ & T + \textbf{K} & 8 = test dönemi yıl sayısı (türetilir); 0,1 logit (odds oranı $\approx1{,}105$) keyfi.\\
+H3 işaretleme $(q,k)$ & V & Ayrışmasız benzetimde yanlış alarm $\le\%5$ olan en duyarlı birleşim.\\
+H\textsubscript{D} & Y & Rakip açıklamanın dışlanması: dengeli panel ve kompozisyon kovaryatlarıyla etki sürmeli.\\
+\bottomrule\end{longtable}}
+
+\section{Kanıtı olmayan (keyfi) seçimler}\label{sec:keyfi}
+\begin{enumerate}
+\item \textbf{\%93 kapsama sınırı} ($\Rightarrow\pm0{,}17$ ve ``model bozuldu'' kararı). En etkili olanıdır.
+\item \textbf{``Küçük etki $=0{,}5\times$SS''} ($\pm0{,}31$).
+\item \textbf{0,1 logit ayrışma eşiği} (H3).
+\item \textbf{Önsel ölçekleri} --- duyarlılık analiziyle denetlendi, kararlı.
+\item \textbf{200 çekiliş $\times$ 1000 parçacık} --- Bölüm~\ref{sec:mc} ile denetlendi.
+\item \textbf{Az verili grupta ödünç varyans.}
+\item \textbf{$z$'nin normal sayılması} (yalnız 1.\ maddedeki dönüşümde) --- Bölüm~\ref{sec:pit}'de yaklaşık olduğu gösterildi.
+\end{enumerate}
+Ek olarak, varyans hiyerarşisinin $(S_g,\rho_g)$ biçimine getirilmesi kilit sonrası bir \emph{keşifsel düzeltmedir}; keyfi değildir (yakınsama başarısızlığına yanıt) ama hakem tarafından sorgulanabilir ve açıkça belirtilmelidir.
+
+Bütün eşikler veri görülmeden yazıldı: sonuca bakılarak seçilmedikleri için yanlılık üretmezler, ama doğrulukları da kanıtlanmış değildir. Makalede ``önceden belirlenmiş uzlaşım eşikleri'' olarak adlandırılmalıdır.
+
+\section{Dış hakem gözüyle değerlendirme}\label{sec:hakem}
+{\small\begin{longtable}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{1.0cm}>{\raggedright\arraybackslash}p{10.5cm}}
+\toprule \textbf{Ölçüt} & \textbf{Puan} & \textbf{Gerekçe}\\ \midrule\endhead
+
+Kuramsal temel & 8,5 & Bilinen durum-uzay yapısı; her bileşenin adı ve literatürü var.\\
+Çıkarımın geçerliliği & 8 & Dondurulmuş parametre, CR2, Sun--Abraham, Holm. Eksi: yalnız 15 küme.\\
+Önceden belirleme & 9 & Hipotez, eşik ve kararlar veri görülmeden; kör bölme.\\
+Rakip açıklamalar & 8,5 & Kompozisyon, plasebo, ön trend, doz--yanıt birlikte.\\
+Eşiklerin gerekçesi & 5,5 & \%93, $0{,}5\times$SS ve 0,1 logit keyfi; kararlar bunlara bağlı.\\
+Hesaplama güvenilirliği & 6,5 & MC hatası gösterilmemişti (Bölüm~\ref{sec:mc} ile giderildi).\\
+Varsayımların açıklığı & 7 & $z$ normalliği yaklaşık (Bölüm~\ref{sec:pit} ile ölçüldü).\\
+Anlaşılırlık & 8 & Girdi--formül--çıktı tabloları.\\ \midrule
+\textbf{Genel} & \textbf{7,6} & Beklenen karar: küçük/orta düzeltme. İstekler: (1) eşik duyarlılığı; (2) H3 eşiği; (3) MC hatası; (4) $z$ dağılımı; (5) az kümede I.\ tip hata; (6) kaynakça.\\
+\bottomrule\end{longtable}}
+
+\section{Tamamlanan ek kontroller}\label{sec:tamam}
+\subsection{$z$'nin dağılımı (hakem isteği 4)}\label{sec:pit}
+Keşif grubunun iç doğrulama yılları (2015--2016), $n=766$ hücre.
+\begin{table}[H]\centering\small
+\begin{tabular}{lcl}\toprule Ölçü & Değer & Yorum\\ \midrule
+$\mathbb E z^2$ & 1{,}043 & hedef 1\\
+\%95 kapsama & \%95{,}7 & hedef \%95\\
+$z$ ortalaması & $-0{,}148$ & hafif yanlılık: direnç biraz yüksek tahmin ediliyor\\
+$z$ standart sapması & 1{,}011 & hedef 1\\
+Fazla basıklık & 2{,}04 & kuyruklar normalden kalın\\
+PIT uç payı & \%5{,}2 & hedef \%5\\
+KS (PIT tekdüze) & $D=0{,}091$, $p<10^{-5}$ & tam uyum yok; hücreler bağımlı, $p$ olduğundan küçük\\
+\bottomrule\end{tabular}
+\tnot{\dosya{betik/hakem\_ek.R} (tohum 20261216) $\leftarrow$ \dosya{output/07b\_iyi\_model/01\_hucre\_tahminleri.csv}; çıktı \dosya{tablolar/01\_pit\_ozet.csv}, \dosya{02\_pit\_histogram.csv}.}
+\end{table}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{sekiller/pit_qq.pdf}
+\caption{Sol: rastgeleleştirilmiş PIT histogramı (kırmızı çizgi: tekdüze beklenti). Sağ: $z$ için normal QQ grafiği.}\end{figure}
+\textbf{Sonuç.} Momentler doğru; dağılım şekli tam normal değil (kalın kuyruk, hafif yanlılık). \%93 $\leftrightarrow$ 0,17 eşlemesi yaklaşıktır; Bölüm~\ref{sec:esik}'teki benzetim temelli eşleme bunu giderecektir.
+
+\subsection{Monte Carlo hatası (hakem isteği 3)}\label{sec:mc}
+Aynı 180 benzetim dalı 50 ve 200 parametre çekilişiyle işlendi; 200'ün ilk 50'si ortaktır. Bu iç içe yapıda $a-b=\tfrac34(\bar x_{50}-\bar x_{150})$, $\mathrm{Var}(a-b)=3s^2/200$; dolayısıyla $\mathrm{MCSE}_{200}=\mathrm{SD}(a-b)/\sqrt3$, $\mathrm{MCSE}_{50}=2\,\mathrm{SD}(a-b)/\sqrt3$.
+\begin{table}[H]\centering\small
+\begin{tabular}{llcccc}\toprule
+Komp. & Metrik & Dallar arası SD & MCSE (200) & MCSE (50) & MCSE/SD (\%)\\ \midrule
+var & ort.\ $z^2$ & 0{,}3754 & 0{,}0095 & 0{,}0189 & 2{,}5\\
+var & kapsama (2019+) & 0{,}0258 & 0{,}0009 & 0{,}0018 & 3{,}4\\
+var & H1 $\hat\delta$ & 0{,}8025 & 0{,}0383 & 0{,}0766 & 4{,}8\\
+var & H1 $t$ & 1{,}1973 & 0{,}0480 & 0{,}0959 & 4{,}0\\
+var & H2 $t$ & 0{,}9902 & 0{,}0119 & 0{,}0238 & 1{,}2\\
+var & H\textsubscript{A} $t$ & 1{,}1009 & 0{,}0123 & 0{,}0246 & 1{,}1\\
+yok & ort.\ $z^2$ & 0{,}0692 & 0{,}0036 & 0{,}0071 & 5{,}1\\
+yok & kapsama (2019+) & 0{,}0068 & 0{,}0007 & 0{,}0013 & 9{,}6\\
+yok & H1 $\hat\delta$ & 1{,}3909 & 0{,}0719 & 0{,}1438 & 5{,}2\\
+yok & H1 $t$ & 1{,}0173 & 0{,}0262 & 0{,}0524 & 2{,}6\\
+yok & H2 $t$ & 1{,}0237 & 0{,}0310 & 0{,}0620 & 3{,}0\\
+yok & H\textsubscript{A} $t$ & 1{,}1341 & 0{,}0326 & 0{,}0652 & 2{,}9\\
+\bottomrule\end{tabular}
+\tnot{Ret kararı (\%5) 360 karşılaştırmanın 2'sinde değişti (\%0,56; ikisi de $p\approx0{,}05$). \dosya{betik/hakem\_ek.R} $\leftarrow$ \dosya{output/08\_benzetim/pilot\_run2\_v2\_raw/dal\_*.rds}; çıktı \dosya{tablolar/03\_mc\_hata\_tablosu.csv}, \dosya{04\_ret\_uyusmazligi.csv}.}
+\end{table}
+\textbf{Sonuç.} 200 çekilişte MC hatası dallar arası değişkenliğin \%1--10'u; sonucu belirleyen bir hata kaynağı değildir.
+
+\section{Açık işler}\label{sec:acik}
+\subsection{Kapsama eşiği ve $z^2$ sınırı duyarlılığı (hakem isteği 1) \colorbox{yellow!45}{\textbf{[DOLDURULACAK]}}}\label{sec:esik}
+\textbf{Yapılacak.} (a) Körlük açılmadan, benzetimin 4.000 dalında: kapsama $\{\%92,\%93,\%94\}$ ve $z^2$ sınırı $\{\pm0{,}12,\pm0{,}17,\pm0{,}25\}$ ızgarasında I.\ tip hata ve güç; \%93 kapsamanın $\mathbb E z^2$ karşılığının normallik varsayımı olmadan benzetimden ölçülmesi. (b) Körlük sonrası gerçek veride karar kararlılığı tablosu. Birincil eşikler değişmez.\\
+\textbf{Gereken:} benzetimin bitmesi; Bölüm~\ref{sec:kayit}'teki kayıt. \textbf{Sonuç:} \colorbox{yellow!45}{\textbf{[DOLDURULACAK]}}
+
+\subsection{H3 ayrışma eşiği duyarlılığı (hakem isteği 2) \colorbox{yellow!45}{\textbf{[DOLDURULACAK]}}}
+\textbf{Yapılacak.} $8\hat\sigma_b\ge\{0{,}05;0{,}1;0{,}2\}$ için ayrışmasız benzetimde yanlış alarm ve körlük sonrası karar.\\
+\textbf{Gereken:} H3 küçük benzetiminin ayrı onayla koşulması; Bölüm~\ref{sec:kayit}. \textbf{Sonuç:} \colorbox{yellow!45}{\textbf{[DOLDURULACAK]}}
+
+\subsection{Az küme (15 ülke) ile I.\ tip hata (hakem isteği 5) \colorbox{yellow!45}{\textbf{[DOLDURULACAK]}}}
+\textbf{Yapılacak.} Benzetimin boş hücrelerinde her test için ret oranı ve MC güven bandı; 15/30 ülke, düşük/yüksek aşırı yayılım.\\
+\textbf{Durum:} ön deneme tamam; tam benzetim sürüyor. \textbf{Sonuç:} \colorbox{yellow!45}{\textbf{[DOLDURULACAK]}}
+
+\subsection{Kaynakça doğrulaması (hakem isteği 6) \colorbox{yellow!45}{\textbf{[DOLDURULACAK]}}}
+Tam künyeler (dergi, cilt, sayfa, DOI) PubMed/Crossref ile doğrulanacak: Anscombe 1956; Bell \& McCaffrey 2002; Callaway \& Sant'Anna 2021; Chow 1960; Cohen 1988; Czado vd.\ 2009; Dawid 1984; Durbin \& Koopman 2012; Gelman 2006; Gelman \& Hill 2007; Goodman-Bacon 2021; Gordon vd.\ 1993; Haldane 1940; Harvey 1989; Holm 1979; Juárez \& Steel 2010; Liang \& Zeger 1986; Pustejovsky \& Tipton 2018; Schuirmann 1987; Self \& Liang 1987; Stram \& Lee 1994; Sun \& Abraham 2021; Vehtari vd.\ 2021. \textbf{Sonuç:} \colorbox{yellow!45}{\textbf{[DOLDURULACAK]}}
+
+\subsection{Körlük öncesi kayıt \colorbox{yellow!45}{\textbf{[DOLDURULACAK]}}}\label{sec:kayit}
+Bölüm~\ref{sec:esik} ve H3 eşik ızgaraları, doğrulama verisi açılmadan önce sapma kaydına ``önceden belirlenmiş duyarlılık analizi'' olarak yazılacak. \textbf{Kayıt tarihi:} \colorbox{yellow!45}{\textbf{[DOLDURULACAK]}}
+
+\section{Makaleye ek planı}\label{sec:ek}
+{\small\begin{longtable}{>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{8.0cm}>{\raggedright\arraybackslash}p{5.6cm}}
+\toprule \textbf{Ek} & \textbf{İçerik} & \textbf{Bu rapordaki yeri · durum}\\ \midrule\endhead
+
+S1 & Model, tahmin dağılımı ve testlerin formülleri & Bölüm 2--4 · hazır\\
+S2 & Seçimlerin dayanağı ve uzlaşım eşikleri & Bölüm 5--6 · hazır (kaynakça bekliyor)\\
+S3 & $z$ dağılımı tanısı (PIT, QQ) & Bölüm~\ref{sec:pit} · hazır\\
+S4 & Monte Carlo hatası & Bölüm~\ref{sec:mc} · hazır\\
+S5 & Benzetimle I.\ tip hata ve güç & Bölüm~\ref{sec:acik} · \textbf{bekliyor}\\
+S6 & Eşik duyarlılığı (benzetim + gerçek veri) & Bölüm~\ref{sec:esik} · \textbf{bekliyor}\\
+\bottomrule\end{longtable}}
+Yöntem bölümüne önerilen tek cümle: ``Karar eşikleri veri görülmeden belirlenmiş uzlaşım eşikleridir; sonuçların bu eşiklere duyarlılığı Ek S6'da, testlerin az kümede I.\ tip hatası Ek S5'te verilmiştir.''
+
+\end{document}

@@ -1,0 +1,4 @@
+tohum 20261216 | R version 4.5.1 (2025-06-13)
+R version 4.5.1 (2025-06-13)
+Platform: aarch64-apple-darwin20
+Running under: macOS 27.0.1
