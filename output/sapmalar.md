@@ -186,6 +186,19 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
 - **Görülen veri:** Yalnız sentetik ve keşif verisi (`K1` körlüğü tam); karar doğrulama verisi açılmadan önce verildi.
 - **Onay:** kullanıcı (17.12.2026; sözü: "Makalede belirt"). Körlük öncesi ikinci göz: kullanıcı (`N-07`).
 
+### S-15 · Ön kayıtlı ikincil ve duyarlılık analizlerinin kapsamı: doğrulayıcıların ikincilleri yazıldı, diğerleri uygulanmıyor (17.12.2026)
+- **Karar (kullanıcı, B):** Doğrulayıcı hipotezlerin (H_A, H2) ön kayıtlı ikincil ve duyarlılık analizleri yazılır; keşifsel ya da betimsel kısımlarınkiler uygulanmaz ve makalede belirtilir. Birincil testler, karar kuralları ve Holm ailesi (beş test) değişmez.
+- **Yazılanlar:**
+  - H2 (`scripts/13_h2.R`): ortak nabız kesintili zaman serisi (yıl sabit etkisiz); sınıflama duyarlılıkları (yalnız doğrudan eşleşen 21 grup; ağırlıksız sınıf); GEE (logit düzey; binom, ülke kümesi, değiştirilebilir korelasyon). Sentetik kuru koşuda çalıştı.
+  - H_A (`scripts/11_bozulma.R`, yan sohbet): sup-Wald, Giacomini–Rossi, CUSUM grafiği, yıl düzeyi küme bootstrap'lı Christoffersen, varyans bileşeni LRT, yedek karma modelin z'leri.
+- **Uygulanmayanlar (makalede belirtilir):**
+  - H1 (keşifsel, S-11): "henüz değişmemiş" kontrol, wild cluster bootstrap, GEE, I payı (multinom), kısmen etkilenen gruplar ve 2017 v7.0 florokinolon olay terimi, v10.0 sonrası ikincil olaylar.
+  - H3 tek tek (keşifsel): tür içi tutarlılık işareti, I payı sıçraması (tanım adayının ikinci yolu), sentetik kontrol.
+  - H_D: H3 için kompozisyon testleri, olay türü başına olay çalışması.
+  - Ölçüm denetimi (`10`): Emons ve ResistanceMap ile ATLAS karşılaştırması, küme bootstrap duyarlılığı.
+- **Görülen veri:** Yalnız sentetik ve keşif verisi (`K1` körlüğü tam); karar doğrulama verisi açılmadan önce verildi.
+- **Onay:** kullanıcı (17.12.2026; sözü: "b seçeneği sadece ikincilleri hızlıca yaz geçelim"). Körlük öncesi ikinci göz: kullanıcı (`N-07`).
+
 ## Kilit sonrası uygulama notları (sapma değil)
 
 ### U-01 · Temel modelin Stan yazılışı (11.12.2026)

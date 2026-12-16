@@ -15,13 +15,15 @@
 #   3 Dengeli panelde ve kompozisyon kovaryatlarıyla da koşul 1 (Bölüm 10; Holm aile adımında).
 # İkincil ve duyarlılık: hastane × yoğunluk farkı (öngörü 2; ikincil, BH aile adımında); COVID dönemi 2020–2022
 #   (çatal: 2022 aynı katsayıyla); ECDC yoğun bakım göstergesi (raporlayan ülkelerle; ölçeksiz, 4.8A).
-# Bu sürümde UYGULANMAYANLAR: GEE (logit), ortak nabız kesintili zaman serisi, sınıflama duyarlılıkları
-#   (21 doğrudan eşleşen grup, ağırlıksız sınıf).
+# Ek ikincil/duyarlılık (kullanıcı kararı B, 17.12.2026): ortak nabız kesintili zaman serisi (yıl sabit etkisiz:
+#   seri sabit etkisi + doğrusal zaman + 2020–2021 nabız + 2022 kuklası + log N); sınıflama duyarlılıkları (hastane
+#   farkı yalnız doğrudan eşleşen 21 grupla ve ağırlıksız sınıfla; 03_hastane_baglantisi_sinifi.csv); GEE (logit
+#   düzey: geepack, binom, ülke kümesi, değiştirilebilir korelasyon; seri ve yıl kuklaları; robust SH).
 #
 # Kullanım: Rscript scripts/13_h2.R [z_dosyasi] [cikti_klasoru]
 
 set.seed(20261221)
-suppressMessages({ library(data.table); library(digest); library(fixest); library(clubSandwich) })
+suppressMessages({ library(data.table); library(digest); library(fixest); library(clubSandwich); library(geepack) })
 kok <- normalizePath(".")
 stopifnot(file.exists(file.path(kok, "CLAUDE.md")))
 arg <- commandArgs(trailingOnly = TRUE)
@@ -51,14 +53,20 @@ d[, yog22 := fifelse(yil == 2022L, asiri_olum, 0)]
 d[, yog_2022dahil := fifelse(yil %in% 2020:2022, asiri_olum, 0)]
 d[, yog_icu := fifelse(yil %in% 2020:2021, icu, 0)]
 d[, yog_hastane := yog * hastane]
+sn <- fread(file.path(kok, "data", "external", "turetilmis", "03_hastane_baglantisi_sinifi.csv"))[
+  , .(patojen, grup, h_dogrudan = fcase(sinif_yalniz_dogrudan == "hastane_kaynakli", 1L, sinif_yalniz_dogrudan == "toplum_agirlikli", 0L, default = NA_integer_),
+      h_agirliksiz = as.integer(sinif_agirliksiz == "hastane_kaynakli"))]
+d <- merge(d, sn, by = c("patojen", "grup"), all.x = TRUE)
+d[, `:=`(yog_h_dogrudan = yog * h_dogrudan, yog_h_agirliksiz = yog * h_agirliksiz)]
+d[, `:=`(nabiz = as.integer(yil %in% 2020:2021), k2022 = as.integer(yil == 2022L), zaman = yil - 2015L)]
 eksik <- d[yil %in% 2020:2022 & is.na(asiri_olum), uniqueN(ulke_yil)]
 yaz_g("Eurostat'ta eksik ülke–yıl (2020–2022): %d (birincilden çıkar)", eksik)
 
 yanit_d <- function(x, yn) if (yn == "z2") list(d = x, y = "z2", w = NULL) else list(d = x[nadir_logit_haric == FALSE], y = "y_logit", w = "w_logit")
-fit_k <- function(x, yn, x_cols, kontrast, varyant, level = 0.95, alt_kuyruk = FALSE) {
+fit_k <- function(x, yn, x_cols, kontrast, varyant, level = 0.95, alt_kuyruk = FALSE, fe_cross = "yil") {
   yv <- yanit_d(x, yn)
   res <- cr2_fe_fit(yv$d, y_col = yv$y, x_cols = x_cols, fe_nested = "seri_id", cluster_col = "iso3",
-                    fe_cross = "yil", w_col = yv$w, yontem = "ikisi")
+                    fe_cross = fe_cross, w_col = yv$w, yontem = "ikisi")
   v <- setNames(numeric(length(res$coef_names)), res$coef_names)
   v[names(kontrast)] <- kontrast
   lc0 <- cr2_kontrast_degerlendir(res, rbind(k = v), level = level); uy <- attr(lc0, "uyum")
@@ -81,6 +89,11 @@ for (yn in c("z2", "logit")) {
   ek(fit_k(d[!is.na(icu) | !(yil %in% 2020:2021)][iso3 %in% d[!is.na(icu), unique(iso3)]], yn,
            c("yog_icu", "logN"), c(yog_icu = 1), "ecdc_yogun_bakim"))
   ek(fit_k(d, yn, c("yog", "yog_hastane", "yog22", "logN"), c(yog_hastane = 1), "ikincil_hastane_farki"))
+  # Sınıflama duyarlılıkları (ikincil hastane farkı; 4.9A)
+  ek(fit_k(d[!is.na(h_dogrudan)], yn, c("yog", "yog_h_dogrudan", "yog22", "logN"), c(yog_h_dogrudan = 1), "ikincil_hastane_farki_yalniz_dogrudan_21"))
+  ek(fit_k(d, yn, c("yog", "yog_h_agirliksiz", "yog22", "logN"), c(yog_h_agirliksiz = 1), "ikincil_hastane_farki_agirliksiz_sinif"))
+  # Ortak nabız: yıl sabit etkisiz kesintili zaman serisi (ikincil)
+  ek(fit_k(d, yn, c("zaman", "nabiz", "k2022", "logN"), c(nabiz = 1), "ikincil_ortak_nabiz_ITS", fe_cross = NULL))
   # Geri dönüş (koşul 2): olay çalışması 2017–2025, referans 2019
   oc <- d[yil %between% c(2017L, 2025L) & !is.na(E_bar)]
   yil_c <- character()
@@ -88,8 +101,20 @@ for (yn in c("z2", "logit")) {
   kon <- c(setNames(rep(1 / 3, 3), paste0("ev_", 2023:2025)), setNames(rep(-1 / 2, 2), paste0("ev_", 2020:2021)))
   ek(fit_k(oc, yn, c(yil_c, "logN"), kon, "geri_donus", alt_kuyruk = TRUE))
 }
-v <- rbindlist(sonuc)
-v[varyant %in% c("birincil", "logN_siz", "dengeli_panel", "kompozisyon_kovaryat", "donem_2020_2022", "ecdc_yogun_bakim"),
+# GEE duyarlılığı (logit düzey; Bölüm 8 duyarlılık)
+gd <- d[nadir_logit_haric == FALSE & !is.na(yog)][order(iso3, seri_id, yil)]
+gee <- tryCatch({
+  m <- geeglm(cbind(R, N - R) ~ yog + yog22 + logN + factor(seri_id) + factor(yil), family = binomial,
+              id = factor(iso3), corstr = "exchangeable", data = gd)
+  cf <- summary(m)$coefficients["yog", ]
+  data.table(varyant = "duyarlilik_GEE_logit", yanit = "logit", est = cf[["Estimate"]], se = cf[["Std.err"]], df = NA_real_,
+             t = cf[["Estimate"]] / cf[["Std.err"]], p_tek = pnorm(cf[["Estimate"]] / cf[["Std.err"]], lower.tail = FALSE),
+             ci95_l = cf[["Estimate"]] - 1.96 * cf[["Std.err"]], ci95_u = cf[["Estimate"]] + 1.96 * cf[["Std.err"]],
+             n_obs = nrow(gd), n_ulke = uniqueN(gd$iso3), cr2_goreli_fark = NA_real_)
+}, error = function(e) { yaz_g("GEE hata: %s", conditionMessage(e)); NULL })
+if (!is.null(gee)) ek(gee)
+v <- rbindlist(sonuc, fill = TRUE)
+v[varyant %in% c("birincil", "logN_siz", "dengeli_panel", "kompozisyon_kovaryat", "donem_2020_2022", "ecdc_yogun_bakim", "duyarlilik_GEE_logit"),
   `:=`(etki_10puan = fifelse(yanit == "z2", 10 * est, exp(10 * est)),
        etki_olcegi = fifelse(yanit == "z2", "10 puan aşırı ölüm başına z² artışı", "10 puan aşırı ölüm başına odds oranı"))]
 fwrite(v, file.path(cik, "01_h2_varyantlar.csv"))
@@ -103,7 +128,6 @@ fwrite(kural, file.path(cik, "02_karar_kurali_girdileri.csv"))
 for (r in seq_len(nrow(kural))) yaz_g("%s: β p_ham = %.4g; geri dönüş p = %.4g (%s)", kural$yanit[r], kural$k1_etki_p_ham[r],
                                       kural$k2_geri_donus_p[r], if (isTRUE(kural$k2_geri_donus[r])) "sağlandı" else "sağlanmadı")
 yaz_g("CR2 Woodbury–clubSandwich en büyük göreli fark: %.2e", max(v$cr2_goreli_fark, na.rm = TRUE))
-yaz_g("UYGULANMAYAN (bu sürüm): GEE, ortak nabız ITS, sınıflama duyarlılıkları")
 writeLines(gunluk, file.path(cik, "00_ozet.txt"))
 writeLines(c(sprintf("Betik: scripts/13_h2.R  Tarih: %s  Girdi: %s", format(Sys.time(), "%Y-%m-%d %H:%M"), z_yol),
              "Tohum: 20261221", capture.output(sessionInfo())), file.path(cik, "99_oturum_13.txt"))
