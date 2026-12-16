@@ -51,7 +51,7 @@
   <tr><td><b>2 · Üçüncü soru küçük benzetimi</b>: 1.600 / 1.600 dünya (AWS + Linode, ≈80 dk), bulut–yerel uyumlu; karşılaştırma dağılımı donduruldu (SHA-256 <code>cf7c80b2…</code>)</td><td>S-09 Ek 2–4 · <code>283745c</code></td></tr>
   <tr><td>Üçüncü sorunun karar kuralı yenilendi (karma sürüm)</td><td>S-09 Ek 3 · <code>notlar/46</code> · <code>8239bbb</code></td></tr>
   <tr><td>Makaleye eklenecek 5 madde</td><td><code>notlar/43</code> · <code>4e17696</code></td></tr>
-  <tr><td>09, 12 analiz betikleri ve ortak işlevler yazıldı (çalıştırılmadı)</td><td><code>565e6f3</code></td></tr>
+  <tr><td>09, 11, 12, 13, 14 analiz betikleri ve ortak işlevler yazıldı (çalıştırılmadı)</td><td><code>565e6f3</code>, <code>e6445d3</code></td></tr>
 </table>
 
 <h2>Şelale</h2>
@@ -69,21 +69,21 @@
     <line x1="547" y1="40" x2="547" y2="440"/><line x1="637" y1="40" x2="637" y2="440"/>
   </g>
   <g font-size="14" style="fill:var(--ink)">
-    <text x="10" y="62">1 · İkinci göz ✓</text>
-    <text x="10" y="104">2 · H3 küçük benzetimi ✓</text>
-    <text x="10" y="146">3 · Köprü ve Ek-1 betikleri</text>
-    <text x="10" y="188">4 · 09–18 betikleri (sürüyor)</text>
-    <text x="10" y="230">5 · Kod kilidi ve son kontrol</text>
-    <text x="10" y="272">6 · Körlüğü aç (09)</text>
-    <text x="10" y="314">7 · 10–18 analiz zinciri</text>
-    <text x="10" y="356">8 · Makale ekleri</text>
-    <text x="10" y="398">9 · Erkan abi son bakış</text>
+    <text x="10" y="62">1 · İkinci göz · %100</text>
+    <text x="10" y="104">2 · H3 küçük benzetimi · %100</text>
+    <text x="10" y="146">3 · Köprü ve Ek-1 · %0</text>
+    <text x="10" y="188">4 · 09–18 betikleri · %50</text>
+    <text x="10" y="230">5 · Kod kilidi · %0</text>
+    <text x="10" y="272">6 · Körlüğü aç (09) · %0</text>
+    <text x="10" y="314">7 · 10–18 zinciri · %0</text>
+    <text x="10" y="356">8 · Makale ekleri · %5</text>
+    <text x="10" y="398">9 · Erkan abi · %0</text>
   </g>
   <rect x="282" y="48" width="80" height="22" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
   <rect x="282" y="90" width="80" height="22" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
   <rect x="282" y="132" width="80" height="22" rx="4" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
   <rect x="282" y="174" width="80" height="22" rx="4" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
-  <rect x="282" y="174" width="26" height="22" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
+  <rect x="282" y="174" width="40" height="22" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.6"/>
   <path d="M362 185 H412 V212" fill="none" stroke="#878787" stroke-width="0.8" marker-end="url(#ok)"/>
   <rect x="372" y="216" width="80" height="22" rx="4" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
   <path d="M452 227 H502 V254" fill="none" stroke="#878787" stroke-width="0.8" marker-end="url(#ok)"/>
@@ -102,6 +102,35 @@
     <polygon points="332,469 339,476 332,483 325,476" fill="#FAECE7" stroke="#993C1D" stroke-width="0.6"/><text x="346" y="480">Ayrı çalıştırma onayı</text>
   </g>
 </svg>
+
+<h2>Süre ve ilerleme</h2>
+<p class="alt">Süreler tahmindir (iş saati; bekleme ve onay süreleri hariç). Yüzdeler, aşağıdaki iş ağırlıklarıyla bu şelaledeki kalan planın ne kadarının bittiğini gösterir; projenin bütününü değil.</p>
+<div style="margin:10px 0 4px;font-size:14px">Şelalenin tamamı: <b>%33</b> · Körlük öncesi hazırlık (1–5): <b>%54</b></div>
+<div style="background:rgba(127,127,127,.15);border-radius:6px;height:14px;overflow:hidden;margin-bottom:6px"><div style="width:33%;height:100%;background:#1D9E75"></div></div>
+<div style="background:rgba(127,127,127,.15);border-radius:6px;height:14px;overflow:hidden;margin-bottom:12px"><div style="width:54%;height:100%;background:#7F77DD"></div></div>
+<table>
+  <tr><th>Adım</th><th>Durum</th><th>Tahmini süre</th><th>Ağırlık</th><th>İlerleme</th></tr>
+  <tr><td>1 · İkinci göz</td><td>Bitti</td><td>(≈ 2 sa harcandı)</td><td>%5</td><td>%100</td></tr>
+  <tr><td>2 · H3 küçük benzetimi</td><td>Bitti</td><td>(≈ 6 sa harcandı; bulut 80 dk)</td><td>%15</td><td>%100</td></tr>
+  <tr><td>3 · Köprü ve Ek-1 betikleri</td><td>Başlamadı</td><td>≈ 4–6 sa yazım + keşif verisinde ≤ 1 sa koşu</td><td>%12</td><td>%0</td></tr>
+  <tr><td>4 · 09–18 betikleri</td><td>Sürüyor (09, 11, 12, 13, 14 yazıldı)</td><td>kalan ≈ 4–6 sa yazım + ≈ 1 sa sentetik kuru koşu</td><td>%25</td><td>≈ %50</td></tr>
+  <tr><td>5 · Kod kilidi ve son kontrol</td><td>Bekliyor</td><td>≈ 1 sa</td><td>%3</td><td>%0</td></tr>
+  <tr><td>6 · Körlüğü aç (09)</td><td>Bekliyor (açık onay)</td><td>≈ 10–30 dk koşu</td><td>%3</td><td>%0</td></tr>
+  <tr><td>7 · 10–18 analiz zinciri</td><td>Bekliyor (tek onay)</td><td>Mac'te ≈ 1–3 sa; ağır kısımlar bulutta ≈ 30–60 dk</td><td>%10</td><td>%0</td></tr>
+  <tr><td>8 · Makale ekleri</td><td>Notlar başladı (<code>notlar/43</code>)</td><td>≈ 1–3 gün</td><td>%20</td><td>≈ %5</td></tr>
+  <tr><td>9 · Erkan abi son bakış</td><td>Bekliyor</td><td>Erkan abiye bağlı</td><td>%7</td><td>%0</td></tr>
+</table>
+<p class="alt">Hesap: bitenlerin ağırlığı 5 + 15 + 25 × 0,5 + 20 × 0,05 = 33,5 → %33. Körlük öncesi: (2 + 6 + 0 + 5 + 0) / (2 + 6 + 5 + 10 + 1) iş saati ≈ %54. En kısa yol: 3 ve 4 aynı anda yürürse körlük açılışı ≈ 1 iş günü sonra mümkün.</p>
+
+<h2>3. adımın önünde ne var?</h2>
+<table>
+  <tr><th>Engel</th><th>Açıklama</th><th>Nasıl aşılır</th></tr>
+  <tr><td>Karar engeli</td><td>Yok. D-02 A (Ek-1 K1–K6 hepsi, ayrı aile), D-03 A (köprü Ç-04, 05, 06, 13 körlükten önce), D-15 A (K4c + H_A bant tablosu) seçildi.</td><td>—</td></tr>
+  <tr><td>Başlayan yok</td><td>Yan sohbet 09–18'i yazıyor; 3. adıma kimse atanmadı.</td><td>Ana oturum (Claude) 3'ü paralel yazabilir.</td></tr>
+  <tr><td>Tanımlar dış pakette</td><td>Ç-04/05/06/13 ve K1–K6 tanımları <code>kaynak-paket/earsdeg/01_Revizyon_Plani_v1.md</code>'de (İP-3, İP-8, Ç tablosu). Aynı dosyada makalenin sayıları da var.</td><td>Yalnız tanım ve kilitli eşikler okunur (CLAUDE.md kural 2); sayılar kullanılmaz. Paketteki <code>04_kopru_tablolari</code> başkasının sonuçları; kullanılmaz, yeniden hesaplanır.</td></tr>
+  <tr><td>Makale kestiricileri</td><td>K2, K3, K5, K6 "makale tanımıyla" hesaplanır; bunun için makalenin yöntem bölümünden R betiği (Ç-13) yazılıp keşif verisinde sınanmalı.</td><td>Makalenin yalnız Yöntem bölümü okunur.</td></tr>
+  <tr><td>Veri ve onay</td><td>Ç-04/05/06 keşif verisi (2015–2016) ve eğitim dönemi süzgeç z'leri ister; K1–K6 doğrulama verisi ister (körlükten sonra, 10–18 zincirinde koşar; betik önceden kilitlenir).</td><td>Keşif koşusu için ayrı çalıştırma onayı.</td></tr>
+</table>
 
 <div class="uyari">Körlüğün açılmasından (6) önceki her şey değiştirilebilir. Sonra yapılan değişiklik, doğrulama verisi görüldükten sonra yapılmış sapma olur. Asıl önemli kısım 3–5'in eksiksiz bitmesi.</div>
 
@@ -135,20 +164,21 @@
 
 <div class="kart is">
   <h3>3 · Köprü ve Ek-1 keşif betikleri</h3>
-  <span class="rozet r-evre">Hazırlık</span><span class="rozet r-is">İş · başlamadı</span>
+  <span class="rozet r-evre">Hazırlık</span><span class="rozet r-is">İş · başlamadı · %0 · ≈ 4–6 sa</span>
   <dl>
     <dt>Ne</dt><dd>Ek-1 K1–K6 (ayrı aile), köprü analizleri Ç-04, Ç-05, Ç-06, Ç-13, düzey kalibrasyonu K4c ve H_A bant tablosu.</dd>
     <dt>Veri</dt><dd>Yalnız keşif verisi (≤ 2016).</dd>
     <dt>Kilit</dt><dd>S-12 kaydı.</dd>
+    <dt>Not</dt><dd>K1–K6 doğrulama verisiyle hesaplanır; betikleri kilitlenir, koşuları 7. adımda.</dd>
   </dl>
 </div>
 
 <div class="kart is">
   <h3>4 · 09–18 analiz betikleri</h3>
-  <span class="rozet r-evre">Hazırlık</span><span class="rozet r-is">İş · sürüyor (yan sohbet yazıyor)</span>
+  <span class="rozet r-evre">Hazırlık</span><span class="rozet r-is">İş · sürüyor · ≈ %50 · kalan ≈ 5–7 sa</span>
   <dl>
-    <dt>Yazılan</dt><dd><code>09_suzgec_z.R</code>, <code>12_h1.R</code>, <code>R/analiz_ortak.R</code> (commit <code>565e6f3</code>); <code>13_h2.R</code> ve <code>11_bozulma.R</code> yazılıyor.</dd>
-    <dt>Kalan</dt><dd><code>10_uyum_revizyon</code>, <code>14_h3</code> (dondurulmuş dağılımı SHA ile doğrulayıp okur), <code>15_kompozisyon</code>, <code>16_glass_tekrar</code>, <code>17_evren</code> (Holm ailesi burada), <code>18_kesifsel_tahmin</code>.</dd>
+    <dt>Yazılan</dt><dd><code>09_suzgec_z.R</code>, <code>11_bozulma.R</code>, <code>12_h1.R</code>, <code>13_h2.R</code>, <code>14_h3.R</code>, <code>R/analiz_ortak.R</code> (commit <code>565e6f3</code>, <code>e6445d3</code>).</dd>
+    <dt>Kalan</dt><dd><code>10_uyum_revizyon</code>, <code>15_kompozisyon</code>, <code>16_glass_tekrar</code>, <code>17_evren</code> (Holm ailesi burada), <code>18_kesifsel_tahmin</code>.</dd>
     <dt>Açık nokta</dt><dd><code>12_h1.R</code>'de henüz uygulanmayan ön kayıtlı ikincil analizler: "henüz değişmemiş" kontrol, wild cluster bootstrap, GEE, I payı, kısmen etkilenen gruplar / 2017 florokinolon olayı, 2020 sonrası ikincil olaylar. Kilitten önce yazılmalı ya da gerekçeyle "uygulanmıyor" diye kayda geçmeli.</dd>
     <dt>Sınama</dt><dd>Kilitten önce sentetik veride uçtan uca kuru koşu (ayrı onayla).</dd>
   </dl>
