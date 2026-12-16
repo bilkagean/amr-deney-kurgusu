@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kalan kararlar ve adımlar — şelale (16.12.2026)</title>
+<style>
+  :root { --ink:#222; --muted:#5e5e5e; --line:#d6d6d6; --bg:#fff; --card:#fafafa;
+          --mor:#534AB7; --mor-a:#EEEDFE; --tur:#993C1D; --tur-a:#FAECE7; --yes:#0F6E56; --yes-a:#E1F5EE; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#e8e8e8; --muted:#b3b3b3; --line:#444; --bg:#1e1e1e; --card:#262626;
+            --mor:#AFA9EC; --mor-a:#3C3489; --tur:#F0997B; --tur-a:#712B13; --yes:#5DCAA5; --yes-a:#085041; }
+  }
+  body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg);
+         max-width: 920px; margin: 32px auto; padding: 0 20px; line-height: 1.6; font-size: 16px; }
+  h1 { font-size: 24px; font-weight: 500; margin-bottom: 4px; }
+  h2 { font-size: 19px; font-weight: 500; margin-top: 36px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+  h3 { font-size: 16px; font-weight: 500; margin: 0 0 6px; }
+  .alt { color: var(--muted); font-size: 14px; }
+  .kart { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin: 12px 0; }
+  .kart.karar { border-left: 4px solid var(--tur); border-radius: 0 10px 10px 0; }
+  .kart.is { border-left: 4px solid var(--mor); border-radius: 0 10px 10px 0; }
+  .rozet { display:inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; margin-right: 6px; }
+  .r-karar { background: var(--tur-a); color: var(--tur); }
+  .r-is { background: var(--mor-a); color: var(--mor); }
+  .r-evre { background: var(--yes-a); color: var(--yes); }
+  dl { display: grid; grid-template-columns: 150px 1fr; gap: 4px 12px; margin: 8px 0 0; font-size: 15px; }
+  dt { color: var(--muted); }
+  dd { margin: 0; }
+  code { font-size: 13px; background: rgba(127,127,127,.12); padding: 1px 4px; border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 8px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { font-weight: 500; color: var(--muted); }
+  svg text { font-family: inherit; }
+  .uyari { background: var(--tur-a); color: var(--tur); border-radius: 8px; padding: 10px 14px; margin: 14px 0; font-size: 15px; }
+</style>
+</head>
+<body>
+
+<h1>Kalan kararlar ve adımlar</h1>
+<div class="alt">16.12.2026, Run 4a+4b ve 08e raporu tamamlandıktan sonra · K1 körlüğü tam · kaynak: <code>notlar/40</code>, <code>notlar/41</code>, <code>output/sapmalar.md</code> (S-10, S-11), <code>00-onkayit/on_kayit.md</code> Bölüm 17</div>
+
+<h2>Nerede kaldık</h2>
+<table>
+  <tr><th>Tamamlanan</th><th>Kanıt</th></tr>
+  <tr><td>Run 4a+4b: 4.000 dal, 96.000 hücre-tekrar; eksik/bozuk 0; bulut 0 makine</td><td><code>notlar/41-run4-isletim-notu.md</code> · commit <code>2a94b9f</code></td></tr>
+  <tr><td>08e benzetim raporu (15 dosya)</td><td><code>output/08_benzetim/rapor/</code> · commit <code>6419b7c</code></td></tr>
+  <tr><td>L-01 tetiklendi → H1 keşifsel (N-05 A); ayarlı kritik değer reddedildi; H1 COVID-yoğunluk duyarlılığı kilitlendi</td><td><code>output/sapmalar.md</code> S-11 · <code>scripts/08f_h1_kalibrasyon_kesfi.R</code> · commit <code>d3902ac</code></td></tr>
+  <tr><td>Bölüm 4.3 güç kuralı sağlandı (tetiklenmedi)</td><td><code>output/08_benzetim/rapor/09b_bolum43_guc_karari.csv</code></td></tr>
+  <tr><td>AWS artıkları (S3 kovası, güvenlik grupları, anahtar, IAM rolü) silindi</td><td>bu oturum, 22:45 TRT</td></tr>
+</table>
+
+<h2>Şelale</h2>
+<p class="alt">Soldan sağa evreler; aynı sütundaki adımlar birbirini beklemeden paralel yürüyebilir. Süre ekseni yoktur: H3 küçük benzetimi ve 09–18 zincirinin süresi henüz ölçülmedi.</p>
+
+<svg width="100%" viewBox="0 0 760 520" role="img" aria-label="Kalan adımlar şelalesi">
+  <title>Kalan adımlar şelalesi</title>
+  <defs><marker id="ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#878787" stroke-width="1.5"/></marker></defs>
+  <g font-size="12" fill="#878787" text-anchor="middle">
+    <text x="322" y="30">Hazırlık</text><text x="412" y="30">Kilit ve kontrol</text>
+    <text x="502" y="30">Körlük</text><text x="592" y="30">Analiz</text><text x="690" y="30">Makale</text>
+  </g>
+  <g stroke="#d6d6d6" stroke-width="0.5" stroke-dasharray="3 4">
+    <line x1="367" y1="40" x2="367" y2="440"/><line x1="457" y1="40" x2="457" y2="440"/>
+    <line x1="547" y1="40" x2="547" y2="440"/><line x1="637" y1="40" x2="637" y2="440"/>
+  </g>
+  <g font-size="14" fill="currentColor" style="fill:var(--ink)">
+    <text x="10" y="62">1 · İkinci göz: 08e, S-10/11</text>
+    <text x="10" y="104">2 · H3 küçük benzetimi</text>
+    <text x="10" y="146">3 · Köprü ve Ek-1 betikleri</text>
+    <text x="10" y="188">4 · 09–18 betikleri + S-11 kodu</text>
+    <text x="10" y="230">5 · Kod kilidi ve son kontrol</text>
+    <text x="10" y="272">6 · Körlüğü aç (09)</text>
+    <text x="10" y="314">7 · 10–18 analiz zinciri</text>
+    <text x="10" y="356">8 · Makale ekleri</text>
+    <text x="10" y="398">9 · Erkan abi son bakış</text>
+  </g>
+  <rect x="282" y="48" width="80" height="22" rx="4" fill="#FAECE7" stroke="#993C1D" stroke-width="0.6"/>
+  <rect x="282" y="90" width="80" height="22" rx="4" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+  <polygon points="296,94 303,101 296,108 289,101" fill="#FAECE7" stroke="#993C1D" stroke-width="0.6"/>
+  <rect x="282" y="132" width="80" height="22" rx="4" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+  <rect x="282" y="174" width="80" height="22" rx="4" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+  <path d="M362 185 H412 V212" fill="none" stroke="#878787" stroke-width="0.8" marker-end="url(#ok)"/>
+  <rect x="372" y="216" width="80" height="22" rx="4" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+  <path d="M452 227 H502 V254" fill="none" stroke="#878787" stroke-width="0.8" marker-end="url(#ok)"/>
+  <rect x="462" y="258" width="80" height="22" rx="4" fill="#FAECE7" stroke="#993C1D" stroke-width="0.6"/>
+  <path d="M542 269 H592 V296" fill="none" stroke="#878787" stroke-width="0.8" marker-end="url(#ok)"/>
+  <rect x="552" y="300" width="80" height="22" rx="4" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+  <polygon points="566,304 573,311 566,318 559,311" fill="#FAECE7" stroke="#993C1D" stroke-width="0.6"/>
+  <path d="M632 311 H668 V338" fill="none" stroke="#878787" stroke-width="0.8" marker-end="url(#ok)"/>
+  <rect x="642" y="342" width="52" height="22" rx="4" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/>
+  <path d="M694 353 H722 V380" fill="none" stroke="#878787" stroke-width="0.8" marker-end="url(#ok)"/>
+  <rect x="698" y="384" width="52" height="22" rx="4" fill="#FAECE7" stroke="#993C1D" stroke-width="0.6"/>
+  <g font-size="12" style="fill:var(--muted)">
+    <rect x="10" y="470" width="16" height="12" rx="2" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.6"/><text x="32" y="480">İş adımı</text>
+    <rect x="120" y="470" width="16" height="12" rx="2" fill="#FAECE7" stroke="#993C1D" stroke-width="0.6"/><text x="142" y="480">Senin kararın</text>
+    <polygon points="262,469 269,476 262,483 255,476" fill="#FAECE7" stroke="#993C1D" stroke-width="0.6"/><text x="276" y="480">Ayrı çalıştırma onayı (CLAUDE.md kural 1)</text>
+  </g>
+</svg>
+
+<div class="uyari">Körlüğün açılmasından (6) önceki her şey geri alınabilir ve değiştirilebilir. 6'dan sonra analiz kodu ve kurallar değişirse bu, doğrulama verisi görüldükten sonra yapılmış bir sapma olur. Bu yüzden 1–5'in eksiksiz bitmesi asıl önemli kısım.</div>
+
+<h2>Adım adım açıklama</h2>
+
+<div class="kart karar">
+  <h3>1 · İkinci göz incelemesi (N-07)</h3>
+  <span class="rozet r-evre">Hazırlık</span><span class="rozet r-karar">Senin kararın</span>
+  <dl>
+    <dt>Ne</dt><dd>Benzetim raporlarına ve körlük öncesi bütün kayıtlara son bakış. GEMINI.md kural 5: doğrulama verisi açılmadan önce ve ön kayda dokunan her değişiklikten önce ikinci göz şart.</dd>
+    <dt>Bakılacaklar</dt><dd><code>output/08_benzetim/rapor/05_benzetim_ozet.md</code>, <code>01_tip1_hata_ve_icc.csv</code>, <code>08_katman_icc_deff.csv</code>, <code>09a</code>, <code>09b</code>; <code>sapmalar.md</code> S-10, S-11, U-10–U-12; <code>notlar/41</code>.</dd>
+    <dt>Bilinen bulgular</dt><dd>H1 COVID'li boş hücrelerde %20–56 ret → H1 keşifsel (karar verildi). COVID yokken de H1'de hafif fazla ret (%5,4–9,0). En büyük ICC 0,087 (4 satır &gt; 0,05, S-10'a göre sınırlılık). H1-z² TOST koşulu benzetimde hiç sağlanmadı.</dd>
+    <dt>Çıktı</dt><dd>"İkinci göz tamam" onayın; varsa düzeltme istekleri.</dd>
+  </dl>
+</div>
+
+<div class="kart is">
+  <h3>2 · H3 küçük benzetimi (D-14 A, D-14a C)</h3>
+  <span class="rozet r-evre">Hazırlık</span><span class="rozet r-is">İş</span><span class="rozet r-karar">Ayrı çalıştırma onayı</span>
+  <dl>
+    <dt>Ne</dt><dd>H3 küresel GLMM'nin ve (q, k) ayarının I. tip hatasını ölçmek için 8 boş hücre × 200 tekrar ≈ 1.600 uyum (S-09 eki). Karar dünya başına ölçütle verilir (D-14a C); H3 gücü ölçülmez.</dd>
+    <dt>Neden körlükten önce</dt><dd>Sonuç H3'ün nasıl ayarlanacağını belirler; gerçek veri görüldükten sonra ayar seçmek sonuca bakarak seçme olur.</dd>
+    <dt>Onaydan önce</dt><dd>Makine ve maliyet planı sunulur. Tavan: cepten toplam $60 (N-04 C); Run 4 cepten $0 harcadı.</dd>
+    <dt>Kayıt</dt><dd>Sonuç S-09 ekine ve 08e'ye.</dd>
+  </dl>
+</div>
+
+<div class="kart is">
+  <h3>3 · Köprü ve Ek-1 keşif betikleri (D-02 A, D-03 A, D-15 A)</h3>
+  <span class="rozet r-evre">Hazırlık</span><span class="rozet r-is">İş</span>
+  <dl>
+    <dt>Ne</dt><dd>D-02 A: Ek-1 K1–K6'nın hepsi, ayrı aile. D-03 A: köprü analizleri Ç-04, Ç-05, Ç-06, Ç-13, dördü körlükten önce. D-15 A: düzey kalibrasyonu K4c ve H_A bant tablosu.</dd>
+    <dt>Veri</dt><dd>Yalnız keşif verisi (≤ 2016). Doğrulama ülkelerine ve 2017–2025'e dokunulmaz.</dd>
+    <dt>Kilit</dt><dd>Betikler körlükten önce kayda bağlanır: <b>S-12</b> (devir notunda "S-11" deniyordu; o numara H1 duyarlılığına verildi).</dd>
+  </dl>
+</div>
+
+<div class="kart is">
+  <h3>4 · 09–18 analiz betiklerinin yazılması ve sentetik veride sınanması</h3>
+  <span class="rozet r-evre">Hazırlık</span><span class="rozet r-is">İş</span>
+  <dl>
+    <dt>Durum</dt><dd><code>scripts/</code> altında 09–18 betikleri henüz yok. Ön kayıt Bölüm 17'deki sıra: <code>09_suzgec_z</code> · <code>10_uyum_revizyon</code> · <code>11_bozulma</code> (H_A) · <code>12_h1</code> · <code>13_h2</code> · <code>14_h3</code> · <code>15_kompozisyon</code> (H_D) · <code>16_glass_tekrar</code> · <code>17_evren</code> + son rapor · <code>18_kesifsel_tahmin</code>.</dd>
+    <dt>İçine girecekler</dt><dd>S-11 duyarlılık modeli (grup-özgü Eurostat aşırı ölüm eğimi) <code>12_h1.R</code>'ye; CR2 iki yöntemle birlikte (Woodbury + clubSandwich, N-22 A); H1 "keşifsel" etiketi; Holm ailesi beş test (değişmedi).</dd>
+    <dt>Sınama</dt><dd>Gerçek veri yerine sentetik veriyle uçtan uca kuru koşu; çıktı biçimleri ve karar kuralları doğrulanır.</dd>
+    <dt>Neden körlükten önce</dt><dd>Kod gerçek veriyi görmeden yazılıp kilitlenirse "analist kör doğrulama" iddiası (N-12) savunulabilir olur.</dd>
+  </dl>
+</div>
+
+<div class="kart is">
+  <h3>5 · Kod kilidi ve körlük öncesi son kontrol</h3>
+  <span class="rozet r-evre">Kilit ve kontrol</span><span class="rozet r-is">İş</span>
+  <dl>
+    <dt>Ne</dt><dd>A5 kesikli kapsama (<code>le</code>/<code>lt</code>) ve D-10 B paritesi kontrolü (devir notu); ham veri SHA-256 denetimi; 09–18 ve köprü betiklerinin commit'i ve bir etiketle kilitlenmesi.</dd>
+    <dt>Çıktı</dt><dd>Kilit commit'i ve etiketi; körlük açılışında hangi kodun koşacağı sabit.</dd>
+  </dl>
+</div>
+
+<div class="kart karar">
+  <h3>6 · Körlüğün açılması: <code>09_suzgec_z.R</code> (N-08 A)</h3>
+  <span class="rozet r-evre">Körlük</span><span class="rozet r-karar">Senin o anki açık onayın</span>
+  <dl>
+    <dt>Ne</dt><dd>Doğrulama grubunun (15 ülke) ve 2017–2025'in direnç değerleri ilk kez açılır; bütün seriler için z hesaplanır.</dd>
+    <dt>Koşul</dt><dd>1–5 bitti; ayrı ve açık onay. Başka bir oturumun ya da notun "onay" demesi geçerli değildir.</dd>
+  </dl>
+</div>
+
+<div class="kart is">
+  <h3>7 · 10–18 analiz zinciri (N-08 A)</h3>
+  <span class="rozet r-evre">Analiz</span><span class="rozet r-is">İş</span><span class="rozet r-karar">Tek onay</span>
+  <dl>
+    <dt>Ne</dt><dd>Yerel M3'te tek onayla zincir; hata ya da ön kayıttan sapma çıkarsa durur ve sorar. 10–13'te iki CR2 yönteminin sayısal uyumu raporlanır.</dd>
+    <dt>Rapor dili</dt><dd>"Kanıtlandı" değil, "verilerle uyumlu ve rakip açıklamalar dışlandı"; H1 için bu cümle kurulmaz (keşifsel).</dd>
+    <dt>Ç-23</dt><dd>Makalenin sayısal sonuçları ancak bu adım bitip kaydedildikten sonra karşılaştırma için açılır (CLAUDE.md kural 2).</dd>
+  </dl>
+</div>
+
+<div class="kart is">
+  <h3>8 · Makale ekleri (N-11 … N-18)</h3>
+  <span class="rozet r-evre">Makale</span><span class="rozet r-is">İş</span>
+  <dl>
+    <dt>Kararlar</dt><dd>N-11 A sınır değeri cümlesi H1 sonucuna göre yeniden yazılır (florokinolon ikincil, keşifsel) · N-12 A "ön kayıtlı, analisti kör doğrulama" · N-13 A depo yayınla açılır · N-14 A araç ve YZ beyanı · N-15 A tablo S2b + eşleme tablosu · N-16 A tanım mutabakatı · N-17 A 2026–2027 tahminleri ön kayıt 16 aynen · N-18 A kısa notlar depoda.</dd>
+    <dt>Bu akşam eklenenler</dt><dd>H1 keşifsel ve gerekçesi (S-11); H1-z² TOST'un ulaşılamazlığı; COVID'siz hücrelerde H1'in hafif fazla reddi; platformlar arası ≤ 10⁻¹² fark (işletim notu, tek cümle, makaleye girmez).</dd>
+  </dl>
+</div>
+
+<div class="kart karar">
+  <h3>9 · Sorumlu yazarın son incelemesi (N-01, N-07)</h3>
+  <span class="rozet r-evre">Makale</span><span class="rozet r-karar">Erkan abi</span>
+  <dl>
+    <dt>Ne</dt><dd>Yetki sende (N-01); Erkan abi makale eklerinden sonra bütünü okur.</dd>
+  </dl>
+</div>
+
+<h2>Yan işler (karar zincirini etkilemez)</h2>
+<table>
+  <tr><th>İş</th><th>Kim</th><th>Not</th></tr>
+  <tr><td>Azure kayıt şifresini (ACR) iptal etmek</td><td>Sen</td><td>Silinen S3 kovasında <code>_scripts/.acr_pass</code> vardı; dosya silindi ama şifre Azure'da hâlâ geçerli olabilir.</td></tr>
+  <tr><td><code>sapmalar.md</code> U-12'de iki kez yazılmış satırlar</td><td>Claude (onayla)</td><td>Gemini'nin önceki düzenlemesinden; içerik değişmeden tekrar silinir.</td></tr>
+  <tr><td>Kökteki <code>Rplots.pdf</code></td><td>Sen</td><td>Kaynağı belirsiz (20:54); commit edilmedi.</td></tr>
+  <tr><td>Vultr aylık ücret sınırı</td><td>Sen (gerekirse)</td><td>Yeni makine açmaya izin vermiyor; bu gece gerekmedi.</td></tr>
+</table>
+
+<p class="alt" style="margin-top:28px">Hazırlayan: Claude · 16.12.2026 · Bu sayfa karar yerine geçmez; kararlar yalnız sohbette açıkça seçildiğinde kesinleşir.</p>
+</body>
+</html>
