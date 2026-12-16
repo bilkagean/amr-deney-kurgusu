@@ -2,7 +2,7 @@
 
 ## Kullanıcının kuralları
 1. Kullanıcıya sormadan hiçbir test ya da analiz çalıştırılmaz. Her adım önce açıklanır, onay alınır.
-2. `kaynak-paket/` içindeki önceki hesaplar, sonuçlar, raporlar ve makale sayıları geçersiz sayılır; kullanılmaz, karşılaştırma için de alınmaz. Analiz `data/raw/` içindeki ham veriden baştan yapılır.
+2. `kaynak-paket/` içindeki makalenin yöntem bölümleri ve önceden kilitlenmiş protokol eşikleri okunabilir ve kullanılabilir. Makalenin sayısal sonuçları (Özet, Bulgular, tablo ve şekillerdeki sayılar) Bölüm B'nin bütün doğrulayıcı sonuçları üretilip kaydedilene kadar hiçbir hesapta, karşılaştırmada ya da öneride kullanılmaz. Ondan sonra yalnız bağımsız yeniden hesap (Ç-23) ve karşılaştırma için açılır. *(Güncelleme: 16.12.2026, `D-01 B` / `N-09 A`, `U-10`.)*
 3. Esas belgeler iki tanedir ve sonuna kadar sadık kalınır:
    - `rehberler/01-ANA-istatistiksel-cikarim-rehberi.pdf` (İstatistiksel Çıkarım Rehberi, "B" atıfları)
    - `rehberler/02-ANA-deney-kurgusu-rehberi.pdf` (AMR deney kurgusu rehberi, "K1–K12", Aşama 0–4)

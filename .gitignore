@@ -44,5 +44,7 @@ output/**/stan_csv/
 __pycache__/
 *.pyc
 
-# Paylaşım / inceleme arşivi
+# Paylaşım / inceleme arşivi ve ham pilot çıktıları (D-16 A)
 amr_inceleme_paketi_*.zip
+output/08_benzetim/pilot_run2_raw/
+output/08_benzetim/pilot_run2_v2_raw/
