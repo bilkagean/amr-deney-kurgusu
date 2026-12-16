@@ -432,9 +432,11 @@ bolum43_metin <- if (isTRUE(h1_43_ok) && isTRUE(h2_43_ok)) {
 }
 
 # 10. Özet Markdown Raporu (05_benzetim_ozet.md)
-t1_bos_temiz4 <- tip1_dt[standart == "yok" & covid == "yok" & kompozisyon == "yok" &
+# standart = yok hücrelerinde 'kademeli' ve 'ortak' zamanlama tasarım gereği aynı veri ve aynı testtir
+# (A4: analiz kohortu nominal); çift sayımı önlemek için özet yalnız 'ortak' satırlarını sayar (S-11 Ek not 1).
+t1_bos_temiz4 <- tip1_dt[standart == "yok" & covid == "yok" & kompozisyon == "yok" & zamanlama == "ortak" &
                          test %in% c("ret_h1z_05", "ret_h1l_05", "ret_h2z_05", "ret_h2l_05")]
-t1_bos_komp4  <- tip1_dt[standart == "yok" & covid == "yok" & kompozisyon == "var" &
+t1_bos_komp4  <- tip1_dt[standart == "yok" & covid == "yok" & kompozisyon == "var" & zamanlama == "ortak" &
                          test %in% c("ret_h1z_05", "ret_h1l_05", "ret_h2z_05", "ret_h2l_05")]
 t1_ha_bos     <- tip1_dt[test == "ret_ha_05"]
 md <- c(
@@ -451,9 +453,9 @@ md <- c(
           sum(na_sayim$na_sayisi), nrow(ana) * length(birincil_p_sut)),
   "",
   "## 1. I. Tip Hata, İki Yönlü `N-20 A` Bandı ve Holm FWER",
-  sprintf("- Temiz küresel boş hücrelerde (`standart = yok`, `covid = yok`, `kompozisyon = yok`; 4 birincil test): `%d` satır | İki yönlü `N-20 A` bandının dışında kalan: **`%d`**",
+  sprintf("- Temiz küresel boş hücrelerde (`standart = yok`, `covid = yok`, `kompozisyon = yok`; 4 birincil test): `%d` benzersiz hücre (zamanlama boş hücrede çift sayılmaz) | İki yönlü `N-20 A` bandının dışında kalan: **`%d`**",
           nrow(t1_bos_temiz4), sum(!t1_bos_temiz4$bant_icinde, na.rm = TRUE)),
-  sprintf("- Kompozisyon varken (`standart = yok`, `covid = yok`, `kompozisyon = var`; 4 birincil test): `%d` satır | Bandın dışında kalan: **`%d`**",
+  sprintf("- Kompozisyon varken (`standart = yok`, `covid = yok`, `kompozisyon = var`; 4 birincil test): `%d` benzersiz hücre | Bandın dışında kalan: **`%d`**",
           nrow(t1_bos_komp4), sum(!t1_bos_komp4$bant_icinde, na.rm = TRUE)),
   sprintf("- `H_A` bileşik kuralı (Holm + kapsama < %%93; `standart = yok, covid = yok`): maks yanlış alarm = **`%.4f`**",
           if (nrow(t1_ha_bos) > 0L) max(t1_ha_bos$oran, na.rm = TRUE) else NA_real_),

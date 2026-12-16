@@ -1,14 +1,14 @@
 # 8. Adım (Benzetim) Özet Raporu
 
-- **Üretim tarihi:** 2026-12-16 22:44:26 MSK
+- **Üretim tarihi:** 2026-12-16 23:27:48 MSK
 - **Kaynak betik:** `scripts/08e_benzetim_raporu.R` (tohum `20261216`)
 - **Veri kapsamı:** `4000` dal / `96000` hücre-tekrar (`140` dondurulmuş Stan kalıbı; tam tasarım `96.000`)
 - **CR2 yöntemi (`U-11`):** `woodbury` | **Paket sürümleri (`B7`):** `data.table=1.17.8; Rcpp=1.1.0; fixest=0.13.2; clubSandwich=0.6.1; did=2.1.2`
 - **Birincil test NA sayısı (`A6-3`):** `0` / `576000`
 
 ## 1. I. Tip Hata, İki Yönlü `N-20 A` Bandı ve Holm FWER
-- Temiz küresel boş hücrelerde (`standart = yok`, `covid = yok`, `kompozisyon = yok`; 4 birincil test): `32` satır | İki yönlü `N-20 A` bandının dışında kalan: **`14`**
-- Kompozisyon varken (`standart = yok`, `covid = yok`, `kompozisyon = var`; 4 birincil test): `32` satır | Bandın dışında kalan: **`26`**
+- Temiz küresel boş hücrelerde (`standart = yok`, `covid = yok`, `kompozisyon = yok`; 4 birincil test): `16` benzersiz hücre (zamanlama boş hücrede çift sayılmaz) | İki yönlü `N-20 A` bandının dışında kalan: **`7`**
+- Kompozisyon varken (`standart = yok`, `covid = yok`, `kompozisyon = var`; 4 birincil test): `16` benzersiz hücre | Bandın dışında kalan: **`13`**
 - `H_A` bileşik kuralı (Holm + kapsama < %93; `standart = yok, covid = yok`): maks yanlış alarm = **`0.0660`**
 - En büyük `ICC`: **`0.0866`** | `ICC > 0,05` satır sayısı: **`4`** (`S-10`: yeni Stan yapılmaz, sınırlılık olarak raporlanır)
 - En küçük `R_eff` (`N / deff+`): **`356.5`** | Maks `deff`: **`2.805`**
