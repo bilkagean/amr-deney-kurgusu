@@ -141,6 +141,17 @@ Bütün basamaklar tükendi (kalıcı yakınsamama) & 0\\ \bottomrule
 \end{tabular}
 \tnot{\dosya{output/08\_benzetim/stan\_log\_arsivi/stan\_200\_durum\_tablosu.csv}; sapma kaydı S-10.}
 \end{table}
+Benzetime giren uyumlar ve dal dağılımı (her koşulda toplam 1.000 dal; uyum sırasına göre $\lceil1000/M\rceil$ ya da $\lfloor1000/M\rfloor$ dal):
+\begin{table}[H]\centering\small
+\begin{tabular}{lccc}\toprule Eğitim koşulu & Hedef uyum & Benzetime giren uyum ($M$) & Uyum başına dal\\ \midrule
+15 ülke, yüksek aşırı yayılım & 50 & 47 & 21--22\\
+15 ülke, düşük aşırı yayılım & 50 & 23 & 43--44\\
+30 ülke, yüksek aşırı yayılım & 50 & 48 & 20--21\\
+30 ülke, düşük aşırı yayılım & 50 & 22 & 45--46\\ \midrule
+Toplam & 200 & 140 & 4.000 dal\\ \bottomrule
+\end{tabular}
+\tnot{\dosya{output/08\_benzetim/hazirlik/stan\_140\_dondurulmus\_liste.csv}. 30 ülke--düşük koşulundaki 22. uyum (\dosya{stan\_169}), bulutta yakınsama ölçütlerini geçtiği hâlde kapanış anında henüz indirilmemişti; yeniden çalıştırılmadan indirilip ölçütleri doğrulandıktan sonra listeye eklendi. Bu yüzden önceki ara notlarda bu koşul için 21 geçer.}
+\end{table}
 \textbf{Seçilim riski ve denetimi.} Durdurulan uyumlar özellikle düşük aşırı yayılım koşulunda toplandığı için (15 ülke--düşük katmanında 33 özgün eğitim verisinin 16'sı özgün tohumuyla girer), kalan uyumların temsil gücü sınandı: tamamlanan, durdurulan ve hiç başlamayan eğitim verileri yedi betimsel ölçütte (aşırı yayılım, seri içi logit varyansı, sıfır oranı vb.) karşılaştırıldı; hiçbir katmanda fark bulunmadı (Kruskal--Wallis $p\ge0{,}165$, özgün--kesilen Wilcoxon $p\ge0{,}181$). Dört katmanın gerçek uyumlar arası korelasyonu ve etkin örneklem büyüklüğü benzetim sonunda ölçülüp raporlanacaktır.
 
 \section{Her seçimin dayanağı}\label{sec:dayanak}

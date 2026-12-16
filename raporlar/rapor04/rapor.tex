@@ -411,6 +411,14 @@ CPU kotası & \dosya{CPUS\_ALL\_REGIONS} güncel sınır \textbf{32}; 360 vCPU a
 \end{enumerate}
 \textbf{Beklenen süre:} 360 vCPU kotası (\dosya{\#78590178}) açıldığında Spot \dosya{c2d-highcpu} makinelerle toplam benzetim + kalibrasyon yaklaşık 3--5 saat duvar süresi; mevcut 32 vCPU kotasıyla ise yaklaşık 35--55 saat sürer.
 
+\paragraph{Sonradan eklenen not (16 Aralık 2026).} Benzetim yürütülürken bu bölümde anlatılan tasarım değişti; ayrıntılar Rapor 6, Bölüm 5'tedir. Kabaca:
+\begin{itemize}[nosep]
+  \item \textbf{Kalibrasyon kaldırıldı:} tek dondurulmuş model ve $2\times250$ kalibrasyon yerine, 4 eğitim koşulunun her birinde ayrı sahte eğitim verilerine sıfırdan Stan uyumu kuruldu ve her uyumdan yapay gelecekler (dallar) türetildi. Böylece model kestirim belirsizliği bütün hücrelere taşındı, ayrı kalibrasyona gerek kalmadı (S-08).
+  \item \textbf{Stan uyumları 200 yerine 140'ta kapatıldı:} düşük aşırı yayılım koşulunda uyumlar yakınsama eşiğini kıl payı kaçırıyor, yeniden denemeler sonucu iyileştirmiyordu; kural gevşetilmeden kalan uyumlar idari olarak durduruldu. Toplam 96.000 senaryo korundu: her koşulda 1.000 dal, toplam 4.000 dal (uyum sayıları 47 / 23 / 48 / 22) (S-10).
+  \item \textbf{H3 küresel testi benzetimden çıkarıldı:} hesap yükü nedeniyle; gerçek analizde aynen uygulanır (S-09).
+  \item \textbf{Kod düzeltmeleri, hızlı CR2 hesabı ve bulut ortamı değişti} (U-10--U-12). Hipotezler, testler, $\alpha$ ve karar kuralları değişmedi; doğrulama verisine dokunulmadı.
+\end{itemize}
+
 \section{8. adım: benzetim ve kalibrasyon sonuçları (beklemede)}\label{sec:adim8_sonuc}
 \textit{Bu bölüm, 8. adım benzetimi (\dosya{S-08}) Google Cloud'da tamamlandığında doldurulacaktır.} Eklenecek çıktılar:
 \begin{itemize}[nosep]
