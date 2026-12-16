@@ -59,16 +59,25 @@ Kaynak: `output/08_benzetim/stan_log_arsivi/tum_gecmedi_ozeti.csv` (`50 / 69 = %
 
 ---
 
-## 3. Claude İkinci Gözünden İstenen 4 Net Karar / Onay (Run 4a+4b Öncesi)
-
-1. **`S-10` onayı:** `K1` hâlâ %100 kapalıyken `M = 50` yerine mevcut **`139` Stan (`47/23/48/21`)** ile **tam `96.000` dal** koşulması uygun mudur; eklenmesi gereken özel bir sınırlılık veya duyarlılık testi var mı?
-2. **Dal dağıtımı ve küme-sağlam MCSE formülü:** Her katmanda `1.000` dalı $M_c$ uyumuna `43–44` / `47–48` (`K_c` farkı en çok 1 dal) şeklinde bölüp `S-08` Kural 2 küme-sağlam MCSE'sini (eşit-olmayan küme büyüklükleri için oran tahmincisi varyansıyla) hesaplamak mı, yoksa `M_c` katmanlarında tam eşit küme büyüklüğü (`47×21=987` yerine tam `1.000` koruyarak) mi tercih edilir?
-3. **`S-09` (`H3-B`) onayı:** `output/sapmalar.md` içindeki `S-09` (8. adım benzetiminden yalnız `H3` küresel GLMM'nin çıkarılıp 14. adım gerçek analizinin aynen korunması) ikinci gözden geçiyor mu?
-4. **`D-07` (`notlar/38`: `A3, A5, A6, B4, B7`) + diğer `D-01..D-17` kararları:** `Run 4a+4b`'yi **Vultr `10 × vhp-12c-24gb-amd` (`120` High-Perf AMD vCPU, `\$300` ücretsiz kredi, ~4–5 saat, ~`\$10` ücretsiz kredi / `₺0`)** üzerinde başlatmadan önce koda işlenecek kesin değişiklik listesi nedir?
+## 3. Planlanan Sıfır-Sapma Hızlandırma (`U-11`) — Run 4a+4b Öncesi
+- **Sorun:** `output/06h_hiz_olcumu/10_yola_15_30_gercek.csv` (`Yol A = 232,8` çekirdek-saat) ve `10_panel_testleri_ve_cr2_denklik.csv` ölçümlerine göre toplam `~650` çekirdek-saatin `~%60`'ı (`~370–410` çek-saat) `clubSandwich::vcovCR`'nin her kümede `~250×250` matris terslemesinden gelmektedir (`H_A = 4,32 sn`, `H2 = 4,80 sn`/senaryo).
+- **Uygulama (`U-11` — sıfır model/test değişikliği, kullanıcı onaylı):**
+  1. `R/cr2_yardimci.R` içinde `p = 1` (`H_A`) ve `p ≤ 13` (`H1/H2`) tasarım matrisi için kesin **Woodbury / `p × p` özdeğer özdeşliği** uygulanacak ve `scripts/08c_cr2_denklik_testi.R` ile tüm 7 modelde `clubSandwich` + açık kuklalı `lm()`'ye karşı `≤ 1e-12` ($\hat\beta, \mathrm{SE}, \mathrm{df}$) sayısal denklik kanıtlandıktan sonra devreye alınacak.
+  2. `R/suzgec_yola.cpp` derlemesinde `-O3 -march=native` kullanılacak.
+- **Etki:** Tam `96 × 1.000 = 96.000` dal (`4.000` dal) hiç küçültülmeden toplam yük **`~650 → ~240` çekirdek-saate** düşer → Vultr (`120` High-Perf AMD vCPU, `\$300` ücretsiz kredi) + Linode (`40` Dedicated CPU, `\$95,44`) + AWS (`8` vCPU, `~\$98`) ile **`~70–90 dk`** (`~\$3,5–4` ücretsiz kredi, **`₺0`**).
 
 ---
 
-## 4. Arşivlenen Dosyalar (Tam İzlenebilirlik)
+## 4. Claude İkinci Gözünden İstenen 4 Net Karar / Onay (Run 4a+4b Öncesi)
+
+1. **`S-10` onayı:** `K1` hâlâ %100 kapalıyken `M = 50` yerine mevcut **`139` Stan (`47/23/48/21`)** ile **tam `96.000` dal** koşulması uygun mudur; eklenmesi gereken özel bir sınırlılık veya duyarlılık testi var mı?
+2. **Dal dağıtımı ve küme-sağlam MCSE formülü:** Her katmanda `1.000` dalı $M_c$ uyumuna `43–44` / `47–48` (`K_c` farkı en çok 1 dal) şeklinde bölüp `S-08` Kural 2 küme-sağlam MCSE'sini (eşit-olmayan küme büyüklükleri için oran tahmincisi varyansıyla) hesaplamak mı, yoksa `M_c` katmanlarında başka bir ağırlıklandırma mı tercih edilir?
+3. **`S-09` (`H3-B`) + `U-11` (Woodbury CR2 `≤ 1e-12` denklik) onayı:** `output/sapmalar.md` içindeki `S-09` ve yukarıdaki `U-11` uygulaması ikinci gözden geçiyor mu?
+4. **`D-07` (`notlar/38`: `A3, A5, A6, B4, B7`) + diğer `D-01..D-17` kararları:** `Run 4a+4b`'yi başlatmadan önce Antigravity'nin koda işleyeceği kesin düzeltme ve karar listesi nedir?
+
+---
+
+## 5. Arşivlenen Dosyalar (Tam İzlenebilirlik)
 - `output/08_benzetim/stan_uyumlar/`: `139` doğrulanmış `.rds` + `139` `_teshis.csv` (ek olarak `stan_051/056` Modal `d=1..3` teşhisleri)
 - `output/08_benzetim/stan_log_arsivi/linode/`: `amr-stan-lin1..10.log` + görev dosyaları
 - `output/08_benzetim/stan_log_arsivi/aws/`: `w1..w4.log`, `status_w1..w4.txt`, `DONE_w1..w4.txt`
