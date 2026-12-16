@@ -163,6 +163,15 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
 - **Görülen veri:** Yalnız sentetik veri (`K1` körlüğü tam). Karar 2'nin tanımı doğrulama verisi açılmadan önce bu kayıtla kilitlenmiştir.
 - **Onay:** kullanıcı (16.12.2026). Körlük öncesi ikinci göz: kullanıcı (`N-07`).
 
+### S-13 · H1 karar kuralı koşul 3b: sekiz sahte müdahalenin her biri ayrı ayrı (17.12.2026)
+- **Ön kayıt metni (Bölüm 7.3, koşul 3):** "… **ve** 8 kontrol grubuna sırayla verilen sahte müdahalenin ortalama δ'sının %95 güven aralığı sıfırı içerir."
+- **Yeni uygulama:** 8 sahte müdahalenin **her birinin** δ'sının %95 güven aralığı sıfırı içerir (logit yanıtta R'si çoğu yıl 0 olan göstergeler, Bölüm 7.2 gereği, hariç). Yığılmış ortalama betimsel olarak raporlanmaya devam eder.
+- **Gerekçe:** `12_h1.R`'nin sentetik kuru koşusunda, her kontrol grubunu diğer yedi kontrole karşı kestirip eşit ağırlıkla ortalamanın tanım gereği ≈ 0 verdiği görüldü; ortalama koşulu bilgi taşımıyor. Her birinin ayrı sınanması daha katı ve bilgi taşıyan biçimdir.
+- **Etkisi:** H1 keşifsel olduğundan (S-11) doğrulayıcı karar değişmez; rapordaki 7.3 tablosunun koşul 3b sütunu bu tanımla doldurulur.
+- **Kod:** `scripts/12_h1.R` (yan sohbet, 17.12.2026).
+- **Görülen veri:** Yalnız sentetik veri (`K1` körlüğü tam).
+- **Onay:** kullanıcı (17.12.2026; sözü: "8 plasebonun hepsi sıfırı içersin, devam et"). Körlük öncesi ikinci göz: kullanıcı (`N-07`).
+
 ## Kilit sonrası uygulama notları (sapma değil)
 
 ### U-01 · Temel modelin Stan yazılışı (11.12.2026)
