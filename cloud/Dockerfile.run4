@@ -1,0 +1,52 @@
+# cloud/Dockerfile.run4
+# U-10 (B7) + U-11 (N-22 A) + U-12 (N-03): Run 4a+4b ve Pilot tek sabit tarihli bulut imajı.
+#   - R 4.5.1 (rocker/r-ver:4.5.1)
+#   - Posit CRAN sabit tarih: 2025-12-01 (U-06 ile birebir aynı)
+#   - Taşınabilir derleme bayrakları: -O3 -ffp-contract=off (-march=native YOK!)
+#   - K1 körlüğü: 0 bayt ham ATLAS/GLASS verisi ve 0 bayt doğrulama verisi.
+
+FROM rocker/r-ver:4.5.1
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    OMP_NUM_THREADS=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1 \
+    R_DATATABLE_NUM_THREADS=1 \
+    PKG_CXXFLAGS="-O3 -ffp-contract=off"
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    gfortran \
+    libblas-dev \
+    liblapack-dev \
+    libcurl4-openssl-dev \
+    libssl-dev \
+    libxml2-dev \
+    zlib1g-dev \
+    pkg-config \
+    ca-certificates \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Taşınabilir derleme bayrakları (-O3 -ffp-contract=off, -march=native YOK; N-22 A)
+RUN mkdir -p /root/.R && \
+    printf 'CXX17FLAGS = -O3 -ffp-contract=off -fPIC\nCXXFLAGS = -O3 -ffp-contract=off -fPIC\nCFLAGS = -O3 -ffp-contract=off -fPIC\n' > /root/.R/Makevars
+
+# Sabit tarihli Posit CRAN deposu (2025-12-01; B7)
+RUN Rscript -e "options(repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/noble/2025-12-01')); \
+    pkgs <- c('data.table', 'Rcpp', 'fixest', 'clubSandwich', 'did', 'matrixStats'); \
+    install.packages(pkgs, Ncpus = 4); \
+    stopifnot(all(pkgs %in% rownames(installed.packages())))"
+
+WORKDIR /app
+COPY R/suzgec_yola.cpp /app/R/suzgec_yola.cpp
+COPY R/benzetim_veri_uret.R /app/R/benzetim_veri_uret.R
+COPY R/cr2_yardimci.R /app/R/cr2_yardimci.R
+COPY cloud/modal_benzetim_isci.R /app/cloud/modal_benzetim_isci.R
+COPY cloud/run4_worker.R /app/cloud/run4_worker.R
+COPY output/08_benzetim/hazirlik/benzetim_parametre_paketi.rds /app/benzetim_parametre_paketi.rds
+
+# C++ süzgeci tek seferde imaj içinde önceden derleyip önbelleğe al (-O3 -ffp-contract=off)
+RUN Rscript -e "Sys.setenv(PKG_CXXFLAGS = '-O3 -ffp-contract=off'); Rcpp::sourceCpp('/app/R/suzgec_yola.cpp', cacheDir = '/app/cpp_cache'); cat('CPP_CACHE_OK\n')"

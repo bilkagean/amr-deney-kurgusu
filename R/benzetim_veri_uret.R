@@ -136,9 +136,12 @@ uret_egitim_verisi <- function(paket, I_ulke, asiri_duzey = c("dusuk", "yuksek",
 # ----------------------------------------------------------------------------------------------
 # 2. Bağımsız 21 yıllık (2005–2025) doğrulama dünyası + 24 senaryolu Yol A müdahale matrisleri
 # ----------------------------------------------------------------------------------------------
-uret_dogrulama_dunyasi <- function(paket, I_ulke, asiri_duzey = c("dusuk", "yuksek", "medyan"), tohum) {
+uret_dogrulama_dunyasi <- function(paket, I_ulke, asiri_duzey = c("dusuk", "yuksek", "medyan"), tohum, p_komp = NULL) {
   asiri_duzey <- match.arg(asiri_duzey)
   set.seed(as.integer(tohum))
+  if (is.null(p_komp)) {
+    p_komp <- if (!is.null(paket$p_komp) && is.finite(paket$p_komp)) as.numeric(paket$p_komp) else 0.12
+  }
 
   gr <- paket$gruplar
   G <- nrow(gr)
@@ -226,17 +229,21 @@ uret_dogrulama_dunyasi <- function(paket, I_ulke, asiri_duzey = c("dusuk", "yuks
   }
 
   # Kompozisyon olayları (YALNIZ 2015–2025, Kural 1: eğitim dönemi 2005–2014'e hiç dokunmaz!)
-  # Ülke x yıl düzeyinde ~%12 olasılıkla olay; N iki katına ya da yarıya, theta +- 2*SS_g kayar
+  # Ülke x yıl düzeyinde p_komp (D-11 A: keşif 2005–2014 O7 oranı) olasılıkla olay; N iki katına ya da yarıya, theta +- 2*SS_g kayar
   test_j <- which(YILLAR >= YIL_TEST_BAS) # j = 11..21
   komp_olay <- matrix(0L, I_ulke, NYIL)
   komp_yon  <- matrix(0L, I_ulke, NYIL)
   komp_Ncar <- matrix(1.0, I_ulke, NYIL)
   for (ii in seq_len(I_ulke)) {
-    ol <- rbinom(length(test_j), 1L, 0.12)
+    ol <- rbinom(length(test_j), 1L, p_komp)
     komp_olay[ii, test_j] <- ol
     komp_yon[ii, test_j]  <- ifelse(ol == 1L, sample(c(-1L, 1L), length(test_j), replace = TRUE), 0L)
     komp_Ncar[ii, test_j] <- ifelse(ol == 1L, sample(c(0.5, 2.0), length(test_j), replace = TRUE), 1.0)
   }
+
+  # A3 (D-07 A / U-10): Standart değişikliği için COVID şokundan (z_shock) BAĞIMSIZ standart normal şok matrisi.
+  # Mevcut dünyaların (standart = "yok") bit-düzeyinde korunması için fonksiyonun en sonunda çekilir.
+  z_std <- matrix(rnorm(S * NYIL), S, NYIL)
 
   # Grup başına tahmin varyansı (kalibreli z^2 şok ölçeği için: +0.17 -> %93, +0.42 -> %90)
   v_pred_g <- par$v_pred_g
@@ -295,7 +302,7 @@ uret_dogrulama_dunyasi <- function(paket, I_ulke, asiri_duzey = c("dusuk", "yuks
         d_logit <- if (standart == "kucuk") gr$kucuk_logit[gg] else gr$orta_logit[gg]
         js <- which(YILLAR >= gecis_yil & !is.na(th[s, ]))
         if (length(js) > 0L) {
-          th[s, js] <- th[s, js] + d_logit + sqrt(dz2 * v_pred_g[gg]) * z_shock[s, js]
+          th[s, js] <- th[s, js] + d_logit + sqrt(dz2 * v_pred_g[gg]) * z_std[s, js]
         }
       }
     }
@@ -311,6 +318,7 @@ uret_dogrulama_dunyasi <- function(paket, I_ulke, asiri_duzey = c("dusuk", "yuks
     seri = seri, ulke_cov = ulke_cov, ilk0 = ilk0, Om = Om,
     Nm_base = Nm_base, th_base = th_base, kur_senaryo = kur_senaryo,
     h1_s0 = which(seri$h1_rol %in% c("kohort_2019", "kohort_2020")) - 1L,
-    non_h1_s0 = which(!(seri$h1_rol %in% c("kohort_2019", "kohort_2020"))) - 1L
+    non_h1_s0 = which(!(seri$h1_rol %in% c("kohort_2019", "kohort_2020"))) - 1L,
+    p_komp = p_komp
   )
 }

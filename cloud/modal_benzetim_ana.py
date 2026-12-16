@@ -1,18 +1,16 @@
 """
 cloud/modal_benzetim_ana.py
-Run 4a (15-ülke: 100 Stan x 20 dal = 2.000 dal = 48.000 hücre-tekrar) ve
-Run 4b (30-ülke: 100 Stan x 20 dal = 2.000 dal = 48.000 hücre-tekrar) ana Modal koşusu.
+Run 4a (15-ülke: 70 dondurulmuş Stan, katman başına tam 1.000 dal = 2.000 dal = 48.000 hücre-tekrar) ve
+Run 4b (30-ülke: 70 dondurulmuş Stan, katman başına tam 1.000 dal = 2.000 dal = 48.000 hücre-tekrar).
 
-Toplam: 96 hücre x 1.000 tekrar = 96.000 sonuç (S-08 + S-09 H3-B).
-- Run 2 (modal_benzetim_pilot.py) ile BİREBİR AYNI Docker imajı kullanır -> 0 sn yeniden derleme.
-- Tam checkpoint / devam etme: output/08_benzetim/ana_run4_raw/dal_<stan>_<dal>.rds varsa atlar.
+Toplam: 140 dondurulmuş Stan (N-19 B, SHA-256 doğrulamalı), 4.000 dal, 96 hücre x 1.000 tekrar = 96.000 sonuç.
+- B7: Posit CRAN 2025-12-01 tarihine sabitlenmiştir (U-06 ile aynı).
+- U-11 (N-22 A): Derleme bayrakları -O3 -ffp-contract=off (-march=native KULLANILMAZ).
 - K1 körlüğü: 0 bayt ham ATLAS/GLASS veya doğrulama verisi gönderilir.
-
-Kullanım (Run 3 bittikten ve kullanıcı onayladıktan sonra kendi Mac Terminal'inde):
-    modal run cloud/modal_benzetim_ana.py --grup 15   # Run 4a (~49 dk, ~$9.30)
-    modal run cloud/modal_benzetim_ana.py --grup 30   # Run 4b (~1.5 sa, ~$17.40)
 """
 
+import csv
+import hashlib
 from pathlib import Path
 import subprocess
 import time
@@ -20,12 +18,11 @@ import modal
 
 REPO = Path(__file__).resolve().parent.parent
 PAKET_YOL = REPO / "output" / "08_benzetim" / "hazirlik" / "benzetim_parametre_paketi.rds"
-STAN_ANA_DIR = REPO / "output" / "08_benzetim" / "stan_uyumlar"
-STAN_PILOT_DIR = REPO / "output" / "08_benzetim" / "stan_pilot"
+MANIFEST_YOL = REPO / "output" / "08_benzetim" / "hazirlik" / "stan_140_dondurulmus_liste.csv"
 
-app = modal.App("amr-benzetim-ana-run4")
+app = modal.App("amr-benzetim-ana-run4-v2")
 
-# Run 2 (modal_benzetim_pilot.py) ile karakter karakter aynı imaj -> anında önbellek isabeti
+# B7 + U-11 (N-22 A): Sabit tarihli Posit CRAN 2025-12-01 + taşınabilir -O3 -ffp-contract=off (-march=native YOK)
 image = (
     modal.Image.from_registry("rocker/r-ver:4.5.1", add_python="3.12")
     .apt_install(
@@ -40,7 +37,9 @@ image = (
         "pkg-config",
     )
     .run_commands(
-        "Rscript -e \"options(repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/noble/latest')); "
+        "mkdir -p /root/.R && "
+        "printf 'CXX17FLAGS = -O3 -ffp-contract=off -fPIC\\nCXXFLAGS = -O3 -ffp-contract=off -fPIC\\n' > /root/.R/Makevars && "
+        "Rscript -e \"options(repos = c(CRAN = 'https://packagemanager.posit.co/cran/__linux__/noble/2025-12-01')); "
         "install.packages(c('data.table', 'Rcpp', 'fixest', 'clubSandwich', 'did', 'matrixStats'), Ncpus = 4); "
         "stopifnot(all(c('data.table', 'Rcpp', 'fixest', 'clubSandwich', 'did', 'matrixStats') %in% rownames(installed.packages())))\""
     )
@@ -68,6 +67,7 @@ def _calistir_dal(gorev: tuple[int, int, bytes]) -> tuple[int, int, float, bytes
         "OPENBLAS_NUM_THREADS": "1",
         "MKL_NUM_THREADS": "1",
         "R_DATATABLE_NUM_THREADS": "1",
+        "PKG_CXXFLAGS": "-O3 -ffp-contract=off",
     }
     t0 = time.monotonic()
     proc = subprocess.run(
@@ -79,8 +79,9 @@ def _calistir_dal(gorev: tuple[int, int, bytes]) -> tuple[int, int, float, bytes
             "/app/benzetim_parametre_paketi.rds",
             str(stan_path),
             str(dal_idx),
-            "0",  # pilot_50_200 = FALSE (ana D = 50 koşusu)
+            "0",
             str(out_path),
+            "woodbury",
         ],
         capture_output=True,
         text=True,
@@ -90,7 +91,7 @@ def _calistir_dal(gorev: tuple[int, int, bytes]) -> tuple[int, int, float, bytes
     wall = time.monotonic() - t0
     if proc.returncode != 0 or not out_path.exists():
         raise RuntimeError(
-            f"Modal ana hata (stan={stan_id}, dal={dal_idx}, rc={proc.returncode}):\n"
+            f"Run 4 hata (stan={stan_id}, dal={dal_idx}, rc={proc.returncode}):\n"
             f"STDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
         )
     return stan_id, dal_idx, wall, out_path.read_bytes()
@@ -99,7 +100,7 @@ def _calistir_dal(gorev: tuple[int, int, bytes]) -> tuple[int, int, float, bytes
 @app.function(
     image=image,
     cpu=1.0,
-    memory=1280,  # 1.25 GiB (15-ülke ölçülen tepe 668 MiB)
+    memory=1280,
     timeout=3600,
     retries=modal.Retries(max_retries=2, initial_delay=5.0),
 )
@@ -110,7 +111,7 @@ def run_branch_15(gorev: tuple[int, int, bytes]) -> tuple[int, int, float, bytes
 @app.function(
     image=image,
     cpu=1.0,
-    memory=1536,  # 1.50 GiB (30-ülke ölçülen tepe 892 MiB)
+    memory=1536,
     timeout=3600,
     retries=modal.Retries(max_retries=2, initial_delay=5.0),
 )
@@ -118,13 +119,15 @@ def run_branch_30(gorev: tuple[int, int, bytes]) -> tuple[int, int, float, bytes
     return _calistir_dal(gorev)
 
 
-def _stan_yol_bul(sid: int) -> Path | None:
-    ad = f"stan_{sid:03d}.rds"
-    for d in (STAN_ANA_DIR, STAN_PILOT_DIR):
-        p = d / ad
-        if p.exists():
-            return p
-    return None
+def _yukle_dondurulmus_manifest(grup: int) -> list[dict]:
+    if not MANIFEST_YOL.exists():
+        raise FileNotFoundError(f"Dondurulmuş 140 Stan listesi bulunamadı: {MANIFEST_YOL}")
+    with open(MANIFEST_YOL, newline="") as f:
+        rows = [r for r in csv.DictReader(f) if int(r["I_ulke"]) == grup]
+    toplam_dal = sum(int(r["n_dal"]) for r in rows)
+    if toplam_dal != 2000:
+        raise ValueError(f"Grup {grup} için toplam dal {toplam_dal} != 2000!")
+    return rows
 
 
 @app.local_entrypoint()
@@ -132,23 +135,25 @@ def main(grup: int = 15):
     if grup not in (15, 30):
         raise ValueError("--grup yalnız 15 (Run 4a) veya 30 (Run 4b) olabilir.")
 
-    hedef_ids = list(range(1, 101)) if grup == 15 else list(range(101, 201))
-    yollar = {sid: _stan_yol_bul(sid) for sid in hedef_ids}
-    eksik = [sid for sid, p in yollar.items() if p is None]
-    if eksik:
-        raise FileNotFoundError(
-            f"Eksik Stan kalıpları ({len(eksik)} adet, ilk 10: {eksik[:10]}). "
-            f"Önce Run 3 çıktılarını {STAN_ANA_DIR} içine indir."
-        )
-
+    satirlar = _yukle_dondurulmus_manifest(grup)
     out_dir = REPO / "output" / "08_benzetim" / "ana_run4_raw"
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    stan_cache = {sid: p.read_bytes() for sid, p in yollar.items()}
+    stan_cache: dict[int, bytes] = {}
     gorevler = []
     atlanan = 0
-    for sid in hedef_ids:
-        for dal in range(1, 21):
+    for r in satirlar:
+        sid = int(r["stan_id"])
+        n_dal = int(r["n_dal"])
+        rds_p = REPO / r["rds_dosya"]
+        if not rds_p.exists():
+            raise FileNotFoundError(f"Eksik Stan dosyası: {rds_p}")
+        veri_b = rds_p.read_bytes()
+        sha = hashlib.sha256(veri_b).hexdigest()
+        if sha != r["rds_sha256"]:
+            raise ValueError(f"SHA-256 uyuşmazlığı: stan_{sid:03d}.rds ({sha} != {r['rds_sha256']})")
+        stan_cache[sid] = veri_b
+        for dal in range(1, n_dal + 1):
             hedef = out_dir / f"dal_{sid:03d}_{dal:02d}.rds"
             if hedef.exists():
                 atlanan += 1
@@ -156,9 +161,8 @@ def main(grup: int = 15):
                 gorevler.append((sid, dal, stan_cache[sid]))
 
     print(
-        f"=== Run 4{'a' if grup == 15 else 'b'} ({grup}-ülke) | "
-        f"Yeni dal: {len(gorevler)} | Checkpoint atlanan: {atlanan} | "
-        f"Toplam hedef: {len(hedef_ids) * 20} dal ({len(hedef_ids) * 20 * 24:,} hücre-tekrar) ==="
+        f"=== Run 4{'a' if grup == 15 else 'b'} ({grup}-ülke, dondurulmuş {len(satirlar)} Stan) | "
+        f"Yeni dal: {len(gorevler)} | Checkpoint atlanan: {atlanan} | Toplam: 2.000 dal (48.000 sonuç) ==="
     )
     if not gorevler:
         print("Tüm dallar zaten tamamlanmış!")
@@ -189,5 +193,3 @@ def main(grup: int = 15):
         f"TAMAMLANDI (Run 4{'a' if grup == 15 else 'b'}) | "
         f"Duvar: {duvar/60:.1f} dk | Toplam çek-sa: {cek_sa:.2f} | Tahmini maliyet: ${tah_usd:.2f}"
     )
-    if grup == 30:
-        print("Tüm 96.000 tamamlandıysa rapor için: Rscript scripts/08e_benzetim_raporu.R")

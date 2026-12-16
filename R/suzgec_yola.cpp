@@ -1,16 +1,46 @@
 // R/suzgec_yola.cpp
-// U-03 + Yol A kesin dilim parçacık süzgeci:
+// U-03 + U-10 (A5, B4) + U-11 (-O3 -ffp-contract=off, -march=native YOK) Yol A kesin dilim parçacık süzgeci:
 //   - Hörmann (1993) BTRS + küçük Np kesin ters çevirme (BINV) Binom(N, p)
-//   - xoshiro256++ PRNG; her (s, y) hücresi kendi kesin tohumunu alır -> Yol A ağaç paylaşımı
-//     ile saf 24-hücre koşusu BİT-BİREBİR EŞİT (06l / 06m / modal_pilot doğrulandı: 0.0e+00).
-//   - Ek olarak gözlenen y_obs için karışım CDF'sini (f_obs: parçacıkların <= y_obs payı,
-//     kesikli bağlarda 0.5 ağırlıklı) sıfır ek bellekle döndürür -> H_A %95 kapsama kesin!
+//   - xoshiro256++ PRNG; B4: bit-ayrık 48-bit (tag, stan_id, dal_idx, d_idx, s, y) -> splitmix64 bire-bir
+//     karma tohumu -> K <= 48 dal x 200 Stan kimliği x D <= 200 çekiliş x S <= 4095 seri x Y <= 63 yıl
+//     uzayında MATEMATİKSEL OLARAK 0 ÇAKIŞMA ve Yol A ağaç paylaşımı ile BİT-BİREBİR EŞİTLİK.
+//   - A5: 7b (scripts/07b_iyi_model.R, R/suzgec_iyi_model.cpp) ile birebir aynı kesikli kapsama bileşenleri:
+//     le = #{R~ <= R_obs} / P  ve  lt = #{R~ < R_obs} / P;
+//     çekiliş ortalamaları Fle >= 0.025 && Flt < 0.975 <-> %95 öngörü aralığında kapsandı.
+//   - D-10 B: doğrulama serilerinin (u_i, v_s) eğilim sapmaları R tarafında her çekilişte önselden çekilir,
+//     süzgeçte yalnız düzey (mu) süzülür (ön kayıt Bölüm 5.2 lafzıyla birebir).
 
 #include <Rcpp.h>
 #include <cstdint>
 #include <cmath>
 #include <vector>
+#include <unordered_set>
 using namespace Rcpp;
+
+static inline uint64_t splitmix64_hash(uint64_t x) {
+  x += 0x9e3779b97f4a7c15ULL;
+  x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;
+  x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;
+  return x ^ (x >> 31);
+}
+
+static inline uint64_t tohum_karma_u64(uint64_t tag, uint64_t stan_id, uint64_t dal_idx,
+                                       uint64_t d_idx, uint64_t s, uint64_t y) {
+  // Bit-ayrık paketleme (toplam 48 bit <= 64 bit):
+  //   tag:     4 bit  (0..15)
+  //   stan_id: 9 bit  (0..511; gerçek 1..200)
+  //   dal_idx: 8 bit  (0..255; gerçek 1..48)
+  //   d_idx:   9 bit  (0..511; gerçek 1..200)
+  //   s:       12 bit (0..4095; gerçek 0..779)
+  //   y:       6 bit  (0..63; gerçek 0..20)
+  uint64_t key = ((tag & 0xFULL) << 44)
+               | ((stan_id & 0x1FFULL) << 35)
+               | ((dal_idx & 0xFFULL) << 27)
+               | ((d_idx & 0x1FFULL) << 18)
+               | ((s & 0xFFFULL) << 6)
+               | (y & 0x3FULL);
+  return splitmix64_hash(key);
+}
 
 struct Xo {
   uint64_t s[4];
@@ -115,14 +145,21 @@ List suzgec_yola_dilim(IntegerVector s_idx, IntegerVector ilk0,
                        IntegerMatrix Nm, IntegerMatrix Rm, IntegerMatrix Om,
                        NumericVector m, NumericVector tau, NumericVector ds,
                        NumericVector se, NumericVector sp, NumericVector nu,
-                       NumericMatrix mu_in, int P, double tohum_baz) {
+                       NumericMatrix mu_in, int P,
+                       int stan_id, int dal_idx, int d_idx) {
+  if (stan_id < 0 || stan_id > 511) Rcpp::stop("stan_id aralık dışı [0, 511]");
+  if (dal_idx < 0 || dal_idx > 255) Rcpp::stop("dal_idx aralık dışı [0, 255]");
+  if (d_idx   < 0 || d_idx   > 511) Rcpp::stop("d_idx aralık dışı [0, 511]");
+  if (y_bas   < 0 || y_son   > 63)  Rcpp::stop("y aralığı [0, 63] dışında");
+
   const int nS = s_idx.size();
   const int nY = y_son - y_bas + 1;
-  NumericMatrix top(nS, nY), top2(nS, nY), f_obs(nS, nY), mu_out(nS, P);
+  NumericMatrix top(nS, nY), top2(nS, nY), le_mat(nS, nY), lt_mat(nS, nY), mu_out(nS, P);
   std::vector<double> mu(P), mu_y(P), th(P), w(P), cw(P);
 
   for (int ii = 0; ii < nS; ++ii) {
     const int s = s_idx[ii];
+    if (s < 0 || s > 4095) Rcpp::stop("s aralık dışı [0, 4095]");
     const double half_nu = 0.5 * nu[s], ih = 1.0 / half_nu;
     const double ms = m[s], taus = tau[s], dss = ds[s], ses = se[s], sps = sp[s];
     if (y_bas > ilk0[s]) {
@@ -130,9 +167,12 @@ List suzgec_yola_dilim(IntegerVector s_idx, IntegerVector ilk0,
     }
     for (int y = y_bas; y <= y_son; ++y) {
       if (y < ilk0[s]) continue;
-      Xo rng(static_cast<uint64_t>(tohum_baz) +
-             static_cast<uint64_t>(s) * 1009ULL +
-             static_cast<uint64_t>(y) * 37ULL);
+      Xo rng(tohum_karma_u64(1ULL,
+                             static_cast<uint64_t>(stan_id),
+                             static_cast<uint64_t>(dal_idx),
+                             static_cast<uint64_t>(d_idx),
+                             static_cast<uint64_t>(s),
+                             static_cast<uint64_t>(y)));
       if (y == ilk0[s]) {
         for (int k = 0; k < P; ++k) mu[k] = ms + taus * rng.rn();
       } else {
@@ -144,19 +184,20 @@ List suzgec_yola_dilim(IntegerVector s_idx, IntegerVector ilk0,
       const int N = Nm(s, y);
       const int R_obs = Rm(s, y);
       if (y >= test0) {
-        double a = 0.0, b = 0.0, le = 0.0;
+        double a = 0.0, b = 0.0, c_le = 0.0, c_lt = 0.0;
         for (int k = 0; k < P; ++k) {
           double p = 1.0 / (1.0 + std::exp(-th[k]));
           int r = rng.rb(N, p);
           double yt = std::log((r + 0.5) / (N - r + 0.5));
           a += yt;
           b += yt * yt;
-          if (r < R_obs) le += 1.0;
-          else if (r == R_obs) le += 0.5;
+          if (r <= R_obs) c_le += 1.0;
+          if (r <  R_obs) c_lt += 1.0;
         }
-        top(ii, y - y_bas)   = a / P;
-        top2(ii, y - y_bas)  = b / P;
-        f_obs(ii, y - y_bas) = le / P;
+        top(ii, y - y_bas)    = a / P;
+        top2(ii, y - y_bas)   = b / P;
+        le_mat(ii, y - y_bas) = c_le / P;
+        lt_mat(ii, y - y_bas) = c_lt / P;
       }
       if (Om(s, y) == 1) {
         double R_ = static_cast<double>(R_obs);
@@ -189,9 +230,39 @@ List suzgec_yola_dilim(IntegerVector s_idx, IntegerVector ilk0,
   }
 
   return List::create(
-    Named("top")   = top,
-    Named("top2")  = top2,
-    Named("f_obs") = f_obs,
-    Named("mu")    = mu_out
+    Named("top")  = top,
+    Named("top2") = top2,
+    Named("le")   = le_mat,
+    Named("lt")   = lt_mat,
+    Named("mu")   = mu_out
+  );
+}
+
+// B4 / N-02 Koşul 7 doğrulama yardımcısı: verilen boyut aralığında tohum çakışması sayar
+// [[Rcpp::export]]
+List tohum_cakisma_testi(int n_stan, int n_dal, int n_d, int n_s, int n_y) {
+  if (n_stan > 511 || n_dal > 255 || n_d > 511 || n_s > 4096 || n_y > 64) {
+    Rcpp::stop("Bit paketleme sınırları aşıldı!");
+  }
+  const uint64_t toplam = static_cast<uint64_t>(n_stan) * n_dal * n_d * n_s * n_y;
+  std::unordered_set<uint64_t> gorulen;
+  gorulen.reserve(static_cast<size_t>(std::min<uint64_t>(toplam, 2000000ULL)));
+  uint64_t cakisma = 0;
+  for (int sid = 1; sid <= n_stan; ++sid) {
+    for (int dal = 1; dal <= n_dal; ++dal) {
+      for (int d = 1; d <= n_d; ++d) {
+        for (int s = 0; s < n_s; ++s) {
+          for (int y = 0; y < n_y; ++y) {
+            uint64_t h = tohum_karma_u64(1ULL, sid, dal, d, s, y);
+            if (!gorulen.insert(h).second) ++cakisma;
+          }
+        }
+      }
+    }
+  }
+  return List::create(
+    Named("toplam")   = static_cast<double>(toplam),
+    Named("benzersiz") = static_cast<double>(gorulen.size()),
+    Named("cakisma")  = static_cast<double>(cakisma)
   );
 }
