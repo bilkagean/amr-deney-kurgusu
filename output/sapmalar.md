@@ -182,7 +182,7 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
 ### S-14 · Çoklu evren analizinin (ön kayıt Bölüm 12, Ek D) yapılmaması (17.12.2026)
 - **Ön kayıt metni:** Bölüm 12 ve Ek D: 179 geçerli birleşimlik çoklu evren analizi, "sağlam / yönce sağlam" etiketleri ve spesifikasyon eğrisi.
 - **Yeni uygulama:** Çoklu evren analizi yapılmaz (`17b` yazılmaz). Birincil testler, Holm ailesi (beş test), karar kuralları ve ön kayıtlı duyarlılık analizleri değişmez.
-- **Raporlama:** Makalede planlanan çoklu evren analizinin yapılmadığı ve bu nedenle sonuçların "sağlam" etiketi taşımadığı açıkça belirtilir (`notlar/43` madde 7).
+- **Raporlama:** Makalede planlanan çoklu evren analizinin yapılmadığı ve bu nedenle sonuçların "sağlam" etiketi taşımadığı açıkça belirtilir (`notlar/43` madde 6).
 - **Görülen veri:** Yalnız sentetik ve keşif verisi (`K1` körlüğü tam); karar doğrulama verisi açılmadan önce verildi.
 - **Onay:** kullanıcı (17.12.2026; sözü: "Makalede belirt"). Körlük öncesi ikinci göz: kullanıcı (`N-07`).
 

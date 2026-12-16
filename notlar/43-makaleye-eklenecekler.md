@@ -106,3 +106,22 @@ Bu dosya, kullanıcının sohbette "ekle" dediği maddeleri toplar. Her madde: n
 1. Kurum adı (ECDC, DSÖ) verilmez; öneri genel tutulur.
 2. Ayrıntılı alan listesi gerekirse ek tabloya konur; ana metinde üç başlık yeterli.
 3. "Sorunu çözer" iddiası kurulmaz; sınır cümlesi korunur (madde 1 ve madde 4 ile tutarlı).
+
+---
+
+## 6. Ön kayıtlı çoklu evren analizinin yapılmaması (sapma)
+
+**Eklenme:** 17.12.2026
+
+**Ana mesaj:** Ön kayıt Bölüm 12'de planlanan çoklu evren analizi (Ek D'deki 179 geçerli birleşim; "sağlam / yönce sağlam / sağlam değil" etiketleri; spesifikasyon eğrisi ve çatal başına varyans payı) yapılmadı. Bu, gerekçesiyle birlikte sapma olarak raporlanır.
+
+**Nereye:** Yöntem bölümünde sapmalar tablosu; Sınırlılıklar'da tek cümle.
+
+**Önerilen cümle:** "Ön kayıtta planlanan çoklu evren analizi yapılmamıştır; birincil sonuçların sağlamlığı bunun yerine önceden belirlenmiş duyarlılık analizleriyle (dengeli panel, kompozisyon kovaryatları, olaylı ülke–yılların dışarıda bırakılması, bir ülke dışarıda, Callaway–Sant'Anna kestiricisi, ülke-eşit ağırlık) değerlendirilmiştir."
+
+**Dayanak:** Kullanıcı kararı, körlük açılmadan önce (17.12.2026); sapma kaydı `output/sapmalar.md`.
+
+**Dikkat edilecekler:**
+1. Karar körlük açılmadan önce verildi; sonuç görülerek seçilmiş bir eksiltme olmadığı tarih ve commit ile gösterilir.
+2. Çoklu evren hipotez kararlarına girmiyordu (yalnız sağlamlık etiketi); bu yüzden birincil karar kuralları etkilenmez.
+3. Okur için kayıp: ön kayıttaki "sağlam" etiketi verilemez. Sağlamlık yalnız yukarıdaki duyarlılık analizleriyle anlatılır; "çoklu evrende sağlam" gibi bir ifade kullanılmaz.
