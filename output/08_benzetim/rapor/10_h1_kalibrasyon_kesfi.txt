@@ -1,0 +1,60 @@
+== Katman bazında ayarlanmış p eşikleri (COVID var, etkisiz; tek yönlü) ==
+   I_ulke asiri_duzey kompozisyon          z05          z01         l05
+    <int>      <char>      <char>        <num>        <num>       <num>
+1:     15      yuksek         var 0.0057474393 8.444124e-04 0.008183055
+2:     15      yuksek         yok 0.0032779856 4.964077e-04 0.007217607
+3:     15       dusuk         var 0.0019158070 2.573582e-04 0.010185350
+4:     15       dusuk         yok 0.0010854088 2.014145e-04 0.008031492
+5:     30      yuksek         var 0.0022814471 2.866362e-04 0.004940818
+6:     30      yuksek         yok 0.0008734006 1.230825e-04 0.005737852
+7:     30       dusuk         var 0.0003730692 5.239858e-05 0.002996168
+8:     30       dusuk         yok 0.0001241119 1.500730e-05 0.002386123
+            l01     n
+          <num> <int>
+1: 0.0012536873  1000
+2: 0.0008493503  1000
+3: 0.0015801243  1000
+4: 0.0011179097  1000
+5: 0.0007652970  1000
+6: 0.0002748299  1000
+7: 0.0004358732  1000
+8: 0.0004506924  1000
+
+== I=15 için kullanılacak (en temkinli) eşikler ==
+           z05          z01         l05          l01
+         <num>        <num>       <num>        <num>
+1: 0.001085409 0.0002014145 0.007217607 0.0008493503
+Yaklaşık t karşılığı (medyan df): z² a=0,05 -> 3.49 | a=0,01 -> 4.20 ; logit a=0,05 -> 3.14 | a=0,01 -> 4.69
+
+== Ayarlı eşiklerle I. tip hata (I=15, COVID var) ==
+   asiri_duzey kompozisyon   z05   z01   l05   l01
+        <char>      <char> <num> <num> <num> <num>
+1:      yuksek         var 0.011 0.001 0.043 0.005
+2:      yuksek         yok 0.023 0.003 0.049 0.009
+3:       dusuk         var 0.030 0.008 0.037 0.004
+4:       dusuk         yok 0.049 0.009 0.045 0.006
+
+== Güç, I=15 (diğer faktörlerin ortalaması) ==
+   standart  covid z2_nominal_01 z2_ayarli_01 z2_ayarli_01_tost
+     <char> <char>         <num>        <num>             <num>
+1:    kucuk    var         0.457       0.0643                 0
+2:    kucuk    yok         0.213       0.0216                 0
+3:     orta    var         0.789       0.2840                 0
+4:     orta    yok         0.689       0.2884                 0
+   logit_nominal_01 logit_ayarli_01 logit_ayarli_01_tost z2_ayarli_05
+              <num>           <num>                <num>        <num>
+1:            0.637           0.242               0.1222       0.1691
+2:            0.505           0.151               0.0785       0.0639
+3:            0.929           0.671               0.3084       0.5042
+4:            0.909           0.608               0.2909       0.4567
+   logit_ayarli_05
+             <num>
+1:           0.584
+2:           0.446
+3:           0.911
+4:           0.885
+
+4.3 kararı için ilgili satırlar: logit -> standart=orta ; z² -> standart=kucuk. Gerçek veride COVID var.
+
+R/paket: R version 4.5.1 (2025-06-13) data.table 1.17.0
+tohum: 20261216

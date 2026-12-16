@@ -124,6 +124,23 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
 - **Görülen veri:** Yalnız sentetik `2005–2014` eğitim verisi. **Doğrulama ülkelerine (`K1`, 15 ülke) ve `2017–2025` verisine hiç dokunulmadı (`K1` körlüğü tam).**
 - **Onay ve ikinci göz (`N-07`):** Onay: kullanıcı (16.12.2026; `S-10`, `D-08 D`, `N-01`, `N-05 A`, `N-06`, `N-19 B`, `N-20 A`, `N-21 A`). Körlük öncesi ikinci gözden geçirme Kaplan tarafından yapılır (`N-07`); sorumlu yazar sonradan gözden geçirir. Claude salt-okunur oturumunun teknik ikinci göz koşulları (`43`, `44`) bu nihai metne eksiksiz işlenmiştir.
 
+### S-11 · 8. adım sonucu: `L-01` tetiklendi, `H1` keşifsel; körlük öncesi kilitlenen `H1` COVID-yoğunluk duyarlılık analizi (16.12.2026)
+- **Tetik (`L-01`, `N-05 A`; `scripts/08e_benzetim_raporu.R` → `output/08_benzetim/rapor/09a_l01_covid_tip1_karari.csv`):** COVID var boş hücrelerin ortalamasında I. tip hata (tek yönlü α = 0,05) iki yönlü `N-20 A` bandının üstünde; iki birincil yanıtın ikisi de, 8/8 hücrede:
+  - `H1-z²`: 15 ülke `0,379`, 30 ülke `0,558` (bant üstü ≈ `0,070`);
+  - `H1-logit`: 15 ülke `0,203`, 30 ülke `0,275` (bant üstü ≈ `0,064`).
+- **Karar 1 (önceden bağlanan kural uygulanır):** `H1` gerçek analizde raporlanır ancak **"keşifsel"** etiketlenir. Kestirimler, güven aralıkları, öncül/plasebo denetimleri ve 7.3 tablosu aynen raporlanır; "desteklendi / verilerle uyumlu ve rakip açıklamalar dışlandı" cümlesi `H1` için kurulmaz. Bölüm 12'deki Holm ailesi (beş birincil test) değiştirilmez. `H2` ve `H3`ün statüsü bu kayıtla değişmez.
+- **Değerlendirilip reddedilen seçenek (`N-05` D, benzetimden ayarlanmış kritik değer; keşif, bağlayıcı değil):** `scripts/08f_h1_kalibrasyon_kesfi.R` → `output/08_benzetim/rapor/10_h1_kalibrasyon_kesfi.txt`. 15 ülke, en temkinli katman eşiğiyle yaklaşık t kritik değeri α = 0,01'de `4,20` (z²) ve `4,69` (logit). Bu eşikle Bölüm 4.3 gücü (α = 0,01, COVID var): `H1-logit` orta etki `0,929 → 0,671`, `H1-z²` küçük etki `0,457 → 0,064`; ikisi de `0,80` altında (4.3 tetiklenirdi). Ayrıca ayar, etkiyi büyüttüğü bilinen benzetim COVID modeline dayanır (`D-08 B′`). Bu nedenle uygulanmaz.
+- **Karar 2 (yeni, körlük öncesi kilitlenen ek duyarlılık analizi; keşifsel, karara girmez):** Bölüm 7.2 modeli (her iki birincil yanıt; Sun–Abraham, ülke × yıl sabit etkileri, `κ · H_g · 1[2020–2021]`, `log N`; logit yanıtta kesinlik ağırlığı) aynen korunur ve yalnız şu terim eklenir:
+  - $\sum_g \theta_g \, C_{it}$: grup-özgü COVID yoğunluğu eğimi. $C_{it}$ = Bölüm 8 (`H2`) yoğunluğuyla aynı tanım: ülke *i*'nin *t* yılındaki Eurostat aylık aşırı ölüm yüzdesinin takvim yılı ortalaması, `t ∈ {2020, 2021}`, diğer yıllarda `0`.
+  - Eurostat'ta eksik ülke–yıllar bu analizden çıkar ve sayısı raporlanır (Bölüm 4 tablosu, gösterge 4).
+  - Rapor: δ_z² ve δ_logit, ülke kümeli CR2 + Satterthwaite (Woodbury ve `clubSandwich` birlikte, `N-22 A`), tek yönlü p, %95 güven aralığı; ana modelle yan yana. Holm ailesine girmez; çoklu karşılaştırma düzeltmesi yapılmaz; "keşifsel duyarlılık" etiketiyle raporlanır.
+  - Benzetimde değerlendirilmemiştir; I. tip hata özelliği bilinmez (sınırlılık).
+- **Ek notlar (`08e`):**
+  1. COVID yok temiz boş hücrelerde de `H1` hafif fazla ret: `H1-z²` `0,070–0,090` (4/4 katman bant üstü), `H1-logit` `0,054–0,082` (2/4 katman bant üstü); `H2` bantta ya da altında; Holm 4 ve 5 testli FWER `0,036–0,062`. `08e` özetindeki "32 hücreden 14'ü" sayımı, `standart = yok` hücrelerinde `kademeli` ve `ortak` zamanlamanın tasarım gereği aynı veri ve aynı testle çift sayılmasından kaynaklanır (benzersiz 16 hücreden 7'si).
+  2. `H1-z²` öncül TOST koşulu (`%90 GA < 0,17`) benzetimdeki hiçbir tekrarda sağlanmadı (`02_guc_tablosu.csv`, `p+TOST` gücü `0,000`); `H1-z²` için TOST sınırının bu gürültü düzeyinde ulaşılamaz olduğu sınırlılık olarak yazılır.
+- **Görülen veri:** Yalnız sentetik veri (`K1` körlüğü tam). Karar 2'nin tanımı doğrulama verisi açılmadan önce bu kayıtla kilitlenmiştir.
+- **Onay:** kullanıcı (16.12.2026). Körlük öncesi ikinci göz: kullanıcı (`N-07`).
+
 ## Kilit sonrası uygulama notları (sapma değil)
 
 ### U-01 · Temel modelin Stan yazılışı (11.12.2026)
