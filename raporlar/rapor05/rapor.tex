@@ -36,7 +36,7 @@
 
 \noindent\fcolorbox{red!60!black}{red!5}{\begin{minipage}{0.96\linewidth}
 \textbf{Bu rapor eksiktir.} Bilerek eksik bırakılmış bir çalışma raporudur. \colorbox{yellow!45}{[DOLDURULACAK]} etiketli bölümler, dış hakem gözüyle yapılan değerlendirmede (Bölüm~\ref{sec:hakem}) belirlenen düzeltmelerle doldurulacaktır. Tamamlanınca bu rapor ve sonuçları makaleye \textbf{çevrimiçi ek} olarak girecektir (Bölüm~\ref{sec:ek}).\\[2pt]
-\textbf{Tamamlanan:} kurgu, formüller, dayanaklar, keyfi seçimler, hakem değerlendirmesi, $z$ dağılımı tanısı, Monte Carlo hatası.\\
+\textbf{Tamamlanan:} kurgu, formüller, benzetim tasarımındaki değişiklikler, dayanaklar, keyfi seçimler, hakem değerlendirmesi, $z$ dağılımı tanısı, Monte Carlo hatası.\\
 \textbf{Bekleyen:} eşik duyarlılığı, H3 eşiği, az kümede I.\ tip hata, kaynakça doğrulaması, körlük öncesi kayıt.
 \end{minipage}}
 
@@ -108,6 +108,41 @@ kompozisyon kovaryatları & \textbf{H\textsubscript{D}:} aynı modeller dengeli 
 \bottomrule\end{longtable}}
 H1 ve H2'de logit-düzey yanıtı $w=1/\big[1/(R+0{,}5)+1/(N-R+0{,}5)\big]$ ağırlığıyla kestirilir.
 
+
+\section{Benzetim tasarımı: Rapor 5'ten bu yana yapılan değişiklikler}\label{sec:benzetim}
+Rapor 5, benzetimi ``$96\times1.000$ tekrar, tek dondurulmuş model, 50 çekiliş ve $2\times250=500$ eşleştirilmiş tam Stan kalibrasyonu'' olarak anlatıyordu. Benzetim yürütülürken tasarım aşağıdaki biçimde değişti. Her değişiklik, gerekçesi ve o ana kadar görülen veriyle sapma kaydına (\dosya{output/sapmalar.md}) yazıldı; hiçbirinde doğrulama ülkelerine ya da 2017--2025 verisine bakılmadı. Ön kayıttaki hipotezler, testler, $\alpha$ ve karar kuralları değişmedi.
+
+{\small\begin{longtable}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{6.6cm}}
+\toprule \textbf{Değişiklik} & \textbf{Ne değişti} & \textbf{Neden}\\ \midrule\endhead
+Dallanmalı tasarım (S-08) & Tek dondurulmuş model + 500 kalibrasyon yerine: 4 eğitim koşulunun (aşırı yayılım düşük/yüksek $\times$ 15/30 ülke) her birinde 50 bağımsız sahte eğitim verisi ve her birine sıfırdan Stan uyumu (200 uyum); her uyumdan 20 yapay gelecek (dal), her dal 24 senaryoya uygulanır. Çekiliş sayısı benzetimde 50. & Her tekrarda Stan'ı sıfırdan kurmak hesapça imkânsızdı. Dallanma, model kestirim belirsizliğini bütün hücrelere taşır, beklenen değerde yansızdır ve ayrı kalibrasyonu gereksiz kılar.\\
+H3 küresel testi benzetimden çıkarıldı (S-09) & H3'ün GLMM tabanlı küresel testinin yanlış alarm oranı benzetimde ölçülmeyecek. Gerçek analizde test aynen uygulanır. & Tek koşusu 28--52 saniye; 96.000 tekrarda tek başına bütün benzetimin 4,4 katı yük. Sınırlılık olarak yazılır: H3 küresel testi yalnız asimptotik $\chi^2$ karışımına dayanır. (Ayrı, küçük bir H3 benzetimi ayrı onayla planlandı.)\\
+Stan uyumlarının 140'ta kapatılması (S-10) & 200 hedeflenen uyumun 140'ı tamamlandı; kalan 60 idari olarak durduruldu. Toplam dal sayısı korunarak her katmana tam 1.000 dal (toplam 4.000) dağıtıldı. & Bkz.\ aşağıdaki açıklama.\\
+Kod düzeltmeleri (U-10) & Benzetim veri üretici ve analiz kodunda ön kayda aykırı bulunan ayrıntılar düzeltildi (ör.\ standart şokunun ayrı rastgele sayı akışından çekilmesi, kohort yılının dış listedeki nominal yıl olması, dengesiz panele izin). Kompozisyon olay sıklığı keşif verisinden ölçüldü (68 / 868 = 0,0783). & Kodun ön kayıttaki tanımlara birebir uyması.\\
+Hızlı CR2 hesabı (U-11) & CR2 + Satterthwaite, cebirsel olarak özdeş Woodbury özdeğer yoluyla hesaplanır. & Hız. Eski yöntemle fark $\le2{,}8\times10^{-12}$, ret kararları \%100 aynı; gerçek analizde iki yöntem birlikte koşulup uyumları raporlanır.\\
+Hesap ortamı (U-06--U-09, U-12) & Bulut ortamları (Google Cloud, Azure, Modal, AWS, Linode, Kaggle, Vultr) kota ve kredilere göre değişti. Bütün makinelerde aynı yazılım imajı; makineye özgü derleme seçeneği kullanılmadı. & Sonuçların makineden bağımsız, bit düzeyinde aynı olması (pilotta 22 makinenin hepsinde fark 0).\\
+\bottomrule\end{longtable}}
+
+\subsection*{Stan uyumlarının 140'ta kapatılmasının nedeni}
+Benzetimin her eğitim verisine Stan modeli kurulurken önceden belirlenmiş yakınsama kuralı uygulandı ($\hat R<1{,}01$, ESS $>400$, ıraksama 0; sağlanmazsa daha küçük adım boyuyla yeniden). Özellikle düşük aşırı yayılım koşulunda uyumlar eşiğin hemen kenarında takıldı:
+\begin{itemize}
+\item Kayda geçen 73 başarısız denemenin \%74'ünde ıraksama 0'dı; yalnız ESS (116--382, eşik 400) ya da $\hat R$ (1,010--1,041, eşik 1,01) eşiği kıl payı kaçırıyordu. Yani model bozuk değil, örnekleyici yavaş karışıyordu.
+\item Kural bu durumda adım boyunu küçülterek yeniden başlatıyordu; bu koşuyu yaklaşık iki kat yavaşlatıyor ama ESS'i iyileştirmiyordu. Beklemek aynı sonucu daha uzun sürede üretiyordu.
+\item 6 bulut ortamında yaklaşık 2.800 vCPU-saat harcanmıştı. Ön çalışmadaki uyumlar arası korelasyona göre 140 ile 200 uyum arasındaki Monte Carlo hatası farkı en fazla on binde 2 öngörüldü.
+\end{itemize}
+Bu nedenlerle yakınsama kuralı gevşetilmedi; bunun yerine kalan uyumlar \emph{idari olarak} durduruldu ve kaynak ana benzetime ayrıldı. 200 uyumun dökümü:
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lr}\toprule Durum & Sayı\\ \midrule
+Tamamlandı (dört ölçüt de sağlandı) & 140\\
+Başlamadan ya da ilk denemenin yarısında durduruldu & 42\\
+Üst basamakta durduruldu, ıraksama 0 & 12\\
+Üst basamakta durduruldu, 1--5 ıraksama & 6\\
+Bütün basamaklar tükendi (kalıcı yakınsamama) & 0\\ \bottomrule
+\end{tabular}
+\tnot{\dosya{output/08\_benzetim/stan\_log\_arsivi/stan\_200\_durum\_tablosu.csv}; sapma kaydı S-10.}
+\end{table}
+\textbf{Seçilim riski ve denetimi.} Durdurulan uyumlar özellikle düşük aşırı yayılım koşulunda toplandığı için (15 ülke--düşük katmanında 33 özgün eğitim verisinin 16'sı özgün tohumuyla girer), kalan uyumların temsil gücü sınandı: tamamlanan, durdurulan ve hiç başlamayan eğitim verileri yedi betimsel ölçütte (aşırı yayılım, seri içi logit varyansı, sıfır oranı vb.) karşılaştırıldı; hiçbir katmanda fark bulunmadı (Kruskal--Wallis $p\ge0{,}165$, özgün--kesilen Wilcoxon $p\ge0{,}181$). Dört katmanın gerçek uyumlar arası korelasyonu ve etkin örneklem büyüklüğü benzetim sonunda ölçülüp raporlanacaktır.
+
 \section{Her seçimin dayanağı}\label{sec:dayanak}
 \textbf{T} = matematiksel olarak türetilir; \textbf{Y} = adı bilinen yerleşik yöntem ya da teorem; \textbf{V} = eğitim verisinden ölçülür; \textbf{K} = uzlaşım ya da keyfi seçim.
 {\small\begin{longtable}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{0.9cm}>{\raggedright\arraybackslash}p{10.6cm}}
@@ -117,7 +152,7 @@ Binom olabilirlik & T & Her izolat dirençli ya da duyarlı (Bernoulli); $N$ izo
 Logit bağı & Y & Binom GLM'in kanonik bağı; olasılığı tüm gerçel sayılara açar, toplamsal rastgele etkilere izin verir.\\
 $\mu_t=\mu_{t-1}+\delta+\eta_t$ & Y & \emph{Yerel doğrusal eğilim} durum-uzay modeli (Harvey 1989; Durbin \& Koopman 2012): kalıcı kayma (rastgele yürüyüş) + uzun dönem yönü (eğilim).\\
 Kalıcı ($\eta$) ve geçici ($\varepsilon$) hata ayrımı & Y & Durum-uzay modelinin standart ayrışımı; ayrılmazsa tek yıllık sıçrama kalıcı değişim sanılır.\\
-$\varepsilon$ Student-$t$ & V, Y & Eğitim verisinde normalin karşılayamadığı tek yıllık sıçramalar; $t$ kalın kuyruklu sağlam modeldir, $\nu\to\infty$'da normale iner.\\
+$\varepsilon$ Student-$t$ & V, Y & Keşif betimsellerinde (Rapor 3) aşırı yayılım bütün göstergelerde yaygın, bazı göstergelerde ek olarak kalın kuyruk görüldü. $t$ kalın kuyruklu sağlam modeldir; $\nu\to\infty$'da normale iner, yani normal model onun özel hâlidir.\\
 Varyans hiyerarşisi $(S_g,\rho_g)$ & V, Y & Önceden belirlenen bağımsız $\log\sigma_{\eta,g}$, $\log\sigma_{\varepsilon,g}$ hiyerarşisi eğitim verisinde yakınsamadı (iki-modlu sonsal; Rapor 5). Toplam oynaklık ve kalıcı pay olarak \emph{yeniden parametrelendirme} iki-modluluğu giderdi; olabilirlik ve diğer katmanlar aynı. Yalnız eğitim verisinde yapılan, kayıtlı \emph{keşifsel düzeltme}dir.\\
 Grupların hiyerarşik bağlanması & Y & \emph{Kısmi havuzlama / büzülme} (James--Stein; Gelman \& Hill 2007): az verili grup genel ortalamaya doğru çekilir; ortalama hata karesi azalır.\\
 Az verili bakteri grubunda varyans ödünç & \textbf{K} & Serisi az ve kısa olan grubun varyansı benzer Gram-negatif grupların geometrik ortalamasına bağlanır. Varsayımdır.\\
@@ -127,7 +162,7 @@ $\hat R$, ESS, ıraksama & Y & MCMC yakınsama tanıları (Vehtari vd.\ 2021); �
 Parametrelerin dondurulması & Y & \emph{Örneklem dışı tahmin}: test verisi kestirime girmez; $z$ gerçek ileri tahmin hatasıdır.\\
 Parçacık süzgeci & Y & \emph{Sıralı Monte Carlo} (Gordon vd.\ 1993): normal olmayan durum-uzay modelinde tahmin dağılımını tutarlı kestirir.\\
 Çekilişlerin karışımı & Y & \emph{Sonsal öngörü dağılımı}: parametre belirsizliği tahmine katılır.\\
-200 çekiliş $\times$ 1000 parçacık & \textbf{K} & Hesap bütçesi; Monte Carlo hatası Bölüm~\ref{sec:mc}'de ölçüldü ve küçük bulundu.\\
+200 çekiliş $\times$ 1000 parçacık (gerçek analiz); benzetimde 50 & \textbf{K} & Hesap bütçesi; benzetimde 50 çekiliş için en az sayı ölçümden türetildi ($D_{\min}=45$). Monte Carlo hatası Bölüm~\ref{sec:mc}'de iki sayı için de ölçüldü ve küçük bulundu.\\
 $+0{,}5$ / $N+1$ & Y & \emph{Haldane--Anscombe düzeltmesi} (Haldane 1940; Anscombe 1956): $R=0$ ya da $R=N$'de logit sonlu kalır, yanlılık $O(N^{-2})$.\\
 $z$ ve $\mathbb E z^2=1$ & T & Standartlaştırma tanımı. Dağılım şekli Bölüm~\ref{sec:pit}'de sınandı.\\
 Logit ağırlığı & T & \emph{Delta yöntemi} varyansının tersi; \emph{ağırlıklı en küçük kareler} (Gauss--Markov).\\
@@ -178,7 +213,7 @@ Anlaşılırlık & 8 & Girdi--formül--çıktı tabloları.\\ \midrule
 
 \section{Tamamlanan ek kontroller}\label{sec:tamam}
 \subsection{$z$'nin dağılımı (hakem isteği 4)}\label{sec:pit}
-Keşif grubunun iç doğrulama yılları (2015--2016), $n=766$ hücre.
+Keşif grubunun iç doğrulama yılları (2015--2016), olaylı ülke--yıllar \emph{dahil} $n=766$ hücre. (Rapor 5'teki \%95,08 kapsama, ``iyi model'' kararının verildiği olaylı ülke--yıllar \emph{hariç} 589 hücrelik sürümdür; iki rakam farklı alt kümelere aittir.)
 \begin{table}[H]\centering\small
 \begin{tabular}{lcl}\toprule Ölçü & Değer & Yorum\\ \midrule
 $\mathbb E z^2$ & 1{,}043 & hedef 1\\
@@ -215,7 +250,7 @@ yok & H\textsubscript{A} $t$ & 1{,}1341 & 0{,}0326 & 0{,}0652 & 2{,}9\\
 \bottomrule\end{tabular}
 \tnot{Ret kararı (\%5) 360 karşılaştırmanın 2'sinde değişti (\%0,56; ikisi de $p\approx0{,}05$). \dosya{betik/hakem\_ek.R} $\leftarrow$ \dosya{output/08\_benzetim/pilot\_run2\_v2\_raw/dal\_*.rds}; çıktı \dosya{tablolar/03\_mc\_hata\_tablosu.csv}, \dosya{04\_ret\_uyusmazligi.csv}.}
 \end{table}
-\textbf{Sonuç.} 200 çekilişte MC hatası dallar arası değişkenliğin \%1--10'u; sonucu belirleyen bir hata kaynağı değildir.
+\textbf{Sonuç.} Gerçek analizdeki 200 çekilişte MC hatası dallar arası değişkenliğin \%1--10'u; benzetimdeki 50 çekilişte bunun iki katıdır (\%2--19) ve benzetimin hedeflediği ret oranlarına göre yine küçüktür. Sonucu belirleyen bir hata kaynağı değildir.
 
 \section{Açık işler}\label{sec:acik}
 \subsection{Kapsama eşiği ve $z^2$ sınırı duyarlılığı (hakem isteği 1) \colorbox{yellow!45}{\textbf{[DOLDURULACAK]}}}\label{sec:esik}
@@ -241,7 +276,8 @@ Bölüm~\ref{sec:esik} ve H3 eşik ızgaraları, doğrulama verisi açılmadan �
 \toprule \textbf{Ek} & \textbf{İçerik} & \textbf{Bu rapordaki yeri · durum}\\ \midrule\endhead
 
 S1 & Model, tahmin dağılımı ve testlerin formülleri & Bölüm 2--4 · hazır\\
-S2 & Seçimlerin dayanağı ve uzlaşım eşikleri & Bölüm 5--6 · hazır (kaynakça bekliyor)\\
+S1b & Benzetim tasarımı ve değişiklikleri & Bölüm~\ref{sec:benzetim} · hazır\\
+S2 & Seçimlerin dayanağı ve uzlaşım eşikleri & Bölüm~\ref{sec:dayanak}--\ref{sec:keyfi} · hazır (kaynakça bekliyor)\\
 S3 & $z$ dağılımı tanısı (PIT, QQ) & Bölüm~\ref{sec:pit} · hazır\\
 S4 & Monte Carlo hatası & Bölüm~\ref{sec:mc} · hazır\\
 S5 & Benzetimle I.\ tip hata ve güç & Bölüm~\ref{sec:acik} · \textbf{bekliyor}\\
