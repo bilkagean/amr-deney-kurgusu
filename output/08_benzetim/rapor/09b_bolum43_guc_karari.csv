@@ -1,0 +1,8 @@
+hipotez,ort_guc,not,gecti_80
+"H1-logit (orta, p<0.01)",0.9194375,4.3 birincil karar hücresi (D-07b A),TRUE
+"H1-logit (orta, p<0.01+TOST)",0.39825,D-07a B ek bilgi (p+TOST),FALSE
+"H1-z² (küçük ≈ 0,42 orta, p<0.01)",0.335375,"D-08 B' eşlemesi (gerçekleşen Δz² ≈ +0,45)",FALSE
+"H1-z² (küçük ≈ 0,42 orta, p<0.01+TOST)",0,D-07a B + D-08 B',FALSE
+"H1-z² (ön kayıt küçük 0,17)",,ölçülmedi (D-08 B'),
+"H2-logit (COVID var, p<0.01)",0.887375,4.3 birincil karar hücresi (D-07b A),TRUE
+"H2-z² (COVID var, p<0.01)",0.706916666666667,4.3 birincil karar hücresi (D-07b A),FALSE
