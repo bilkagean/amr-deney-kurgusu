@@ -318,3 +318,8 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
   - **Cepten harcama tavanı (`N-04 C`):** Ücretsiz krediler bitince cepten en çok **`\$60`** (Run 4 + `H3` küçük benzetimi toplam); tavan aşılacaksa koşu durur ve sorulur.
 - **Görülen veri:** Yalnız sentetik veri (`K1` körlüğü tam).
 - **Onay:** kullanıcı (16.12.2026; `N-02 A`, `N-03`, `N-04 C`, `N-22 A`). Körlük öncesi ikinci göz: kullanıcı (`N-07`).
+
+### U-13 · `S-08` Kural 6'nın kapsamı: körlük açıldıktan sonra bulut kullanımı (17.12.2026)
+- **Not:** "Buluta 0 bayt ham ATLAS/GLASS verisi ve 0 bayt doğrulama verisi" kuralı (S-08 Kural 6, U-12) körlüğü korumak için konmuştur ve yalnız körlük açılmadan öncesini kapsar. Körlük açıldıktan sonra (09'dan sonra) 10–18 zincirinin ağır kısımları (permütasyonlar vb.) AWS ve Linode'da koşabilir; o aşamada gerçek veri buluta gidebilir. Körlük açılmadan önce gerçek veri (keşif dahil) buluta gönderilmez.
+- **Onay:** kullanıcı (17.12.2026; sözü: "Gerçek veri buluta gidebilir. Kilit sadece öncesinde yanlışlıkla göndermeyelim diye vardı").
+
