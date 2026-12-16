@@ -57,6 +57,9 @@ gunluk <- character(); yaz_g <- function(...) { x <- sprintf(...); cat(x, "\n");
 
 YIL_BAS <- 2005L; YIL_SON <- 2025L; YIL <- YIL_BAS:YIL_SON
 D <- 200L; P <- 1000L
+if (SENTETIK) {                                            # yalnız kuru koşuda küçültülebilir
+  D <- as.integer(Sys.getenv("H09_D", "200")); P <- as.integer(Sys.getenv("H09_P", "1000"))
+}
 
 # ---- Veri ------------------------------------------------------------------------------------
 ds_ <- readRDS(file.path(kok, "output", "07_temel_model", "dondurulmus_sonsal.rds"))

@@ -15,9 +15,8 @@
 #   2 Öncül trend: k = −4, −3, −2 katsayılarının her birinin %90 GA'sı ±0,17 (z²) / ±0,31 (logit) içinde (TOST);
 #     üçünden biri hesaplanamazsa geçmedi (D-07a B).
 #   3 Plasebo: (a) sahte geçiş 2014 ve 2015 (müdahale gruplarına, örneklem 2005–2018) ATT %95 GA sıfırı içerir;
-#     (b) 8 kontrol grubuna sırayla sahte müdahale (2019), ortalama ATT %95 GA sıfırı içerir.
-#     İşlemsel ayrıntı (b): 8 sahte müdahale yığılmış (stacked) tek modelde kestirilir; yığın başına seri ve
-#     ülke × yıl sabit etkileri, ülke kümeli CR2; havuzlanmış ATT = yığınların gözlem payı ağırlıklı ortalaması.
+#     (b) 8 kontrol grubuna sırayla sahte müdahale (2019): kullanıcı kararı (17.12.2026, sapma) ile HER BİRİNİN
+#     %95 GA'sı sıfırı içermeli (ön kayıttaki "ortalama" tanım gereği ~0 olduğundan). Yığılmış ortalama betimsel.
 #   4 Dengeli panel: 2015–2025'in her yılında N ≥ 1 olan seriler (Bölüm 10 test 1).
 #   5 Kompozisyon: log laboratuvar sayısı, nüfus kapsamı, kan kültürü oranı ve olay kuklası eklenince (Bölüm 10).
 #   Koşul 4 ve 5'in Holm'u aile adımında, ilgili p birincilin yerine konularak hesaplanır.
@@ -98,6 +97,14 @@ for (yn in c("z2", "logit")) {
   }))
   yig[, mud := as.integer(kohort < 10000L & yil >= kohort)]
   ekle(kos(yig, yn, "plasebo_kontrol_8"))
+  # Kuru koşu bulgusu: 8 sahte müdahalenin "her biri diğer 7 kontrole karşı" ortalaması tanım gereği ~0.
+  # Kullanıcı kararı (17.12.2026, körlük öncesi; sapma kaydı): koşul 3b = 8 sahte müdahalenin HER BİRİNİN %95 GA'sı
+  # sıfırı içerir (logit'te R = 0 göstergeleri hariç kalanlar). Yığılmış ortalama yalnız betimsel raporlanır.
+  for (j in seq_along(kg)) {
+    if (yn == "logit" && kon[g == kg[j], nadir_logit_haric[1]]) next   # R = 0 göstergesi logit'te yok
+    x <- copy(kon); x[, kohort := fifelse(g == kg[j], 2019L, 10000L)][, mud := as.integer(kohort < 10000L & yil >= kohort)]
+    ekle(kos(x, yn, sprintf("plasebo_kontrol_tek_g%02d", kg[j])))
+  }
   # Koşul 4: dengeli panel
   tam <- taban[, .(n = uniqueN(yil)), by = seri_id][n == 11L, seri_id]
   ekle(kos(taban[seri_id %in% tam], yn, "dengeli_panel"))
@@ -176,7 +183,12 @@ kural <- rbindlist(lapply(c("z2", "logit"), function(yn) {
              k1_etki_p_ham = b$p_tek,
              k2_oncul_tost = b$pre_n == 3L && !is.na(b$max_pre_ci90) && b$max_pre_ci90 < SINIR[[yn]],
              k2_max_pre_ci90 = b$max_pre_ci90, k2_sinir = SINIR[[yn]],
-             k3_plasebo = icerir0("plasebo_yil_2014") && icerir0("plasebo_yil_2015") && icerir0("plasebo_kontrol_8"),
+             k3a_plasebo_yil = icerir0("plasebo_yil_2014") && icerir0("plasebo_yil_2015"),
+             k3b_yigilmis_ortalama_betimsel = icerir0("plasebo_kontrol_8"),
+             k3b_tek_tek_hepsi_sifiri_icerir = all(vapply(grep("^plasebo_kontrol_tek_", x$varyant, value = TRUE), icerir0, logical(1))),
+             k3b_tek_tek_sifiri_dislayan_sayi = sum(!vapply(grep("^plasebo_kontrol_tek_", x$varyant, value = TRUE), icerir0, logical(1))),
+             k3_plasebo = icerir0("plasebo_yil_2014") && icerir0("plasebo_yil_2015") &&
+                          all(vapply(grep("^plasebo_kontrol_tek_", x$varyant, value = TRUE), icerir0, logical(1))),
              k4_dengeli_p_ham = x[varyant == "dengeli_panel", p_tek],
              k5_kompozisyon_p_ham = x[varyant == "kompozisyon_kovaryat", p_tek],
              not = "k1, k4, k5: Holm aile adımında (17_evren.R); H1 keşifsel (S-11)")
@@ -184,7 +196,9 @@ kural <- rbindlist(lapply(c("z2", "logit"), function(yn) {
 fwrite(kural, file.path(cik, "03_karar_kurali_girdileri.csv"))
 for (r in seq_len(nrow(kural))) yaz_g("%s: ATT p_ham = %.4g; öncül TOST %s (maks %%90 GA %.3f, sınır %.2f); plasebo %s",
   kural$yanit[r], kural$k1_etki_p_ham[r], if (isTRUE(kural$k2_oncul_tost[r])) "geçti" else "geçmedi",
-  kural$k2_max_pre_ci90[r], kural$k2_sinir[r], if (isTRUE(kural$k3_plasebo[r])) "geçti" else "geçmedi")
+  kural$k2_max_pre_ci90[r], kural$k2_sinir[r],
+  sprintf("yıl %s; 8 kontrol tek tek: %d/8 sıfırı dışlıyor (koşul 3b: hepsi sıfırı içermeli)",
+          if (isTRUE(kural$k3a_plasebo_yil[r])) "geçti" else "geçmedi", kural$k3b_tek_tek_sifiri_dislayan_sayi[r]))
 yaz_g("CR2 Woodbury–clubSandwich en büyük göreli fark: %.2e", max(v$cr2_goreli_fark, na.rm = TRUE))
 yaz_g("UYGULANMAYAN (bu sürüm): henüz değişmemiş kontrol, WCR bootstrap, GEE, I payı, kısmen etkilenen + 2017 v7.0, v10 sonrası olaylar")
 writeLines(gunluk, file.path(cik, "00_ozet.txt"))
