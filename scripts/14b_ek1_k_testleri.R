@@ -100,7 +100,7 @@ kural_hesapla <- function(yari_sec) {
   # K4c — E1 z²: (orta düzey × 2017–2025) etkileşimi
   z4 <- copy(z)[, `:=`(O = as.numeric(p_ong >= 0.35 & p_ong < 0.70), s_id = seri)][, Opost := O * (yil >= 2017L)]
   f <- cr2_fe_fit(z4, y_col = "z2", x_cols = c("Opost", "O"), fe_nested = "s_id", fe_cross = "yil", cluster_col = "iso3", yontem = "ikisi")
-  K <- matrix(as.numeric(f$coef_names == "Opost"), nrow = 1); lc <- cr2_kontrast_degerlendir(f, K, level = 0.90)
+  K <- matrix(as.numeric(f$coef_names == "Opost"), nrow = 1, dimnames = list("theta", f$coef_names)); lc <- cr2_kontrast_degerlendir(f, K, level = 0.90)
   t4 <- lc$Est / lc$SE; p4 <- pt(t4, lc$df, lower.tail = FALSE)
   ek("K4c", "theta", lc$Est, lc$CI_L, lc$CI_U, f$n_obs, lc$Est > 0 && p4 < 0.05)
   ek("K4c", "theta_p_tek_yonlu", p4); ek("K4c", "woodbury_clubSandwich_goreli_fark_est", attr(lc, "uyum")$goreli_est)

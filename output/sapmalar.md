@@ -323,3 +323,9 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
 - **Not:** "Buluta 0 bayt ham ATLAS/GLASS verisi ve 0 bayt doğrulama verisi" kuralı (S-08 Kural 6, U-12) körlüğü korumak için konmuştur ve yalnız körlük açılmadan öncesini kapsar. Körlük açıldıktan sonra (09'dan sonra) 10–18 zincirinin ağır kısımları (permütasyonlar vb.) AWS ve Linode'da koşabilir; o aşamada gerçek veri buluta gidebilir. Körlük açılmadan önce gerçek veri (keşif dahil) buluta gönderilmez.
 - **Onay:** kullanıcı (17.12.2026; sözü: "Gerçek veri buluta gidebilir. Kilit sadece öncesinde yanlışlıkla göndermeyelim diye vardı").
 
+
+### S-16 · Körlük öncesi kod kilidi (17.12.2026)
+- **Ne yapıldı:** 09–18 betikleri, 14b (Ek-1 K1–K6), 08h, `R/` yardımcıları, `output/ek1/EK-1.md`, H3 başvuru dağılımları ve `00-onkayit/on_kayit.md` dosyalarının SHA-256 özetleri `output/kod_kilidi/SHA256SUMS_kod_kilidi.txt` içine mühürlendi (21 dosya); ham veri SHA-256 denetimi temiz (0 uyuşmazlık). Git etiketi: `kilit-korluk-oncesi`.
+- **Kuru koşu (yapay veri):** 14b sekiz kuralın hepsini hatasız hesapladı (ilk denemede K4c kontrast matrisinde sütun adı eksikti; düzeltildi, düzeltme kilide dahil). Yapay verideki sayılar gerçek veriyle ilgisizdir ve hiçbir yerde kullanılmaz.
+- **Kural:** Kilitten sonra betiklerde değişiklik gerekirse durulur, sapma olarak yazılır; kilitten sonra eklenen analizler "veri görüldükten sonra" sayılır.
+- **Görülen veri:** Yalnız sentetik veri (`K1` körlüğü tam).
