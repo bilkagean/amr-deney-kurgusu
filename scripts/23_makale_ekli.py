@@ -725,6 +725,23 @@ C_TR = {
         "Makaledeki β bootstrap aralıkları 200, 300 ve 2.000 yinelemeli koşulardan gelir; 2.000 yinelemeli ülke bootstrap’ıyla yeniden hesap 2017 öncesi için 0,58–1,30, 2017 sonrası için 1,71–2,42 ve fark için 0,71–1,58 verdi."),
 }
 
+
+# Temel halk sağlığı mesajı (17.12.2026, kullanıcı isteği: araştırmacının özetinden verinin desteklediği kısımlar;
+# Rapor 7 "Araştırmacının özeti ve verinin karşılığı" diliyle). Desteklenmeyenler (ölçüm hatası, düzensiz raporlama
+# açıklaması) eklenmedi.
+C_EN["denetim_m"].update({11: "What have we learnt", 12: "What are the implications"})
+C_TR["denetim_m"].update({11: "Bu çalışmadan ne öğrendik?", 12: "Bulgularınızın halk sağlığı"})
+C_EN["phm2"] = (" In countries held out from the analysis, a model fixed on earlier years still held after 2017, through the pandemic. "
+                "In secondary analyses resistance rose more with the burden of the pandemic in hospital bacteria, but the pre-specified test did not confirm a pandemic effect, "
+                "and the effect of a 2020 change in laboratory standards could not be separated from it. No country was shown to drift away from the common European trend.")
+C_EN["phm3"] = (" When a change in laboratory standards coincides with a crisis, the two effects cannot be told apart afterwards; reporting under old and new standards for a transition period, "
+                "and recording crisis and reporting conditions with the data, would make them measurable.")
+C_TR["phm2"] = (" Analize alınmayan ülkelerde, önceki yıllarla sabitlenen bir model pandemi dönemi de dahil 2017 sonrasında geçerliliğini korudu. "
+                "İkincil analizlerde direnç, pandeminin yükü arttıkça hastane kaynaklı bakterilerde daha çok yükseldi; ancak önceden belirlenen sınama pandemi etkisini doğrulamadı "
+                "ve 2020’deki laboratuvar standardı değişikliğinin etkisi pandeminkinden ayrılamadı. Ortak Avrupa eğiliminden ayrışan bir ülke gösterilemedi.")
+C_TR["phm3"] = (" Laboratuvar standartlarındaki bir değişiklik bir krizle aynı zamana denk geldiğinde iki etki sonradan birbirinden ayrılamaz; bir geçiş döneminde eski ve yeni standartlarla "
+                "birlikte raporlama yapılması ve kriz ile raporlama koşullarının veriyle birlikte kaydedilmesi bu etkileri ölçülebilir kılar.")
+
 # ---------------------------------------------------------------- ORTAK İŞLEMLER
 # Türkçe ve İngilizce kopyaların paragraf sırası birebir aynıdır (denetlenir).
 YORUM = [
@@ -732,6 +749,7 @@ YORUM = [
     (6, "Özet bu sürümde değiştirilmedi (sözcük sınırı; yazar kararı). Revizyon planına göre eklenecekler: tasarım cümlesi ve B bölümünün sonuçları (Ek-1: sekiz kuraldan beşi sağlandı; H_A: bozulma gösterilemedi; H1–H3: etki gösterilemedi)."),
     (20, "Analiz kümesi (Ç-23): Kıbrıs ve S. pneumoniae–penisilin grubu dışarıda. Yöntem'de açıkça yazılması önerilir. B bölümü 31 ülke kullanır (Kıbrıs dahil; Lihtenştayn bölme dışı)."),
     (39, "β aralıkları farklı bootstrap koşularından geliyor: burada 200 yineleme (0,59–1,33), Bulgular'da 2.000 yineleme (0,56–1,28). Ç-23 önerisi: her yerde 2.000 yinelemeli aralıklar; Tablo 1'e not."),
+    (11, "Temel halk sağlığı mesajı: eklenen cümleler B bölümünden (araştırmacının özeti, verinin desteklediği dille; desteklenmeyen 'ölçüm hatası' ve 'düzensiz raporlama' açıklamaları eklenmedi). Dergiye yüklenen sürümde bu yanıt 5 satıra kısaltılmıştı; yer sınırı için yazar kısaltmalı."),
     (36, "K-5: Araç beyanının kapsamı ve çerçevesi yazara aittir. Eklenen cümlede B bölümünde kullanılan modeller (Claude, Gemini) teyit edilmeli."),
 ]
 
@@ -751,6 +769,8 @@ def isle_makale(C, giris, cikis):
     append_par(P[34], C["ist"])
     append_par(P[36], C["yz"])
     append_par(P[67], C["veri"])
+    append_par(P[11], C["phm2"])
+    append_par(P[12], C["phm3"])
     replace_par(P[40], C["H4"])
     delete_par(P[41])
     replace_par(P[47], C["H1"])
