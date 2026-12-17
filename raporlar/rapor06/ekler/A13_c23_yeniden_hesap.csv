@@ -1,0 +1,37 @@
+sayi_adi,makale_degeri,R_degeri,tolerans_turu,tolerans,fark,sonuc
+ilk_asama_degisim,13347,13347,birebir,0,0,tuttu
+ilk_asama_seri,538,538,birebir,0,0,tuttu
+ilk_asama_ulke,29,29,birebir,0,0,tuttu
+N_toplam,107,107.042633586959,goreli,0.01,0.0426335869587007,tuttu
+N_gecikme_1,96,96.0159743497756,goreli,0.01,0.015974349775604,tuttu
+N_gecikme_2,106,106.526466094165,goreli,0.01,0.526466094164476,tuttu
+N_gecikme_3,113,112.720367048752,goreli,0.01,-0.279632951248431,tuttu
+N_gecikme_5,109,108.978668323556,goreli,0.01,-0.0213316764440208,tuttu
+N_E_faecium,39,38.630058232934,goreli,0.01,-0.36994176706601,tuttu
+N_S_pneumoniae,305,305.130410952022,goreli,0.01,0.130410952021805,tuttu
+beta_2017_oncesi,0.95,0.952322074967702,goreli,0.01,0.00232207496770231,tuttu
+ikinci_asama_degisim,14320,14320,birebir,0,0,tuttu
+binom_kapsama_yuzde,65.5,65.5446927374302,puan,0.1,0.044692737430168,tuttu
+tek_sabit_kapsama_yuzde,94.9,94.8603351955307,puan,0.1,-0.0396648044692682,tuttu
+tek_sabit_SS,0.99,0.989215077580923,goreli,0.01,-0.000784922419076573,tuttu
+iki_ucu_yeni_degisim,8737,8737,birebir,0,0,tuttu
+iki_ucu_yeni_kapsama_yuzde,94.8,94.8380450955706,puan,0.1,0.0380450955705669,tuttu
+bant_05_10_kapsama_yuzde,98.6,98.5831960461285,puan,0.1,-0.0168039538715021,tuttu
+bant_10_20_kapsama_yuzde,97.2,97.2091932457786,puan,0.1,0.00919324577860436,tuttu
+bant_20_35_kapsama_yuzde,93.3,93.3210784313726,puan,0.1,0.0210784313725583,tuttu
+bant_35_50_kapsama_yuzde,90.6,90.5630026809651,puan,0.1,-0.0369973190348532,tuttu
+bant_50_70_kapsama_yuzde,90.5,90.4862579281184,puan,0.1,-0.0137420718816088,tuttu
+beta_2017_sonrasi,2.1,2.09684939053584,goreli,0.01,-0.00315060946416024,tuttu
+beta_farki,1.14,1.14452731556814,goreli,0.01,0.00452731556813757,tuttu
+korelasyon_tur_ici_ilk,0.55,0.549990179956315,mutlak,0.01,-9.82004368466072e-06,tuttu
+korelasyon_turler_arasi_ilk,0.09,0.0862363189719693,mutlak,0.01,-0.00376368102803074,tuttu
+korelasyon_tur_ici_2017,0.63,0.626571385598521,mutlak,0.01,-0.00342861440147901,tuttu
+korelasyon_turler_arasi_2017,0.11,0.112266627044032,mutlak,0.01,0.00226662704403177,tuttu
+egilim_seri,612,612,birebir,0,0,tuttu
+egilim_anlamli_yuzde,37,36.9281045751634,puan (makale tamsayı),0.5,-0.0718954248365975,tuttu
+egilim_2022_seri,583,583,birebir,0,0,tuttu
+egilim_2022_anlamli,214,214,birebir,0,0,tuttu
+egilim_2022_uyum_yuzde,56.4,56.3981042654029,puan,0.1,-0.00189573459714865,tuttu
+egilim_2022_beklenen_yuzde,51.2,51.1511421576335,puan,0.1,-0.0488578423665231,tuttu
+egilim_2022_uyum_yuzde_islevin_tanimi,,55.607476635514,bilgi,,,bilgi (S9 dışı tanım)
+egilim_2022_beklenen_yuzde_islevin_tanimi,,50.2460685144515,bilgi,,,bilgi (S9 dışı tanım)

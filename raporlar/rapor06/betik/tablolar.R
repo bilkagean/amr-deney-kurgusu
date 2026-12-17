@@ -230,3 +230,169 @@ tablo("t30_c23", c23[, .(esc(gsub("_", " ", sayi_adi)), sayi(makale_degeri, 2), 
       c("Sayı", "Makale", "R", "Fark", "Tolerans", "Sonuç"), c(5.6, 1.8, 1.8, 1.6, 2.6, 1.6),
       "Ç-23: makale sayılarının bağımsız yeniden hesabı (S-24)", "output/22_c23/B23_yeniden_hesap.csv")
 cat("Tablolar yazıldı:", length(list.files(cik)), "\n")
+
+# =====================================================================================================
+# Ek tablolar (kullanıcı isteği: bütün çıktılar). Uzun tablolar \scriptsize.
+# =====================================================================================================
+S <- "\\scriptsize"
+# ---- Ek A: temel model ----
+yk <- fread(O("07_temel_model", "02_yakinsama.csv"))
+tablo("e01_yakinsama", yk[, .(esc(deneme), sayi(sure_sn, 0), sayi(en_buyuk_rhat, 4), sayi(en_kucuk_ess_bulk, 0), sayi(en_kucuk_ess_tail, 0), sayi(iraksama, 0), sayi(gecti))],
+      c("Deneme", "Süre (sn)", "En büyük $\\hat R$", "En küçük bulk-ESS", "En küçük tail-ESS", "Iraksama", "Geçti"), c(4.6, 1.4, 1.8, 2.0, 2.0, 1.4, 1.2),
+      "Temel model (E1): yakınsama merdiveni", "output/07_temel_model/02_yakinsama.csv", "Ön kayıt kuralı: $\\hat R<1{,}01$, ESS $\\ge400$, ıraksama 0.")
+at <- fread(O("07_temel_model", "03_aile_teshisi.csv"))
+tablo("e02_aile", at[, .(esc(aile), sayi(n, 0), sayi(en_buyuk_rhat, 4), sayi(en_kucuk_ess_bulk, 0), sayi(en_kucuk_ess_tail, 0))],
+      c("Parametre ailesi", "Değişken", "En büyük $\\hat R$", "En küçük bulk-ESS", "En küçük tail-ESS"), c(3.6, 1.6, 2.4, 2.6, 2.6),
+      "Temel model: parametre ailesi başına yakınsama", "output/07_temel_model/03_aile_teshisi.csv")
+up <- fread(O("07_temel_model", "04_ust_parametreler.csv"))
+tablo("e03_ust", up[, .(esc(variable), esc(fifelse(is.na(patojen) | patojen == "", "", paste(patojen, grup, sep = " | "))), sayi(mean, 3), sayi(sd, 3), paste0(sayi(`5%`, 3), " -- ", sayi(`95%`, 3)), sayi(rhat, 3), sayi(ess_bulk, 0))],
+      c("Parametre", "Grup", "Ortalama", "SS", "\\%90 aralık", "$\\hat R$", "ESS"), c(2.4, 5.4, 1.4, 1.2, 2.6, 1.2, 1.2),
+      "Temel model: dondurulmuş sonsalın bütün parametreleri", "output/07_temel_model/04_ust_parametreler.csv",
+      "$S_g$: grubun toplam oynaklığı; $\\rho_g$: kalıcı pay; $\\delta_g$: ortalama eğilim; $s_u$, $s_v$: ülke ve seri eğilim sapmalarının SS'si; $\\nu_g$: Student-t serbestlik derecesi.", boyut = S)
+od <- fread(O("07_temel_model", "05_onsel_duyarliligi.csv"))
+tablo("e04_onsel", od[, .(esc(variable), sayi(mean_0_5, 3), sayi(mean_1, 3), sayi(mean_2, 3), sayi(fark_05_sd, 2), sayi(fark_2_sd, 2))],
+      c("Parametre", "Ort. ($k=0{,}5$)", "Ort. ($k=1$)", "Ort. ($k=2$)", "Fark/SS ($0{,}5$)", "Fark/SS ($2$)"), c(3.0, 2.2, 2.2, 2.2, 2.4, 2.2),
+      "Temel model: önsel ölçeğine duyarlılık (önsel SS'leri 0,5 ve 2 katı)", "output/07_temel_model/05_onsel_duyarliligi.csv",
+      "Fark/SS: ortalamadaki değişimin sonsal SS'sine oranı; $|\\cdot|<0{,}5$ duyarsız sayılır.", boyut = S)
+gb <- fread(O("07b_iyi_model", "03_grup_basina.csv"))
+tablo("e05_iyi_grup", gb[, .(esc(patojen), esc(grup), sayi(hucre, 0), sayi(MASE, 3), sayi(100 * kapsama, 1), sayi(z2_ort, 3), sayi(ort_hata, 3))],
+      c("Tür", "Grup", "Hücre", "MASE", "Kapsama \\%", "Ort. $z^2$", "Ort. hata"), c(3.4, 4.0, 1.2, 1.4, 1.8, 1.6, 1.6),
+      "``İyi model'' sınavı, grup başına (keşif, 2015--2016)", "output/07b_iyi_model/03_grup_basina.csv")
+
+# ---- Ek B: benzetim ----
+nb <- fread(O("08_benzetim", "rapor", "00_na_ve_butunluk_denetimi.csv"))
+tablo("e06_butunluk", nb[, .(esc(sutun), sayi(toplam, 0), sayi(na_sayisi, 0), sayi(na_orani, 4))], c("Sütun", "Toplam", "Boş", "Oran"), c(4, 3, 2, 2),
+      "Run 4: bütünlük denetimi (96.000 senaryo sonucu)", "output/08_benzetim/rapor/00_na_ve_butunluk_denetimi.csv")
+sy <- fread(O("08_benzetim", "rapor", "04_stan_yakinsama_ozeti.csv"))
+tablo("e07_stan", sy[, .(esc(kosul_ad), hedef_M, tamamlanan, sansurlu_baslamadi, kesilen_div0 + kesilen_div_poz, kalici_basarisiz, paste(d1, d2, d3, d4, d5, sep = "/"), toplam_dal)],
+      c("Katman", "Hedef", "Tamamlanan", "Başlamadı", "Iraksama kesilen", "Kalıcı başarısız", "Deneme 1--5", "Dal"), c(1.8, 1.2, 1.8, 1.6, 2.0, 1.8, 2.0, 1.2),
+      "Run 4: sentetik dünyalarda Stan uyumları (140 dondurulmuş sonsal)", "output/08_benzetim/rapor/04_stan_yakinsama_ozeti.csv")
+kc <- fread(O("08_benzetim", "rapor", "08_katman_icc_deff.csv"))
+tablo("e08_icc", kc[, .(I_ulke, esc(asiri_duzey), n_hucre_test, sayi(maks_icc, 4), sayi(medyan_icc, 4), icc_05_asan_say, sayi(maks_deff, 2), sayi(min_reff, 0))],
+      c("Ülke", "Aşırı yayılım", "Hücre$\\times$test", "Maks. ICC", "Medyan ICC", "ICC$>$0,05", "Maks. DEFF", "Min. etkin $n$"), c(1.0, 2.0, 2.0, 1.6, 1.6, 1.6, 1.6, 1.8),
+      "Run 4: aynı Stan sonsalını paylaşan dalların kümelenmesi (Monte Carlo hatası)", "output/08_benzetim/rapor/08_katman_icc_deff.csv")
+t1 <- fread(O("08_benzetim", "rapor", "01_tip1_hata_ve_icc.csv"))
+tlab <- function(x) c(ret_h1z_05 = "H1-$z^2$", ret_h1l_05 = "H1-logit", ret_h2z_05 = "H2-$z^2$", ret_h2l_05 = "H2-logit", ret_ha_05 = "H\\textsubscript{A}", fwer_holm4_05 = "Holm-4", fwer_holm5_05 = "Holm-5")[x]
+tablo("e09_tip1", t1[order(test, I_ulke, asiri_duzey, covid, kompozisyon, zamanlama), .(tlab(test), I_ulke, esc(asiri_duzey), esc(covid), esc(kompozisyon), esc(zamanlama), sayi(100 * oran, 1), paste0(sayi(100 * bant_alt, 1), "--", sayi(100 * bant_ust, 1)), fifelse(bant_ustunde, "üstünde", fifelse(bant_altinda, "altında", "içinde")))],
+      c("Test", "Ülke", "Aşırı", "COVID", "Kompoz.", "Zamanlama", "I. tip \\%", "Bant \\%", "Durum"), c(1.4, 0.9, 1.2, 1.2, 1.3, 1.6, 1.4, 1.8, 1.4),
+      "Run 4: bütün etkisiz (boş) hücrelerde I. tip hata", "output/08_benzetim/rapor/01_tip1_hata_ve_icc.csv",
+      "Her hücre 1.000 sentetik dünya. Bant: Monte Carlo hatası dahil \\%5'in kabul aralığı.", boyut = S)
+gc_ <- fread(O("08_benzetim", "rapor", "02_guc_tablosu.csv"))
+go <- gc_[, .(hucre = .N, ort = mean(oran), en_kucuk = min(oran), en_buyuk = max(oran)), by = .(test, I_ulke, standart)][order(test, I_ulke, standart)]
+tablo("e10_guc_ozet", go[, .(tlab(test), I_ulke, esc(standart), hucre, sayi(100 * ort, 1), paste0(sayi(100 * en_kucuk, 1), "--", sayi(100 * en_buyuk, 1)))],
+      c("Test", "Ülke", "Etki büyüklüğü", "Hücre", "Ort. güç \\%", "Aralık \\%"), c(1.8, 1.2, 2.6, 1.4, 2.0, 2.6),
+      "Run 4: güç, test $\\times$ ülke sayısı $\\times$ etki büyüklüğü özeti (704 hücrenin tamamı CSV ekinde)", "output/08_benzetim/rapor/02_guc_tablosu.csv", boyut = S)
+ot <- fread(O("08_benzetim", "rapor", "02b_oncul_tost_denetimi.csv"))
+tablo("e11_tost", ot[order(I_ulke, asiri_duzey, standart, covid, kompozisyon, zamanlama), .(I_ulke, esc(asiri_duzey), esc(standart), esc(covid), esc(kompozisyon), esc(zamanlama), sayi(100 * h1z_tost_gecen_oran, 1), sayi(100 * h1l_tost_gecen_oran, 1))],
+      c("Ülke", "Aşırı", "Standart", "COVID", "Kompoz.", "Zamanlama", "TOST geçen $z^2$ \\%", "TOST geçen logit \\%"), c(1.0, 1.4, 1.4, 1.2, 1.4, 1.8, 2.2, 2.2),
+      "Run 4: H1 öncül eşdeğerlik (TOST) koşulunun geçme oranı", "output/08_benzetim/rapor/02b_oncul_tost_denetimi.csv", boyut = S)
+tw <- fread(O("08_benzetim", "rapor", "03_twfe_vs_sa_cs.csv"))
+tablo("e12_twfe", tw[order(I_ulke, asiri_duzey, standart, covid, kompozisyon, zamanlama), .(I_ulke, esc(asiri_duzey), esc(standart), esc(covid), esc(kompozisyon), esc(zamanlama), sayi(sa_z2_ort, 3), sayi(twfe_z2_ort, 3), sayi(cs_z2_ort, 3), sayi(sa_l_ort, 3), sayi(twfe_l_ort, 3), sayi(cs_l_ort, 3))],
+      c("Ülke", "Aşırı", "Standart", "COVID", "Komp.", "Zaman.", "SA $z^2$", "TWFE $z^2$", "CS $z^2$", "SA logit", "TWFE logit", "CS logit"), c(0.8, 1.1, 1.2, 1.0, 1.0, 1.3, 1.1, 1.2, 1.1, 1.2, 1.3, 1.2),
+      "Run 4: H1 kestiricilerinin karşılaştırması (Sun--Abraham, TWFE, Callaway--Sant'Anna; ortalama kestirim)", "output/08_benzetim/rapor/03_twfe_vs_sa_cs.csv", boyut = S)
+ge <- fread(O("08_benzetim", "rapor", "06_gerceklesen_etki_tablosu.csv"))
+tablo("e13_gerceklesen", ge[order(tur, I_ulke, asiri_duzey, standart, covid, kompozisyon, zamanlama), .(esc(tur), I_ulke, esc(asiri_duzey), esc(standart), esc(covid), esc(kompozisyon), esc(zamanlama), sayi(gercek_dz2_mud, 3), sayi(gercek_dz2_etkin_pencere, 3), sayi(gercek_dlogit_mud, 3))],
+      c("Tür", "Ülke", "Aşırı", "Etki", "COVID", "Komp.", "Zaman.", "$\\Delta z^2$", "$\\Delta z^2$ (pencere)", "$\\Delta$logit"), c(2.0, 0.8, 1.1, 1.1, 1.0, 1.0, 1.3, 1.3, 1.8, 1.3),
+      "Run 4: sentetik dünyalarda gerçekleşen etki büyüklükleri", "output/08_benzetim/rapor/06_gerceklesen_etki_tablosu.csv", boyut = S)
+d7a <- fread(O("08_benzetim", "rapor", "07a_duyarlilik_15ulke_d1_d2_d3_tip1.csv")); d7b <- fread(O("08_benzetim", "rapor", "07b_duyarlilik_15ulke_d1_d2_d3_guc.csv"))
+tablo("e14_d123_tip1", d7a[, .(esc(kosul_ad), esc(covid), esc(deneme_grubu), sayi(n, 0), M, sayi(100 * h1z_tip1, 1), sayi(100 * h1l_tip1, 1), sayi(ort_z2, 3))],
+      c("Katman", "COVID", "Deneme grubu", "Dünya", "Stan", "H1-$z^2$ I. tip \\%", "H1-logit I. tip \\%", "Ort. $z^2$"), c(1.8, 1.2, 2.0, 1.2, 1.0, 2.2, 2.2, 1.6),
+      "Run 4: Stan deneme grubuna (d1--d3) göre I. tip hata duyarlılığı, 15 ülke", "output/08_benzetim/rapor/07a_duyarlilik_15ulke_d1_d2_d3_tip1.csv")
+tablo("e15_d123_guc", d7b[, .(esc(kosul_ad), esc(standart), esc(deneme_grubu), sayi(n, 0), M, sayi(100 * h1z_guc01, 1), sayi(100 * h1l_guc01, 1), sayi(100 * h1l_guc01_tost, 1))],
+      c("Katman", "Etki", "Deneme grubu", "Dünya", "Stan", "H1-$z^2$ güç \\%", "H1-logit güç \\%", "Logit + TOST \\%"), c(1.8, 1.2, 2.0, 1.2, 1.0, 2.0, 2.2, 2.2),
+      "Run 4: Stan deneme grubuna göre güç duyarlılığı, 15 ülke ($p<0{,}01$)", "output/08_benzetim/rapor/07b_duyarlilik_15ulke_d1_d2_d3_guc.csv")
+d7c <- fread(O("08_benzetim", "rapor", "07c_duyarlilik_d3_haric_tip1_fark.csv"))
+tablo("e16_d3", d7c[, .(hucre = .N, ort = mean(mutlak_fark), maks = max(mutlak_fark)), by = test][, .(tlab(test), hucre, sayi(100 * ort, 2), sayi(100 * maks, 2))],
+      c("Test", "Hücre", "Ort. mutlak fark (puan)", "En büyük fark (puan)"), c(2.4, 1.6, 4.0, 4.0),
+      "Run 4: üçüncü deneme grubu dışarıda bırakılınca I. tip hatadaki değişim (160 hücrenin özeti)", "output/08_benzetim/rapor/07c_duyarlilik_d3_haric_tip1_fark.csv")
+hbl <- fread(O("08_benzetim", "h3_rapor", "00_bulut_yerel_karsilastirma.csv"))
+tablo("e17_h3_bulut", hbl[, .(esc(dosya), sayi(LR_bulut, 2), sayi(LR_yerel, 2), formatC(LR_goreli_fark, format = "e", digits = 1), sayi(izgara_ayni), aday_bulut_q01k3, aday_yerel_q01k3)],
+      c("Dünya", "LR bulut", "LR Mac", "Göreli fark", "Izgara aynı", "Aday bulut", "Aday Mac"), c(2.6, 1.8, 1.8, 1.8, 1.6, 1.6, 1.6),
+      "H3 benzetimi: bulut ve Mac sonuçlarının karşılaştırması (her koşuldan bir dünya)", "output/08_benzetim/h3_rapor/00_bulut_yerel_karsilastirma.csv")
+iz <- fread(O("08_benzetim", "h3_rapor", "03_isaret_sayisi_izgara.csv"))
+tablo("e18_h3_izgara", iz[order(q, k, kosul), .(sayi(q, 2), k, kosul, esc(asiri), esc(covid), esc(kompozisyon), sayi(aday_ort, 0), paste0(aday_q05, "--", aday_q95), aday_maks, sayi(100 * dunya_basina_alarm, 0))],
+      c("$q$", "$k$", "Koşul", "Aşırı", "COVID", "Komp.", "Ort. aday", "\\%5--95", "Maks.", "Alarm \\%"), c(1.0, 0.6, 1.0, 1.2, 1.2, 1.2, 1.4, 1.6, 1.0, 1.4),
+      "H3 benzetimi: ayrışmasız dünyada tek tek işaret sayısı ($q$, $k$ ızgarası)", "output/08_benzetim/h3_rapor/03_isaret_sayisi_izgara.csv",
+      "Alarm: dünya başına en az bir aday. Eski kural (en duyarlı birleşim, alarm $\\le$\\%5) hiçbir yerde sağlanamadı; bu yüzden karma kural seçildi (S-09 Ek 3).", boyut = S)
+
+# ---- Ek C: köprü analizleri (keşif verisi, körlük öncesi) ----
+b4 <- fread(O("08h_kopru", "B04_ima_edilen_N.csv"))
+tablo("e19_ima_N", b4[order(duzey != "tumu", duzey != "organizma", ad, egilim_dahil, h), .(esc(duzey), esc(ad), h, fifelse(egilim_dahil == "E", "evet", "hayır"), sayi(N_medyan, 1), paste0(sayi(N_q025, 1), " -- ", sayi(N_q975, 1)))],
+      c("Düzey", "Ad", "$h$", "Eğilim dahil", "İma edilen $N$", "\\%95 aralık"), c(1.6, 6.4, 0.6, 1.6, 2.0, 2.8),
+      "Köprü (Ç-04): durum-uzay modelinin ima ettiği makale sabiti $N$ (keşif, 2005--2016; 2.000 sonsal çekiliş)", "output/08h_kopru/B04_ima_edilen_N.csv",
+      "Modelin varyans parametrelerinden makalenin yalın modeli $\\mathrm{Var}(d)=s+p_0q_0h/N$ biçimine çeviri. Makaledeki kestirimle (keşifte 86) karşılaştırılır.", boyut = S)
+b5 <- fread(O("08h_kopru", "B05_ic_dogrulama_kapsama.csv"))
+tablo("e20_ic_dog", b5[, .(esc(altkume), esc(aralik_turu), n, sayi(100 * kapsama, 1), paste0(sayi(100 * ga_alt, 1), "--", sayi(100 * ga_ust, 1)), sayi(ort_z2, 3))],
+      c("Alt küme", "Aralık türü", "n", "Kapsama \\%", "\\%95 GA", "Ort. $z^2$"), c(5.0, 2.0, 1.0, 1.8, 2.2, 1.6),
+      "Köprü (Ç-05): keşif grubunda 2015$\\to$2016 değişimlerinde üç aralık türü", "output/08h_kopru/B05_ic_dogrulama_kapsama.csv")
+b6 <- fread(O("08h_kopru", "B06_duzeye_gore_kalibrasyon.csv"))
+tablo("e21_duzey", b6[, .(esc(donem), esc(bant), hucre, sayi(ort_z2, 3), sayi(medyan_z2, 3), sayi(100 * kapsama, 1), paste0(sayi(100 * ga_alt, 1), "--", sayi(100 * ga_ust, 1)))],
+      c("Dönem", "Bant \\%", "Hücre", "Ort. $z^2$", "Medyan $z^2$", "Kapsama \\%", "\\%95 GA"), c(2.0, 1.6, 1.4, 1.8, 1.8, 1.8, 2.2),
+      "Köprü (Ç-06): durum-uzay modelinin direnç düzeyine göre kalibrasyonu (keşif)", "output/08h_kopru/B06_duzeye_gore_kalibrasyon.csv")
+b13 <- fread(O("08h_kopru", "B13_kopru_test.csv"))
+tablo("e22_kopru_test", b13[, .(esc(gsub("_", " ", olcu)), sayi(deger, 3), sayi(n, 0), esc(durum))], c("Ölçü", "Değer", "n", "Durum"), c(8.0, 2.0, 1.6, 2.2),
+      "Ç-13: makale kestiricilerinin keşif verisinde (2016'ya kadar) sınanması", "output/08h_kopru/B13_kopru_test.csv")
+
+# ---- Ek D: H_A, H1, H3 ayrıntıları ----
+cu <- fread(O("11_bozulma", "07_cusum.csv"))
+tablo("e23_cusum", cu[, .(yil, n, sayi(toplam, 1), sayi(birikimli, 1), paste0(sayi(bant_alt, 1), " -- ", sayi(bant_ust, 1)))],
+      c("Yıl", "Hücre", "$\\Sigma(z^2-1)$", "Birikimli", "\\%95 bandı"), c(1.2, 1.4, 2.4, 2.4, 3.6),
+      "H\\textsubscript{A}: CUSUM (doğrulama, 2015--2025)", "output/11_bozulma/07_cusum.csv", "Birikimli toplam negatif ve bandın altında: $z^2$ sürekli 1'in altında (aralıklar geniş); yukarı doğru bir kırılma yok.")
+ko <- fread(O("12_h1", "02_kontrastlar.csv"))
+tablo("e24_kontrast", ko[order(varyant != "birincil", varyant, -xtfrm(yanit)), .(esc(varyant), fifelse(yanit == "z2", "$z^2$", "logit"), esc(Coef), sayi(Est, 3), paste0(sayi(CI95_L, 3), " -- ", sayi(CI95_U, 3)), p_bic(p_tek))],
+      c("Model", "Yanıt", "Katsayı", "Kestirim", "\\%95 GA", "$p$ (tek)"), c(4.4, 1.2, 2.6, 1.6, 3.2, 1.6),
+      "H1: bütün kontrastlar (ATT, kohortlar, ilk yıl, öncül katsayılar $k=-4,-3,-2$)", "output/12_h1/02_kontrastlar.csv", boyut = S)
+cs <- fread(O("12_h1", "04_callaway_santanna.csv")); pe <- fread(O("12_h1", "05_permutasyon.csv"))
+tablo("e25_cs_perm", data.table(c("Callaway--Sant'Anna $z^2$", "Callaway--Sant'Anna logit", "Permütasyon $z^2$", "Permütasyon logit"),
+      c(sayi(cs$est[1], 3), sayi(cs$est[2], 3), sayi(pe$gozlenen[1], 3), sayi(pe$gozlenen[2], 3)),
+      c(sayi(cs$se[1], 3), sayi(cs$se[2], 3), sprintf("%d atama", pe$n_atama[1]), sprintf("%d atama", pe$n_atama[2])),
+      c("---", "---", p_bic(pe$p_perm_tek[1]), p_bic(pe$p_perm_tek[2]))),
+      c("Analiz", "Kestirim", "SH / atama", "$p$ (tek)"), c(5.0, 2.4, 3.0, 2.4),
+      "H1: Callaway--Sant'Anna kestirimi ve patojen blokları içinde tam permütasyon", "output/12_h1/04_callaway_santanna.csv; 05_permutasyon.csv")
+ac <- fread(O("14_h3", "04_aday_sayisi_ayrismasiz_karsilastirma.csv"))
+tablo("e26_aday_karsi", ac[, .(esc(gsub("_", " ", kosul)), gercek_veride_aday, sayi(ortanca, 0), fifelse(is.na(p05), paste0("\\%95: ", sayi(p95, 0)), paste0(sayi(p05, 0), "--", sayi(p95, 0))), sayi(ortalama, 1))],
+      c("Koşul", "Gerçek veride aday", "Ayrışmasız ortanca", "\\%5--95", "Ortalama"), c(1.4, 3.0, 3.0, 2.4, 2.0),
+      "H3: gerçek verideki aday sayısı ile ayrışmasız benzetim dünyaları", "output/14_h3/04_aday_sayisi_ayrismasiz_karsilastirma.csv")
+nc <- fread(O("20_posthoc_etki_buyuklugu", "02_h3_null_karsilastirma.csv"))
+tablo("e27_h3_null", nc[, .(kosul, sayi(sd_min, 4), sayi(sd_q05, 4), sayi(sd_ort, 4), sayi(sd_obs, 4), sayi(LR_q95, 0), sayi(LR_obs, 0), LR_ge_obs)],
+      c("Koşul", "SS en küçük", "SS \\%5", "SS ortanca", "SS gözlenen", "LR \\%95", "LR gözlenen", "LR$\\ge$göz."), c(1.2, 1.8, 1.6, 1.8, 1.8, 1.6, 1.8, 1.6),
+      "H3: gözlenen eğim SS'si ve LR ile boş dağılımların uçları (post hoc, S-22)", "output/20_posthoc_etki_buyuklugu/02_h3_null_karsilastirma.csv")
+hk <- fread(O("17_evren", "05_hipotez_kararlari.csv"))
+tablo("e28_kararlar", hk[, .(esc(hipotez), esc(statu), esc(sonuc), esc(ek))], c("Hipotez", "Statü", "Sonuç", "Not"), c(1.6, 3.6, 5.0, 5.0),
+      "Hipotez kararları (17\\_evren)", "output/17_evren/05_hipotez_kararlari.csv")
+
+# ---- Ek E: kompozisyon ----
+oj <- fread(O("15_kompozisyon", "02_olay_disarida_ve_jackknife.csv"))
+tablo("e29_jackknife", oj[, .(hipotez, fifelse(yanit == "z2", "$z^2$", "logit"), esc(gsub("_", " ", varyant)), sayi(est, 3), paste0(sayi(ci95_l, 3), " -- ", sayi(ci95_u, 3)), p_bic(p_tek))],
+      c("Hipotez", "Yanıt", "Sürüm", "Kestirim", "\\%95 GA", "$p$ (tek)"), c(1.4, 1.2, 4.6, 1.8, 3.4, 1.6),
+      "H\\textsubscript{D}: olaylı ülke--yıllar dışarıda ve bir ülke dışarıda (jackknife)", "output/15_kompozisyon/02_olay_disarida_ve_jackknife.csv", boyut = S)
+nk <- fread(O("15_kompozisyon", "01_atlas_N_kurali_olaylari.csv"))
+tablo("e30_N_olay", nk[order(iso3, patojen, yil), .(iso3, esc(patojen), yil, onceki_yil, sayi(N_top, 0), sayi(oran, 2))],
+      c("Ülke", "Tür", "Yıl", "Önceki yıl", "Toplam N", "Oran"), c(1.2, 4.4, 1.2, 1.8, 2.0, 1.6),
+      "H\\textsubscript{D}: ATLAS N kuralı olayları (ülke $\\times$ tür toplam N'i önceki yılın en az 2 katı ya da en çok yarısı)", "output/15_kompozisyon/01_atlas_N_kurali_olaylari.csv", boyut = S)
+
+# ---- Ek F: uyum, post hoc ----
+gt <- fread(O("10_uyum_revizyon", "02_uyum_genel_tost.csv")); rt <- fread(O("10_uyum_revizyon", "06_revizyon_tost.csv")); ba <- fread(O("10_uyum_revizyon", "04_bland_altman_lin.csv")); ry <- fread(O("10_uyum_revizyon", "07_revizyon_farkli_kayit_yillari.csv"))
+tablo("e31_uyum_genel", data.table(c("Uyum (GLASS AB/AEA $\\leftrightarrow$ ATLAS)", "Revizyon (eski $\\leftrightarrow$ yeni GLASS)", "Bland--Altman uyum sınırları", "Lin uyum korelasyonu", "Revizyonda farklı kayıtlar"),
+      c(sprintf("%s hücre, %s ülke", sayi(gt$n, 0), gt$ulke), sprintf("%s kayıt, %s ülke", sayi(rt$n, 0), rt$ulke), "---", "---", paste(sprintf("%d: %d", ry$yil, ry$N), collapse = "; ")),
+      c(sprintf("%s (%s -- %s)", sayi(gt$ort_d, 3), sayi(gt$ga90_l, 3), sayi(gt$ga90_u, 3)), sprintf("%s (%s -- %s)", sayi(rt$ort_d, 4), sayi(rt$ga90_l, 4), sayi(rt$ga90_u, 4)),
+        sprintf("%s -- %s", sayi(ba$loa_alt, 3), sayi(ba$loa_ust, 3)), sayi(ba$lin_ccc, 3), "---"),
+      c(sayi(gt$esdeger), sayi(rt$esdeger), "---", "---", "---")),
+      c("Denetim", "Kapsam", "Ort. fark (\\%90 GA) / değer", "Eşdeğer"), c(5.0, 3.2, 4.6, 1.6),
+      "Ölçüm denetimleri: genel sonuçlar", "output/10_uyum_revizyon/02, 04, 06, 07")
+ts_ <- fread(O("19_posthoc_kalibrasyon", "01_tur_sabitleri_yari_donem.csv"))
+tablo("e32_tur_sabit", ts_[, .(esc(patojen), sayi(kesif_2011_16, 1), sayi(dogr_2011_16, 1), sayi(kesif_2017_25, 1), sayi(dogr_2017_25, 1))],
+      c("Tür", "Keşif 2011--16", "Doğrulama 2011--16", "Keşif 2017--25", "Doğrulama 2017--25"), c(4.0, 2.6, 3.0, 2.6, 3.0),
+      "Post hoc (S-22): tür başına makale sabiti $N$, yarı ve döneme göre", "output/19_posthoc_kalibrasyon/01_tur_sabitleri_yari_donem.csv",
+      "Küçük $N$ = büyük fazla değişkenlik. Negatif değer: örneklemenin ötesinde değişkenlik ölçülmüyor (kestirilemez). Python (Claude Duet).")
+cv <- fread(O("19_posthoc_kalibrasyon", "04_cv_ozet.csv"))
+tablo("e33_cv", cv[, .(esc(gsub("_", " ", yontem)), sayi(sd_ort, 3), paste0(sayi(sd_q05, 3), "--", sayi(sd_q95, 3)), sayi(100 * kap_ort, 1), paste0(sayi(100 * kap_q05, 1), "--", sayi(100 * kap_q95, 1)), sayi(100 * sd_085_120, 0))],
+      c("Yöntem", "Ort. SS", "SS \\%5--95", "Ort. kapsama \\%", "Kapsama \\%5--95", "SS 0,85--1,20 \\%"), c(3.4, 1.6, 2.4, 2.2, 2.6, 2.4),
+      "Post hoc (S-22): 200 rastgele 15/15 bölünmede sabit aktarımı ve düzeltme denemeleri", "output/19_posthoc_kalibrasyon/04_cv_ozet.csv",
+      "Python (Claude Duet); negatif sabitler S-23'teki gibi çıkarılmadı. R yeniden üretimi Tablo~\\ref{t:t27_s23}.")
+eu <- fread(O("19_posthoc_kalibrasyon", "05_E1_ulke.csv"))
+eu <- dcast(eu, iso3 ~ per, value.var = c("kapsama", "z2", "n"))
+tablo("e34_E1_ulke", eu[order(z2_2015_16), .(iso3, sayi(100 * kapsama_2015_16, 1), sayi(z2_2015_16, 3), n_2015_16, sayi(100 * kapsama_2017_25, 1), sayi(z2_2017_25, 3), n_2017_25)],
+      c("Ülke", "Kapsama 15--16 \\%", "$z^2$ 15--16", "n", "Kapsama 17--25 \\%", "$z^2$ 17--25", "n"), c(1.2, 2.4, 1.8, 1.0, 2.4, 1.8, 1.2),
+      "Durum-uzay modeli: doğrulama ülkesi başına kapsama ve $z^2$", "output/19_posthoc_kalibrasyon/05_E1_ulke.csv", "Kaynak veri 09'un hücre dosyası; ülke özeti Python (Claude Duet).")
+cat("Ek tablolar yazıldı\n")

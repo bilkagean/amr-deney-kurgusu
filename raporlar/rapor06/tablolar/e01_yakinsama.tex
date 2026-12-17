@@ -1,0 +1,11 @@
+{\footnotesize\begin{longtable}{>{\raggedright\arraybackslash}p{4.27cm}>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{1.67cm}>{\raggedright\arraybackslash}p{1.86cm}>{\raggedright\arraybackslash}p{1.86cm}>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{1.11cm}}
+\caption{Temel model (E1): yakınsama merdiveni\label{t:e01_yakinsama}}\\
+\toprule
+\textbf{Deneme} & \textbf{Süre (sn)} & \textbf{En büyük $\hat R$} & \textbf{En küçük bulk-ESS} & \textbf{En küçük tail-ESS} & \textbf{Iraksama} & \textbf{Geçti}
+\\ \midrule\endhead
+1. 4 × (1000 + 1000) & 242 & 1,0197 & 128 & 271 & 0 & hayır \\
+2. adapt\_delta 0,95 & 381 & 1,0404 & 129 & 286 & 0 & hayır \\
+3. 2000 + 2000, adapt\_delta 0,95 & 687 & 1,0137 & 303 & 560 & 0 & hayır \\
+4. 2000 + 4000, adapt\_delta 0,85 (U-02) & 586 & 1,0080 & 513 & 873 & 0 & evet \\
+\bottomrule\end{longtable}}
+\vspace{-0.6em}{\footnotesize\textit{Kaynak:} \dosya{output/07\_temel\_model/02\_yakinsama.csv} \textit{Okunuşu:} Ön kayıt kuralı: $\hat R<1{,}01$, ESS $\ge400$, ıraksama 0.}\par\medskip

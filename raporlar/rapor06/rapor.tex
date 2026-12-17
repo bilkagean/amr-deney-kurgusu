@@ -8,6 +8,8 @@
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{float}
+\usepackage{graphicx}
+\newcommand{\sekil}[3]{\begin{figure}[H]\centering\includegraphics[width=0.92\linewidth]{sekiller/#1}\caption{#2}\label{s:#1}\end{figure}}
 \usepackage{enumitem}
 \usepackage{longtable}
 \usepackage{xcolor}
@@ -45,7 +47,7 @@
 \end{abstract}
 
 \section*{Bu raporun yeri ve nasıl okunur}
-Rapor 7, Bölüm B'nin son raporudur. Önceki raporların kısa özetleri Bölüm~\ref{sec:onceki}'de, araştırmanın betimsel dökümü Bölüm~\ref{sec:gosterdi}'de, bütün sonuçlar açıklamalı tablolarla Bölüm~\ref{sec:sira}--\ref{sec:c23}'te verilir. Tablolar \dosya{raporlar/rapor06/betik/tablolar.R} ile doğrudan çıktı dosyalarından üretildi; hiçbir sayı elle yazılmadı. Makaleye hangi tabloların gireceğini yazar seçer. Hipotezlerin sade açıklamalı tablosu: \dosya{notlar/47-hipotezler-sonuclar-esikler.html}.
+Rapor 7, Bölüm B'nin son raporudur. Önceki raporların kısa özetleri Bölüm~\ref{sec:onceki}'de, araştırmanın betimsel dökümü Bölüm~\ref{sec:gosterdi}'de, bütün sonuçlar açıklamalı tablolarla Bölüm~\ref{sec:sira}--\ref{sec:c23}'te verilir. 64 tablo \dosya{raporlar/rapor06/betik/tablolar.R}, 13 grafik \dosya{betik/sekiller.R} ile doğrudan çıktı dosyalarından üretildi; hiçbir sayı elle yazılmadı. Ana metindeki tabloların dışındaki bütün çıktılar Ek~\ref{ek:model}--\ref{ek:posthoc}'te, PDF'e sığmayan büyük dosyalar Ek~\ref{ek:csv}'de listelenen \dosya{ekler/} klasöründedir. Makaleye hangi tabloların gireceğini yazar seçer. Hipotezlerin sade açıklamalı tablosu: \dosya{notlar/47-hipotezler-sonuclar-esikler.html}.
 
 \section{Önceki raporların kısa özetleri}\label{sec:onceki}
 \begin{description}
@@ -93,10 +95,13 @@ Aşağıdaki maddeler betimseldir: ön kayıtlı kararları değil, sonuçların
 \input{tablolar/t05_l01}
 \input{tablolar/t06_guc}
 \input{tablolar/t07_h3_benzetim}
+\sekil{f06-benzetim-tip1}{Run 4: bütün etkisiz hücrelerde testlerin I. tip hatası; kesikli çizgi \%5. Kırmızı noktalar COVID içeren hücreler: H1'in yanlış alarmı burada yükseliyor. Kaynak: \dosya{output/08\_benzetim/rapor/01\_tip1\_hata\_ve\_icc.csv}.}
 
 \subsection{Tahmin hataları ($z$)}
 \input{tablolar/t08_z_ozet}
 \input{tablolar/t09_z_yil}
+\sekil{f01-yil-z2-kapsama}{Doğrulama ülkelerinde yıllara göre ortalama $z^2$ ve \%95 kapsama (bütün gruplar). Kesikli çizgiler kalibre modelin değerleri (1 ve \%95); gölge: 2017--2025 sınama dönemi. Kaynak: \dosya{output/09\_suzgec\_z/03\_dogrulama\_yil.csv}.}
+\sekil{f02-z-dagilim}{Tahmin hatası $z$'nin dağılımı, yarı ve döneme göre; kesikli eğri standart normal. Doğrulama dağılımı her dönemde normalden dar: aralıklar geniş. Kaynak: \dosya{output/09\_suzgec\_z/01\_z\_hucre.csv}.}
 
 \section{Doğrulayıcı sonuçlar (15 doğrulama ülkesi, 2015--2025)}\label{sec:sonuc}
 {\small\begin{longtable}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{3.0cm}}
@@ -116,17 +121,22 @@ H\textsubscript{D} kompozisyon (rakip) & etki GA'sı dengeli panelde ve kovaryat
 \input{tablolar/t11_ha_zaman}
 \input{tablolar/t12_ha_ikincil}
 \input{tablolar/t13_ha_gr}
+\sekil{f12-cusum}{H\textsubscript{A}: birikimli $\Sigma(z^2-1)$ ve \%95 bandı. Eğri aşağı iniyor: $z^2$ sürekli 1'in altında; yukarı doğru kırılma yok. Kaynak: \dosya{output/11\_bozulma/07\_cusum.csv}.}
+\sekil{f13-giacomini-rossi}{Giacomini--Rossi istatistiği, üç yıllık pencereler. Negatif: model naif tahminden iyi; kesikli çizgiler \%5 kritik değerleri. Kaynak: \dosya{output/11\_bozulma/06\_giacomini\_rossi.csv}.}
 
 \subsection{Bütün sonuç tabloları: H1}
 \input{tablolar/t14_h1}
 \input{tablolar/t15_h1_kural}
+\sekil{f03-h1-kontrast}{H1 birincil modelin katsayıları: öncül yıllar ($k=-4,-3,-2$), ortalama etki (ATT), kohortlar ve 2019 ilk yılı; \%95 GA. Kaynak: \dosya{output/12\_h1/02\_kontrastlar.csv}.}
 
 \subsection{Bütün sonuç tabloları: H2}
 \input{tablolar/t16_h2}
+\sekil{f04-h2-orman}{H2: bütün model sürümlerinde 10 puan aşırı ölüm başına etki (\%95 GA). Boş daireler ikincil analizler. Kaynak: \dosya{output/13\_h2/01\_h2\_varyantlar.csv}.}
 
 \subsection{Bütün sonuç tabloları: H3}
 \input{tablolar/t17_h3_mc}
 \input{tablolar/t18_h3_aday}
+\sekil{f05-h3-bos-dagilim}{H3: ayrışmasız 1.600 benzetim dünyasında eğim SS'si ve LR'nin dağılımı (koşul başına 200); kırmızı çizgi gözlenen değer. Gözlenen eğim SS'si bütün dünyalardan küçük; LR bazı koşullarda dağılımın içinde, bazılarında ucunda. Kaynak: \dosya{output/08\_benzetim/h3\_rapor/h3\_basvuru\_dagilimlari.rds}, \dosya{output/14\_h3/01\_toplu\_test.csv}.}
 
 \subsection{Bütün sonuç tabloları: H\textsubscript{D} ve Holm ailesi}
 \input{tablolar/t19_hd}
@@ -159,6 +169,7 @@ Diğer 8 test (hastane farkının $z^2$'leri, ITS logit, H1 kohortları) & --- &
 
 1.002 ortak hücre, 21 ülke: ortalama fark 0,009 (\%90 GA $-0{,}068$ -- 0,085), $\pm0{,}1$ içinde eşdeğer; Lin CCC 0,976. Eski ve yeni GLASS derlemesi eşdeğer (2.848 kayıtta 21 fark).
 \input{tablolar/t24_uyum}
+\sekil{f11-bland-altman}{GLASS--ATLAS uyumu, Bland--Altman: 1.002 ortak hücre. Kırmızı: ortalama fark ve \%95 uyum sınırları; noktalı: $\pm0{,}1$ eşdeğerlik sınırı (ortalama fark için). Kaynak: \dosya{output/10\_uyum\_revizyon/01\_uyum\_birlesimleri.csv}.}
 
 \subsection{Ek-1: keşif bulgularının doğrulama ülkelerinde yinelenmesi (\dosya{output/14b\_ek1/})}
 Kurallar toplu sonuçlar bilinerek yazıldı; bu bir kör doğrulama değil, \textbf{kilitli kurallarla tekrardır} (Ek-1 madde 2).
@@ -174,6 +185,7 @@ K5 korelasyon (havuzlanmış) & tür içi $\ge0{,}35$, türler arası $\le0{,}15
 K6 eğilim sonrası yön & $\le\%62$ & \%58,2 (taban \%50,7) & \gec\\
 \bottomrule\end{longtable}}
 \input{tablolar/t25_ek1}
+\sekil{f09-beta}{$p(1-p)$ üssü $\beta$, 2017 öncesi ve sonrası: keşif ve doğrulama ülkeleri (Ek-1) ve makale (30 ülke). Kaynak: \dosya{output/14b\_ek1/}, \dosya{output/22\_c23/}.}
 
 \section{Yöntemsel bulgular}\label{sec:yontem}
 \begin{enumerate}
@@ -182,6 +194,7 @@ K6 eğilim sonrası yön & $\le\%62$ & \%58,2 (taban \%50,7) & \gec\\
 \item \textbf{2026--2027 tahmini (keşifsel; \dosya{output/18\_kesifsel\_tahmin/}).} 748 serinin hepsi için tahmin aralıkları üretildi; artış olasılığı 0,23--0,86 arasında kaldığı için hiçbir seri ön kayıtlı \%90 eşiğinde ``artacak'' ya da ``azalacak'' sayılmadı.
 \end{enumerate}
 \input{tablolar/t26_tahmin}
+\sekil{f10-tahmin-2027}{Keşifsel 2027 tahmini: grup başına izolat ağırlıklı Avrupa direnç yüzdesi ve \%95 aralık; kırmızı: artış olasılığı $\ge0{,}90$. Kaynak: \dosya{output/18\_kesifsel\_tahmin/02\_grup\_avrupa\_ozeti.csv}.}
 
 \section{Körlük sonrası (post hoc) analizler}\label{sec:posthoc}
 Bu bölümdeki her şey veri görüldükten sonra yapıldı, ön kayıtta yoktur ve hiçbir kararı değiştirmez.
@@ -202,6 +215,8 @@ Ters yön: doğrulama sabitleri $\to$ keşif & SS 1,33; \%89,2 & \textbf{SS 1,22
 \tnot{Fark \textit{S.~pneumoniae}'dan geliyor: doğrulama ülkelerinde bu türün 2011--2016 sabiti negatif ($N=-1.841$; örneklemenin ötesinde değişkenlik ölçülmüyor). S-22 negatif sabiti hesapta tuttu ve o türün $z$'lerini şişirdi; S-23 türü ``kestirilemedi'' sayıp çıkardı (419 değişim). Kaynak: \dosya{output/21\_s22\_r\_yeniden\_uretim/}.}
 \input{tablolar/t27_s23}
 \input{tablolar/t28_phi}
+\sekil{f07-ulke-phi}{Ülke başına fazla değişkenlik $\varphi$ (2011--2016). Değişkenliği düşük ülkeler çoğunlukla doğrulama yarısında. Kaynak: \dosya{output/19\_posthoc\_kalibrasyon/02\_ulke\_phi.csv}.}
+\sekil{f08-bolunmeler}{200 rastgele 15/15 bölünmede standartlaştırılmış değişimlerin SS'si: sabitler öbür yarıdan (mavi) ve yarının kendi önceki yıllarından (yeşil). Kırmızı: ön kayıtlı bölünme. Kaynak: \dosya{output/21\_s22\_r\_yeniden\_uretim/02\_rastgele\_bolunmeler.csv}.}
 \textbf{Yorum:} Doğrulama ülkeleri, makalenin tasarımındaki gibi kendi önceki yıllarının sabitleriyle hedef aralıkta kalibredir. K3'ün başarısızlığı makalenin kalibrasyonundan değil, sabitlerin değişkenliği birkaç kat farklı ülke grupları arasında taşınmasından geliyor. Ülke bölmesi bölge ve büyüklüğe göre tabakalıydı, değişkenliğe göre değil: düşük değişkenlikli DNK, FRA, NLD, NOR, AUT, FIN doğrulamaya, yüksek değişkenlikli CYP, MLT, LVA, ROU, LTU, GRC, SVK keşfe düştü.
 
 \subsection{Etki büyüklüğü ve saptanabilir en küçük etki (S-22, S-23)}
@@ -313,5 +328,73 @@ S-24 & Ç-23 makale sayılarının yeniden hesabı\\
 \item Bölüm B'nin ayrı bir yöntem makalesi olarak yazılıp yazılmayacağı (ön kayıt, körlük, benzetimle yakalanan iki sahte sonuç).
 \item İkincil COVID bulgusunun Tartışma'da ne kadar yer alacağı.
 \end{enumerate}
+
+
+\clearpage
+\appendix
+\section{Ek: temel model}\label{ek:model}
+\input{tablolar/e01_yakinsama}
+\input{tablolar/e02_aile}
+\input{tablolar/e05_iyi_grup}
+\input{tablolar/e03_ust}
+\input{tablolar/e04_onsel}
+
+\section{Ek: benzetim ayrıntıları}\label{ek:benzetim}
+\input{tablolar/e06_butunluk}
+\input{tablolar/e07_stan}
+\input{tablolar/e08_icc}
+\input{tablolar/e14_d123_tip1}
+\input{tablolar/e15_d123_guc}
+\input{tablolar/e16_d3}
+\input{tablolar/e10_guc_ozet}
+\input{tablolar/e09_tip1}
+\input{tablolar/e11_tost}
+\input{tablolar/e12_twfe}
+\input{tablolar/e13_gerceklesen}
+\input{tablolar/e17_h3_bulut}
+\input{tablolar/e18_h3_izgara}
+
+\section{Ek: köprü analizleri (keşif verisi, körlük öncesi; S-12)}\label{ek:kopru}
+Köprü analizleri, durum-uzay modeli ile makalenin yalın modeli arasında çeviri yapar: modelin varyans parametrelerinin makalenin $N$ sabitine karşılığı (Ç-04), keşif ülkelerinde 2015$\to$2016 değişimlerinde üç aralık türünün kapsaması (Ç-05) ve modelin direnç düzeyine göre kalibrasyonu (Ç-06). Ç-13, makale kestiricilerinin R kodunun keşif verisinde sınanmasıdır.
+\input{tablolar/e20_ic_dog}
+\input{tablolar/e21_duzey}
+\input{tablolar/e22_kopru_test}
+\input{tablolar/e19_ima_N}
+
+\section{Ek: hipotez testlerinin ayrıntıları}\label{ek:hipotez}
+\input{tablolar/e28_kararlar}
+\input{tablolar/e23_cusum}
+\input{tablolar/e25_cs_perm}
+\input{tablolar/e26_aday_karsi}
+\input{tablolar/e27_h3_null}
+\input{tablolar/e24_kontrast}
+
+\section{Ek: kompozisyon ayrıntıları}\label{ek:komp}
+\input{tablolar/e29_jackknife}
+\input{tablolar/e30_N_olay}
+
+\section{Ek: ölçüm denetimi ve post hoc ayrıntılar}\label{ek:posthoc}
+\input{tablolar/e31_uyum_genel}
+\input{tablolar/e32_tur_sabit}
+\input{tablolar/e33_cv}
+\input{tablolar/e34_E1_ulke}
+
+\section{Ek: CSV ek dosyaları}\label{ek:csv}
+PDF'e sığmayan dosyalar \dosya{raporlar/rapor06/ekler/} klasöründedir (çıktı dosyalarının birebir kopyaları).
+{\small\begin{longtable}{>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{3.4cm}}
+\toprule \textbf{Dosya} & \textbf{İçerik} & \textbf{Kaynak}\\ \midrule\endhead
+A01\_z\_hucre\_duzeyi.csv & Her hücre için tahmin, $z$, kapsama (14.282 satır) & 09\_suzgec\_z\\
+A02\_seri\_tahminleri\_2026\_2027.csv & 748 serinin 2026--27 tahmini & 18\_kesifsel\_tahmin\\
+A03\_glass\_atlas\_uyum\_birlesimleri.csv & 1.002 GLASS--ATLAS hücresi & 10\_uyum\_revizyon\\
+A04\_glass\_revizyon\_kayitlari.csv & 2.848 eski--yeni GLASS kaydı & 10\_uyum\_revizyon\\
+A05\_rastgele\_bolunmeler\_python.csv & 200 bölünme $\times$ 5 yöntem (Duet) & 19\_posthoc\_kalibrasyon\\
+A06\_rastgele\_bolunmeler\_R.csv & 200 bölünme (R) & 21\_s22\_r\_yeniden\_uretim\\
+A07\_benzetim\_guc\_tum\_hucreler.csv & 704 güç hücresi & 08\_benzetim/rapor\\
+A08\_benzetim\_d3\_haric\_tip1.csv & 160 hücre & 08\_benzetim/rapor\\
+A09\_iyi\_model\_hucre\_tahminleri.csv & 766 iç dilim hücresi & 07b\_iyi\_model\\
+A10, A11 & Temel model teşhis dosyaları & 07\_temel\_model\\
+A12\_h3\_tek\_tek\_isaretler\_tumu.csv & 119 işaretlenmiş seri, bütün sütunlar & 14\_h3\\
+A13\_c23\_yeniden\_hesap.csv & Ç-23 tablosu & 22\_c23\\
+\bottomrule\end{longtable}}
 
 \end{document}
