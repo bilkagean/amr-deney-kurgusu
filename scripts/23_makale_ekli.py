@@ -742,6 +742,8 @@ C_TR["phm2"] = (" Analize alınmayan ülkelerde, önceki yıllarla sabitlenen bi
 C_TR["phm3"] = (" Laboratuvar standartlarındaki bir değişiklik bir krizle aynı zamana denk geldiğinde iki etki sonradan birbirinden ayrılamaz; bir geçiş döneminde eski ve yeni standartlarla "
                 "birlikte raporlama yapılması ve kriz ile raporlama koşullarının veriyle birlikte kaydedilmesi bu etkileri ölçülebilir kılar.")
 
+C_TR["ozet_sil"] = " Analiz kodu, yazarların denetiminde büyük bir dil modeliyle (Claude; Anthropic) yazıldı ve çalıştırıldı."
+
 # ---------------------------------------------------------------- ORTAK İŞLEMLER
 # Türkçe ve İngilizce kopyaların paragraf sırası birebir aynıdır (denetlenir).
 YORUM = [
@@ -771,6 +773,8 @@ def isle_makale(C, giris, cikis):
     append_par(P[67], C["veri"])
     append_par(P[11], C["phm2"])
     append_par(P[12], C["phm3"])
+    if "ozet_sil" in C:  # kullanıcı isteği (17.12.2026): Özet'teki araç cümlesi kaldırılır; tam beyan Yöntem'de kalır
+        _ = _split_at(P[5], C["ozet_sil"]); del_run(_)
     replace_par(P[40], C["H4"])
     delete_par(P[41])
     replace_par(P[47], C["H1"])

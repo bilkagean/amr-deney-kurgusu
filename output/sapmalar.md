@@ -441,5 +441,6 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
 - **Çıktılar:** `kaynak-paket/earsdeg/06_bolumB_ekli/` (gönderilmemiş makale; git dışı), değişiklik listesi `00_DEGISIKLIKLER.md`.
 - **Türkçe kopyalar (aynı gün, kullanıcı: "Evet"):** Aynı değişiklikler Türkçe inceleme kopyalarına (makale ve ek dosya) aynı yerlere işlendi; betik iki dilli hale getirildi, İngilizce çıktı metni değişmedi (karşılaştırıldı).
 - **Temel halk sağlığı mesajı (aynı gün, kullanıcı isteği):** Araştırmacının özetinden verinin desteklediği kısımlar iki yanıta eklendi (EN ve TR); "ölçüm hatası" ve "düzensiz raporlama" açıklamaları, veriyle desteklenmediği için eklenmedi.
+- **Özet'teki araç cümlesi (aynı gün, kullanıcı: "... Kaldır", "Tr bolum b temizi duzelticez"):** Türkçe makalenin Özet'indeki yapay zekâ cümlesi izlenen silme olarak kaldırıldı ve temiz sürüm yeniden üretildi; tam beyan Yöntem'de kaldı. İngilizce makaleye dokunulmadı.
 - **Yeni test ya da hesap yok;** sayılar kayıtlı çıktılardan ve Rapor 6–7'den. Word dosyaları şema ve izlenen değişiklik denetiminden geçti.
 - **Onay:** kullanıcı (17.12.2026; "makalenin ekli halini bizim raporlara göre verir misin").
