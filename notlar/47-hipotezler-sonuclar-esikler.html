@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Hipotezler, sonuçlar ve karar eşikleri</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#fff;--ink:#1d1d1f;--mut:#6b6b70;--line:#d9d9de;--kart:#f6f6f8;--ok:#1D9E75;--no:#B8412B;--bel:#8A6D00;--acc:#4B44B8}
+@media (prefers-color-scheme:dark){:root{--bg:#161618;--ink:#ececee;--mut:#9a9aa2;--line:#3a3a40;--kart:#1f1f23;--ok:#3CC79B;--no:#EE7B63;--bel:#E3BC4B;--acc:#9A94F0}}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,system-ui,sans-serif;max-width:980px;margin:24px auto;padding:0 18px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:19px;margin:34px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}h3{font-size:16px;margin:0 0 6px}
+.alt{color:var(--mut);font-size:13px}
+.kart{background:var(--kart);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--kart)}
+.r{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:600;border:1px solid}
+.gec{color:var(--ok);border-color:var(--ok)}.kal{color:var(--no);border-color:var(--no)}.bel{color:var(--bel);border-color:var(--bel)}.kes{color:var(--acc);border-color:var(--acc)}
+code{background:var(--kart);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:12.5px}
+.kutu{border-left:4px solid var(--acc);padding:6px 12px;margin:10px 0;background:var(--kart)}
+</style>
+</head>
+<body>
+
+<h1>Hipotezler, sonuçlar ve karar eşikleri</h1>
+<p class="alt">17.12.2026 · Gerçek veride koşan 09–18 zinciri (<code>output/…</code>, kayıt S-17, S-18, S-19). Eşikler ön kayıttan (<code>00-onkayit/on_kayit.md</code>, Ek-1: <code>output/ek1/EK-1.md</code>) alındı, hiçbiri sonuç görüldükten sonra değişmedi (tek istisna S-18: yalnız H3'ün optimizasyon limiti). Her sayının kaynağı satırın sonunda yazılı.</p>
+
+<div class="kutu">
+<b>Nasıl okunur?</b>
+<ul style="margin:6px 0 0 18px">
+<li><b>Tek yönlü p:</b> her hipotez tek bir yönü sınar (örneğin "hata arttı"). Etki ters yöne düşerse p değeri 1'e yaklaşır; bu "ters yönde etki var" anlamına gelmez, yalnız "beklenen yönde kanıt yok" demektir.</li>
+<li><b>Holm:</b> birincil beş test birlikte yorumlanır (H1-z², H1-logit, H2-z², H2-logit, H3). Aile boyu hata payı %5 kalsın diye ham p'ler büyütülür.</li>
+<li><b>"Gösterilemedi" ≠ "yok".</b> Ön kayıt, olumsuz sonucu "etki yok" diye değil "gösterilemedi" ya da "sonuç belirsiz" diye yazmayı şart koşar. "Kanıtlandı" kelimesi hiçbir yerde kullanılmaz.</li>
+<li><b>z²:</b> modelin tahmin hatasının büyüklüğü (1 civarı = model tam kalibre; büyükse model şaşırıyor). <b>Logit düzey:</b> direnç oranının kendisindeki kayma.</li>
+<li><b>Kapsama:</b> %95'lik tahmin aralığının gerçek değeri içine alma oranı (hedef ≈ 0,95).</li>
+</ul>
+</div>
+
+<h2>Özet tablo</h2>
+<table>
+<tr><th>Hipotez</th><th>Statü</th><th>Karar</th></tr>
+<tr><td>H_A · bozulma</td><td>ön koşul</td><td><span class="r bel">Bozulma gösterilemedi</span></td></tr>
+<tr><td>H1 · standart değişikliği</td><td>keşifsel (S-11)</td><td><span class="r bel">Etki gösterilemedi · sonuç belirsiz</span></td></tr>
+<tr><td>H2 · COVID</td><td>doğrulayıcı</td><td><span class="r bel">Etki gösterilemedi · sonuç belirsiz</span></td></tr>
+<tr><td>H3 · ayrışma</td><td>doğrulayıcı</td><td><span class="r bel">Ayrışma gösterilemedi</span></td></tr>
+<tr><td>H_D · kompozisyon (rakip açıklama)</td><td>zorunlu rakip</td><td>H1-logit: açıklanmıyor · H1-z², H2-z², H2-logit: kompozisyonla karışık</td></tr>
+<tr><td>GLASS tekrarı</td><td>kendi ailesi</td><td>H2: belirsiz · H3: ayrışma var (asimptotik, keşifsel okunur)</td></tr>
+<tr><td>Ek-1 (K1–K6)</td><td>ön kayıtlı tekrar, Holm dışı</td><td>doğrulamada 8 ölçüden 5'i sağlandı (aşağıda)</td></tr>
+</table>
+
+<h2>H_A · Bozulma (ön koşul)</h2>
+<div class="kart">
+<h3>Soru</h3>
+Keşif verisiyle kurulan tahmin modeli, belli bir yıldan sonra doğrulama ülkelerinde belirgin biçimde daha kötü tahmin ediyor mu?
+<h3 style="margin-top:10px">Test ve eşik (ön kayıt Bölüm 6)</h3>
+Panel Chow öngörü testi, T = 2019 ve T = 2020 için: z² = ülke-seri etkisi + β·1[yıl ≥ T]. Ülke kümeli CR2 + Satterthwaite, β &gt; 0 tek yönlü, iki T arasında Holm.
+<br><b>"Bozuldu" kararı için ikisi birden gerekir:</b> en az bir T'de Holm sonrası p &lt; 0,05 <b>ve</b> o yıldan sonra %95 kapsama %93'ün altına düşmesi.
+<h3 style="margin-top:10px">Sonuç (<code>output/11_bozulma/01_chow_birincil.csv</code>)</h3>
+<table>
+<tr><th>T</th><th>β (SE)</th><th>Ham p</th><th>Holm p</th><th>Kapsama (≥T)</th><th>Eşik sağlandı mı?</th></tr>
+<tr><td>2019</td><td>0,070 (0,040)</td><td>0,0522</td><td>0,104</td><td>%97,6</td><td><span class="r kal">hayır</span></td></tr>
+<tr><td>2020</td><td>0,002 (0,046)</td><td>0,487</td><td>0,487</td><td>%97,6</td><td><span class="r kal">hayır</span></td></tr>
+</table>
+<b>Karar:</b> <span class="r bel">bozulma gösterilemedi</span> (H_A reddedilmedi).
+<p class="alt">Açıklama: Kapsama %93'ün altına düşmedi; tersine %97,6 ile hedefin (%95) üstünde, yani aralıklar gereğinden geniş. T = 2019'un ham p'si sınıra yakın (0,052) ama Holm sonrası 0,104.</p>
+<b>İkincil (karara girmez, <code>output/11_bozulma/</code>):</b>
+<table>
+<tr><th>Analiz</th><th>Sonuç</th></tr>
+<tr><td>sup-Wald (yıl veriden)</td><td>11,27, en büyük T = 2023, bootstrap p = 0,052</td></tr>
+<tr><td>Giacomini–Rossi</td><td>4,77 (%5 kritik değer 3,01): göreli performans değişti</td></tr>
+<tr><td>Christoffersen (yıl bootstrap)</td><td>p = 0,714</td></tr>
+<tr><td>Varyans bileşeni LRT (yıl)</td><td>LR = 11,0, p = 0,0005, yıl SS = 0,108</td></tr>
+</table>
+<p class="alt">Dikkat: birincil Chow testi ile Giacomini–Rossi / varyans bileşeni birbirinden ayrışıyor. Ön kayıt kararı yalnız birincile bakar; fark makalede açıkça yazılmalı.</p>
+</div>
+
+<h2>H1 · Standart değişikliği <span class="r kes">keşifsel (S-11)</span></h2>
+<div class="kart">
+<h3>Soru</h3>
+Ölçüm standardındaki değişiklik (EUCAST v9.0, 2019; EARS-Net 2020 grup tanımı) tahmin modelini yalnız etkilenen ilaç–bakteri gruplarında bozdu mu?
+<h3 style="margin-top:10px">Neden keşifsel?</h3>
+Benzetimde H1'in I. tip hatası, COVID içeren boş hücrelerde %20–56 çıktı (L-01). Kullanıcı kararıyla H1 keşifsel kaldı; sonuç aynen raporlanır ama "desteklendi / rakip açıklamalar dışlandı" cümlesi H1 için kurulmaz. Holm ailesi beş testte kaldı.
+<h3 style="margin-top:10px">Karar kuralı (ön kayıt 7.3; beş koşulun <b>hepsi</b>, her yanıt için ayrı)</h3>
+<table>
+<tr><th>Koşul</th><th>Eşik</th><th>z²</th><th>Logit</th></tr>
+<tr><td>1 · Etki</td><td>Holm sonrası tek yönlü p &lt; 0,05 (δ &gt; 0)</td><td>ham 0,610 → Holm 1 <span class="r kal">✗</span></td><td>ham 0,998 → Holm 1 <span class="r kal">✗</span></td></tr>
+<tr><td>2 · Ön trend (TOST)</td><td>öncül katsayıların %90 GA'sı sınır içinde: z² ±0,17, logit ±0,31</td><td>en geniş GA 0,345 &gt; 0,17 <span class="r kal">✗</span></td><td>0,096 &lt; 0,31 <span class="r gec">✓</span></td></tr>
+<tr><td>3 · Plasebo</td><td>sahte yıllar (2014, 2015) <b>ve</b> 8 kontrol grubunun her biri için GA sıfırı içerir</td><td>yıl ✓; kontroller 0/8 sıfırı dışlıyor <span class="r gec">✓</span></td><td>yıl ✓; kontroller 1/8 sıfırı dışlıyor <span class="r kal">✗</span></td></tr>
+<tr><td>4 · Dengeli panel</td><td>koşul 1 dengeli panelde de sağlanır</td><td>Holm 1 <span class="r kal">✗</span></td><td>Holm 1 <span class="r kal">✗</span></td></tr>
+<tr><td>5 · Kompozisyon</td><td>koşul 1 kompozisyon kovaryatlarıyla da sağlanır</td><td>Holm 1 <span class="r kal">✗</span></td><td>Holm 1 <span class="r kal">✗</span></td></tr>
+</table>
+<p class="alt">Kaynak: <code>output/12_h1/01_h1_varyantlar.csv</code>, <code>03_karar_kurali_girdileri.csv</code>; <code>output/17_evren/02_h1_kural.csv</code>.</p>
+<b>Kestirimler:</b> z² için ATT = −0,030 (SE 0,107; %95 GA −0,259 – 0,198); logit için ATT = −0,139 (SE 0,035; %95 GA −0,221 – −0,058). Logit kestirimi sıfırdan ayrı ama <b>hipotezin tersi yönde</b> (kayma negatif); tek yönlü test bu yüzden p ≈ 1 verir.
+<br><b>Karar:</b> <span class="r bel">etki gösterilemedi</span>. z² için öncül eşdeğerlik sınırı aşılamadığından ifade "sonuç belirsiz". Logit kayması ters yönlü bir keşifsel bulgu olarak raporlanır, hipotez cümlesi olarak değil.
+</div>
+
+<h2>H2 · COVID</h2>
+<div class="kart">
+<h3>Soru</h3>
+COVID'in tahmin hatasına etkisi var mı ve COVID yüküyle (Eurostat aşırı ölüm yüzdesi) artıyor mu (doz–yanıt)?
+<h3 style="margin-top:10px">Karar kuralı (ön kayıt Bölüm 8; her yanıt için)</h3>
+<table>
+<tr><th>Koşul</th><th>Eşik</th><th>z²</th><th>Logit</th></tr>
+<tr><td>1 · Etki</td><td>β &gt; 0 tek yönlü, Holm sonrası p &lt; 0,05 (log N modelde)</td><td>ham 0,951 → Holm 1 <span class="r kal">✗</span></td><td>ham 0,088 → Holm 0,438 <span class="r kal">✗</span></td></tr>
+<tr><td>2 · Geri dönüş</td><td>2023–2025 katsayıları 2020–2021'den tek yönlü anlamlı küçük</td><td>p = 0,906 <span class="r kal">✗</span></td><td>p = 0,053 <span class="r kal">✗</span></td></tr>
+<tr><td>3 · Dengeli panel + kompozisyon</td><td>koşul 1 her ikisinde de sağlanır</td><td>Holm 1 / 1 <span class="r kal">✗</span></td><td>Holm 0,489 / 0,230 <span class="r kal">✗</span></td></tr>
+</table>
+<p class="alt">Kaynak: <code>output/13_h2/01_h2_varyantlar.csv</code>, <code>02_karar_kurali_girdileri.csv</code>; <code>output/17_evren/03_h2_kural.csv</code>. Eurostat'ta eksik ülke–yıl: 0.</p>
+<b>Kestirimler (10 puan aşırı ölüm başına):</b> z² artışı −0,154 (%95 GA −0,348 – 0,040, 1 puan başına −0,015); logit odds oranı 1,053 (1 puan başına katsayı 0,0052, GA −0,003 – 0,014).
+<br><b>Karar:</b> <span class="r bel">etki gösterilemedi · sonuç belirsiz</span>. En yakın sonuç logit (ham p = 0,088; geri dönüş p = 0,053) ama Holm sonrası yaklaşım gücü bırakmıyor.
+</div>
+
+<h2>H3 · Ayrışma</h2>
+<div class="kart">
+<h3>Soru</h3>
+Bazı ülkeler bazı serilerde Avrupa ortak yörüngesinden, örnekleme hatası ve ortak aşırı yayılımla açıklanamayacak kadar ve kalıcı biçimde ayrıştı mı?
+<h3 style="margin-top:10px">Karar kuralı (ön kayıt Bölüm 9 + S-09 Ek 3, benzetimle ayarlı)</h3>
+Toplu binom GLMM'de "test dönemi eğim varyansı = 0" LRT'si. <b>İkisi birden:</b> Holm sonrası Monte Carlo p &lt; 0,05 <b>ve</b> pratik önem (eğim SS fazlası × 8 ≥ 0,1 logit).
+<p class="alt">Neden Monte Carlo p? Asimptotik χ² p'si ayrışmasız dünyada bile hep alarm verdi (benzetim, 1.600 dünya). Bu yüzden karşılaştırma dağılımı benzetimle donduruldu (SHA-256 <code>cf7c80b2…</code>).</p>
+<table>
+<tr><th>Ölçü</th><th>Değer</th><th>Eşik</th><th></th></tr>
+<tr><td>LR</td><td>1855,9</td><td>—</td><td></td></tr>
+<tr><td>Monte Carlo p (8 koşulun en büyüğü)</td><td>0,647 (Holm 1)</td><td>&lt; 0,05</td><td><span class="r kal">✗</span></td></tr>
+<tr><td>Gözlenen eğim SS</td><td>0,078 (ayrışmasız ortanca 0,141; SS_fazla = 0)</td><td>SS_fazla × 8 ≥ 0,1</td><td><span class="r kal">✗</span></td></tr>
+</table>
+<p class="alt">Kaynak: <code>output/14_h3/01_toplu_test.csv</code>. İlk koşuda glmmTMB iterasyon sınırına takıldı; yalnız limitler artırılıp yeniden koşuldu, sonuç aynı çıktı (S-18). Yeni koşuda Hessian pozitif tanımlı.</p>
+<b>Karar:</b> <span class="r bel">ayrışma gösterilemedi</span> (olumsuz sonuç "ayrışma yok" diye yazılmaz).
+<br><b>Tek tek (keşifsel; q = 0,01, k = 3):</b> 119 seri işaretlendi, 15 aday (epidemiyolojik + tanım). Ayrışmasız dünyada bu eşikte beklenen aday sayısının ortancası 33 (%95: 41); gözlenen 15 bunun altında. Adaylar ülke/grup/yılla <code>output/14_h3/03_tek_tek_isaretler.csv</code> içinde.
+</div>
+
+<h2>H_D · Kompozisyon (zorunlu rakip açıklama)</h2>
+<div class="kart">
+<h3>Soru ve eşik (ön kayıt Bölüm 10)</h3>
+Gözlenen etki, ülke/laboratuvar/test hacmi değişiminden mi geliyor? Karar: etkinin %95 GA'sı hem dengeli panelde hem kompozisyon kovaryatlarıyla da sıfırı dışlamalı; aksi hâlde "kompozisyon değişimiyle karışık".
+<table>
+<tr><th>Test</th><th>Dengeli panel</th><th>Kovaryatlı</th><th>Sonuç</th></tr>
+<tr><td>H1-logit</td><td>sıfırı dışlıyor</td><td>sıfırı dışlıyor</td><td>kompozisyon değişimiyle açıklanmıyor</td></tr>
+<tr><td>H1-z²</td><td>dışlamıyor</td><td>dışlamıyor</td><td>kompozisyon değişimiyle karışık</td></tr>
+<tr><td>H2-z²</td><td>dışlamıyor</td><td>dışlamıyor</td><td>kompozisyon değişimiyle karışık</td></tr>
+<tr><td>H2-logit</td><td>dışlamıyor</td><td>dışlamıyor</td><td>kompozisyon değişimiyle karışık</td></tr>
+</table>
+<p class="alt">Kaynak: <code>output/15_kompozisyon/03_hd_karari.csv</code>. ATLAS N-sıçraması kuralıyla 191 ülke × patojen × yıl olayı bulundu. H3 için kompozisyon testi bu sürümde uygulanmadı.</p>
+Ana testlerin hiçbiri zaten anlamlı olmadığı için bu sonuç kararları değiştirmiyor; "etki yok" yorumunu sınırlıyor (H1-logit'in ters yönlü kayması kompozisyondan açıklanmıyor görünüyor).
+</div>
+
+<h2>GLASS tekrarı (kendi ailesi: iki test, Holm)</h2>
+<div class="kart">
+<table>
+<tr><th>Test</th><th>Sonuç</th><th>Sınıf</th></tr>
+<tr><td>GLASS-H2</td><td>β = 0,168 (SE 0,084), p = 0,030; ATLAS'ta aynı model β = −0,015; kaynak × etki etkileşimi p = 0,040; I² = 0,76</td><td><span class="r bel">belirsiz</span> (tekrar tutmadı, çelişmedi de demek güç)</td></tr>
+<tr><td>GLASS-H3</td><td>LR = 163,7, SS × 6 = 0,62, asimptotik p ≈ 1e-37</td><td><span class="r kes">ayrışma var (asimptotik; benzetim ayarı yok, keşifsel okunur)</span></td></tr>
+</table>
+<p class="alt">Kaynak: <code>output/16_glass_tekrar/</code>. GLASS H3'ün benzetim ayarı bu sürümde yok; ATLAS'ta aynı asimptotik p ayrışmasız dünyada da alarm verdiği için bu sonuç ATLAS'taki H3 kararıyla doğrudan karşılaştırılamaz. İki sonucun çelişkisi makalede açıkça yazılmalı.</p>
+</div>
+
+<h2>Ölçüm denetimi: GLASS ↔ ATLAS uyumu ve revizyon</h2>
+<div class="kart">
+Uyum: 1.002 birleşim, 21 ülke; ortalama fark d = 0,009 (%90 GA −0,068 – 0,085), ±0,1 içinde <b>eşdeğer</b>; Lin CCC = 0,976. Grup sınıfları: 4 uyumlu, 4 açıklanamayan fark, 1 ilaç–grup tanım farkıyla uyumlu. Revizyon (eski ↔ yeni GLASS): 2.848 ortak kayıt, 21 farklı, ortalama d = −0,001, eşdeğer. Kaynak: <code>output/10_uyum_revizyon/00_ozet.txt</code>. Bu denetim hipotez kararına girmez.
+</div>
+
+<h2>Ek-1 · Keşif bulgularının doğrulama grubunda yinelenmesi (Holm dışı)</h2>
+<div class="kart">
+<p class="alt">Ön kayıtlı tekrar ailesi (D-02 A; S-12). Eşikler makalenin kilitli protokollerinden ve ön kayıt 5.3'ten; yeni eşik konmadı. Kaynak: <code>output/14b_ek1/Ç15_ek1_k_testleri.csv</code>.</p>
+<table>
+<tr><th>Kural</th><th>Eşik</th><th>Doğrulama</th><th>Keşif</th></tr>
+<tr><td><b>K1</b> kapsama</td><td>%93–97 içinde eşdeğer (TOST) ve Kupiec/Christoffersen reddetmez</td><td>%98,7 · <span class="r kal">✗</span> (fazla geniş)</td><td>%95,1 · <span class="r gec">✓</span></td></tr>
+<tr><td><b>K2</b> binom kapsaması</td><td>2017–2025 değişimlerinde %75'in altında</td><td>%65,6 · <span class="r gec">✓</span></td><td>%65,8 · <span class="r gec">✓</span></td></tr>
+<tr><td><b>K3</b> standart değişim SS</td><td>SS 0,85–1,20 ve %95 kapsama %91–97</td><td>SS 0,82 · <span class="r kal">✗</span></td><td>SS 1,02 · <span class="r gec">✓</span></td></tr>
+<tr><td><b>K4a</b> düşük–yüksek bant farkı</td><td>fark &gt; 0, %95 GA sıfırı dışlar</td><td>+0,033 (0,013 – 0,053) · <span class="r gec">✓</span></td><td>+0,054 · <span class="r gec">✓</span></td></tr>
+<tr><td><b>K4b</b> β farkı (sonra − önce)</td><td>≥ 0,5 ve GA sıfırı dışlar</td><td>0,77 (0,05 – 1,59) · <span class="r gec">✓</span></td><td>1,01 · <span class="r gec">✓</span></td></tr>
+<tr><td><b>K4c</b> θ (orta bantta 2017+ ek hata)</td><td>θ &gt; 0, tek yönlü %5 (CR2)</td><td>0,25, p = 0,076 · <span class="r kal">✗</span></td><td>1,00, p = 0,130 · <span class="r kal">✗</span></td></tr>
+<tr><td><b>K5</b> korelasyon (havuzlanmış)</td><td>tür içi ≥ 0,35 ve türler arası ≤ 0,15</td><td>0,52 ve 0,03 · <span class="r gec">✓</span></td><td>0,76 ve 0,14 · <span class="r gec">✓</span></td></tr>
+<tr><td><b>K6</b> eğilimle uyum</td><td>≤ %62 (taban oranı yanında verilir)</td><td>%58,2 (taban %50,7) · <span class="r gec">✓</span></td><td>%52,6 · <span class="r gec">✓</span></td></tr>
+</table>
+<p class="alt">Doğrulamada 8 kuraldan 5'i sağlandı (K2, K4a, K4b, K5, K6); K1, K3 ve K4c sağlanmadı. K1 ve K3 modelin doğrulamada keşiften <b>daha temkinli</b> (aralıklar geniş, z dağılımı dar) olduğunu gösteriyor; bu "modelin bozulması" değil, ters yönde bir fark. K5 havuzlanmış biçimde değerlendirildi (S-12, kullanıcı kararı B).</p>
+</div>
+
+<h2>Keşifsel 2026–2027 tahmini (karara girmez)</h2>
+<div class="kart">
+748 serinin hepsi "belirsiz"; artacak ya da azalacak olarak ayrılan seri yok. Model yalnız geçmiş değişkenliği taşır; yeni standart ya da ağ değişikliğini bilemez. Kaynak: <code>output/18_kesifsel_tahmin/00_ozet.txt</code>.
+</div>
+
+<h2>Yapılmayanlar ve sınırlılıklar</h2>
+<ul>
+<li><b>Çoklu evren (17b):</b> yapılmadı (S-14); makalede belirtilecek.</li>
+<li>Bu sürümde uygulanmayan alt kalemler: 11'de yedek karma model; 12'de WCR bootstrap, GEE, "henüz değişmemiş kontrol"; 16'da GLASS H3 benzetim ayarı; 10'da Emons ve ResistanceMap karşılaştırması.</li>
+<li>Ekolojik çalışma, olasılıksız örneklem, ortak geçiş yılı (H1'de ülkeye göre zamanlama sınanamaz), verinin bir kısmı keşifte görüldü.</li>
+<li>Makalenin sayısal sonuçlarıyla karşılaştırma (Ç-23) henüz yapılmadı; ayrıca onay istenecek.</li>
+</ul>
+
+</body>
+</html>
