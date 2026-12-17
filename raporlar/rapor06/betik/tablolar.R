@@ -396,3 +396,36 @@ tablo("e34_E1_ulke", eu[order(z2_2015_16), .(iso3, sayi(100 * kapsama_2015_16, 1
       c("Ülke", "Kapsama 15--16 \\%", "$z^2$ 15--16", "n", "Kapsama 17--25 \\%", "$z^2$ 17--25", "n"), c(1.2, 2.4, 1.8, 1.0, 2.4, 1.8, 1.2),
       "Durum-uzay modeli: doğrulama ülkesi başına kapsama ve $z^2$", "output/19_posthoc_kalibrasyon/05_E1_ulke.csv", "Kaynak veri 09'un hücre dosyası; ülke özeti Python (Claude Duet).")
 cat("Ek tablolar yazıldı\n")
+
+# =====================================================================================================
+# Net etki büyüklükleri (betimsel) ve H3 işaretlerinin raporlama olaylarıyla çakışması (kullanıcı isteği, 17.12.2026)
+# =====================================================================================================
+ch <- fread(O("11_bozulma", "01_chow_birincil.csv")); h1v <- fread(O("12_h1", "01_h1_varyantlar.csv")); h2v <- fread(O("13_h2", "01_h2_varyantlar.csv"))
+tt3 <- fread(O("14_h3", "01_toplu_test.csv")); zy3 <- fread(O("09_suzgec_z", "03_dogrulama_yil.csv"))
+g <- function(d, v, y) d[varyant == v & yanit == y]
+ga_ <- function(e, l, u, d = 3) sprintf("%s (%s -- %s)", sayi(e, d), sayi(l, d), sayi(u, d))
+or_ <- function(e, l, u, k = 1) sprintf("OR %s (%s--%s)", sayi(exp(k * e), 2), sayi(exp(k * l), 2), sayi(exp(k * u), 2))
+r <- list(
+ c("Bozulma (H\\textsubscript{A})", "2019 sonrası $z^2$ artışı", sprintf("%s (SH %s)", sayi(ch[T == 2019, est], 3), sayi(ch[T == 2019, se], 3)), "birincil", "yok denecek kadar küçük; kapsama yine \\%97,6"),
+ c("Bozulma (H\\textsubscript{A})", "2020 sonrası $z^2$ artışı", sprintf("%s (SH %s)", sayi(ch[T == 2020, est], 3), sayi(ch[T == 2020, se], 3)), "birincil", "sıfıra çok yakın"),
+ c("Standart (H1)", "Etkilenen gruplarda $z^2$ (ATT)", ga_(g(h1v, "birincil", "z2")$est, g(h1v, "birincil", "z2")$ci95_l, g(h1v, "birincil", "z2")$ci95_u), "birincil (keşifsel)", "sıfır civarında"),
+ c("Standart (H1)", "Etkilenen gruplarda direnç düzeyi (ATT, logit)", paste(ga_(g(h1v, "birincil", "logit")$est, g(h1v, "birincil", "logit")$ci95_l, g(h1v, "birincil", "logit")$ci95_u), ";", or_(g(h1v, "birincil", "logit")$est, g(h1v, "birincil", "logit")$ci95_l, g(h1v, "birincil", "logit")$ci95_u)), "birincil (keşifsel)", "beklenenin tersi: küçük, tutarlı düşüş"),
+ c("COVID (H2)", "10 puan aşırı ölüm başına $z^2$", ga_(10 * g(h2v, "birincil", "z2")$est, 10 * g(h2v, "birincil", "z2")$ci95_l, 10 * g(h2v, "birincil", "z2")$ci95_u), "birincil", "doz--yanıt yok"),
+ c("COVID (H2)", "10 puan aşırı ölüm başına direnç", or_(g(h2v, "birincil", "logit")$est, g(h2v, "birincil", "logit")$ci95_l, g(h2v, "birincil", "logit")$ci95_u, 10), "birincil", "küçük artış yönünde, aralık 1'i içeriyor"),
+ c("COVID (H2)", "2020--21 ortak sıçrama, $z^2$", ga_(g(h2v, "ikincil_ortak_nabiz_ITS", "z2")$est, g(h2v, "ikincil_ortak_nabiz_ITS", "z2")$ci95_l, g(h2v, "ikincil_ortak_nabiz_ITS", "z2")$ci95_u), "ikincil (BH $q=0{,}016$)", "bütün ülkelerde tek seferlik artış"),
+ c("COVID (H2)", "2020--21 ortak değişim, direnç düzeyi (logit)", ga_(g(h2v, "ikincil_ortak_nabiz_ITS", "logit")$est, g(h2v, "ikincil_ortak_nabiz_ITS", "logit")$ci95_l, g(h2v, "ikincil_ortak_nabiz_ITS", "logit")$ci95_u), "ikincil", "direnç düzeyi biraz düştü"),
+ c("COVID (H2)", "Hastane kaynaklı $-$ diğer patojenler, 10 puan başına", or_(g(h2v, "ikincil_hastane_farki", "logit")$est, g(h2v, "ikincil_hastane_farki", "logit")$ci95_l, g(h2v, "ikincil_hastane_farki", "logit")$ci95_u, 10), "ikincil (BH $q=0{,}016$)", "hastane patojenlerinde seçici artış"),
+ c("COVID (betimsel)", "Yıllık ort. $z^2$, doğrulama: 2019 / 2020 / 2021 / 2022--25", sprintf("%s / %s / %s / %s--%s", sayi(zy3[yil == 2019, z2_ort], 2), sayi(zy3[yil == 2020, z2_ort], 2), sayi(zy3[yil == 2021, z2_ort], 2), sayi(min(zy3[yil >= 2022, z2_ort]), 2), sayi(max(zy3[yil >= 2022, z2_ort]), 2)), "betimsel", "2020 zirve, sonra iniş"),
+ c("Ayrışma (H3)", "Seri eğimlerinin SS'si (logit/yıl)", sprintf("%s (ayrışmasız benzetim ortancası %s; fazla SS 0)", sayi(tt3$sd_egim, 3), sayi(tt3$sd_null_ortanca_temkinli, 3)), "birincil", "ayrışmasız dünyadan bile az yayılım"))
+tablo("t31_net_etki", rbindlist(lapply(r, as.list)), c("Konu", "Ölçü", "Kestirim (\\%95 GA)", "Statü", "Betimsel okuma"), c(2.4, 4.4, 4.0, 2.2, 3.4),
+      "Net etki büyüklükleri: her konunun nokta kestirimi ve aralığı (betimsel özet)", "output/11_bozulma, 12_h1, 13_h2, 14_h3, 09_suzgec_z",
+      "Bu tablo karar değil, büyüklük özetidir. Karar kuralları ve $p$ değerleri Bölüm~\\ref{sec:sonuc}'te. OR: odds oranı.")
+tt <- fread(O("14_h3", "03_tek_tek_isaretler.csv"))
+su <- tt[, .(toplam = .N, gecici = sum(sinif == "gecici"), kompoz = sum(sinif == "kompozisyon_adayi"), degerlendirilemez = sum(sinif == "kalicilik_degerlendirilemez"),
+             tanim = sum(sinif == "tanim_adayi"), epid = sum(sinif == "epidemiyolojik_aday"), meta = sum(meta_olay)), by = ulke][order(-toplam)]
+su <- rbind(su, su[, .(ulke = "Toplam", toplam = sum(toplam), gecici = sum(gecici), kompoz = sum(kompoz), degerlendirilemez = sum(degerlendirilemez), tanim = sum(tanim), epid = sum(epid), meta = sum(meta))])
+tablo("t32_h3_raporlama", su[, .(ulke, toplam, gecici, kompoz, degerlendirilemez, tanim, epid, sprintf("%d (\\%%%s)", meta, sayi(100 * meta / toplam, 0)))],
+      c("Ülke", "İşaretlenen seri", "Geçici", "Kompozisyon adayı", "Kalıcılık değerlendirilemez", "Tanım adayı", "Epidemiyolojik aday", "Raporlama olayıyla çakışan"), c(1.4, 1.8, 1.4, 2.2, 2.6, 1.6, 2.2, 2.6),
+      "H3 tek tek işaretler: ülke başına sınıflar ve raporlama/kompozisyon olaylarıyla çakışma (betimsel)", "output/14_h3/03_tek_tek_isaretler.csv",
+      "Raporlama olayı: işaretin başlangıç yılı $t$ için $t-1$, $t$, $t+1$'de olay listesinde (laboratuvar sayısı, kapsama, N sıçraması, bileşim) bir olay. Sayım ön kayıtlı sınıflamadan okunur; test değildir.")
+cat("Ek iki tablo yazıldı\n")
