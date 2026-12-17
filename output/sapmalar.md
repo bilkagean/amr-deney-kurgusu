@@ -452,3 +452,11 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
 - **Sözcük:** ana metin (EN) 2.773 (özgün 3.450; sınır ≈ 3.500), özet 235, ana metinde 6 öge.
 - **Yeni test ya da hesap yok;** bütün sayılar özgün makaleden ve Rapor 6–7 çıktılarından. Sekiz Word dosyası şema denetiminden geçti.
 
+### S-29 · Keşif–doğrulama tek hikâyesi ve kriz çerçevesi (17.12.2026; kapanış sonrası)
+- **İstek:** yan sohbetten üç iletim (tek hikâye: keşif ve doğrulama; kriz çerçevesi; uzunluk, 15 ülke, açık ön kayıt). Yan sohbet onayı kullanıcıya doğrudan soruldu; kullanıcı: "Uygula, metin yerelde kalsın". Depo görünürlüğü kullanıcı kararıyla açık (PUBLIC) kalıyor.
+- **Ne yapıldı:** "Part A/B" etiketi yalnız Yöntem'de bir kez; metin "bütün ülkeler / ayrılmış ülkeler". Bulgular'da "Kriz modeli bozdu mu?" (üç bulgu), aralıklar bölümü genişlik yorumuyla; Tartışma ve Sonuç kriz çerçevesiyle. Taslak notu (ilk satır) çıkarıldı. Model ayarları cümlesi S-06/S-07 ile doğrulandı (yalnız keşif yarısının 2005–2014 eğitim yılları ve 2015–2016 iç dilimi). "Kilitli sınamalardan sonra iki yarı birlikte" cümlesi post hoc bölünme analizine (S-22/S-23) dayanır. Açık ön kayıt: GitHub PublicEvent 08.12.2026, ön kayıt kilidi 10.12.2026; bağlantı anonim değerlendirme için metinde verilmedi.
+- **Dil sınırı:** "bozmadı" yerine "bozulduğu gösterilemedi / bozulmadı (kapsama %97,6)"; "kör tekrarlandı" yerine "analist körken ve kurallar kilitliyken tekrarlandı"; "COVID etkisi var" yazılmadı.
+- **Sözcük:** ana metin (EN) 3.071, özet 250, halk sağlığı mesajı 193; ana metinde 6 öge.
+- **Gizlilik:** makale metni içeren `scripts/tr_icerik_24.py` git'ten çıkarıldı; metin artık `kaynak-paket/earsdeg/07_bolumB_odakli/icerik_24.py` (git dışı). Önceki commit'lerde makale metni geçmişte duruyor (`scripts/23_makale_ekli.py`, eski `scripts/tr_icerik_24.py`, `notlar/48`).
+- **Yeni test ya da hesap yok.**
+

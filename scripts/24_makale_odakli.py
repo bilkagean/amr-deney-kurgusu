@@ -9,6 +9,7 @@ Girdi : kaynak-paket/earsdeg/03_makale/Makale_{EN_calisma,TR_inceleme}_kopyasi.d
         Makale_{EN,TR}_BolumB_odakli.docx           (vurgusuz)
         Ek_Dosya_{EN,TR}_BolumB_odakli_fosforlu.docx / Ek_Dosya_{EN,TR}_BolumB_odakli.docx
 Hesap yok. Sayılar özgün makaleden (A) ve Rapor 6–7 / output/ dosyalarından (B); kaynakları 00_DEGISIKLIKLER.md'de.
+Makale metni git dışında: kaynak-paket/earsdeg/07_bolumB_odakli/icerik_24.py.
 Metin işaretleri: ==...== sarı vurgu (B bölümü), **...** kalın, *...* italik.
 Kullanım: python scripts/24_makale_odakli.py <accept_changes.py yolu>
 """
@@ -24,13 +25,15 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm
 
-from tr_icerik_24 import EN, TR  # noqa: E402  (aynı klasör)
 
 KOK = Path(__file__).resolve().parent.parent
 GIRDI = KOK / "kaynak-paket/earsdeg/03_makale"
 EKLI = KOK / "kaynak-paket/earsdeg/06_bolumB_ekli"
 CIKTI = KOK / "kaynak-paket/earsdeg/07_bolumB_odakli"
 ACCEPT = sys.argv[1] if len(sys.argv) > 1 else None
+# Makale metni git dışında tutulur (kullanıcı kararı 17.12.2026): kaynak-paket/earsdeg/07_bolumB_odakli/icerik_24.py
+sys.path.insert(0, str(CIKTI))
+from icerik_24 import EN, TR  # noqa: E402
 
 ONCE = {qn("w:" + t) for t in (
     "rStyle rFonts b bCs i iCs caps smallCaps strike dstrike outline shadow emboss imprint "
@@ -130,6 +133,7 @@ def kur(C, giris, dil):
     H2, H3, FP, BT = ST["Heading 2"], ST["Heading 3"], ST["First Paragraph"], ST["Body Text"]
 
     metni_degistir(P[0], C["baslik"])
+    P[1].getparent().remove(P[1])  # taslak notu ("Working draft v0.8 ...") gönderim kopyasında olmaz
     for i, k in zip(range(3, 8), ("oz_arka", "oz_amac", "oz_yontem", "oz_bulgu", "oz_sonuc")):
         metni_degistir(P[i], C[k])
     for i, k in zip(range(10, 13), ("hsm1", "hsm2", "hsm3")):

@@ -26,8 +26,8 @@ L <- list(
   en = list(
     dec = ".", big = ",",
     # Şekil 1 · infografik
-    i_bas = "Two-part design: discovery in all countries, replication in held-out countries",
-    i_a = "PART A · all countries", i_b = "PART B · held-out countries", i_c = "FINDINGS AFTER 2017",
+    i_bas = "Two steps: discovery in all countries, validation in held-out countries",
+    i_a = "ALL COUNTRIES · discovery", i_b = "HELD-OUT COUNTRIES · validation", i_c = "FINDINGS AFTER 2017",
     i_a1 = "30 countries\n25 organism–antimicrobial groups\nEARS-Net, 2000–2025",
     i_a2 = "Hypotheses time-stamped;\nconstants frozen on data up to 2017",
     i_a3 = "65.5%", i_a3t = "of later changes inside\nbinomial 95% intervals",
@@ -37,7 +37,7 @@ L <- list(
     i_b3 = "State-space model fitted on the\ndiscovery half, 2005–2014, and frozen",
     i_b4 = "8 replication rules\n5 pre-registered tests",
     r = c("5 of 8 replication rules met",
-          "Frozen model held through the pandemic\n(95% intervals covered 97.6%; no break)",
+          "Frozen model did not deteriorate through\nthe pandemic (95% intervals covered 97.6%)",
           "Pandemic effect not confirmed\nby the pre-specified test",
           "Hospital bacteria: resistance rose with\npandemic burden (secondary analysis)",
           "2020 change in laboratory standards could\nnot be separated from the pandemic",
@@ -60,13 +60,13 @@ L <- list(
     h3_lr = "likelihood ratio", h3_sd = "SD of country slopes",
     h3_x = "1,600 datasets simulated without divergence; red: observed", sayi = "datasets",
     # Şekil 4
-    kesif = "discovery countries (B)", dogr = "held-out countries (B)", tum = "all 30 countries (A)",
+    kesif = "discovery half", dogr = "held-out half", tum = "all 30 countries",
     once = "up to 2017", sonra = "2017 and later", beta = "exponent β of p(1 − p)"
   ),
   tr = list(
     dec = ",", big = ".",
-    i_bas = "İki bölümlü tasarım: bütün ülkelerde keşif, ayrılmış ülkelerde tekrar",
-    i_a = "A BÖLÜMÜ · bütün ülkeler", i_b = "B BÖLÜMÜ · ayrılmış ülkeler", i_c = "2017 SONRASI BULGULAR",
+    i_bas = "İki adım: bütün ülkelerde keşif, ayrılmış ülkelerde doğrulama",
+    i_a = "BÜTÜN ÜLKELER · keşif", i_b = "AYRILMIŞ ÜLKELER · doğrulama", i_c = "2017 SONRASI BULGULAR",
     i_a1 = "30 ülke\n25 tür–antimikrobiyal grubu\nEARS-Net, 2000–2025",
     i_a2 = "Hipotezler zaman damgalı;\nsabitler 2017'ye kadarki veriyle donduruldu",
     i_a3 = "%65,5", i_a3t = "sonraki değişimlerin binom\n%95 aralıkları içinde kalanı",
@@ -76,7 +76,7 @@ L <- list(
     i_b3 = "Durum-uzay modeli keşif yarısında\n2005–2014 verisiyle kuruldu ve donduruldu",
     i_b4 = "8 tekrar kuralı\n5 ön kayıtlı sınama",
     r = c("8 tekrar kuralından 5'i sağlandı",
-          "Dondurulan model pandemi boyunca tuttu\n(%95 aralıklar %97,6 kapsadı; kırılma yok)",
+          "Dondurulan model pandemi boyunca bozulmadı\n(%95 aralıklar %97,6 kapsadı)",
           "Pandemi etkisi önceden belirlenen\nsınamayla doğrulanmadı",
           "Hastane bakterileri: direnç pandemi yüküyle\ndaha çok arttı (ikincil analiz)",
           "2020 laboratuvar standardı değişikliği\npandemiden ayrılamadı",
@@ -96,7 +96,7 @@ L <- list(
     z2y = "z² değişimi", ory = "odds oranı", tah = "kestirim (%95 GA)",
     h3_lr = "olabilirlik oranı", h3_sd = "ülke eğimlerinin SS'si",
     h3_x = "ayrışmasız benzetilmiş 1.600 veri; kırmızı: gözlenen", sayi = "veri sayısı",
-    kesif = "keşif ülkeleri (B)", dogr = "ayrılmış ülkeler (B)", tum = "30 ülkenin tümü (A)",
+    kesif = "keşif yarısı", dogr = "ayrılmış yarı", tum = "30 ülkenin tümü",
     once = "2017'ye kadar", sonra = "2017 ve sonrası", beta = "p(1 − p) üssü β"
   )
 )
