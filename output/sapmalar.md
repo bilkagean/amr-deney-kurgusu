@@ -435,3 +435,9 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
 - **Depo denetimi:** GitHub'dan temiz klon; gizli ya da üçüncü taraf dosya yok; kod kilidi ek listesi (S-18) ve çıktı klasörlerinin SHA-256 listeleri uydu (istisnalar README'de açıklandı); 71 R dosyası ayrıştı, Python betikleri derlendi. `scripts/08f_h1_kalibrasyon_kesfi.R`'deki sabit yerel yol `getwd()` ile değiştirildi (kod kilidi dışı; hesap değişmez).
 - **Git dışı veri:** Sentetik ham benzetim dalları (`output/08_benzetim/ana_run4_raw/` ve pilot ham klasörleri, D-16 A gereği git dışı) GitHub sürümü `arastirma-sonu`'na ek olarak kondu (`benzetim_ham_dallar.tar.gz`, SHA-256 `6abf40957c8e7edfeb871a653e6b71cff521370cf329020b6387ea25c9b66ffe`). Ham veri, dış ham dosyalar ve `kaynak-paket/` gizlilik gereği yalnız yerel diskte kalır.
 - **Onay:** kullanıcı (17.12.2026; "projeye son commiti atıp kapatalım").
+
+### S-27 · Makalenin B bölümü eklenmiş hali (17.12.2026; kapanış sonrası)
+- **Ne yapıldı:** Makalenin İngilizce çalışma kopyasına ve ek dosyasına B bölümünün sonuçları izlenen değişiklik olarak işlendi (`scripts/23_makale_ekli.py`): Rapor 7'nin önerilen metinleri A–H, notlar/43 madde 1–7, yeni Bulgular paragrafı (H_A, H1, H2, H3), ek dosyada Supplementary Methods S8, Tablo S10–S14, Text S4–S5. Yazara kalan kararlar (başlık, özet, analiz kümesi, β aralıkları, araç beyanı) yorum olarak bırakıldı.
+- **Çıktılar:** `kaynak-paket/earsdeg/06_bolumB_ekli/` (gönderilmemiş makale; git dışı), değişiklik listesi `00_DEGISIKLIKLER.md`.
+- **Yeni test ya da hesap yok;** sayılar kayıtlı çıktılardan ve Rapor 6–7'den. Word dosyaları şema ve izlenen değişiklik denetiminden geçti.
+- **Onay:** kullanıcı (17.12.2026; "makalenin ekli halini bizim raporlara göre verir misin").
