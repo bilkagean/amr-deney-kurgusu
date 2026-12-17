@@ -346,3 +346,17 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
 - **Ne yapıldı:** Kod kilidinden (S-16, S-18 eki) sonra 10–18 betikleri gerçek veride koşturuldu (11–14 önce, 10, 14b, 15, 16 aynı anda, sonra 17 ve 18; hepsi Mac'te, hepsi rc = 0). Süreler: 10 = 2 sn, 15 = 4 sn, 16 = 7 sn, 14b = 931 sn, 17 = 1 sn, 18 = 32 sn. Doğrulayıcı kararlar `output/17_evren/` içinde; her sayı ilgili betik ve klasörden gelir.
 - **Sapma:** yalnız S-18 (14_h3 optimizasyon limitleri). Çoklu evren (17b) yapılmadı (S-14).
 - **Dil:** Kararlar "gösterilemedi / sonuç belirsiz" diliyle yazılır; "kanıtlandı" denmez.
+
+### S-20 · D-10 B duyarlılık analizi (KEŞİFSEL, veri görüldükten sonra) — PLAN, KULLANICI ONAYI BEKLİYOR; henüz kodlanmadı ve koşmadı (17.12.2026)
+- **Gerekçe:** 09 çıktısında doğrulama serilerinin iç dilim z²'si 0,806 ve kapsaması %98,8 (keşifte 1,049 ve %95,7); Ek-1 K1 ve K3 de doğrulamada aralıkların geniş olduğunu gösterdi. Olası neden D-10 B: doğrulama serilerinin eğilim sapmaları (u_i, v_s) her çekilişte önselden çekilir, keşif serileri kendi sonsallarını kullanır; tahmin SD'si büyür, z² küçülür, z² testlerinin (H_A, H1-z², H2-z²) gücü düşebilir. Yan sohbetin önerisi, kullanıcı "Evet, planını önce yazıp kayda geçir" dedi.
+- **Statü:** doğrulayıcı kararları DEĞİŞTİRMEZ. Ana sonuç `output/09_suzgec_z`, `11`–`17` aynen kalır. Sonuçlar "veri görüldükten sonra yapılmış keşifsel duyarlılık" diye etiketlenir ve yan yana raporlanır. Kilitli betiklere dokunulmaz; yeni betik ve yeni çıktı klasörü.
+- **Yöntem (sabit; sonuca bakmadan yazıldı):**
+  1. Yalnız eğitimde gözlemi olmayan (doğrulama) seriler etkilenir; keşif serileri aynen kalır. Dondurulmuş sonsalın üst parametreleri (delta_g, s_u, s_v, düzey ve ölçüm parametreleri) her çekilişte değişmez.
+  2. Her doğrulama serisi için, o çekilişte, seri eğilimi τ² = s_u² + s_v² önselli yaklaşık normal koşullu sonsal çekilir: önsel ortalaması delta_g; gözlem, serinin 2005–2016 verisinden en küçük kareler eğilimi (ampirik logit, binom örnekleme varyansı) ve onun varyansıdır. Çekiliş başına bir tane çekilir (ortalama değil), böylece belirsizlik korunur. Ülke ve seri ayrıştırması yapılmaz; toplam seri eğilimi tek terim olarak çekilir.
+  3. 2017–2025 verisi hiçbir yerde kestirimde kullanılmaz (yalnız ≤ 2016).
+  4. 09 mantığı aynı süzgeçle yeniden koşar (200 çekiliş × 1000 parçacık, tohum karması aynı); çıktı `output/09b_d10b_duyarlilik/`.
+  5. Aynı dosyalarla, aynı kurallarla yalnız z² tabanlı analizler tekrarlanır: 11 (H_A birincil Chow ve kapsama), 12 (H1-z²), 13 (H2-z²). Logit testleri bu girdiye bağlı değildir, tekrarlanmaz.
+- **Raporlama:** iç dilim ve test dönemi ort. z² ve kapsama (ana ve duyarlılık yan yana); H_A, H1-z², H2-z² ham p, ATT/β ve aralıkları. Ana kararlar değişmiş ya da değişmemiş olarak yazılır; Holm ailesi yeniden kurulmaz. Sonuç ne olursa olsun makalede "D-10 B seçimi z² testlerinin gücünü etkilemiş olabilir; duyarlılık analizi (veri görüldükten sonra) şöyle gösterdi" biçiminde yazılır.
+- **Sınırlılık:** seçilen kestirim yöntemi (yaklaşık normal koşullu sonsal) tek bir seçimdir; başka bir kestirim farklı sonuç verebilir. Sonuçlara bakıp yöntem değiştirilmez.
+- **Maliyet:** kod ≈ 1–2 saat, koşu ≈ 15–20 dk, Mac. Bulut gerekmez.
+- **Onay:** BEKLİYOR (kullanıcı yalnız planı yazmamı istedi; kodlama ve çalıştırma ayrı onay).
