@@ -398,3 +398,12 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
   - R6: H2 MDE (%80 güç, tek yönlü α 0,05 ve 0,01; t dağılımı, Satterthwaite df; `output/13_h2/01_h2_varyantlar.csv`).
 - **Karşılaştırma ölçütü:** R1–R4 ve R6 Duet ile aynı tanımlarla aynı veriden olduğu için yuvarlama düzeyinde eşleşmeli; R5 farklı tohumla benzer dağılım vermeli.
 - **Betik:** `scripts/21_s22_r_yeniden_uretim.R`; çıktı `output/21_s22_r_yeniden_uretim/`.
+
+### S-23 · SONUÇ: S-22'nin R'de yeniden üretimi (17.12.2026)
+- **Betik:** `scripts/21_s22_r_yeniden_uretim.R` (SHA-256 `c7d3e8039f48…`; yapay veride sınandı; 14b'nin K3 kodu). Çıktı: `output/21_s22_r_yeniden_uretim/`.
+- **Uygulama ayrıntısı (ilk gerçek koşu NaN hatasıyla durunca, sonuçlar görülmeden eklendi):** bir türün moment sabiti N ≤ 0 çıkarsa o tür "kestirilemedi" sayılır, değişimleri SS ve kapsamadan çıkar, düşen sayı raporlanır.
+- **Eşleşenler:** K3 yeniden üretimi birebir (SS 0,820, %97,3, n 7.436); keşif kendi sabitleriyle birebir (1,023, %94,1). H2 MDE birebir (%80 güç; z² 0,224 / 0,322, OR 1,10 / 1,15; α 0,05 / 0,01). Rastgele bölünmeler benzer: 200 bölünmede aktarım ort. SS 1,01 (%5–95: 0,84–1,17); kendi sabitleriyle ort. 1,01 (0,94–1,09).
+- **Eşleşmeyenler (S-22 düzeltilmeli):**
+  1. Doğrulama grubunda *S. pneumoniae*'nin 2011–2016 sabiti negatif (N = −1.841; o türde örneklemenin ötesinde değişkenlik ölçülmüyor). S-22 bu negatif sabiti hesapta tuttu: 51 değişimde z tanımsız (SS'den sessizce düştü), kalan 368'de varyans küçülüp z şişti (tür SS 2,16). Doğru işlemle doğrulama kendi sabitleriyle **SS 0,99, kapsama %95,3** (n 7.017; 419 değişim kestirilemedi), S-22'deki 1,08 / %93,8 değil. Ters yön (doğrulama sabitleri → keşif) **1,22 / %90,8** (402 düştü), 1,33 / %89,2 değil.
+  2. Ön kayıtlı bölünmenin yüzdelik sırası: R'de 200 bölünmenin 8'i ≤ 0,82 (**%4**); S-22'deki %0,5 (en düşük %1) tutmuyor. Fark tohumdan ve S-22'nin Lihtenştayn'ı karıştırmasından da gelebilir; her iki koşu da "alışılmadık düşük, ama aşırı uç değil" ile uyumlu.
+- **Yorum:** S-22'nin ana sonucu güçlenerek tutar: doğrulama ülkeleri kendi önceki yıllarının sabitleriyle hedef aralıkta (SS 0,85–1,20, kapsama %91–97) kalibredir; K3'ün başarısızlığı sabitlerin ülke grupları arasında aktarılmasından geliyor. Makaleye girecek sayılar S-23'tekilerdir. Alternatif işlem (negatif sabiti "fazla değişkenlik yok", yani yalnız binom varyansı saymak) hesaplanmadı.

@@ -1,0 +1,5 @@
+analiz,sd_z,kapsama,n,n_dusen
+R1_K3_yeniden (kesif sabitleri -> dogrulama),0.820041889727918,0.97270037654653,7436,0
+R2_dogrulama_kendi_sabitleri,0.99081831758459,0.953398888413852,7017,419
+R3_kesif_kendi_sabitleri,1.02342960025228,0.940855927698033,7524,0
+R4_ters (dogrulama sabitleri -> kesif),1.21921581321279,0.908452681830946,7122,402

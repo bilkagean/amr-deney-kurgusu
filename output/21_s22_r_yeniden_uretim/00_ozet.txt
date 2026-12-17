@@ -1,0 +1,18 @@
+                                         analiz      sd_z   kapsama     n
+                                         <char>     <num>     <num> <int>
+1: R1_K3_yeniden (kesif sabitleri -> dogrulama) 0.8200419 0.9727004  7436
+2:                 R2_dogrulama_kendi_sabitleri 0.9908183 0.9533989  7017
+3:                     R3_kesif_kendi_sabitleri 1.0234296 0.9408559  7524
+4:       R4_ters (dogrulama sabitleri -> kesif) 1.2192158 0.9084527  7122
+   n_dusen
+     <int>
+1:       0
+2:     419
+3:       0
+4:     402
+   ort_sd_z       q05      q95 ort_kapsama gercek_sd_z gercek_yuzdelik
+      <num>     <num>    <num>       <num>       <num>           <num>
+1: 1.009367 0.8435572 1.174816   0.9451703   0.8200419            0.04
+   bolunme_dusen_var kendi_ort_sd_z kendi_q05 kendi_q95
+               <int>          <num>     <num>     <num>
+1:                 9       1.012217 0.9359058  1.088331
