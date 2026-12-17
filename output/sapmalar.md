@@ -388,3 +388,13 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
   - H2 (10 puan aşırı ölüm başına; GA'lar `output/13_h2`'nin ön kayıtlı çıktısı): z² −0,15 (%95 GA −0,35 – 0,04); odds oranı 1,05 (0,97–1,15). Post hoc MDE (%80 güç, tek yönlü α 0,05 / 0,01): z² 0,22 / 0,32; OR 1,10 / 1,15.
   - H3: gözlenen eğim SS 0,078, ayrışmasız 1.600 benzetim dünyasının hepsinden küçük (en küçük 0,086) → fazla ayrışma sınırlanamıyor. LR, 8 koşulun 4'ünde (kompozisyon var) boş dağılımın %95'ini aşıyor (MC p 0,005–0,65); ön kayıtlı temkinli kural en büyüğünü alır. Güç benzetimi yapılmadı.
 - **Dil:** "Verilerle uyumlu" denir; "kanıtlandı" denmez. Makalede "post hoc, after unblinding" diye etiketlenir.
+
+### S-23 · S-22'nin (Claude Duet, Python) R'de bağımsız yeniden üretimi — PLAN (17.12.2026)
+- **Gerekçe:** S-22 sayıları Python'da, makale kestiricilerinin yeniden yazılmış bir sürümüyle üretildi. Kullanıcı R'de yeniden üretilip kayda geçmesini onayladı ("Evet"). Amaç sayıların bağımsız ikinci bir uygulamayla doğrulanması; yeni bir analiz değil.
+- **Statü:** post hoc, keşifsel (S-22 ile aynı); hiçbir karar değişmez.
+- **Yöntem (sonuca bakmadan sabit):** `R/kopru_makale_yontemi.R` işlevleri (14b'deki K3 ile birebir aynı kod: `degisimler`, `N_moment`, `tek_sabit_z`, `tek_sabit_ozet`). Sabitler: grubun 2011–2016 iki uçlu 1–3 yıllık değişimleri; değerlendirme: iki ucu 2017–2025, 1–6 yıllık değişimler.
+  - R1: K3 yeniden üretimi (keşif sabitleri → doğrulama). R2: doğrulama kendi sabitleriyle. R3: keşif kendi sabitleriyle. R4: doğrulama sabitleri → keşif.
+  - R5: 200 rastgele 15/15 bölünme (Lihtenştayn dışarıda; 30 ülke; tohum 20261223; Duet'ten bağımsız tohum), her bölünmede ilk yarının sabitleri ikinci yarıya: SS ve kapsama dağılımı; ön kayıtlı bölünmenin SS'sinin yüzdelik sırası.
+  - R6: H2 MDE (%80 güç, tek yönlü α 0,05 ve 0,01; t dağılımı, Satterthwaite df; `output/13_h2/01_h2_varyantlar.csv`).
+- **Karşılaştırma ölçütü:** R1–R4 ve R6 Duet ile aynı tanımlarla aynı veriden olduğu için yuvarlama düzeyinde eşleşmeli; R5 farklı tohumla benzer dağılım vermeli.
+- **Betik:** `scripts/21_s22_r_yeniden_uretim.R`; çıktı `output/21_s22_r_yeniden_uretim/`.
