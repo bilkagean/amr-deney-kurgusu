@@ -1,0 +1,4 @@
+Eurostat'ta eksik ülke–yıl (2020–2022): 0 (birincilden çıkar)
+z2: β p_ham = 0.9506; geri dönüş p = 0.9059 (sağlanmadı)
+logit: β p_ham = 0.08766; geri dönüş p = 0.05309 (sağlanmadı)
+CR2 Woodbury–clubSandwich en büyük göreli fark: 1.04e-13

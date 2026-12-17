@@ -1,0 +1,9 @@
+T = 2019: β = 0.070 (SE 0.040), p = 0.05221, Holm p = 0.1044, kapsama (≥T) = 0.976 -> bozulmadı
+T = 2020: β = 0.002 (SE 0.046), p = 0.4868, Holm p = 0.4868, kapsama (≥T) = 0.976 -> bozulmadı
+H_A KARARI: bozulma gösterilemedi (H_A reddedilmedi)
+CR2 Woodbury–clubSandwich en büyük göreli fark: 8.25e-15
+sup-Wald = 11.27 (en büyük T = 2023), bootstrap p = 0.0520
+Giacomini–Rossi: en büyük |istatistik| = 4.77 (μ = 0.27, %5 kritik değer 3.012) -> göreli performans değişti
+Christoffersen (yıl bootstrap): fark 0.008, LR 0.16, p_boot = 0.7138
+Varyans bileşeni LRT (yıl): LR = 11.00, p = 0.0004548, yıl SS = 0.108
+UYGULANMAYAN (bu sürüm): yedek karma modelin z'leri (yedek model kurulmadı)

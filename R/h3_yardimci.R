@@ -30,8 +30,7 @@ h3_panel_hazirla <- function(dt) {
 # U1: Toplu test. LRT (seri test dönemi eğim varyansı = 0), 50:50 chi-kare karışımı.
 # Karar 4.10 A: Holm düzeltmeli p < 0,05 VE eğim SS x 8 >= 0,1 logit (Holm sırası çağıran tarafta).
 # ---------------------------------------------------------------------------------------------
-h3_toplu_test <- function(d) {
-  ctrl <- glmmTMBControl(parallel = 1L)
+h3_toplu_test <- function(d, ctrl = glmmTMBControl(parallel = 1L)) {
   m0 <- glmmTMB(cbind(R, N - R) ~ gy + (1 | seri) + (1 | obs),
                 family = binomial, data = d, control = ctrl)
   m1 <- glmmTMB(cbind(R, N - R) ~ gy + (1 + t_test || seri) + (1 | obs),

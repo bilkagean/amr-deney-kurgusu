@@ -62,7 +62,8 @@ pan <- h3_panel_hazirla(h[, .(ulke = iso3, g, seri = paste(iso3, g, sep = "_"), 
 yaz_g("H3 paneli: %d hücre, %d seri, %d ülke", nrow(pan), uniqueN(pan$seri), uniqueN(pan$ulke))
 
 # ---- Toplu test (doğrulayıcı) -----------------------------------------------------------------
-tt <- h3_toplu_test(pan)
+# S-18: gözlenen veride ilk koşuda eval.max sınırına takıldı; yalnız optimizasyon limitleri artırıldı (model/test aynı).
+tt <- h3_toplu_test(pan, ctrl = glmmTMBControl(optCtrl = list(eval.max = 5000L, iter.max = 5000L), parallel = 1L))
 oz <- tt$ozet
 bv <- readRDS(BASVURU)
 mc <- bv$toplu[, .(n = .N, n_buyuk_esit = sum(LR >= oz$LR), sd_ortanca = median(sd_egim)), by = kosul]

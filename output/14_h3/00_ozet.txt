@@ -1,0 +1,3 @@
+H3 paneli: 7133 hücre, 345 seri, 15 ülke
+Toplu test: LR = 1855.9; Monte Carlo p (temkinli, 8 koşulun en büyüğü) = 0.6468; SS = 0.078, SS_fazla = 0.000 (×8 = 0.000) -> pratik önem yok
+Tek tek (keşifsel, q = 0,01, k = 3): 119 seri işaretlendi, 15 aday (epidemiyolojik + tanım); ayrışmasız dünyada en yüksek koşulun ortancası 33.0 (%95: 41.0)

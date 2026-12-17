@@ -334,3 +334,10 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
 - **Ne yapıldı:** Kod kilidi ve ham veri SHA-256 denetimleri temizken (S-16), kullanıcının o anki açık onayıyla (`KORLUK_ACILIS_ONAY=evet`) `scripts/09_suzgec_z.R` gerçek veride koşturuldu. 780 seri (keşif 390, doğrulama 390), 200 çekiliş × 1000 parçacık, 79 sn; hata ve sapma yok. Çıktılar: `output/09_suzgec_z/` (SHA-256: `SHA256SUMS_09.txt`).
 - **Görülen veri:** Doğrulama ülkeleri ve 2017–2025 verisi ilk kez bu koşuda okundu; körlük bu andan itibaren açıktır. Sonuçlar 10–18 zincirinde ön kayıtlı kurallarla yorumlanır.
 - **Onay:** kullanıcı (17.12.2026, "Evet, körlüğü aç").
+
+### S-18 · 14_h3: toplu GLMM optimizasyon limitlerinin artırılması (17.12.2026)
+- **Ne oldu:** Kilitten sonraki ilk gerçek koşuda (`14_h3.R`) glmmTMB "function evaluation limit reached without convergence" uyarısı verdi (LR = 1855,8; Monte Carlo p = 0,6468).
+- **Ne yapıldı:** Model, test, karşılaştırma dağılımı ve karar kuralı değişmedi. Yalnız optimizasyon limitleri artırıldı (`eval.max = iter.max = 5000`). Bunun için `R/h3_yardimci.R::h3_toplu_test` isteğe bağlı `ctrl` bağımsız değişkeni aldı (varsayılan eski değer; benzetim kodunun davranışı aynı) ve `14_h3.R` limitleri geçirir.
+- **Sonuç:** Yeniden koşuda uyarı yok; LR = 1855,9; Monte Carlo p ve pratik önem sonucu değişmedi (0,6468; SS_fazla = 0). İlk koşunun çıktıları kaydedilmedi (üzerine yazıldı); yalnız bu not ve sayılar kalır.
+- **Kilit:** Değişen iki dosyanın yeni SHA-256 değerleri `output/kod_kilidi/SHA256SUMS_kod_kilidi_ek_S18.txt` içinde; ilk mühür git geçmişinde (`kilit-korluk-oncesi`) durur.
+- **Onay:** kullanıcı (17.12.2026; "Daha çok iterasyonla yeniden koştur").
