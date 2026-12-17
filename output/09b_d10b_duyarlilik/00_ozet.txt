@@ -1,0 +1,8 @@
+Seri: 780 (keşif 390, doğrulama 390); eğitimde bulunan 388
+Süzgeç: 200 çekiliş × 1000 parçacık, 780 seri × 21 yıl, 60 sn
+dogrulama / egitim: 3120 hücre, ort. z² = 0.964, kapsama = 0.962
+dogrulama / ic_dilim: 773 hücre, ort. z² = 0.790, kapsama = 0.986
+dogrulama / test: 3456 hücre, ort. z² = 0.936, kapsama = 0.966
+kesif / egitim: 2857 hücre, ort. z² = 1.065, kapsama = 0.956
+kesif / ic_dilim: 766 hücre, ort. z² = 1.049, kapsama = 0.957
+kesif / test: 3310 hücre, ort. z² = 1.309, kapsama = 0.942

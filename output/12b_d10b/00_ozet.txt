@@ -1,0 +1,7 @@
+S-11 (z2): Eurostat'ta eksik ülke–yıl 0 çıkarıldı; ATT -0.0277 (SE 0.1174)
+S-11 (logit): Eurostat'ta eksik ülke–yıl 0 çıkarıldı; ATT -0.1395 (SE 0.0391)
+Permütasyon: 6 blok, 144 atama (tam dağılım)
+z2: ATT p_ham = 0.638; öncül TOST geçmedi (maks %90 GA 0.349, sınır 0.17); plasebo yıl geçti; 8 kontrol tek tek: 0/8 sıfırı dışlıyor (koşul 3b: hepsi sıfırı içermeli)
+logit: ATT p_ham = 0.9976; öncül TOST geçti (maks %90 GA 0.096, sınır 0.31); plasebo yıl geçti; 8 kontrol tek tek: 1/8 sıfırı dışlıyor (koşul 3b: hepsi sıfırı içermeli)
+CR2 Woodbury–clubSandwich en büyük göreli fark: 6.92e-04
+UYGULANMAYAN (bu sürüm): henüz değişmemiş kontrol, WCR bootstrap, GEE, I payı, kısmen etkilenen + 2017 v7.0, v10 sonrası olaylar

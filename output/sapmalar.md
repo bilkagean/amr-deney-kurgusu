@@ -360,3 +360,12 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
 - **Sınırlılık:** seçilen kestirim yöntemi (yaklaşık normal koşullu sonsal) tek bir seçimdir; başka bir kestirim farklı sonuç verebilir. Sonuçlara bakıp yöntem değiştirilmez.
 - **Maliyet:** kod ≈ 1–2 saat, koşu ≈ 15–20 dk, Mac. Bulut gerekmez.
 - **Onay:** BEKLİYOR (kullanıcı yalnız planı yazmamı istedi; kodlama ve çalıştırma ayrı onay).
+
+### S-20 · SONUÇ (17.12.2026; kullanıcı onayı: "Onayla, kodla ve koştur")
+- **Ne yapıldı:** Plan aynen uygulandı. `scripts/09b_d10b_duyarlilik.R` (SHA-256 `00faff91b460…`; yapay veride sınandı) gerçek veride koştu (60 sn; aynı 200 çekiliş); sonra z² tabanlı 11, 12, 13 aynı kurallarla yeni girdiyle tekrarlandı. Çıktılar: `output/09b_d10b_duyarlilik/`, `output/11b_d10b/`, `output/12b_d10b/`, `output/13b_d10b/`. Statü: veri görüldükten sonra yapılmış KEŞİFSEL duyarlılık; ana kararlar ve Holm ailesi değişmedi.
+- **Sonuç (ana → duyarlılık):**
+  - Doğrulama iç dilim ort. z² 0,806 → 0,790; kapsama %98,8 → %98,6. Test dönemi z² 0,937 → 0,936; kapsama %96,6 → %96,6. Keşif aynen. **Aralıkların geniş olması D-10 B kestiriminden kaynaklanmıyor görünüyor**; kestirimi seriye özgü verilerle değiştirmek z²'yi pratikte oynatmadı.
+  - H_A (T = 2019): β 0,070 → 0,077, ham p 0,0522 → 0,0317, Holm p 0,104 → 0,063; T = 2020: 0,487 → 0,426. Kapsama (≥T) %97,6 aynı. "Bozuldu" kararı ikisinde de sağlanmaz (Holm p ≥ 0,05 ve kapsama ≥ %93). Karar: bozulma gösterilemedi (değişmedi).
+  - H1-z²: ATT −0,030 → −0,028, ham p 0,610 → 0,638; öncül TOST yine geçmedi. Karar değişmedi. H1-logit aynı (girdi z'ye bağlı değil).
+  - H2-z²: ham p 0,951 → 0,955; geri dönüş p 0,906 → 0,903. Karar değişmedi. H2-logit aynı.
+- **Yorum:** Ana z² sonuçları D-10 B tasarım seçimine duyarlı değil; ana sonuç bu yönde güçlendi. Doğrulamada aralıkların geniş kalması (Ek-1 K1 ve K3) başka bir nedenden geliyor olabilir (açıklama aranmadı; gerekirse ayrı sorulur). Makalede veri görüldükten sonra yapılan keşifsel duyarlılık olarak yazılır.
