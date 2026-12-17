@@ -459,4 +459,5 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
 - **Sözcük:** ana metin (EN) 3.071, özet 250, halk sağlığı mesajı 193; ana metinde 6 öge.
 - **Gizlilik:** makale metni içeren `scripts/tr_icerik_24.py` git'ten çıkarıldı; metin artık `kaynak-paket/earsdeg/07_bolumB_odakli/icerik_24.py` (git dışı). Önceki commit'lerde makale metni geçmişte duruyor (`scripts/23_makale_ekli.py`, eski `scripts/tr_icerik_24.py`, `notlar/48`).
 - **Yeni test ya da hesap yok.**
+- **Düzeltme (aynı gün, yan sohbet incelemesi; kullanıcı yan sohbette "Evet, ilet"):** İngilizce özette kısaltma sırasında giren aşırı iddia ("confirmed no effect") düzeltildi: "did not confirm an effect" (Türkçe özet zaten "doğrulamadı"). Özet 242 sözcüğe indirildi (etiketler dahil, boşluğa göre). Bulgular'da standart değişikliği paragrafına "keşifsel bir analizde" eklendi (H1, S-11). Sözcük: ana metin (EN) 3.075.
 
