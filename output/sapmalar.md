@@ -445,3 +445,10 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
 - **Fosforlu temiz sürüm (aynı gün, kullanıcı: "bizim beraber yaptıklarımızı sarı fosforluyla çiz... açıklama yazma"):** Türkçe makale ve ek dosyanın temiz sürümlerinde B bölümü eklemelerinin tamamı sarı vurgulu; yorumlar ve açıklama yok (`scripts/23b_fosforlu_temiz.py`). Vurgulu metin izlenen eklemelerle karakter karakter aynı (makale 9.082, ek 14.060 karakter). İzli sürümler değişmedi.
 - **Yeni test ya da hesap yok;** sayılar kayıtlı çıktılardan ve Rapor 6–7'den. Word dosyaları şema ve izlenen değişiklik denetiminden geçti.
 - **Onay:** kullanıcı (17.12.2026; "makalenin ekli halini bizim raporlara göre verir misin").
+
+### S-28 · Makalenin B bölümü odaklı yeniden kurgusu (17.12.2026; kapanış sonrası)
+- **İstek:** "ek yap, sözcük sınırını korumaya odaklan. eklenen araştırmanın makaledeki yerini arttır ve odak noktası olarak daha belirle. makalede infografik kullan ve daha doğal dil ile ilerlesin. geri kalanları grafiklerle sağla rapor 7 deki gibi". Plan `notlar/48`; kararlar: başlığa B, özet yeniden, bulgular konu konu ("ikisinin de en kayda değer yanlarını al"), plan onaylandı.
+- **Ne yapıldı:** `scripts/24_makale_sekiller.R` (infografik + üç şekil, kayıtlı çıktılardan; ham SHA-256 denetimi geçti), `scripts/24_makale_odakli.py` ve `scripts/tr_icerik_24.py` (EN ve TR metin). Çıktılar `kaynak-paket/earsdeg/07_bolumB_odakli/` (git dışı).
+- **Sözcük:** ana metin (EN) 2.773 (özgün 3.450; sınır ≈ 3.500), özet 235, ana metinde 6 öge.
+- **Yeni test ya da hesap yok;** bütün sayılar özgün makaleden ve Rapor 6–7 çıktılarından. Sekiz Word dosyası şema denetiminden geçti.
+

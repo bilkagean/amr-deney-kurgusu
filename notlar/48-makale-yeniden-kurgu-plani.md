@@ -57,3 +57,10 @@ Halk sağlığı mesajı: her yanıt en çok 3–5 satır (dergi şablonu); 351 
 1. Başlık B bölümünü yansıtacak biçimde değişsin mi (K-6)?
 2. Özet B bölümü odaklı yeniden yazılsın mı?
 3. Bulgular'da sıra: A sonra B (keşif → doğrulama) mı, B önce mi?
+
+## 6. Kararlar (kullanıcı, 17.12.2026)
+
+1. Başlığa B bölümü eklensin.
+2. Özet B bölümü odaklı yeniden yazılsın (≤ 250 sözcük).
+3. Bulgular: "ikisinin de en kayda değer yanlarını al" → A/B sırası yerine konu konu, iki bölümün en kayda değer sonuçları birlikte.
+4. Plan onaylandı ("Onayla, başla").
