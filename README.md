@@ -59,10 +59,16 @@ Raporların ilk beşi `raporlar/rapor00/` – `rapor04/` klasörlerindedir (ham 
 | Post hoc ve Ç-23 | `19`, `20` (Python), `21`, `22` | Körlük sonrası, keşifsel |
 | Rapor tabloları | `raporlar/*/betik/*.R`, `scripts/r0*` | Mevcut çıktılardan tablo ve grafik üretir |
 
-Her betik `set.seed` ile başlar; tohum ve paket sürümleri çıktı klasöründeki oturum dosyasına yazılır. Kod kilidi altındaki dosyaların bütünlüğü:
+Her betik `set.seed` ile başlar; tohum ve paket sürümleri çıktı klasöründeki oturum dosyasına yazılır.
+
+**Bütünlük denetimi** (17.12.2026'da GitHub'dan temiz klonda yapıldı):
 ```bash
 shasum -a 256 -c output/kod_kilidi/SHA256SUMS_kod_kilidi.txt
+shasum -a 256 -c output/kod_kilidi/SHA256SUMS_kod_kilidi_ek_S18.txt
 ```
+- Ana kilit listesinde `scripts/14_h3.R` ve `R/h3_yardimci.R` **beklendiği gibi uyuşmaz**: ikisi S-18'de (optimizasyon limitleri) değişti ve yeni hâlleri ek listede mühürlüdür; ek liste tam uyar.
+- Çıktı klasörlerindeki `SHA256SUMS_*.txt` dosyaları kendi klasörlerinin içinden denetlenir (`cd output/11_bozulma && shasum -a 256 -c SHA256SUMS_11.txt`); temiz klonda hepsi uydu. Tek istisna `output/06c_ortam/`: bu liste depo kökünden denetlenir ve içindeki `renv.lock` satırı uymaz, çünkü `renv.lock` sonradan güncellendi (S-09 Ek 2, H3 bağımlılıkları).
+- Bütün R dosyaları (71) hatasız ayrıştırıldı; Python betikleri derlendi. Temiz klonda paketler kurulu olmadığından önce `renv::restore()` gerekir.
 
 ## Çalışma kuralları
 
