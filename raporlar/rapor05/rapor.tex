@@ -27,21 +27,23 @@
 \newcommand{\dosya}[1]{\texttt{\small #1}}
 
 \title{AMR deney kurgusu: model, dayanaklar,\\tanı kontrolleri ve açık işler\\[0.2em]
-\normalsize Rapor 6 --- \textcolor{red!70!black}{\textbf{taslak, eksik}}}
+\normalsize Rapor 6 --- güncellenmiş sürüm}
 \author{Bilgekaan Kaplan}
-\date{16 Aralık 2026}
+\date{İlk sürüm 16 Aralık 2026 · güncelleme 17 Aralık 2026}
 
 \begin{document}
 \maketitle
 
-\noindent\fcolorbox{red!60!black}{red!5}{\begin{minipage}{0.96\linewidth}
-\textbf{Bu rapor eksiktir.} Bilerek eksik bırakılmış bir çalışma raporudur. \colorbox{yellow!45}{[DOLDURULACAK]} etiketli bölümler, dış hakem gözüyle yapılan değerlendirmede (Bölüm~\ref{sec:hakem}) belirlenen düzeltmelerle doldurulacaktır. Tamamlanınca bu rapor ve sonuçları makaleye \textbf{çevrimiçi ek} olarak girecektir (Bölüm~\ref{sec:ek}).\\[2pt]
-\textbf{Tamamlanan:} kurgu, formüller, benzetim tasarımındaki değişiklikler, dayanaklar, keyfi seçimler, hakem değerlendirmesi, $z$ dağılımı tanısı, Monte Carlo hatası.\\
-\textbf{Bekleyen:} eşik duyarlılığı, H3 eşiği, az kümede I.\ tip hata, kaynakça doğrulaması, körlük öncesi kayıt.
+\noindent\fcolorbox{blue!50!black}{blue!4}{\begin{minipage}{0.96\linewidth}
+\textbf{Bu sürümde ne değişti (17.12.2026).} İlk sürümde \colorbox{yellow!45}{[DOLDURULACAK]} diye bırakılan beş açık iş, dış hakem gözüyle yapılan değerlendirmenin (Bölüm~\ref{sec:hakem}) istekleriydi. Bu sürümde mevcut çıktılarla dolduruldu (Bölüm~\ref{sec:acik}). \textbf{Yeni bir test, benzetim ya da model koşusu yapılmadı}: sayılar zaten üretilmiş ve kaydedilmiş dosyalardan okundu ya da yeniden düzenlendi; kaynakçanın künyeleri Crossref, Statistics Canada ve JSTOR'da denetlendi.\\[2pt]
+\textbf{Dolduruldu:} az kümede I.\ tip hata (benzetim), H3 eşiği (benzetim + gerçek veri), gerçek veride eşiklere göre karar kararlılığı, kaynakça doğrulaması, körlük öncesi kayıtların dökümü.\\
+\textbf{Yapılmadı (açıkça):} kapsama ve $z^2$ eşik ızgarasının benzetimde ölçülmesi (Bölüm~\ref{sec:esik}, a şıkkı). Körlük öncesi kayda yazılmadığı için şimdi yapılırsa ancak körlük sonrası \emph{keşifsel} analiz olur; ayrı onay ister.
 \end{minipage}}
 
 \begin{abstract}
-Bu rapor, çalışmanın deney kurgusunu dış bir denetçinin tek okumada izleyebileceği biçimde bir araya getirir: (1) modelin ve testlerin bütün formülleri girdi--formül--çıktı tabloları olarak; (2) her seçimin dayanağı (türetme, adı bilinen yöntem, eğitim verisinden ölçüm ya da uzlaşım); (3) kanıtı olmayan keyfi seçimlerin dökümü; (4) dış hakem gözüyle puanlama; (5) iki yeni tanı kontrolü. Keşif grubunun iç doğrulama yıllarında (766 hücre) $\mathbb E z^2=1{,}043$ ve \%95 kapsama \%95{,}7 çıktı, ancak $z$'nin kuyrukları normalden kalındır (fazla basıklık 2{,}04). 200 parametre çekilişinde Monte Carlo hatası dallar arası değişkenliğin \%1--10'udur ve ret kararı 360 karşılaştırmanın 2'sinde değişmiştir. \textbf{K1 körlüğü tamdır:} doğrulama ülkelerine ve 2017--2025 verisine dokunulmadı; hiçbir hipotez testi yapılmadı.
+Bu rapor, çalışmanın deney kurgusunu dış bir denetçinin tek okumada izleyebileceği biçimde bir araya getirir: (1) modelin ve testlerin bütün formülleri girdi--formül--çıktı tabloları olarak; (2) her seçimin dayanağı (türetme, adı bilinen yöntem, eğitim verisinden ölçüm ya da uzlaşım); (3) kanıtı olmayan keyfi seçimlerin dökümü; (4) dış hakem gözüyle puanlama; (5) iki yeni tanı kontrolü. Keşif grubunun iç doğrulama yıllarında (766 hücre) $\mathbb E z^2=1{,}043$ ve \%95 kapsama \%95{,}7 çıktı, ancak $z$'nin kuyrukları normalden kalındır (fazla basıklık 2{,}04). 200 parametre çekilişinde Monte Carlo hatası dallar arası değişkenliğin \%1--10'udur ve ret kararı 360 karşılaştırmanın 2'sinde değişmiştir. İlk sürüm yazılırken (16.12.2026) \textbf{K1 körlüğü tamdı}: doğrulama ülkelerine ve 2017--2025 verisine dokunulmamış, hiçbir hipotez testi yapılmamıştı.
+
+\textit{Güncelleme (17.12.2026).} Körlük, kod kilidinden sonra açıldı (S-16, S-17) ve doğrulayıcı analizler tamamlandı (S-19; sonuçlar Rapor 7'de). Bu sürüm hakem isteklerini mevcut çıktılarla kapatır: 15 ülkeli benzetimde H\textsubscript{A}, H2 ve 5 testli Holm ailesinin I.\ tip hatası \%5 çevresinde kaldı; H1'inki her iki küme sayısında da \%5'in üstündeydi (H1 bu yüzden keşifsel, S-11). H3'ün ham pratik önem eşiği ayrışmasız dünyalarda 0,05, 0,1 ve 0,2'nin üçünde de her zaman alarm veriyordu; kural benzetimle ayarlandı ve gerçek veride karar üç eşikte de aynı. Gerçek veride H\textsubscript{A} ve H1 kararları kapsama ve $z^2$ eşiklerinin ızgaradaki hiçbir değerinde değişmiyor. Kaynakçanın 23 künyesi doğrulandı.
 \end{abstract}
 
 \section*{Bu raporun yeri}
@@ -50,6 +52,7 @@ Bu rapor, çalışmanın deney kurgusunu dış bir denetçinin tek okumada izley
   \item \textbf{Rapor 4} (\dosya{raporlar/rapor03/}): yapay veride model yazılışları ve hız ölçümleri.
   \item \textbf{Rapor 5} (\dosya{raporlar/rapor04/}): temel modelin gerçek keşif verisinde kurulması, ``iyi model'' sınavı, benzetim hazırlıkları.
   \item \textbf{Rapor 6} (\dosya{raporlar/rapor05/}, bu rapor): kurgunun tamamının denetçiye yönelik özeti, dayanaklar, tanılar ve makale eki planı.
+  \item \textbf{Rapor 7} (\dosya{raporlar/rapor06/}): körlük sonrası doğrulayıcı sonuçlar, ikincil ve post hoc analizler, makale metinleri.
 \end{itemize}
 
 \section*{Terimler}
@@ -152,7 +155,7 @@ Toplam & 200 & 140 & 4.000 dal\\ \bottomrule
 \end{tabular}
 \tnot{\dosya{output/08\_benzetim/hazirlik/stan\_140\_dondurulmus\_liste.csv}. 30 ülke--düşük koşulundaki 22. uyum (\dosya{stan\_169}), bulutta yakınsama ölçütlerini geçtiği hâlde kapanış anında henüz indirilmemişti; yeniden çalıştırılmadan indirilip ölçütleri doğrulandıktan sonra listeye eklendi. Bu yüzden önceki ara notlarda bu koşul için 21 geçer.}
 \end{table}
-\textbf{Seçilim riski ve denetimi.} Durdurulan uyumlar özellikle düşük aşırı yayılım koşulunda toplandığı için (15 ülke--düşük katmanında 33 özgün eğitim verisinin 16'sı özgün tohumuyla girer), kalan uyumların temsil gücü sınandı: tamamlanan, durdurulan ve hiç başlamayan eğitim verileri yedi betimsel ölçütte (aşırı yayılım, seri içi logit varyansı, sıfır oranı vb.) karşılaştırıldı; hiçbir katmanda fark bulunmadı (Kruskal--Wallis $p\ge0{,}165$, özgün--kesilen Wilcoxon $p\ge0{,}181$). Dört katmanın gerçek uyumlar arası korelasyonu ve etkin örneklem büyüklüğü benzetim sonunda ölçülüp raporlanacaktır.
+\textbf{Seçilim riski ve denetimi.} Durdurulan uyumlar özellikle düşük aşırı yayılım koşulunda toplandığı için (15 ülke--düşük katmanında 33 özgün eğitim verisinin 16'sı özgün tohumuyla girer), kalan uyumların temsil gücü sınandı: tamamlanan, durdurulan ve hiç başlamayan eğitim verileri yedi betimsel ölçütte (aşırı yayılım, seri içi logit varyansı, sıfır oranı vb.) karşılaştırıldı; hiçbir katmanda fark bulunmadı (Kruskal--Wallis $p\ge0{,}165$, özgün--kesilen Wilcoxon $p\ge0{,}181$). \textit{Güncelleme:} Dört katmanın uyumlar arası korelasyonu ve etkin örneklem büyüklüğü benzetim sonunda ölçüldü. Sınıf içi korelasyonun (ICC) katman ortancası 0--0,007, en büyüğü 0,087 (30 ülke, yüksek aşırı yayılım); 208 hücre--testin 4'ünde ICC $>0{,}05$. En büyük tasarım etkisi 2,8, en küçük etkin dal sayısı 357 (1.000 dal üzerinden). Monte Carlo bantları bu tasarım etkisiyle genişletildi. [\dosya{output/08\_benzetim/rapor/08\_katman\_icc\_deff.csv}; \dosya{05\_benzetim\_ozet.md}]
 
 \section{Her seçimin dayanağı}\label{sec:dayanak}
 \textbf{T} = matematiksel olarak türetilir; \textbf{Y} = adı bilinen yerleşik yöntem ya da teorem; \textbf{V} = eğitim verisinden ölçülür; \textbf{K} = uzlaşım ya da keyfi seçim.
@@ -239,7 +242,7 @@ KS (PIT tekdüze) & $D=0{,}091$, $p<10^{-5}$ & tam uyum yok; hücreler bağıml�
 \end{table}
 \begin{figure}[H]\centering\includegraphics[width=\linewidth]{sekiller/pit_qq.pdf}
 \caption{Sol: rastgeleleştirilmiş PIT histogramı (kırmızı çizgi: tekdüze beklenti). Sağ: $z$ için normal QQ grafiği.}\end{figure}
-\textbf{Sonuç.} Momentler doğru; dağılım şekli tam normal değil (kalın kuyruk, hafif yanlılık). \%93 $\leftrightarrow$ 0,17 eşlemesi yaklaşıktır; Bölüm~\ref{sec:esik}'teki benzetim temelli eşleme bunu giderecektir.
+\textbf{Sonuç.} Momentler doğru; dağılım şekli tam normal değil (kalın kuyruk, hafif yanlılık). \%93 $\leftrightarrow$ 0,17 eşlemesi yaklaşıktır. \textit{Güncelleme:} Benzetim temelli eşleme yapılmadı (Bölüm~\ref{sec:esik}); ancak gerçek veride kararlar bu eşlemenin ızgaradaki hiçbir değerine bağlı çıkmadı.
 
 \subsection{Monte Carlo hatası (hakem isteği 3)}\label{sec:mc}
 Aynı 180 benzetim dalı 50 ve 200 parametre çekilişiyle işlendi; 200'ün ilk 50'si ortaktır. Bu iç içe yapıda $a-b=\tfrac34(\bar x_{50}-\bar x_{150})$, $\mathrm{Var}(a-b)=3s^2/200$; dolayısıyla $\mathrm{MCSE}_{200}=\mathrm{SD}(a-b)/\sqrt3$, $\mathrm{MCSE}_{50}=2\,\mathrm{SD}(a-b)/\sqrt3$.
@@ -263,24 +266,123 @@ yok & H\textsubscript{A} $t$ & 1{,}1341 & 0{,}0326 & 0{,}0652 & 2{,}9\\
 \end{table}
 \textbf{Sonuç.} Gerçek analizdeki 200 çekilişte MC hatası dallar arası değişkenliğin \%1--10'u; benzetimdeki 50 çekilişte bunun iki katıdır (\%2--19) ve benzetimin hedeflediği ret oranlarına göre yine küçüktür. Sonucu belirleyen bir hata kaynağı değildir.
 
-\section{Açık işler}\label{sec:acik}
-\subsection{Kapsama eşiği ve $z^2$ sınırı duyarlılığı (hakem isteği 1) \colorbox{yellow!45}{\textbf{[DOLDURULACAK]}}}\label{sec:esik}
-\textbf{Yapılacak.} (a) Körlük açılmadan, benzetimin 4.000 dalında: kapsama $\{\%92,\%93,\%94\}$ ve $z^2$ sınırı $\{\pm0{,}12,\pm0{,}17,\pm0{,}25\}$ ızgarasında I.\ tip hata ve güç; \%93 kapsamanın $\mathbb E z^2$ karşılığının normallik varsayımı olmadan benzetimden ölçülmesi. (b) Körlük sonrası gerçek veride karar kararlılığı tablosu. Birincil eşikler değişmez.\\
-\textbf{Gereken:} benzetimin bitmesi; Bölüm~\ref{sec:kayit}'teki kayıt. \textbf{Sonuç:} \colorbox{yellow!45}{\textbf{[DOLDURULACAK]}}
+\section{Hakem isteklerinin sonuçları (güncelleme, 17.12.2026)}\label{sec:acik}
+İlk sürümde bu bölüm ``Açık işler'' başlığını taşıyordu ve beş alt başlığı \colorbox{yellow!45}{[DOLDURULACAK]} idi. Aşağıdaki sonuçların hepsi mevcut çıktılardan okunmuş ya da yeniden düzenlenmiştir; bu güncelleme için \textbf{yeni bir test, benzetim ya da model koşusu yapılmadı}. Gerçek veriye ait sayılar körlük açıldıktan sonra (S-17) üretilen doğrulayıcı analiz çıktılarındandır.
 
-\subsection{H3 ayrışma eşiği duyarlılığı (hakem isteği 2) \colorbox{yellow!45}{\textbf{[DOLDURULACAK]}}}
-\textbf{Yapılacak.} $8\hat\sigma_b\ge\{0{,}05;0{,}1;0{,}2\}$ için ayrışmasız benzetimde yanlış alarm ve körlük sonrası karar.\\
-\textbf{Gereken:} H3 küçük benzetiminin ayrı onayla koşulması; Bölüm~\ref{sec:kayit}. \textbf{Sonuç:} \colorbox{yellow!45}{\textbf{[DOLDURULACAK]}}
+\subsection{Az küme (15 ülke) ile I.\ tip hata (hakem isteği 5)}\label{sec:tip1}
+\textbf{Ne yapıldı.} Run~4 benzetimi tamamlandı: 140 dondurulmuş Stan uyumu, 4.000 dal, 24 senaryo, 96.000 hücre--tekrar; birincil testlerde eksik sonuç 0 / 576.000. Aşağıdaki tablo standart değişikliği ve COVID şoku \emph{olmayan} (etkisiz) hücrelerdeki ret oranlarıdır; her hücre 1.000 dal.
+\begin{table}[H]\centering\small
+\caption{Etkisiz hücrelerde I.\ tip hata (\%, $\alpha=0{,}05$)}\label{t:tip1}
+\begin{tabular}{llcccc}\toprule
+& & \multicolumn{2}{c}{15 ülke} & \multicolumn{2}{c}{30 ülke}\\ \cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Test & Kompozisyon olayı & düşük & yüksek & düşük & yüksek\\ \midrule
+% satırlar: tablolar/05_tip1_az_kume.tex (betik/guncelleme_1712.R)
+H\textsubscript{A} (Holm + kapsama $<$\%93) & var & 5{,}6 & 5{,}5 & 6{,}0 & \textbf{6{,}6}\\
+H\textsubscript{A} (Holm + kapsama $<$\%93) & yok & \textit{0{,}0} & \textit{0{,}0} & \textit{0{,}0} & \textit{0{,}0}\\
+H1-$z^2$ & var & \textbf{11{,}6} & \textbf{7{,}0} & \textbf{9{,}9} & \textbf{9{,}2}\\
+H1-$z^2$ & yok & \textbf{7{,}4} & \textbf{7{,}0} & \textbf{9{,}0} & \textbf{7{,}2}\\
+H1-logit & var & \textbf{6{,}7} & \textbf{8{,}3} & \textbf{8{,}0} & \textbf{6{,}6}\\
+H1-logit & yok & 5{,}9 & \textbf{8{,}2} & \textbf{7{,}6} & 5{,}4\\
+H2-$z^2$ & var & \textit{2{,}8} & \textit{2{,}1} & \textit{3{,}4} & 4{,}3\\
+H2-$z^2$ & yok & 5{,}1 & \textit{3{,}3} & 5{,}1 & 4{,}0\\
+H2-logit & var & 4{,}0 & \textit{3{,}1} & \textit{3{,}2} & 3{,}8\\
+H2-logit & yok & 5{,}1 & 4{,}4 & 5{,}2 & 6{,}1\\
+5 testli Holm ailesi (FWER) & var & 4{,}4 & 4{,}0 & 5{,}5 & 3{,}7\\
+5 testli Holm ailesi (FWER) & yok & \textit{3{,}6} & 5{,}6 & 4{,}3 & 3{,}8\\
+\bottomrule\end{tabular}
+\par\vspace{0.6em}\tnot{``düşük/yüksek'': eğitim verisindeki aşırı yayılım. \textbf{Kalın}: tasarım etkisiyle genişletilmiş iki yönlü Monte Carlo bandının (yaklaşık \%3,6--\%6,4) üstünde; \textit{italik}: altında (temkinli). H\textsubscript{A} satırı bileşik karar kuralıdır (Holm $p<0{,}05$ \emph{ve} kapsama $<\%93$); kompozisyon olayı yokken kapsama hiçbir dalda \%93'ün altına inmediği için 0. Betik \dosya{betik/guncelleme\_1712.R} $\leftarrow$ \dosya{output/08\_benzetim/rapor/01\_tip1\_hata\_ve\_icc.csv} (\dosya{scripts/08e\_benzetim\_raporu.R}, tohum 20261216); çıktı \dosya{tablolar/05\_tip1\_az\_kume.csv}.}
+\end{table}
+\textbf{Sonuç.}
+\begin{itemize}
+\item \textbf{15 ülke, 30 ülkeden kötü değil.} CR2 + Satterthwaite düzeltmesi az kümede I.\ tip hatayı denetledi: H2'nin iki yanıtı \%2--6, H\textsubscript{A}'nın bileşik kuralı en çok \%6,6, 5 testli Holm ailesinin aile hata oranı \%3,6--5,6 (ortalama \%4,4).
+\item \textbf{H1 sorunlu, ama küme sayısından değil.} H1'in iki yanıtı 16 hücrenin 14'ünde bandın üstünde (\%5,4--11,6); bu hem 15 hem 30 ülkede görülüyor. COVID içeren etkisiz hücrelerde ortalama yanlış alarm \%20--56'ya çıktı [\dosya{09a\_l01\_covid\_tip1\_karari.csv}]. Bu, ön kayıtlı L-01 kuralını tetikledi ve H1 keşifsel statüye alındı (S-11, körlükten önce).
+\item \textbf{Güç (15 ülke, $\alpha=0{,}01$, orta etki):} H1-logit 0,92; H2-logit 0,89; H2-$z^2$ 0,71; H1-$z^2$ (küçük etki $\approx0{,}42$) 0,34. Ön kayıt Bölüm 4.3'ün güç koşulu sağlandı. [\dosya{05\_benzetim\_ozet.md}; \dosya{02\_guc\_tablosu.csv}]
+\end{itemize}
 
-\subsection{Az küme (15 ülke) ile I.\ tip hata (hakem isteği 5) \colorbox{yellow!45}{\textbf{[DOLDURULACAK]}}}
-\textbf{Yapılacak.} Benzetimin boş hücrelerinde her test için ret oranı ve MC güven bandı; 15/30 ülke, düşük/yüksek aşırı yayılım.\\
-\textbf{Durum:} ön deneme tamam; tam benzetim sürüyor. \textbf{Sonuç:} \colorbox{yellow!45}{\textbf{[DOLDURULACAK]}}
+\subsection{Kapsama eşiği ve $z^2$ sınırı duyarlılığı (hakem isteği 1)}\label{sec:esik}
+\textbf{(a) Benzetimde ızgara --- yapılmadı.} Kapsama $\{\%92,\%93,\%94\}$ ve $z^2$ sınırı $\{\pm0{,}12,\pm0{,}17,\pm0{,}25\}$ için I.\ tip hata ve güç, ve \%93 kapsamanın $\mathbb E z^2$ karşılığının benzetimden ölçülmesi koşulmadı. Bu analiz körlük açılmadan önce sapma kaydına yazılmadı (Bölüm~\ref{sec:kayit}); bu yüzden şimdi yapılırsa ``önceden belirlenmiş duyarlılık analizi'' değil, körlük sonrası \emph{keşifsel} analiz olarak kaydedilmesi gerekir. Mevcut 4.000 dal üzerinde yeniden hesap gerektirir ve ayrı onay ister.
 
-\subsection{Kaynakça doğrulaması (hakem isteği 6) \colorbox{yellow!45}{\textbf{[DOLDURULACAK]}}}
-Tam künyeler (dergi, cilt, sayfa, DOI) PubMed/Crossref ile doğrulanacak: Anscombe 1956; Bell \& McCaffrey 2002; Callaway \& Sant'Anna 2021; Chow 1960; Cohen 1988; Czado vd.\ 2009; Dawid 1984; Durbin \& Koopman 2012; Gelman 2006; Gelman \& Hill 2007; Goodman-Bacon 2021; Gordon vd.\ 1993; Haldane 1940; Harvey 1989; Holm 1979; Juárez \& Steel 2010; Liang \& Zeger 1986; Pustejovsky \& Tipton 2018; Schuirmann 1987; Self \& Liang 1987; Stram \& Lee 1994; Sun \& Abraham 2021; Vehtari vd.\ 2021. \textbf{Sonuç:} \colorbox{yellow!45}{\textbf{[DOLDURULACAK]}}
+\textbf{(b) Gerçek veride karar kararlılığı --- mevcut çıktılardan okundu.} Aşağıdaki tablo yeni bir test değildir: doğrulayıcı analizin kaydedilmiş kestirimleri ızgaradaki her eşikle karşılaştırılmıştır.
+\begin{table}[H]\centering\small
+\caption{Gerçek veride kararların eşiklere duyarlılığı}\label{t:esik}
+\begin{tabular}{p{2.6cm}p{3.6cm}p{3.6cm}p{4.0cm}}\toprule
+Karar & Gözlenen & Izgara & Karar\\ \midrule
+H\textsubscript{A}: kapsama koşulu & $T$ sonrası kapsama \%97,6 ($T=2019$ ve 2020) & \%92 / \%93 / \%94 & üçünde de ``kapsama düşmedi''\\
+H\textsubscript{A}: Holm koşulu & Holm $p$ 0,104 (2019), 0,487 (2020) & --- & eşikten bağımsız olarak sağlanmadı\\
+H1-$z^2$: öncül TOST & \%90 GA'nın en büyük mutlak ucu 0,345 & $\pm0{,}12$ / $\pm0{,}17$ / $\pm0{,}25$ & üçünde de ``eşdeğerlik gösterilemedi''\\
+H1-$z^2$: etki & ham $p$ 0,610, Holm 1 & --- & eşikten bağımsız olarak sağlanmadı\\
+H1-logit: öncül TOST & en büyük mutlak uç 0,096 & $\pm0{,}31$ (ızgara dışı) & geçti\\
+\bottomrule\end{tabular}
+\par\vspace{0.6em}\tnot{\dosya{output/11\_bozulma/00\_ozet.txt}, \dosya{01\_chow\_birincil.csv}; \dosya{output/12\_h1/00\_ozet.txt}, \dosya{03\_karar\_kurali\_girdileri.csv}.}
+\end{table}
+\textbf{Sonuç.} Gerçek verideki iki karar (``bozulma gösterilemedi'', ``H1 etkisi gösterilemedi'') ızgaranın hiçbir noktasında değişmiyor. Her ikisinde de belirleyici olan eşik değil, Holm düzeltmeli $p$ değeridir. Kapsama ve $\pm0{,}17$ eşiği karara ancak $p$ koşulu sağlansaydı girecekti.
 
-\subsection{Körlük öncesi kayıt \colorbox{yellow!45}{\textbf{[DOLDURULACAK]}}}\label{sec:kayit}
-Bölüm~\ref{sec:esik} ve H3 eşik ızgaraları, doğrulama verisi açılmadan önce sapma kaydına ``önceden belirlenmiş duyarlılık analizi'' olarak yazılacak. \textbf{Kayıt tarihi:} \colorbox{yellow!45}{\textbf{[DOLDURULACAK]}}
+\subsection{H3 ayrışma eşiği duyarlılığı (hakem isteği 2)}\label{sec:h3esik}
+\textbf{Benzetim (körlük öncesi, S-09 Ek 2--4).} H3 küçük benzetimi koşuldu: 8 ayrışmasız koşul $\times$ 200 dünya = 1.600 dünya, hata 0. Ayrışmasız dünyalarda eğim SS'si 0,086--0,141 arasında (en küçüğü 0,086, koşul ortancaları 0,109--0,141); yani ham ölçüt $8\hat\sigma_b$ en az 0,69. Bu nedenle:
+\begin{itemize}
+\item Ön kayıttaki ham kural $8\hat\sigma_b\ge\{0{,}05;\ 0{,}1;\ 0{,}2\}$ eşiklerinin \textbf{üçünde de 1.600 dünyanın hepsinde} alarm verirdi (yanlış alarm \%100). Toplu LRT de bütün dünyalarda asimptotik olarak anlamlıydı (LR ortancası 1.094--1.963).
+\item Sorun eşiğin değerinde değil, ölçütün kendisindeydi: temel modelde her seri yerel düzey izlediği için ayrışmasız dünyada da seriler ortak yörüngeden uzaklaşır. Kural körlükten önce ayarlandı (S-09 Ek 3): $p$ değeri ayrışmasız dünyalardan Monte Carlo ile, pratik önem ayrışmasız dünyanın ortanca SS'sinin \emph{üstündeki} kısımla ($\mathrm{SS}_{\text{fazla}}$) ölçülür.
+\end{itemize}
+\textbf{Gerçek veri.} Gözlenen eğim SS'si 0,078 ($8\hat\sigma_b=0{,}62$), $\mathrm{SS}_{\text{fazla}}=0$, Monte Carlo $p=0{,}647$.
+\begin{table}[H]\centering\small
+\caption{H3 kararının pratik önem eşiğine duyarlılığı}\label{t:h3esik}
+\begin{tabular}{lccc}\toprule
+Pratik önem eşiği & 0,05 & 0,1 (birincil) & 0,2\\ \midrule
+Ham kural ($8\hat\sigma_b=0{,}62$): pratik önem & var & var & var\\
+Ayarlı kural ($8\,\mathrm{SS}_{\text{fazla}}=0$): pratik önem & yok & yok & yok\\
+Monte Carlo $p$ (Holm öncesi) & 0,647 & 0,647 & 0,647\\
+\textbf{Karar} & gösterilemedi & gösterilemedi & gösterilemedi\\
+\bottomrule\end{tabular}
+\par\vspace{0.6em}\tnot{\dosya{output/14\_h3/00\_ozet.txt}; \dosya{output/08\_benzetim/h3\_rapor/04\_ozet.md}; en küçük ayrışmasız SS: \dosya{output/20\_posthoc\_etki\_buyuklugu/02\_h3\_null\_karsilastirma.csv}. Ham kural kullanılsaydı bile $p$ koşulu sağlanmadığı için karar değişmezdi.}
+\end{table}
+
+\subsection{Kaynakça doğrulaması (hakem isteği 6)}\label{sec:kaynakca}
+23 kaynağın künyesi Crossref'te (21 kaynak), Statistics Canada kataloğunda (Bell \& McCaffrey) ve JSTOR'da (Holm) denetlendi. Bütün kaynaklar raporda verilen yazar, yıl ve konuyla eşleşti; uydurma ya da yanlış atıf bulunmadı. Makale kaynakçasında dikkat edilecekler tablonun ``Not'' sütunundadır.
+{\footnotesize\setlength{\tabcolsep}{3pt}\begin{longtable}{>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{3.1cm}}
+\caption{Kaynakça: doğrulanmış künyeler}\label{t:kaynakca}\\
+\toprule Kaynak & Künye & DOI / kimlik & Not\\ \midrule\endhead
+Anscombe 1956 & \textit{Biometrika} 43(3--4):461--464 & \url{10.1093/biomet/43.3-4.461} & \\
+Bell \& McCaffrey 2002 & \textit{Survey Methodology} 28(2):169--181 & DOI yok; StatCan 12-001-X20020029058 & \\
+Callaway \& Sant'Anna 2021 & \textit{J.\ Econometrics} 225(2):200--230 & \url{10.1016/j.jeconom.2020.12.001} & \\
+Chow 1960 & \textit{Econometrica} 28(3):591--605 & \url{10.2307/1910133} & \\
+Cohen 1988 & \textit{Statistical Power Analysis for the Behavioral Sciences}, 2.\ baskı, Erlbaum & \url{10.4324/9780203771587} & DOI 2013 yeniden basımına ait\\
+Czado, Gneiting \& Held 2009 & \textit{Biometrics} 65(4):1254--1261 & \url{10.1111/j.1541-0420.2009.01191.x} & \\
+Dawid 1984 & \textit{JRSS A} 147(2):278--292 & \url{10.2307/2981683} & \\
+Durbin \& Koopman 2012 & \textit{Time Series Analysis by State Space Methods}, 2.\ baskı, OUP & \url{10.1093/acprof:oso/9780199641178.001.0001} & \\
+Gelman 2006 & \textit{Bayesian Analysis} 1(3):515--534 & \url{10.1214/06-BA117A} & \\
+Gelman \& Hill 2007 & \textit{Data Analysis Using Regression and Multilevel/Hierarchical Models}, CUP & \url{10.1017/CBO9780511790942} & Crossref yılı 2006; basılı künyede 2007\\
+Goodman-Bacon 2021 & \textit{J.\ Econometrics} 225(2):254--277 & \url{10.1016/j.jeconom.2021.03.014} & \\
+Gordon, Salmond \& Smith 1993 & \textit{IEE Proceedings F} 140(2):107--113 & \url{10.1049/ip-f-2.1993.0015} & \\
+Haldane 1940 & \textit{Biometrika} 31(3--4):346--355 & \url{10.1093/biomet/31.3-4.346} & \\
+Harvey 1989 & \textit{Forecasting, Structural Time Series Models and the Kalman Filter}, CUP & \url{10.1017/CBO9781107049994} & Crossref yılı 1990; basılı künyede 1989\\
+Holm 1979 & \textit{Scand.\ J.\ Statistics} 6(2):65--70 & DOI yok; JSTOR 4615733 & \\
+Juárez \& Steel 2010 & \textit{J.\ Business \& Economic Statistics} 28(1):52--66 & \url{10.1198/jbes.2009.07145} & Başlık: skew-$t$ panel kümeleme; $\Gamma(2;0{,}1)$ önseli buradan\\
+Liang \& Zeger 1986 & \textit{Biometrika} 73(1):13--22 & \url{10.1093/biomet/73.1.13} & \\
+Pustejovsky \& Tipton 2018 & \textit{J.\ Business \& Economic Statistics} 36(4):672--683 & \url{10.1080/07350015.2016.1247004} & Çevrimiçi 2017; düzeltme 2023, 41(2):650--652\\
+Schuirmann 1987 & \textit{J.\ Pharmacokinetics and Biopharmaceutics} 15(6):657--680 & \url{10.1007/BF01068419} & \\
+Self \& Liang 1987 & \textit{JASA} 82(398):605--610 & \url{10.1080/01621459.1987.10478472} & \\
+Stram \& Lee 1994 & \textit{Biometrics} 50(4):1171--1177 & \url{10.2307/2533455} & Düzeltme 1995, 51(3):1196\\
+Sun \& Abraham 2021 & \textit{J.\ Econometrics} 225(2):175--199 & \url{10.1016/j.jeconom.2020.09.006} & \\
+Vehtari, Gelman, Simpson, Carpenter \& Bürkner 2021 & \textit{Bayesian Analysis} 16(2):667--718 & \url{10.1214/20-BA1221} & \\
+\bottomrule\end{longtable}}
+\vspace{-0.6em}{\footnotesize\textit{Kaynak:} \dosya{tablolar/06\_kaynakca\_dogrulama.csv} (Crossref sorguları 17.12.2026).}\par\medskip
+Pustejovsky \& Tipton (2018) ve Stram \& Lee (1994) için yayımlanmış düzeltmeler vardır; makale kaynakçasında asıl makaleyle birlikte anılması önerilir. Bu raporda kullanılan sonuçları (CR2'nin küçük örnek düzeltmesi; sınırdaki varyans için $\chi^2$ karışımı) değiştirip değiştirmedikleri ayrıca okunmadı.
+
+\subsection{Körlük öncesi kayıt}\label{sec:kayit}
+İlk sürüm, eşik ızgaralarının doğrulama verisi açılmadan önce sapma kaydına ``önceden belirlenmiş duyarlılık analizi'' olarak yazılmasını öngörüyordu. \textbf{Bu kayıt yapılmadı.} Körlükten önce yazılan ve kilitlenen kayıtlar şunlardır:
+\begin{table}[H]\centering\small
+\begin{tabular}{p{1.6cm}p{2.2cm}p{11.0cm}}\toprule
+Kayıt & Tarih & İçerik\\ \midrule
+S-09 Ek 3--4 & 17.12.2026 & H3 kararının benzetimle ayarlanması (Monte Carlo $p$, $\mathrm{SS}_{\text{fazla}}$) ve başvuru dağılımlarının SHA-256 ile dondurulması\\
+S-10 & 16.12.2026 & Run~4'ün 140 Stan uyumuyla kapatılması, L-01 kuralı\\
+S-11 & 16.12.2026 & L-01 tetiklendi: H1 keşifsel; H1 için COVID-yoğunluk duyarlılık analizi kilitlendi\\
+S-13--S-15 & 17.12.2026 & H1 plasebo kuralı, çoklu evren analizinin yapılmaması, ikincil analizlerin kapsamı\\
+S-16 & 17.12.2026 & Kod kilidi: 21 dosya SHA-256 ile mühürlendi, git etiketi \dosya{kilit-korluk-oncesi}\\
+S-17 & 17.12.2026 & Körlüğün açılması\\
+\bottomrule\end{tabular}
+\par\vspace{0.6em}\tnot{\dosya{output/sapmalar.md}; \dosya{output/kod\_kilidi/SHA256SUMS\_kod\_kilidi.txt}.}
+\end{table}
+\textbf{Sonuç.} H3 eşiği körlükten önce benzetimle ele alındığı için H3 tarafında bu eksiklik bir sonuç doğurmadı. Kapsama ve $z^2$ ızgarası ise kayda girmediği için benzetim kısmı (Bölüm~\ref{sec:esik}, a) artık yalnız keşifsel olarak yapılabilir. Gerçek veri kısmı (b) mevcut sayılardan okunabildiği için yukarıda verildi.
 
 \section{Makaleye ek planı}\label{sec:ek}
 {\small\begin{longtable}{>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{8.0cm}>{\raggedright\arraybackslash}p{5.6cm}}
@@ -288,12 +390,12 @@ Bölüm~\ref{sec:esik} ve H3 eşik ızgaraları, doğrulama verisi açılmadan �
 
 S1 & Model, tahmin dağılımı ve testlerin formülleri & Bölüm 2--4 · hazır\\
 S1b & Benzetim tasarımı ve değişiklikleri & Bölüm~\ref{sec:benzetim} · hazır\\
-S2 & Seçimlerin dayanağı ve uzlaşım eşikleri & Bölüm~\ref{sec:dayanak}--\ref{sec:keyfi} · hazır (kaynakça bekliyor)\\
+S2 & Seçimlerin dayanağı ve uzlaşım eşikleri & Bölüm~\ref{sec:dayanak}--\ref{sec:keyfi}, \ref{sec:kaynakca} · hazır (kaynakça doğrulandı)\\
 S3 & $z$ dağılımı tanısı (PIT, QQ) & Bölüm~\ref{sec:pit} · hazır\\
 S4 & Monte Carlo hatası & Bölüm~\ref{sec:mc} · hazır\\
-S5 & Benzetimle I.\ tip hata ve güç & Bölüm~\ref{sec:acik} · \textbf{bekliyor}\\
-S6 & Eşik duyarlılığı (benzetim + gerçek veri) & Bölüm~\ref{sec:esik} · \textbf{bekliyor}\\
+S5 & Benzetimle I.\ tip hata ve güç & Bölüm~\ref{sec:tip1} · hazır\\
+S6 & Eşik duyarlılığı (benzetim + gerçek veri) & Bölüm~\ref{sec:esik}, \ref{sec:h3esik} · \textbf{kısmen}: gerçek veri ve H3 hazır; kapsama/$z^2$ ızgarasının benzetimi yapılmadı\\
 \bottomrule\end{longtable}}
-Yöntem bölümüne önerilen tek cümle: ``Karar eşikleri veri görülmeden belirlenmiş uzlaşım eşikleridir; sonuçların bu eşiklere duyarlılığı Ek S6'da, testlerin az kümede I.\ tip hatası Ek S5'te verilmiştir.''
+Yöntem bölümüne önerilen tek cümle (güncellendi): ``Karar eşikleri veri görülmeden belirlenmiş uzlaşım eşikleridir; gerçek verideki kararlar bu eşiklerin makul aralığında değişmemektedir (Ek S6), testlerin az kümedeki I.\ tip hatası Ek S5'te verilmiştir.''
 
 \end{document}
