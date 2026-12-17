@@ -1,0 +1,317 @@
+% rapor.tex -- XeLaTeX ile derlenir:  latexmk -xelatex rapor.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[turkish,shorthands=:!]{babel}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+\setmainfont{Times New Roman}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\floatplacement{table}{H}
+\setlist[description]{style=nextline,leftmargin=1.2em,itemsep=0.2em}
+\setlist[itemize]{itemsep=0.15em,topsep=0.2em}
+\newcommand{\tnot}[1]{\par\vspace{-0.4em}{\footnotesize\textit{Tablonun okunuşu:} #1}\par\medskip}
+\newcommand{\dosya}[1]{\texttt{\small #1}}
+\newcommand{\gec}{\textcolor{green!45!black}{\textbf{sağlandı}}}
+\newcommand{\kal}{\textcolor{red!65!black}{\textbf{sağlanmadı}}}
+\newcommand{\ok}{\textcolor{green!45!black}{\checkmark}}
+\newcommand{\no}{\textcolor{red!65!black}{$\times$}}
+
+\title{AMR deney kurgusu, Bölüm B:\\ körlüğün açılması, doğrulayıcı sonuçlar,\\ makale sayılarının yeniden hesabı\\[0.2em]
+\normalsize Rapor 7 --- \textcolor{orange!80!black}{\textbf{taslak, Erkan Sanmak'ın incelemesi için}}}
+\author{Bilgekaan Kaplan}
+\date{17 Aralık 2026}
+
+\begin{document}\sloppy
+\maketitle
+
+\noindent\fcolorbox{orange!70!black}{orange!5}{\begin{minipage}{0.96\linewidth}
+\textbf{Bu rapor bir taslaktır.} Bölüm B'nin bütün doğrulayıcı analizleri tamamlandı ve kaydedildi; makalenin A bölümünün ana sayıları bağımsız olarak yeniden hesaplandı. Bölüm~\ref{sec:metin}'deki makale metinleri öneridir; hangisinin makaleye gireceği ve Bölüm~\ref{sec:karar}'deki açık kararlar yazara aittir.\\[2pt]
+\textbf{Her sayının kaynağı} köşeli parantez içinde betik ve çıktı dosyasıyla verilir; dosya yolları depo köküne göredir. Bütün kayıtlar \dosya{output/sapmalar.md} içindedir (S-xx, U-xx).
+\end{minipage}}
+
+\begin{abstract}
+Ön kayıtlı, ülke bölmeli bir doğrulama çalışmasında (15 keşif, 15 doğrulama ülkesi) temel durum-uzay modeli keşif ülkelerinin 2005--2014 verisiyle kestirilip donduruldu; doğrulama ülkelerinin ve 2017--2025'in verisi ancak kod kilidinden sonra açıldı. \textbf{Beş birincil testin hiçbiri Holm sonrası \%5'in altına düşmedi}: modelin 2019 ya da 2020'den sonra bozulması, standart değişikliğinin etkisi (keşifsel), COVID yüküyle doz--yanıt ve ülkeler arası ayrışma gösterilemedi. İkincil analizlerde (Benjamini--Hochberg, 12 test) hastane kaynaklı patojenlerde aşırı ölümle birlikte seçici bir direnç artışı ve 2020--2021'de ortak bir tahmin hatası sıçraması çıktı (dördü de $q=0{,}016$--$0{,}037$); bunlar ``verilerle uyumlu'' diye yazılabilir, nedensel değildir. Makalenin kör olmayan bulgusu olan 2017 sonrası $\beta$ artışı makalenin görmediği 15 ülkede yinelendi (fark 0,77; \%95 GA 0,05--1,59); sekiz tekrar kuralından beşi sağlandı. İki yöntemsel bulgu öne çıkar: veri açılmadan yapılan benzetim, 2020'de standart değişikliği ile pandeminin çakışmasının H1 testinde \%20--56 yanlış alarm üreteceğini gösterdi; ülke ayrışmasının asimptotik testi (LR = 1.856) benzetimle ayarlanınca sonuç vermedi ($p_{MC}=0{,}65$). Makalenin A bölümünün 34 ana sayısının hepsi R'de ayrı yazılmış kodla önceden yazılı toleranslar içinde yeniden üretildi; makalede düzeltilmesi gereken iki aralık ve yazılması gereken bir analiz kümesi ayrıntısı bulundu.
+\end{abstract}
+
+\section*{Bu raporun yeri ve nasıl okunur}
+Rapor 7, Bölüm B'nin son raporudur. Önceki raporların kısa özetleri Bölüm~\ref{sec:onceki}'de, araştırmanın betimsel dökümü Bölüm~\ref{sec:gosterdi}'de, bütün sonuçlar açıklamalı tablolarla Bölüm~\ref{sec:sira}--\ref{sec:c23}'te verilir. Tablolar \dosya{raporlar/rapor06/betik/tablolar.R} ile doğrudan çıktı dosyalarından üretildi; hiçbir sayı elle yazılmadı. Makaleye hangi tabloların gireceğini yazar seçer. Hipotezlerin sade açıklamalı tablosu: \dosya{notlar/47-hipotezler-sonuclar-esikler.html}.
+
+\section{Önceki raporların kısa özetleri}\label{sec:onceki}
+\begin{description}
+\item[Rapor 1 --- Veri kaynakları (9.12.2026; \dosya{raporlar/rapor00/})] Küresel direnç öngörüsü için ECDC Surveillance Atlas (ATLAS, EARS-Net) ve DSÖ GLASS incelendi. Tanımlar birbirini tutmadığı için iki kaynak doğrudan birleştirilemedi; GLASS'ın Avrupa kısmı ATLAS ile aynı izolat havuzundan geliyor. Karar: ATLAS ana veri; GLASS'ın Avrupa dışı kısmı tekrar kümesi, Avrupa kısmı ölçüm denetimi.
+\item[Rapor 2 --- Betimsel inceleme (9.12.2026; \dosya{rapor01/})] Bütün ülke ve yıllarda yalnız izolat sayıları ve seri yapısı; direnç değerlerine yalnız keşif grubunda ve 2017 öncesinde bakıldı. Bulgu: seriler örnekleme hatasının birkaç katı oynuyor (aşırı yayılım); izolat sayıları gruplar ve ülkeler arasında çok farklı (Tablo~\ref{t:t02_grup_N}--\ref{t:t03_ulke_N}).
+\item[Rapor 3 --- Analiz planı ve ön kayıt (10.12.2026; \dosya{rapor02/})] Yöntemler seçildi; ön kayıt yazılıp kilitlendi (sürüm 1.0): hiyerarşik binom-logit durum-uzay modeli, dört hipotez (H\textsubscript{A}, H1, H2, H3) ve zorunlu rakip açıklama (H\textsubscript{D}), Holm ailesi, karar kuralları. Beş dış liste (standart olayları, kompozisyon olayları vb.) indirildi ve denetlendi; iki betik hatası düzeltildi.
+\item[Rapor 4 --- Modelin hesaplanması (yapay veri; \dosya{rapor03/})] Stan'de sekiz hesaplanış biçimi denendi; model denklemleri değiştirilmeden yakınsama sorunu ($\sigma_\eta$ ile $s_v$'nin ayrılamaması) Kalman süzgeçli yazılışla çözüldü; süreler ölçüldü.
+\item[Rapor 5 --- Modelin gerçek keşif verisinde kurulması (11.12.2026; \dosya{rapor04/})] Ön kayıtlı model gerçek veride yakınsamadı; yalnız grup varyans hiyerarşisi değiştirilen E1 düzeltmesi (S-06) yakınsadı. ``İyi model'' sınavını keşif grubunun 2015--2016 diliminde dört şartın dördüyle geçti (Tablo~\ref{t:t04_iyi_model}). Benzetim tasarımı kesinleşti.
+\item[Rapor 6 --- Kurgu, dayanaklar, tanılar (16.12.2026; \dosya{rapor05/})] Bütün formüller girdi--formül--çıktı tablolarıyla; her seçimin dayanağı; keyfi seçimlerin dökümü; dış hakem gözüyle değerlendirme; $z$'nin kuyruklarının normalden kalın olduğu (fazla basıklık 2,04) ve Monte Carlo hatasının küçük olduğu gösterildi.
+\item[Bu rapordan önce (16--17.12)] Run 4 benzetimi (96.000 senaryo sonucu) ve H3 küçük benzetimi (1.600 dünya) bitti; sonuçları Tablo~\ref{t:t05_l01}--\ref{t:t07_h3_benzetim}'de.
+\end{description}
+
+\section{Bu araştırma bize neyi gösterdi}\label{sec:gosterdi}
+Aşağıdaki maddeler betimseldir: ön kayıtlı kararları değil, sonuçların bütününden okunanları anlatır. Her maddenin ait olduğu tablo parantezdedir.
+\begin{enumerate}
+\item \textbf{Ulusal direnç yüzdeleri yıllar arasında örneklemenin öngördüğünden çok daha fazla oynuyor.} Yalnız binom örneklemeye dayanan \%95 aralıkları sonraki yılların değişimlerinin yalnız üçte ikisini kapsadı (doğrulama ülkelerinde \%65,6; makalede \%65,5). Bu, makalenin ana bulgusudur ve makalenin görmediği ülkelerde aynen yinelendi (Tablo~\ref{t:t25_ek1}).
+\item \textbf{2017'den sonra değişkenliğin biçimi değişti.} Değişkenlik direnç düzeyiyle eskisinden daha dik artıyor ($\beta$ 1,12 $\to$ 1,90 doğrulama ülkelerinde; makalede 0,95 $\to$ 2,10). Neden bu veriyle söylenemez (Tablo~\ref{t:t25_ek1}, \ref{t:t30_c23}).
+\item \textbf{Durum-uzay modeli 2017--2025'te bozulmadı; tersine temkinli kaldı.} Keşif ülkelerinin 2005--2014 verisiyle dondurulan model, makalenin görmediği 15 ülkede 2015--2025 boyunca naif ``geçen yılın değeri'' tahmininden her yıl daha iyi tahmin etti (2017--2022'de biten pencerelerde anlamlı); aralıkları gereğinden genişti (kapsama \%94--99). Üstünlüğü 2023'ten sonraki pencerelerde anlamlı değil (Tablo~\ref{t:t08_z_ozet}, \ref{t:t13_ha_gr}).
+\item \textbf{Aralıkların genişliği modelin değil, ülke bölünmesinin sonucu.} Ülkelerin fazla değişkenliği birkaç kat farklı; kura, değişkenliği düşük batı ve kuzey ülkelerini doğrulama yarısına düşürdü. Doğrulama ülkeleri kendi önceki yıllarının sabitleriyle hedef aralıkta kalibre (SS 0,99; \%95,3). Bu post hoc bir açıklamadır (Tablo~\ref{t:t27_s23}, \ref{t:t28_phi}).
+\item \textbf{Pandemi, gözetim verisinde kalıcı bir bozulma bırakmadı; tek seferlik bir iz bıraktı.} 2020'de tahmin hataları bütün ülkelerde birlikte büyüdü (yıllık ort. $z^2$ 2020'de en yüksek), sonra eski düzeye indi. Ön kayıtlı ``COVID yüküyle doz--yanıt'' testi tutmadı; ikincil analizlerde aşırı ölüm arttıkça hastane kaynaklı patojenlerde direnç diğerlerinden biraz daha çok arttı (OR 1,06 / 10 puan). Bunlar ``uyumlu''dur, nedensel değildir; geri dönüş testi de tutmadı (Tablo~\ref{t:t09_z_yil}, \ref{t:t16_h2}, \ref{t:t21_bh}).
+\item \textbf{2020'deki standart değişikliğinin etkisi bu veriyle ayrıştırılamaz.} Standart değişikliği pandemiyle aynı yıla denk geldi. Veri açılmadan yapılan benzetim, bu durumda testin \%5 yerine \%20--56 yanlış alarm vereceğini gösterdi. Gerçek veride etkilenen gruplarda logit düzey beklenenin tersi yönde, küçük ve tutarlı biçimde düştü (keşifsel; Tablo~\ref{t:t05_l01}, \ref{t:t14_h1}).
+\item \textbf{Ülkelerin ortak Avrupa yörüngesinden ayrıştığına dair istatistiksel bir bulgu yok.} Alışılmış asimptotik test çok güçlü ``ayrışma'' gösterdi; ama aynı test ayrışma olmayan benzetim dünyalarında da hep alarm verdiği için ön kayıtlı benzetim ayarlı test kullanıldı ve sonuç vermedi. İşaretlenen tek tek aday sayısı, ayrışmasız dünyada beklenenden az. Ayrışmanın büyüklüğüne bir üst sınır verilemiyor (Tablo~\ref{t:t07_h3_benzetim}, \ref{t:t17_h3_mc}, \ref{t:t18_h3_aday}).
+\item \textbf{Kompozisyon (raporlayan laboratuvar ve ülke değişimi) çoğu etkiyi açıklayabilecek güçte.} Dört birincil yanıttan üçünde etki dengeli panelde ve kompozisyon kovaryatlarıyla sıfırdan ayrılmadı (Tablo~\ref{t:t19_hd}).
+\item \textbf{İki veri kaynağı aynı şeyi ölçüyor.} GLASS'ın Avrupa kısmı ile ATLAS 1.002 ortak hücrede eşdeğer (Lin CCC 0,976); dört grupta açıklanamayan fark var (Tablo~\ref{t:t24_uyum}).
+\item \textbf{Makalenin sayıları yeniden üretilebilir.} A bölümünün 34 ana sayısı R'de ayrı kodla tolerans içinde yeniden hesaplandı; iki aralık ve analiz kümesinin yazımı düzeltilmeli (Tablo~\ref{t:t30_c23}).
+\item \textbf{İleriye bakış sınırlı.} Model 2026--2027 için hiçbir ülke serisinde yönü \%90 güvenle söyleyemedi; bazı grupların Avrupa ortalamasında artış olasılığı yüksek (Tablo~\ref{t:t26_tahmin}).
+\end{enumerate}
+
+\section{Ne yapıldı, hangi sırayla}\label{sec:sira}
+\begin{description}
+\item[Körlük öncesi (16--17.12.2026)] Run~4 benzetimi (4.000 dal $\times$ 24 senaryo) ve H3 küçük benzetimi (1.600 dünya) tamamlandı; H1 benzetim sonucuna göre keşifsel statüye alındı (S-11); H3 karar kuralı benzetimle ayarlandı (S-09 Ek 3); ikinci göz tamamlandı.
+\item[Kod kilidi (S-16)] 09--18 betikleri, Ek-1 betiği (14b), yardımcı kodlar, H3 başvuru dağılımları ve ön kayıt dosyası SHA-256 ile mühürlendi; git etiketi \dosya{kilit-korluk-oncesi}. Ham veri SHA-256 denetimi temiz.
+\item[Körlüğün açılması (S-17)] \dosya{scripts/09\_suzgec\_z.R} kullanıcının o anki açık onayıyla gerçek veride çalıştı (780 seri, 200 çekiliş $\times$ 1.000 parçacık, 79 sn).
+\item[Analiz zinciri (S-18, S-19)] 10--18 hepsi hatasız (Mac, toplam yaklaşık 35 dk). Tek sapma: H3'te glmmTMB iterasyon sınırına takıldı; yalnız optimizasyon limitleri artırıldı, sonuç değişmedi (LR 1.855,8 $\to$ 1.855,9).
+\item[Körlük sonrası (S-20--S-24)] Bölüm~\ref{sec:posthoc} ve \ref{sec:c23}; hepsi ``veri görüldükten sonra'' etiketli, hiçbiri kararları değiştirmez.
+\end{description}
+
+\subsection{Veri ve tasarım tabloları}
+\input{tablolar/t01_bolme}
+\input{tablolar/t02_grup_N}
+\input{tablolar/t03_ulke_N}
+\input{tablolar/t04_iyi_model}
+
+\subsection{Benzetim sonuçları (veri açılmadan önce)}
+\input{tablolar/t05_l01}
+\input{tablolar/t06_guc}
+\input{tablolar/t07_h3_benzetim}
+
+\subsection{Tahmin hataları ($z$)}
+\input{tablolar/t08_z_ozet}
+\input{tablolar/t09_z_yil}
+
+\section{Doğrulayıcı sonuçlar (15 doğrulama ülkesi, 2015--2025)}\label{sec:sonuc}
+{\small\begin{longtable}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{3.0cm}}
+\toprule \textbf{Hipotez} & \textbf{Karar eşiği (ön kayıt)} & \textbf{Sonuç} & \textbf{Karar}\\ \midrule\endhead
+H\textsubscript{A} bozulma (ön koşul) & Chow, $T\in\{2019,2020\}$: Holm $p<0{,}05$ \textbf{ve} $T$ sonrası kapsama $<\%93$ & 2019: $\beta=0{,}070$, ham $p=0{,}052$, Holm 0,104; 2020: Holm 0,487; kapsama \%97,6 & bozulma gösterilemedi\\
+H1 standart (keşifsel, S-11) & 5 koşulun hepsi: Holm $p<0{,}05$; öncül TOST ($\pm0{,}17$ / $\pm0{,}31$); plasebo; dengeli panel; kompozisyon & $z^2$: ATT $-0{,}030$, Holm 1, TOST \no; logit: ATT $-0{,}139$ (GA $-0{,}221$ -- $-0{,}058$), Holm 1 & etki gösterilemedi; logit kayması \textbf{ters yönde}\\
+H2 COVID & $\beta>0$ Holm $p<0{,}05$; geri dönüş; dengeli + kompozisyon & 10 puan aşırı ölüm başına: $z^2$ $-0{,}15$ (GA $-0{,}35$ -- 0,04), Holm 1; OR 1,05 (0,97--1,15), ham 0,088, Holm 0,438; geri dönüş $p=0{,}053$ & etki gösterilemedi, sonuç belirsiz\\
+H3 ayrışma & Holm Monte Carlo $p<0{,}05$ \textbf{ve} SS\textsubscript{fazla}$\times8\ge0{,}1$ & LR 1.855,9; $p_{MC}=0{,}647$ (8 koşulun en büyüğü); SS 0,078, SS\textsubscript{fazla}$=0$ & ayrışma gösterilemedi\\
+H\textsubscript{D} kompozisyon (rakip) & etki GA'sı dengeli panelde ve kovaryatlarla sıfırı dışlamalı & H1-logit: açıklanmıyor; H1-$z^2$, H2-$z^2$, H2-logit: karışık & ---\\
+\bottomrule\end{longtable}}
+\tnot{Kaynak: \dosya{output/11\_bozulma/}, \dosya{12\_h1/}, \dosya{13\_h2/}, \dosya{14\_h3/}, \dosya{15\_kompozisyon/}, Holm ailesi \dosya{output/17\_evren/01\_holm\_ailesi.csv}. Tek yönlü testlerde ters yönlü etki $p\approx1$ verir; ``ters yönde etki var'' anlamına gelmez, ama H1-logit kayması aralığıyla birlikte keşifsel olarak raporlanmalıdır.}
+
+\textbf{H\textsubscript{A}'nın ikincilleri} (karara girmez; Tablo~\ref{t:t12_ha_ikincil}--\ref{t:t13_ha_gr}): sup-Wald kırılma göstermiyor (bootstrap $p=0{,}052$). Giacomini--Rossi istatistiği bütün yıllarda negatif: model naif ``geçen yılın değeri'' tahmininden her yıl daha iyi; fark 2017--2022'de biten üç yıllık pencerelerde anlamlı, 2023--2025'te anlamlı değil. (Betiğin yazdığı ``göreli performans değişti'' etiketi bu yönü belirtmez; daha önceki ``birincil testle ayrışıyor'' yorumumuz yanlıştı.) Yıl varyans bileşeni anlamlı ($p=0{,}0005$): yıllar arasında ortak sapma var, en belirgini 2020. Christoffersen: kapsama ihlalleri kümelenmiyor.
+
+\subsection{Bütün sonuç tabloları: H\textsubscript{A}}
+\input{tablolar/t10_ha_chow}
+\input{tablolar/t11_ha_zaman}
+\input{tablolar/t12_ha_ikincil}
+\input{tablolar/t13_ha_gr}
+
+\subsection{Bütün sonuç tabloları: H1}
+\input{tablolar/t14_h1}
+\input{tablolar/t15_h1_kural}
+
+\subsection{Bütün sonuç tabloları: H2}
+\input{tablolar/t16_h2}
+
+\subsection{Bütün sonuç tabloları: H3}
+\input{tablolar/t17_h3_mc}
+\input{tablolar/t18_h3_aday}
+
+\subsection{Bütün sonuç tabloları: H\textsubscript{D} ve Holm ailesi}
+\input{tablolar/t19_hd}
+\input{tablolar/t20_holm}
+
+\section{İkincil ve tekrar analizleri}\label{sec:ikincil}
+\subsection{İkincil aile (Benjamini--Hochberg, 12 test; S-21)}
+Ön kayıt Bölüm 12 ikincil düzey için BH öngörüyordu; aile (H2'nin dört ikincili $\times$ iki yanıt, H1'in iki kohort etkisi $\times$ iki yanıt) \textbf{körlük açıldıktan sonra} ama p değerlerine bakılmadan kural olarak tanımlandı.
+{\small\begin{longtable}{>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{1.4cm}}
+\toprule \textbf{Test} & \textbf{Kestirim (\%95 GA)} & \textbf{$p$} & \textbf{$q$}\\ \midrule\endhead
+Hastane kaynaklı $-$ diğer, logit (OR / 10 puan aşırı ölüm) & 1,06 (1,02--1,09) & 0,004 & 0,016\\
+\quad aynı, ağırlıksız sınıflama & 1,06 (1,02--1,10) & 0,004 & 0,016\\
+\quad aynı, yalnız doğrudan eşleşen 21 grup & 1,08 (1,01--1,15) & 0,013 & 0,037\\
+2020--2021 ortak nabız (ITS), $z^2$ & $+0{,}22$ (0,07--0,37) & 0,003 & 0,016\\
+Diğer 8 test (hastane farkının $z^2$'leri, ITS logit, H1 kohortları) & --- & $\ge0{,}23$ & $\ge0{,}56$\\
+\bottomrule\end{longtable}}
+\tnot{Kaynak: \dosya{output/17c\_ikincil\_bh/01\_ikincil\_bh.csv}, \dosya{output/13\_h2/01\_h2\_varyantlar.csv}. İlk üç satır aynı karşılaştırmanın üç sınıflaması; üç ayrı bulgu değildir. ITS'in logit karşılığı negatif ($-0{,}069$; GA $-0{,}103$ -- $-0{,}035$): 2020--2021'de tahmin hatası arttı, direnç düzeyi ise bütün ülkelerde birlikte biraz düştü.}
+
+\input{tablolar/t21_bh}
+
+\subsection{GLASS tekrarı (kendi ailesi, Holm; \dosya{output/16\_glass\_tekrar/})}
+\begin{itemize}
+\item \textbf{H2:} GLASS $\beta=0{,}168$ (SE 0,084), $p=0{,}030$; ATLAS'ta aynı model $-0{,}015$; kaynak $\times$ etki etkileşimi $p=0{,}040$; $I^2=0{,}76$. Ön kayıtlı sınıf: \textbf{belirsiz}.
+\item \textbf{H3:} LR 163,7, SS$\times6=0{,}62$, asimptotik $p\approx10^{-37}$. Benzetim ayarı yok; ATLAS'ta aynı asimptotik test ayrışmasız dünyada da alarm verdiği için keşifsel okunur.
+\end{itemize}
+
+\subsection{Ölçüm denetimi: GLASS--ATLAS uyumu (\dosya{output/10\_uyum\_revizyon/})}
+\input{tablolar/t22_glass_h2}
+\input{tablolar/t23_glass_aile}
+
+1.002 ortak hücre, 21 ülke: ortalama fark 0,009 (\%90 GA $-0{,}068$ -- 0,085), $\pm0{,}1$ içinde eşdeğer; Lin CCC 0,976. Eski ve yeni GLASS derlemesi eşdeğer (2.848 kayıtta 21 fark).
+\input{tablolar/t24_uyum}
+
+\subsection{Ek-1: keşif bulgularının doğrulama ülkelerinde yinelenmesi (\dosya{output/14b\_ek1/})}
+Kurallar toplu sonuçlar bilinerek yazıldı; bu bir kör doğrulama değil, \textbf{kilitli kurallarla tekrardır} (Ek-1 madde 2).
+{\small\begin{longtable}{>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.0cm}}
+\toprule \textbf{Kural} & \textbf{Eşik} & \textbf{Doğrulama} & \textbf{Karar}\\ \midrule\endhead
+K1 durum-uzay kapsaması, 2015--16 & \%93--97 (TOST), Kupiec/Christoffersen & \%98,7 & \kal\\
+K2 binom kapsaması & $<\%75$ & \%65,6 (59,2--72,6) & \gec\\
+K3 tek sabitli aralık & SS 0,85--1,20, kapsama \%91--97 & SS 0,82; \%97,3 & \kal\\
+K4a düşük $-$ yüksek bant & fark $>0$, GA sıfırı dışlar & 0,033 (0,013--0,053) & \gec\\
+K4b $\beta$ sonra $-$ önce & $\ge0{,}5$, GA sıfırı dışlar & 0,77 (0,05--1,59) & \gec\\
+K4c orta bantta 2017+ ek hata & $\theta>0$, tek yönlü \%5 & 0,25; $p=0{,}076$ & \kal\\
+K5 korelasyon (havuzlanmış) & tür içi $\ge0{,}35$, türler arası $\le0{,}15$ & 0,52 ve 0,03 & \gec\\
+K6 eğilim sonrası yön & $\le\%62$ & \%58,2 (taban \%50,7) & \gec\\
+\bottomrule\end{longtable}}
+\input{tablolar/t25_ek1}
+
+\section{Yöntemsel bulgular}\label{sec:yontem}
+\begin{enumerate}
+\item \textbf{Önceden yakalanan karışma (S-11).} Veri açılmadan yapılan benzetimde H1 testi, COVID içeren ve gerçek etkisi sıfır olan hücrelerde \%5 yerine \%20--56 oranında yanlış alarm verdi. 2020'de standart değişikliği ile pandemi çakıştığı için iki etki bu veriyle ayrıştırılamaz; H1 bu yüzden keşifsel kaldı. Halk sağlığı önerisi: geçiş yıllarında eski ve yeni kurallarla paralel raporlama; kriz ve ölçüm koşullarının gözetim verisinde etiketlenmesi (\dosya{notlar/43} madde 5).
+\item \textbf{Yanıltıcı asimptotik test (S-09 Ek 3).} Ülke ayrışmasının karma model LRT'si asimptotik olarak çok güçlü sonuç verdi (LR = 1.855,9), ama ayrışmasız benzetim dünyalarında da hep alarm verdiği için karar kuralı benzetimle ayarlanmıştı: $p_{MC}=0{,}647$. Gözlenen eğim SS'si (0,078) 1.600 ayrışmasız dünyanın hepsinden küçük (en küçüğü 0,086); yani benzetim modeli veriden daha oynak ve test temkinli. LR, sekiz koşulun dördünde (kompozisyonlu koşullar) boş dağılımın \%95'ini aşıyor ($p_{MC}$ 0,005--0,65); ön kayıtlı kural en büyüğünü alır. Ayrışmanın büyüklüğüne bir üst sınır verilemez. [\dosya{output/14\_h3/02\_monte\_carlo\_kosul.csv}; \dosya{output/20\_posthoc\_etki\_buyuklugu/}]
+\item \textbf{2026--2027 tahmini (keşifsel; \dosya{output/18\_kesifsel\_tahmin/}).} 748 serinin hepsi için tahmin aralıkları üretildi; artış olasılığı 0,23--0,86 arasında kaldığı için hiçbir seri ön kayıtlı \%90 eşiğinde ``artacak'' ya da ``azalacak'' sayılmadı.
+\end{enumerate}
+\input{tablolar/t26_tahmin}
+
+\section{Körlük sonrası (post hoc) analizler}\label{sec:posthoc}
+Bu bölümdeki her şey veri görüldükten sonra yapıldı, ön kayıtta yoktur ve hiçbir kararı değiştirmez.
+
+\subsection{D-10 B duyarlılığı (S-20)}
+Doğrulama serilerinin eğilim sapmaları önselden değil kendi 2005--2016 verisinden çekilince doğrulama iç dilim $z^2$'si 0,806 $\to$ 0,790, test dönemi 0,937 $\to$ 0,936 oldu; H\textsubscript{A}, H1-$z^2$, H2-$z^2$ kararları değişmedi. Doğrulamada aralıkların geniş olmasının nedeni D-10 B değil. [\dosya{output/09b\_d10b\_duyarlilik/}, \dosya{11b--13b\_d10b/}]
+
+\subsection{K3'ün başarısızlığı: sabitlerin ülke grupları arasında aktarımı (S-22, S-23)}
+Claude Duet'in Python analizi (S-22) R'de bağımsız olarak yeniden üretildi (S-23). K3 birebir yeniden üretildi; iki sayı düzeltildi:
+{\small\begin{longtable}{>{\raggedright\arraybackslash}p{7.2cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.8cm}}
+\toprule \textbf{Analiz} & \textbf{S-22 (Python)} & \textbf{S-23 (R, geçerli)}\\ \midrule\endhead
+K3: keşif sabitleri $\to$ doğrulama & SS 0,820; \%97,3 & SS 0,820; \%97,3\\
+Doğrulama, kendi 2011--2016 sabitleriyle & SS 1,08; \%93,8 & \textbf{SS 0,99; \%95,3}\\
+Ters yön: doğrulama sabitleri $\to$ keşif & SS 1,33; \%89,2 & \textbf{SS 1,22; \%90,8}\\
+200 rastgele 15/15 bölünme, aktarım & ort. 1,02 (0,86--1,17) & ort. 1,01 (0,84--1,17)\\
+Ön kayıtlı bölünmenin yeri & en düşük \%1 & \textbf{en düşük \%4}\\
+\bottomrule\end{longtable}}
+\tnot{Fark \textit{S.~pneumoniae}'dan geliyor: doğrulama ülkelerinde bu türün 2011--2016 sabiti negatif ($N=-1.841$; örneklemenin ötesinde değişkenlik ölçülmüyor). S-22 negatif sabiti hesapta tuttu ve o türün $z$'lerini şişirdi; S-23 türü ``kestirilemedi'' sayıp çıkardı (419 değişim). Kaynak: \dosya{output/21\_s22\_r\_yeniden\_uretim/}.}
+\input{tablolar/t27_s23}
+\input{tablolar/t28_phi}
+\textbf{Yorum:} Doğrulama ülkeleri, makalenin tasarımındaki gibi kendi önceki yıllarının sabitleriyle hedef aralıkta kalibredir. K3'ün başarısızlığı makalenin kalibrasyonundan değil, sabitlerin değişkenliği birkaç kat farklı ülke grupları arasında taşınmasından geliyor. Ülke bölmesi bölge ve büyüklüğe göre tabakalıydı, değişkenliğe göre değil: düşük değişkenlikli DNK, FRA, NLD, NOR, AUT, FIN doğrulamaya, yüksek değişkenlikli CYP, MLT, LVA, ROU, LTU, GRC, SVK keşfe düştü.
+
+\subsection{Etki büyüklüğü ve saptanabilir en küçük etki (S-22, S-23)}
+H2 için ön kayıtlı aralıklar (10 puan aşırı ölüm başına): $z^2$ $-0{,}15$ ($-0{,}35$ -- 0,04), OR 1,05 (0,97--1,15). Post hoc: 15 ülkeyle \%80 güçle saptanabilir en küçük etki (tek yönlü, Satterthwaite sd) $\alpha=0{,}05$ için $z^2$ 0,22 ve OR 1,10; $\alpha=0{,}01$ için 0,32 ve 1,15 (Python ve R aynı). [\dosya{output/21\_s22\_r\_yeniden\_uretim/04\_h2\_mde.csv}]
+\input{tablolar/t29_mde}
+
+\section{Ç-23: makale sayılarının bağımsız yeniden hesabı (S-24)}\label{sec:c23}
+Revizyon Planı İP-11'in hedef sayıları ve toleransları önceden yazılıydı (sayımlar birebir; yüzdeler $\pm0{,}1$ puan; $N$ ve $\beta$ $\pm\%1$). Kod R'de, makalenin Yöntem bölümü ve ek dosyasından yazıldı; makalenin koduna yalnız uyuşmazlık için bakıldı. \textbf{34 sayının 34'ü tolerans içinde.} [\dosya{scripts/22\_c23\_yeniden\_hesap.R}; \dosya{output/22\_c23/B23\_yeniden\_hesap.csv}, \dosya{RAPOR.md}]
+\begin{itemize}
+\item \textbf{Sayımlar birebir:} 13.347 değişim, 538 seri, 29 ülke; 14.320; 8.737; 612; 583; 214.
+\item \textbf{Örnekler:} $N=107{,}0$; gecikmelere göre 96,0 / 106,5 / 112,7 / 109,0; \textit{E.~faecium} 38,6, \textit{S.~pneumoniae} 305,1; $\beta$ 0,952 ve 2,097 (fark 1,145); kapsama \%65,5 ve \%94,9; SS 0,989; bantlar \%98,6 -- \%90,5; korelasyonlar 0,550 / 0,086 ve 0,627 / 0,112; eğilim uyumu \%56,4 (beklenen \%51,2).
+\end{itemize}
+
+\input{tablolar/t30_c23}
+
+\textbf{Makalede düzeltilmesi ya da yazılması gerekenler:}
+\begin{enumerate}
+\item \textbf{Analiz kümesi yazılmalı.} ``30 ülke, 25 grup'': dışarıda kalan ülke \textbf{Kıbrıs}, grup \textit{S.~pneumoniae} penisilin (kod: \dosya{config/included\_regions\_official.txt}, \dosya{plateau.py}). Metin bunu söylemiyor; ilk denemede Birleşik Krallık sanıldı ve sayımlar tutmadı.
+\item \textbf{$\beta$ aralıkları tek kaynaktan.} Makalede üç bootstrap koşusu karışmış:
+{\small\begin{longtable}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{4.6cm}}
+\toprule \textbf{Koşu} & \textbf{Yineleme} & \textbf{2017 öncesi} & \textbf{2017 sonrası} & \textbf{Makalede}\\ \midrule\endhead
+\dosya{xr} (keşifsel) & 200 & 0,59--1,33 & 1,69--2,42 & ``2017 yılına kadar'' paragrafı, Ek Tablo S4\\
+\dosya{o46.R2} (protokol 46) & 300 & --- & 1,76--2,44 & Tablo 1\\
+\dosya{rv62.E4} (protokol 62) & 2.000 & 0,56--1,28 & 1,68--2,44 & ``Varyansın biçimi''; fark 0,70--1,61\\
+R yeniden hesap & 2.000 & 0,58--1,30 & 1,71--2,42 & fark 0,71--1,58\\
+\bottomrule\end{longtable}}
+Yöntem ``2017 öncesi ve sonrası $\beta$ için 2.000 yineleme'' dediği için metnin her yerinde \dosya{rv62.E4} kullanılmalı (0,59--1,33 $\to$ 0,56--1,28). Tablo 1'in notu ``aralıklar protokollerin hesapladığı aralıklardır'' dediği için 1,76--2,44 orada kalabilir; nota ``300 yineleme; metinde 2.000 yinelemeli aralık 1,68--2,44'' eklenmeli.
+\item \textbf{Birleşik makalede iki ülke kümesi.} Bölüm B 31 ülkeyle çalıştı (Kıbrıs dahil, Lihtenştayn dışarıda); A bölümü 30 ülke (Kıbrıs dışarıda, Lihtenştayn dahil). Bu fark Yöntem'de yazılmalı.
+\end{enumerate}
+
+\section{Makaleye önerilen metinler (İngilizce)}\label{sec:metin}
+Temel: Claude Duet'in taslakları. Aşağıdakiler denetlenmiş ve düzeltilmiş sürümlerdir; düzeltilen yerler her parçanın altında yazılıdır.
+
+\textbf{A. Yöntem, ``Pre-specification and stages'' sonuna.}
+\begin{quote}\small
+Replication in held-out countries. Eight replication rules with thresholds were fixed in advance (Supplementary Table S10). The 30 countries were split 15/15 with a fixed seed; constants were estimated in one half and each rule was applied once to the other half. The rules were written with knowledge of the pooled results, so this is a replication under locked rules in held-out countries, not an independent blind validation. Pre-registered hypotheses on a structural break, the 2020 change in standards and the pandemic were tested in the same held-out countries (Supplementary Table S11).
+\end{quote}
+{\footnotesize Not: Bölüm B'nin 30 ülkesi A bölümünün 30 ülkesiyle aynı değil (Bölüm~\ref{sec:c23}, madde 3); bir yan cümle gerekir. Ek tablo numaraları yazara göre ayarlanmalı.}
+
+\textbf{B. Bulgular, yeni alt başlık ``Replication in held-out countries''.}
+\begin{quote}\small
+Five of eight locked rules were met in the 15 held-out countries. Binomial 95\% intervals covered 65.6\% of changes (95\% CI: 59.2--72.6). Interval coverage was higher at low than at high resistance by 0.033 (0.013--0.053), and β rose from 1.12 before 2017 to 1.90 after (difference 0.77; 95\% CI: 0.05--1.59). Correlations of changes were 0.52 within species and 0.03 between species, and trends agreed in 58.2\% of series against 50.7\% expected. Three rules were not met: the state-space model's 95\% intervals covered 98.7\% (target 93--97\%); with constants from the discovery countries the standard deviation of standardised changes was 0.82 (target 0.85--1.20) and 95\% intervals covered 97.3\%; and the additional error after 2017 in the middle band of resistance was not significant (one-sided p = 0.076). In a post hoc analysis after unblinding, the held-out countries gave a standard deviation of 0.99 and 95.3\% coverage with constants from their own years 2011--2016, as in the main analysis (\textit{S. pneumoniae} excluded: its constant could not be estimated). Across 200 random 15/15 splits, constants transferred between halves gave a mean standard deviation of 1.01 (5th--95th percentile: 0.84--1.17); the pre-specified split was among the lowest 4\%.
+\end{quote}
+{\footnotesize Düzeltilenler: ``interval width rose with p₀'' yanlış (K4a kapsama farkı); ``one further rule failed'' K4c diye adlandırıldı; post hoc sayılar S-23'ten (1,08 / \%93,8 $\to$ 0,99 / \%95,3; ``lowest 1\%'' $\to$ ``lowest 4\%'').}
+
+\textbf{C. Tartışma, $\beta$ paragrafı.}
+\begin{quote}\small
+In 15 held-out countries β again rose after 2017, though by less (0.77 against 1.14) and with a wide interval.
+\end{quote}
+{\footnotesize Düzeltilen: Duet'in ``whereas outside Europe β in GLASS was 0.88'' yan cümlesi çıkarıldı. 0,88'in kaynağı yok; makalenin Ek Tablo S4'üne göre GLASS'ta $\beta$ 1,69 (0,56--3,01), aralık çok geniş. Yazar isterse bu değerle yeniden kurabilir.}
+
+\textbf{D. Tartışma, pandemi paragrafı.}
+\begin{quote}\small
+In the held-out countries, the pre-specified test that variability rose with national excess mortality in 2020--2021 was not supported: per 10 percentage points of excess mortality, the squared standardised error changed by −0.15 (95\% CI: −0.35 to 0.04) and the odds of resistance by a factor of 1.05 (0.97--1.15). In secondary analyses (Benjamini--Hochberg, 12 tests), resistance rose more with excess mortality in hospital-associated than in other pathogens (odds ratio 1.06 per 10 percentage points; 95\% CI: 1.02--1.09; q = 0.016; similar under two other classifications), and the squared standardised error was higher in 2020--2021 in all countries (q = 0.016). These results are consistent with, but do not establish, an effect of the pandemic: the secondary family was defined after unblinding, the pre-specified replication in GLASS was inconclusive, and changes in reporting were not excluded.
+\end{quote}
+{\footnotesize Düzeltilenler: OR alt sınırı 1,03 $\to$ 1,02; ``so increases larger than 0.04 and 1.15 were ruled out'' çıkarıldı (ön kayıtta etki için eşdeğerlik sınırı yok; yazar betimsel ``upper 95\% limits'' diye ekleyebilir); ``the primary test differed between EARS-Net and GLASS'' $\to$ GLASS sınıfı ``belirsiz''.}
+
+\textbf{E. Tartışma, sınır değer revizyonları.}
+\begin{quote}\small
+Revisions of clinical breakpoints for fluoroquinolones and aminoglycosides [20,21] may have contributed (β rose more in these two classes, but also in the others); in 2020 they coincided with the pandemic, and simulation before the data were opened showed that a test of such a change then rejected a true null hypothesis in 20--56\% of datasets instead of 5\%, so the two effects cannot be separated without a period of parallel reporting under old and new breakpoints.
+\end{quote}
+
+\textbf{F. Sınırlılıklar.}
+\begin{quote}\small
+Excess variability differed several-fold between countries, so pooled constants give conservative intervals in some countries and narrow ones in others.
+\end{quote}
+
+\textbf{G. Ek tablo notları.}
+\begin{quote}\small
+With 15 countries, the design had 80\% power (one-sided α = 0.01; post hoc) to detect an increase of 0.32 in the squared standardised error or an odds ratio of 1.15 per 10 percentage points of excess mortality.
+
+The size of divergence between countries could not be bounded: the standard deviation of series slopes (0.078 logit per year) was smaller than in all 1,600 simulated datasets without divergence, so the simulation model was more variable than the data. The likelihood-ratio statistic exceeded the 95th percentile of the null distribution in four of eight simulation conditions; the pre-specified conservative rule uses the largest Monte Carlo p (0.65).
+\end{quote}
+
+\textbf{Sözcük dengesi:} A--F yaklaşık 450 sözcük ekler; 3.500 sınırı için Duet'in önerdiği dört kısaltma (yaklaşık 200 sözcük) ve bir paragrafın eke taşınması gerekir.
+
+\section{Yazılmaması gereken ifadeler}\label{sec:dil}
+\begin{itemize}
+\item ``COVID etkisi var'' / ``pandemi direnci artırdı'': birincil test tutmadı; yalnız ikincil analizler ``uyumlu''.
+\item ``Standart değişikliği etkisi yok'': gösterilemedi; benzetim, 2020'de iki etkinin ayrıştırılamayacağını gösterdi.
+\item ``Ülkeler ayrışmadı'': ayrışma gösterilemedi ve büyüklüğüne sınır verilemiyor.
+\item ``Model iyi kalibre'': doğrulamada kapsama \%97,6--98,7; aralıklar gereğinden geniş (temkinli).
+\item ``Kör doğrulama'', ``kanıtlandı'', ``doğrulandı'': Ek-1 kilitli kurallarla tekrardır; dil ``verilerle uyumlu''.
+\item ``Ayrışma çıkmadı çünkü ülkeler düzensiz raporluyor'': bu açıklama test edilmedi.
+\end{itemize}
+Gemini'nin e-posta taslağı (\dosya{geminiTasks/02\_...}) bu nedenlerle ve ``ekte'' andığı, bulunamayan dört Word dosyası nedeniyle bu haliyle gönderilmemeli.
+
+\section{Kayıtlar}\label{sec:kayit}
+{\small\begin{longtable}{>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{13.4cm}}
+\toprule \textbf{Kayıt} & \textbf{Konu}\\ \midrule\endhead
+S-11 & L-01 tetiklendi: H1 keşifsel; COVID-yoğunluk duyarlılık modeli\\
+S-12 & Köprü analizleri ve Ek-1 uygulama seçimleri; K5 havuzlanmış korelasyon\\
+S-13 & H1 plasebo koşulu 3b: sekiz kontrolün her biri\\
+S-14 & Çoklu evren (Ek D, 179 birleşim) yapılmadı\\
+S-15 & Doğrulayıcıların ikincilleri yazıldı, diğerleri uygulanmadı\\
+S-16 / S-17 & Kod kilidi; körlüğün açılması\\
+S-18 & H3 glmmTMB optimizasyon limitleri\\
+S-19 & 10--18 zinciri tamamlandı\\
+S-20 & D-10 B duyarlılığı (post hoc)\\
+S-21 & İkincil aile BH\\
+S-22 / S-23 & K3 bölünme tanısı ve etki büyüklüğü (Duet, Python) ve R'de yeniden üretimi\\
+S-24 & Ç-23 makale sayılarının yeniden hesabı\\
+\bottomrule\end{longtable}}
+
+\section{Yazarın kararını bekleyenler}\label{sec:karar}
+\begin{enumerate}
+\item Bölüm~\ref{sec:metin}'deki metinlerden hangileri makaleye girecek; hangi paragraf eke taşınacak.
+\item $\beta$ aralıklarının düzeltilmesi ve analiz kümesinin (Kıbrıs, \textit{S.~pneumoniae} penisilin) Yöntem'e yazılması.
+\item Bölüm B'nin ayrı bir yöntem makalesi olarak yazılıp yazılmayacağı (ön kayıt, körlük, benzetimle yakalanan iki sahte sonuç).
+\item İkincil COVID bulgusunun Tartışma'da ne kadar yer alacağı.
+\end{enumerate}
+
+\end{document}

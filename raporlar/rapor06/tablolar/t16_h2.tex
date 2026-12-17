@@ -1,0 +1,32 @@
+{\footnotesize\begin{longtable}{>{\raggedright\arraybackslash}p{5.76cm}>{\raggedright\arraybackslash}p{1.15cm}>{\raggedright\arraybackslash}p{4.41cm}>{\raggedright\arraybackslash}p{1.54cm}>{\raggedright\arraybackslash}p{1.34cm}}
+\caption{H2 (COVID): bütün model sürümleri\label{t:t16_h2}}\\
+\toprule
+\textbf{Model} & \textbf{Yanıt} & \textbf{Etki (\%95 GA)} & \textbf{$p$ (tek)} & \textbf{Gözlem}
+\\ \midrule\endhead
+Birincil & $z^2$ & -0,154 (-0,348 -- 0,040) & 0,951 & 4.229 \\
+Birincil & logit & OR 1,053 (0,968--1,146) & 0,088 & 3.573 \\
+Birincil: 2022 katsayısı & $z^2$ & 0,743 (-2,388 -- 3,874) & 0,269 & 4.229 \\
+Birincil: 2022 katsayısı & logit & OR 0,879 (0,779--0,992) & 0,980 & 3.573 \\
+COVID dönemi 2020--22 & $z^2$ & -0,109 (-0,321 -- 0,104) & 0,873 & 4.229 \\
+COVID dönemi 2020--22 & logit & OR 1,042 (0,960--1,131) & 0,127 & 3.573 \\
+Dengeli panel & $z^2$ & -0,126 (-0,311 -- 0,058) & 0,929 & 3.949 \\
+Dengeli panel & logit & OR 1,052 (0,964--1,148) & 0,098 & 3.333 \\
+ECDC yoğun bakım göstergesi & $z^2$ & 0,017 (-0,084 -- 0,118) & 0,270 & 1.939 \\
+ECDC yoğun bakım göstergesi & logit & OR 1,002 (0,995--1,010) & 0,133 & 1.639 \\
+GEE (logit) & logit & OR 1,053 (0,997--1,111) & 0,031 & 3.573 \\
+Geri dönüş (2023--25 \$-\$ 2020--21) & $z^2$ & 0,016 (-0,011 -- 0,043) & 0,906 & 3.456 \\
+Geri dönüş (2023--25 \$-\$ 2020--21) & logit & -0,006 (-0,013 -- 0,002) & 0,053 & 2.920 \\
+Kompozisyon kovaryatlı & $z^2$ & -0,147 (-0,327 -- 0,033) & 0,954 & 3.147 \\
+Kompozisyon kovaryatlı & logit & OR 1,060 (0,987--1,137) & 0,046 & 2.659 \\
+log N'siz & $z^2$ & -0,157 (-0,344 -- 0,029) & 0,958 & 4.229 \\
+log N'siz & logit & OR 1,053 (0,967--1,146) & 0,090 & 3.573 \\
+İkincil: hastane \$-\$ diğer & $z^2$ & -0,163 (-0,373 -- 0,047) & 0,947 & 4.229 \\
+İkincil: hastane \$-\$ diğer & logit & OR 1,057 (1,020--1,094) & 0,004 & 3.573 \\
+İkincil: hastane farkı, ağırlıksız & $z^2$ & 0,090 (-0,191 -- 0,370) & 0,232 & 4.229 \\
+İkincil: hastane farkı, ağırlıksız & logit & OR 1,060 (1,022--1,100) & 0,004 & 3.573 \\
+İkincil: hastane farkı, doğrudan 21 & $z^2$ & 0,058 (-0,237 -- 0,352) & 0,325 & 3.409 \\
+İkincil: hastane farkı, doğrudan 21 & logit & OR 1,081 (1,013--1,153) & 0,012 & 2.753 \\
+İkincil: ortak nabız (ITS) & $z^2$ & 0,220 (0,071 -- 0,369) & 0,003 & 4.229 \\
+İkincil: ortak nabız (ITS) & logit & -0,069 (-0,103 -- -0,035) & 0,999 & 3.573 \\
+\bottomrule\end{longtable}}
+\vspace{-0.6em}{\footnotesize\textit{Kaynak:} \dosya{output/13\_h2/01\_h2\_varyantlar.csv} \textit{Okunuşu:} Etki 10 puan aşırı ölüm başına: $z^2$ için artış, logit için odds oranı (OR). ITS ve geri dönüş satırları kendi ölçeklerinde. İkincil satırların BH düzeltmesi Tablo~\ref{t:t21_bh}'de.}\par\medskip
