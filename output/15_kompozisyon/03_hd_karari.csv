@@ -1,0 +1,5 @@
+hipotez,yanit,dengeli_sifiri_dislar,kovaryat_sifiri_dislar,karar,jackknife_yon_ayni_oran,jackknife_en_kucuk,jackknife_en_buyuk
+H1,logit,TRUE,TRUE,kompozisyon değişimiyle açıklanmıyor,1,-0.146822448933039,-0.107631836817966
+H1,z2,FALSE,FALSE,kompozisyon değişimiyle karışık,0.866666666666667,-0.0608307746431321,0.040937497649568
+H2,logit,FALSE,FALSE,kompozisyon değişimiyle karışık,1,0.00137459720016769,0.00573663081848609
+H2,z2,FALSE,FALSE,kompozisyon değişimiyle karışık,1,-0.0194799400825993,-0.0120984892607609

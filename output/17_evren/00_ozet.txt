@@ -1,0 +1,10 @@
+H1_z2     p_ham = 0.6098  Holm p = 1
+H1_logit  p_ham = 0.9976  Holm p = 1
+H2_z2     p_ham = 0.9506  Holm p = 1
+H2_logit  p_ham = 0.08766  Holm p = 0.4383
+H3        p_ham = 0.6468  Holm p = 1
+H_A [ön koşul]: bozulma gösterilemedi
+H1 [KEŞİFSEL (S-11)]: Etki gösterilemedi; eşdeğerlik sınırı aşılamıyorsa "sonuç belirsiz"
+H2 [doğrulayıcı]: Etki gösterilemedi; eşdeğerlik sınırı aşılamıyorsa "sonuç belirsiz"
+H3 [doğrulayıcı (benzetimle ayarlı, S-09 Ek 3)]: ayrışma gösterilemedi
+UYGULANMAYAN (bu sürüm): çoklu evren (Ek D, 179 birleşim) — 17b adımı

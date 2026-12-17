@@ -341,3 +341,8 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
 - **Sonuç:** Yeniden koşuda uyarı yok; LR = 1855,9; Monte Carlo p ve pratik önem sonucu değişmedi (0,6468; SS_fazla = 0). İlk koşunun çıktıları kaydedilmedi (üzerine yazıldı); yalnız bu not ve sayılar kalır.
 - **Kilit:** Değişen iki dosyanın yeni SHA-256 değerleri `output/kod_kilidi/SHA256SUMS_kod_kilidi_ek_S18.txt` içinde; ilk mühür git geçmişinde (`kilit-korluk-oncesi`) durur.
 - **Onay:** kullanıcı (17.12.2026; "Daha çok iterasyonla yeniden koştur").
+
+### S-19 · 10–18 zinciri gerçek veride tamamlandı (17.12.2026)
+- **Ne yapıldı:** Kod kilidinden (S-16, S-18 eki) sonra 10–18 betikleri gerçek veride koşturuldu (11–14 önce, 10, 14b, 15, 16 aynı anda, sonra 17 ve 18; hepsi Mac'te, hepsi rc = 0). Süreler: 10 = 2 sn, 15 = 4 sn, 16 = 7 sn, 14b = 931 sn, 17 = 1 sn, 18 = 32 sn. Doğrulayıcı kararlar `output/17_evren/` içinde; her sayı ilgili betik ve klasörden gelir.
+- **Sapma:** yalnız S-18 (14_h3 optimizasyon limitleri). Çoklu evren (17b) yapılmadı (S-14).
+- **Dil:** Kararlar "gösterilemedi / sonuç belirsiz" diliyle yazılır; "kanıtlandı" denmez.

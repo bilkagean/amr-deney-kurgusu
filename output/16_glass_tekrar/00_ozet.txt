@@ -1,0 +1,3 @@
+GLASS H2: β = 0.1675 (SE 0.0838), p = 0.02958; ATLAS karşılaştırma β = -0.0146; etkileşim p = 0.040; I² = 0.76 -> belirsiz
+GLASS H3: LR = 163.7, p = 8.654e-38, SS × 6 = 0.619 -> ayrışma var (asimptotik; benzetim ayarı yok, keşifsel okunur)
+UYGULANMAYAN (bu sürüm): en dirençli ilaç çatalı; GLASS H3 benzetim ayarı

@@ -1,0 +1,2 @@
+R/kopru_makale_yontemi.R 5e03c8a1ad1352b9c8d203bd5881eb8a9fd4d0a568440bced47876eeddb225d1
+scripts/14b_ek1_k_testleri.R 34a17f050488213beee931b1e0023da231e2666cedda73b2e9fd2b4dcb82e45b

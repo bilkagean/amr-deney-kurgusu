@@ -1,0 +1,3 @@
+Süzgeç + tahmin: 200 çekiliş × 1000 parçacık (50 alt örnek), 748 seri, 27 sn
+Seri: 748; artacak 0, azalacak 0, belirsiz 748
+Sınırlılık: model yalnız geçmişteki değişkenliği taşır; 2026–2027'de gelebilecek yeni standart ya da laboratuvar ağı değişikliğini bilemez.

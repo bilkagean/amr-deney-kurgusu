@@ -1,0 +1,4 @@
+Uyum: 1002 birleşim, 21 ülke; ort. d = 0.009 (%90 GA -0.068–0.085) -> eşdeğer (±0,1); Lin CCC = 0.976
+Grup sınıfları: aciklanamayan_fark 4; uyumlu 4; ilac_grup_tanim_farkiyla_uyumlu 1
+Revizyon (eski ↔ yeni GLASS): 2848 ortak kayıt, 21 farklı; ort. d = -0.001 -> eşdeğer
+UYGULANMAYAN (bu sürüm): Emons ve ResistanceMap ↔ ATLAS revizyonu; küme bootstrap duyarlılığı

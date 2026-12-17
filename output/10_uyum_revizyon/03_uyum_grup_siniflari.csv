@@ -1,0 +1,10 @@
+patojen,grup,n,ulke,ort_d,ga90_l,ga90_u,esdeger,ilac_sayisi,sinif
+Acinetobacter spp.,Aminoglycosides,104,19,-0.0602205582885589,-0.150036472731684,0.0295953561545659,FALSE,1,aciklanamayan_fark
+Acinetobacter spp.,Carbapenems,110,20,-0.0118818318035386,-0.0420320742438342,0.018268410636757,TRUE,2,uyumlu
+Escherichia coli,Carbapenems,106,19,0.398784370676944,0.0970399772255814,0.700528764128307,FALSE,2,aciklanamayan_fark
+Escherichia coli,Fluoroquinolones,118,21,-0.0082432480796495,-0.0329681201776733,0.0164816240183743,TRUE,2,uyumlu
+Escherichia coli,Third-generation cephalosporins,118,21,-0.216362951948228,-0.273266578394757,-0.159459325501698,FALSE,3,ilac_grup_tanim_farkiyla_uyumlu
+Klebsiella pneumoniae,Carbapenems,100,18,0.22220911412851,-0.120574726179347,0.564992954436367,FALSE,2,aciklanamayan_fark
+Klebsiella pneumoniae,Fluoroquinolones,118,21,-0.00286347523476694,-0.0186836922255517,0.0129567417560178,TRUE,2,uyumlu
+Klebsiella pneumoniae,Third-generation cephalosporins,118,21,-0.052432710646988,-0.0714292455422559,-0.0334361757517201,TRUE,3,uyumlu
+Streptococcus pneumoniae,Penicillins,110,20,-0.138518274051988,-0.298036573833491,0.0210000257295142,FALSE,1,aciklanamayan_fark

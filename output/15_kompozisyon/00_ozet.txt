@@ -1,0 +1,6 @@
+ATLAS N kuralı: 191 ülke × patojen × yıl olayı
+H1-logit: kompozisyon değişimiyle açıklanmıyor (dengeli TRUE, kovaryat TRUE)
+H1-z2: kompozisyon değişimiyle karışık (dengeli FALSE, kovaryat FALSE)
+H2-logit: kompozisyon değişimiyle karışık (dengeli FALSE, kovaryat FALSE)
+H2-z2: kompozisyon değişimiyle karışık (dengeli FALSE, kovaryat FALSE)
+UYGULANMAYAN (bu sürüm): H3 kompozisyon testleri, olay etkisi analizi (BH)

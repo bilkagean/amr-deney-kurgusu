@@ -1,0 +1,5 @@
+hipotez,statu,sonuc,ek
+H_A,ön koşul,bozulma gösterilemedi,H1/H2'nin 'modeli bozdu' yorumu yalnız H_A reddedilirse
+H1,KEŞİFSEL (S-11),"Etki gösterilemedi; eşdeğerlik sınırı aşılamıyorsa ""sonuç belirsiz""",Desteklense bile 'verilerle uyumlu ve rakip açıklamalar dışlandı' cümlesi kurulmaz; keşifsel
+H2,doğrulayıcı,"Etki gösterilemedi; eşdeğerlik sınırı aşılamıyorsa ""sonuç belirsiz""",""
+H3,"doğrulayıcı (benzetimle ayarlı, S-09 Ek 3)",ayrışma gösterilemedi,Güç ölçülmedi; olumsuz sonuç 'yok' değil 'gösterilemedi' olarak yazılır
