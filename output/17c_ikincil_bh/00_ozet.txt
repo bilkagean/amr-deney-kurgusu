@@ -1,0 +1,13 @@
+İkincil aile (BH, 12 test): q < 0,05 olan 4 test
+H2 | ikincil_ortak_nabiz_ITS | z2 | est 0.2198 | p_tek 0.003467 | q_BH 0.01644
+H2 | ikincil_hastane_farki_agirliksiz_sinif | logit | est 0.00585 | p_tek 0.003635 | q_BH 0.01644
+H2 | ikincil_hastane_farki | logit | est 0.005513 | p_tek 0.004109 | q_BH 0.01644
+H2 | ikincil_hastane_farki_yalniz_dogrudan_21 | logit | est 0.007766 | p_tek 0.01249 | q_BH 0.03747
+H2 | ikincil_hastane_farki_agirliksiz_sinif | z2 | est 0.00897 | p_tek 0.2322 | q_BH 0.5567
+H1 (keşifsel) | att_k2019 | z2 | est 0.0836 | p_tek 0.3125 | q_BH 0.5567
+H2 | ikincil_hastane_farki_yalniz_dogrudan_21 | z2 | est 0.005773 | p_tek 0.3247 | q_BH 0.5567
+H1 (keşifsel) | att_k2020 | z2 | est -0.1697 | p_tek 0.7726 | q_BH 0.9985
+H1 (keşifsel) | att_k2019 | logit | est -0.09549 | p_tek 0.825 | q_BH 0.9985
+H2 | ikincil_hastane_farki | z2 | est -0.01631 | p_tek 0.9467 | q_BH 0.9985
+H1 (keşifsel) | att_k2020 | logit | est -0.1491 | p_tek 0.9963 | q_BH 0.9985
+H2 | ikincil_ortak_nabiz_ITS | logit | est -0.06912 | p_tek 0.9985 | q_BH 0.9985

@@ -125,3 +125,21 @@ Bu dosya, kullanıcının sohbette "ekle" dediği maddeleri toplar. Her madde: n
 1. Karar körlük açılmadan önce verildi; sonuç görülerek seçilmiş bir eksiltme olmadığı tarih ve commit ile gösterilir.
 2. Çoklu evren hipotez kararlarına girmiyordu (yalnız sağlamlık etiketi); bu yüzden birincil karar kuralları etkilenmez.
 3. Okur için kayıp: ön kayıttaki "sağlam" etiketi verilemez. Sağlamlık yalnız yukarıdaki duyarlılık analizleriyle anlatılır; "çoklu evrende sağlam" gibi bir ifade kullanılmaz.
+
+---
+
+## 7. H1-logit: beklenenin tersi yönde küçük ama tutarlı düşüş (keşifsel bulgu)
+
+**Ana mesaj:** Standart değişikliğinden sonra etkilenen gruplarda logit düzeyde ortalama etki (ATT) hipotezin tersi yönde, negatiftir: −0,139 (SE 0,035; %95 GA −0,221 – −0,058; odds oranı ≈ 0,87). Dengeli panelde −0,109, kompozisyon kovaryatlarıyla −0,077; hepsi sıfırın altında. Hipotez tek yönlü (δ > 0) olduğu için H1 testi bunu "etki gösterilemedi" diye sonuçlar (Holm p = 1); ters yönlü kayma ayrı, keşifsel bir bulgu olarak yazılır.
+
+**Nereye:** Bulgular, H1 alt bölümü (keşifsel); Tartışma'da makalenin "standart değişikliği direnci şişirdi" yorumuyla karşılaştırma (Ç-23 sonrası).
+
+**Önerilen cümle:** "H1 ön kayıtlı (keşifsel statülü) testi etkiyi gösteremedi; logit düzeydeki kestirim ise hipotezin tersi yönde küçük bir düşüşe işaret etti (OR ≈ 0,87; %95 GA 0,80–0,94). Bu, ön kayıtlı bir beklentiye dayanmayan, veri görüldükten sonra gözlenen bir bulgudur ve doğrulama gerektirir."
+
+**Dayanak:** `output/12_h1/01_h1_varyantlar.csv`, `output/15_kompozisyon/03_hd_karari.csv` (H1-logit "kompozisyon değişimiyle açıklanmıyor"), `notlar/47-hipotezler-sonuclar-esikler.html`, S-11 (keşifsel statü).
+
+**Dikkat edilecekler:**
+1. Ön kayıtlı karar "etki gösterilemedi"dir; ters yönlü kayma karar kuralına girmez ve "etki yok" ya da "direnç azaldı" diye yazılmaz.
+2. Çoklu test: H1 keşifsel ve ikincil aileye (S-21) girmez; ters yön tek bir post hoc gözlemdir.
+3. Ç-23'te makalenin yönü ve büyüklüğüyle karşılaştırılır; makalenin sayıları bu karşılaştırmadan önce hesaplarda kullanılmaz.
+4. Öncül (pre-trend) logit için TOST geçti (en geniş %90 GA 0,096 < 0,31); plasebo kontrollerinden 1/8'i sıfırı dışlıyor (koşul 3b sağlanmadı), yani bu kayma tamamen standart değişikliğine bağlanamaz.

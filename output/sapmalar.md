@@ -369,3 +369,9 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
   - H1-z²: ATT −0,030 → −0,028, ham p 0,610 → 0,638; öncül TOST yine geçmedi. Karar değişmedi. H1-logit aynı (girdi z'ye bağlı değil).
   - H2-z²: ham p 0,951 → 0,955; geri dönüş p 0,906 → 0,903. Karar değişmedi. H2-logit aynı.
 - **Yorum:** Ana z² sonuçları D-10 B tasarım seçimine duyarlı değil; ana sonuç bu yönde güçlendi. Doğrulamada aralıkların geniş kalması (Ek-1 K1 ve K3) başka bir nedenden geliyor olabilir (açıklama aranmadı; gerekirse ayrı sorulur). Makalede veri görüldükten sonra yapılan keşifsel duyarlılık olarak yazılır.
+
+### S-21 · İkincil testlerin Benjamini–Hochberg düzeltmesi (17.12.2026)
+- **Dayanak:** Ön kayıt Bölüm 12: ikincil düzey için BH. 17'de bu adım yoktu; `scripts/17c_ikincil_bh.R` (SHA-256 `45a3666699a0…`) eklendi. Yan sohbetin önerisi; kullanıcı onayı: "1 · İkincil aile BH" (17.12.2026).
+- **Aile (p'lere bakılmadan kural olarak sabit; 12 test):** H2 ikincilleri (`ikincil_hastane_farki`, `…_yalniz_dogrudan_21`, `…_agirliksiz_sinif`, `ikincil_ortak_nabiz_ITS`) × {z², logit} = 8; H1 kohort etkileri (`att_k2019`, `att_k2020`) × {z², logit} = 4. p = tek yönlü p_tek. Karara girmez, Holm ailesi etkilenmez.
+- **Sonuç (`output/17c_ikincil_bh/`):** BH q < 0,05 olan 4 test: ortak nabız ITS z² (p 0,0035; q 0,016), hastane farkı ağırlıksız sınıf logit (p 0,0036; q 0,016), hastane farkı logit (p 0,0041; q 0,016), hastane farkı yalnız doğrudan 21 grup logit (p 0,0125; q 0,037). Diğer 8 test q ≥ 0,56. Hastane farkının z² karşılıkları anlamsız (q ≥ 0,56).
+- **Yorum sınırı:** Birincil H2 kararı değişmez ("etki gösterilemedi · sonuç belirsiz"). İkincil sonuçlar "verilerle uyumlu" diye yazılır, nedensel ifade kurulmaz; ikincil olduğu ve ana H2 testi sonuçsuz olduğu belirtilir. Eşdeğerlik önerisi (etki için) yapılmadı: ön kayıtta etki için sınır tanımlı değil.
