@@ -4,7 +4,7 @@
 # Çıktı: output/08_benzetim/rapor/10_h1_kalibrasyon_kesfi.txt
 set.seed(20261216L)
 suppressMessages(library(data.table))
-kok <- "/Users/bilgekaankaplan/github/Teori ve Mikrobiyal Küresel Veri İstastistiksel Analizi"
+kok <- getwd()  # depo kökünden çalıştırılır (17.12.2026: sabit yerel yol kaldırıldı; hesap değişmedi)
 fs <- list.files(file.path(kok, "output/08_benzetim/ana_run4_raw"), full.names = TRUE)
 ana <- rbindlist(lapply(fs, function(f) readRDS(f)$ana), fill = TRUE)
 ana[, `:=`(tost_z = h1z_pre_n == 3L & is.finite(h1z_pre_ci90) & h1z_pre_ci90 < 0.17,
