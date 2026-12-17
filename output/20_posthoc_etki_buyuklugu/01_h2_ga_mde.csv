@@ -1,0 +1,13 @@
+varyant,yanit,alfa_tek,df,est10,ga_l10,ga_u10,mde10,olcek,est10_OR,ga_l10_OR,ga_u10_OR,mde10_OR
+birincil,z2,0.05,5.62,-0.154,-0.3479,0.0399,0.2243,z2 degisimi / 10 puan asiri olum,,,,
+birincil,z2,0.01,5.62,-0.154,-0.3479,0.0399,0.3215,z2 degisimi / 10 puan asiri olum,,,,
+dengeli_panel,z2,0.05,5.57,-0.1265,-0.3108,0.0578,0.213,z2 degisimi / 10 puan asiri olum,,,,
+dengeli_panel,z2,0.01,5.57,-0.1265,-0.3108,0.0578,0.3058,z2 degisimi / 10 puan asiri olum,,,,
+kompozisyon_kovaryat,z2,0.05,5.7,-0.1467,-0.3268,0.0333,0.2085,z2 degisimi / 10 puan asiri olum,,,,
+kompozisyon_kovaryat,z2,0.01,5.7,-0.1467,-0.3268,0.0333,0.2984,z2 degisimi / 10 puan asiri olum,,,,
+birincil,logit,0.05,4.97,0.0518,-0.0326,0.1363,0.0964,odds orani / 10 puan asiri olum,1.0532,0.9679,1.146,1.1012
+birincil,logit,0.01,4.97,0.0518,-0.0326,0.1363,0.1408,odds orani / 10 puan asiri olum,1.0532,0.9679,1.146,1.1512
+dengeli_panel,logit,0.05,4.88,0.0505,-0.0368,0.1378,0.0994,odds orani / 10 puan asiri olum,1.0518,0.9639,1.1478,1.1045
+dengeli_panel,logit,0.01,4.88,0.0505,-0.0368,0.1378,0.1457,odds orani / 10 puan asiri olum,1.0518,0.9639,1.1478,1.1568
+kompozisyon_kovaryat,logit,0.05,5.6,0.0578,-0.0131,0.1288,0.082,odds orani / 10 puan asiri olum,1.0595,0.987,1.1374,1.0855
+kompozisyon_kovaryat,logit,0.01,5.6,0.0578,-0.0131,0.1288,0.1176,odds orani / 10 puan asiri olum,1.0595,0.987,1.1374,1.1248
