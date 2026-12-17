@@ -329,3 +329,8 @@ Hepsi doğrulama verisi açılmadan önce, kullanıcının o ana ait onayıyla (
 - **Kuru koşu (yapay veri):** 14b sekiz kuralın hepsini hatasız hesapladı (ilk denemede K4c kontrast matrisinde sütun adı eksikti; düzeltildi, düzeltme kilide dahil). Yapay verideki sayılar gerçek veriyle ilgisizdir ve hiçbir yerde kullanılmaz.
 - **Kural:** Kilitten sonra betiklerde değişiklik gerekirse durulur, sapma olarak yazılır; kilitten sonra eklenen analizler "veri görüldükten sonra" sayılır.
 - **Görülen veri:** Yalnız sentetik veri (`K1` körlüğü tam).
+
+### S-17 · Körlüğün açılması: 09_suzgec_z.R gerçek veride koşturuldu (17.12.2026)
+- **Ne yapıldı:** Kod kilidi ve ham veri SHA-256 denetimleri temizken (S-16), kullanıcının o anki açık onayıyla (`KORLUK_ACILIS_ONAY=evet`) `scripts/09_suzgec_z.R` gerçek veride koşturuldu. 780 seri (keşif 390, doğrulama 390), 200 çekiliş × 1000 parçacık, 79 sn; hata ve sapma yok. Çıktılar: `output/09_suzgec_z/` (SHA-256: `SHA256SUMS_09.txt`).
+- **Görülen veri:** Doğrulama ülkeleri ve 2017–2025 verisi ilk kez bu koşuda okundu; körlük bu andan itibaren açıktır. Sonuçlar 10–18 zincirinde ön kayıtlı kurallarla yorumlanır.
+- **Onay:** kullanıcı (17.12.2026, "Evet, körlüğü aç").
